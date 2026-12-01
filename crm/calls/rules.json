@@ -1,0 +1,179 @@
+{
+ "_note": "Palmquay's owner-call rules (sample policy for a fictional company). crm/calls/calls.py reads these, crm/calls/call-script.md, crm/calls/practice-call.json, and crm/out/crm.json, and nothing else. Added 12/1/2026; locked in tests/LOCK.txt before calls.py existed. v2 the same day after an outside review (Perplexity): the calling rules, call outcomes, a talk-and-questions count, and a practice call with an objection.",
+ "groups": [
+  [
+   "Start of the call",
+   [
+    "Pk",
+    "G",
+    "0e",
+    "0ne",
+    "0q",
+    "0s",
+    "R",
+    "Vol",
+    "Tn"
+   ]
+  ],
+  [
+   "They ask how it works",
+   [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ]
+  ],
+  [
+   "When it happens",
+   [
+    "Hd",
+    "Sm",
+    "Lt",
+    "Th",
+    "Pt",
+    "L",
+    "Sh",
+    "Ai",
+    "Fx",
+    "W",
+    "Wh"
+   ]
+  ],
+  [
+   "They call you back",
+   [
+    "0in",
+    "0c",
+    "0cb"
+   ]
+  ],
+  [
+   "No answer",
+   [
+    "VMc",
+    "VM"
+   ]
+  ]
+ ],
+ "fills": {
+  "[name]": "the owner's first name",
+  "[street]": "the home's street, without the number or unit",
+  "[home]": "the home on [street]",
+  "[area]": "the city",
+  "[their signal]": "why we're calling, said out loud by the rules below",
+  "[their source]": "where the number came from, by the same rules"
+ },
+ "signal_lines": [
+  [
+   "^County record: bought \\d{4}-(\\d{2})-\\d{2}",
+   "the county record shows you bought it in {month}",
+   "the public county record"
+  ],
+  [
+   "^Listed for rent by owner",
+   "I saw your for-rent listing",
+   "your for-rent listing"
+  ],
+  [
+   "^Current manager leaving",
+   "I heard your current manager is leaving",
+   "our own records"
+  ],
+  [
+   "^Referral from an existing owner \\((.+)\\)",
+   "{1} passed along your name",
+   "{1}"
+  ],
+  [
+   "^Out-of-state mailing address on the tax roll",
+   "the tax roll shows a mailing address out of state",
+   "the public tax roll"
+  ],
+  [
+   "^Condo association approves every lease",
+   "you asked about your association's lease approval",
+   "your message asking for help"
+  ],
+  [
+   "^Inherited home",
+   "it came to you through an estate",
+   "your estate attorney"
+  ]
+ ],
+ "touch_plan": [
+  [
+   "1",
+   "day 1",
+   "call; no answer: voicemail VMc"
+  ],
+  [
+   "2",
+   "day 3",
+   "call; no voicemail"
+  ],
+  [
+   "3",
+   "day 8",
+   "call; no answer: voicemail VM, the last one"
+  ],
+  [
+   "stop",
+   "after attempt 3",
+   "no more calls unless they call back (0in, 0c, 0cb)"
+  ]
+ ],
+ "touch_note": "Palmquay's own policy: three tries, then stop. Every number is checked against the do-not-call lists before attempt 1.",
+ "practice_rules": [
+  "a card's words are read as written, with only its [brackets] filled",
+  "at most one ad-lib, and only the goodbye",
+  "Pk or G comes first; 0s comes after an opener; 8 comes before the booking; Wh comes before the goodbye",
+  "the rep uses the cards the owner's answers call for, not every card"
+ ],
+ "names_ok": [
+  "Rafael",
+  "Ibarra",
+  "Palmquay",
+  "Properties",
+  "Sarasota",
+  "Manatee",
+  "Florida",
+  "Broker",
+  "Record",
+  "Venice",
+  "Bradenton",
+  "North",
+  "Port",
+  "Lakewood",
+  "Ranch",
+  "Palmetto",
+  "Osprey"
+ ],
+ "calling_rules": [
+  "Calls only between 8 AM and 8 PM in the owner's time zone (Florida's telemarketing statute; 8 PM is the safe reading after its 2023 change).",
+  "No more than three calls in 24 hours about the same thing.",
+  "Every number is checked first against Florida's no-sales-solicitation list, the federal do-not-call registry, and Palmquay's own list; anyone who says no goes on Palmquay's list that day.",
+  "A live person dials and leaves any voicemail: no autodialer, prerecorded message, or ringless voicemail without written consent.",
+  "The rep gives a true first and last name and Palmquay's name at the start, and caller ID shows Palmquay's own number.",
+  "The rep works under Palmquay's Broker of Record, who decides whether booking walk-throughs needs a license, and a lawyer checks these rules before any real calling."
+ ],
+ "dispositions": [
+  "No answer",
+  "Voicemail left",
+  "Front desk or spouse",
+  "Not interested (onto Palmquay's do-not-call list)",
+  "Call back",
+  "Booked"
+ ],
+ "frozen_note": "Frozen at the same status date as the other tabs (2026-11-12), so the times offered fall the week after.",
+ "skip_flags": [
+  "DUPLICATE",
+  "ALREADY_CLIENT"
+ ],
+ "skip_note": "Leads flagged as a duplicate or as an existing owner aren't called until a person merges them.",
+ "rules_note": "Palmquay's own policy, drafted from Florida's telemarketing rules for a lawyer to check before any real calling; not legal advice."
+}

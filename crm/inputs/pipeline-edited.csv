@@ -1,0 +1,17 @@
+id,owner_name,property,city,county,home_type,doors,est_rent,signal,stage,rep,last_touch,next_step,next_step_date,loss_reason,version
+P01,Marcus Delgado,2809 Pelican Shoal Dr (fictional),Sarasota,Sarasota,Single-family house,1,2400,"County record: bought 2026-09-18, no homestead exemption",New lead,Rafael Ibarra,2026-11-10,First call,2026-11-13,,1
+P02,Priya Raman,"Unit 5, 77 Sandpiper Row (fictional)",Venice,Sarasota,Condo,1,1950,"Listed for rent by owner 34 days, no manager named",New lead,Rafael Ibarra,2026-11-11,Intro email,2026-11-14,,1
+P03,Tomas Lindqvist,4512 Marsh Wren Ave (fictional),Bradenton,Manatee,Duplex,2,1700,Out-of-state mailing address on the tax roll (Minnesota),New lead,Rafael Ibarra,2026-11-09,First call,2026-11-13,,1
+P04,Grace Achebe,1188 Coquina Bay Ct (fictional),Lakewood Ranch,Manatee,Townhome,1,2550,Referral from an existing owner (James Brandt),Walk-through booked,Rafael Ibarra,2026-11-12,Walk-through,2026-11-15,,1
+P05,Daniel Okafor,3021 Heron Lagoon Way (fictional),Sarasota,Sarasota,Single-family house,1,2700,Current manager leaving 2026-12-31 (takeover),Contacted,Rafael Ibarra,2026-11-06,Send the takeover checklist,2026-11-13,,1
+P06,Elena Vasquez,655 Tarpon Drift Ln (fictional),North Port,Sarasota,Single-family house,1,2100,"County record: bought 2026-08-02, no homestead exemption",Contacted,Rafael Ibarra,2026-11-03,Second call,2026-11-10,,1
+P07,Harold Kim,"Unit 12, 900 Gulf Breeze Blvd (fictional)",Sarasota,Sarasota,Condo,1,2300,Condo association approves every lease; the owner asked for help,Contacted,Rafael Ibarra,2026-11-07,Send the association checklist,2026-11-13,,1
+P08,Wendy Abernathy,2290 Old Mill Pond Rd (fictional),Palmetto,Manatee,Single-family house,1,1850,Listed for rent by owner 51 days,Walk-through booked,Rafael Ibarra,2026-11-09,,,,1
+P09,Samuel Ortega,3340 Sabal Crest Dr (fictional),Sarasota,Sarasota,Single-family house,1,2850,Inherited home; an estate attorney referred the owner,Lost,Rafael Ibarra,2026-11-12,,,,1
+P10,Mei Tanaka,118 Mangrove Light Ln (fictional),Venice,Sarasota,Single-family house,1,2250,Out-of-state mailing address on the tax roll (New Jersey),Walk-through booked,Rafael Ibarra,2026-11-11,Walk-through,2026-11-14,,1
+P11,Robert Ashcombe,4 Starboard Key Ct (fictional),Bradenton,Manatee,Single-family house,1,2600,Current manager leaving (takeover),Proposal sent,Rafael Ibarra,2026-10-20,Follow up on the proposal,2026-11-20,,1
+P12,Linda Okonkwo,"1502 Ninth Ave W, 4 units (fictional)",Bradenton,Manatee,Small apartment building,4,1350,Referral from an existing owner (Coralwick Rentals LLC),Proposal sent,Rafael Ibarra,2026-11-07,Answer the fee questions,2026-11-13,,1
+P13,Dan Okafor,3021 Heron Lagoon Way (fictional),Sarasota,Sarasota,Single-family house,1,2700,Current manager leaving (takeover),New lead,Rafael Ibarra,2026-11-11,First call,2026-11-13,,1
+P14,Carmen Ruiz,2675 Siesta Palms Cir (fictional),Sarasota,Sarasota,Single-family house,1,3100,Listed for rent by owner 22 days,Agreement out,Rafael Ibarra,2026-11-10,Review the agreement together,2026-11-16,,1
+P15,Beverly Haddad,1340 Lanternfish Cir (fictional),Venice,Sarasota,Single-family house,1,2350,Current manager leaving 2026-11-14 (takeover),New lead,Rafael Ibarra,2026-11-04,First call,2026-11-12,,1
+P16,Victor Lindgren,801 Bayou Point Rd (fictional),Osprey,Sarasota,Single-family house,1,2000,"County record: bought 2026-07-15, no homestead exemption",Lost,Rafael Ibarra,2026-10-29,,,Chose to self-manage after comparing fees,1

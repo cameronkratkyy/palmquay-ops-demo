@@ -1,0 +1,71 @@
+{
+ "_note": "Phase 4c (the owner calls), written by hand from crm/calls/ and crm/out/crm.json on 12/1/2026 and locked before crm/calls/calls.py existed. Sample records for a fictional company. v2 written by hand the same day after an outside review, before calls.py v2: a practice call with an objection (12 rep lines, 12 owner lines, 5 questions), the calling rules, six call outcomes. v3 by hand after blind review 28 and his go-ahead on the card fixes (D506): flagged leads aren't filled, a source line per lead, 9 questions. v4: the manager-leaving source is 'our own records'; the rep answers the 7% pushback with R's Objection part.",
+ "cards": 33,
+ "groups": {
+  "Start of the call": 9,
+  "They ask how it works": 8,
+  "When it happens": 11,
+  "They call you back": 3,
+  "No answer": 2
+ },
+ "fills": {
+  "P01": {
+   "[name]": "Marcus",
+   "[street]": "Pelican Shoal Dr",
+   "[area]": "Sarasota",
+   "[their signal]": "the county record shows you bought it in September",
+   "[their source]": "the public county record"
+  },
+  "P02": {
+   "[name]": "Priya",
+   "[street]": "Sandpiper Row",
+   "[area]": "Venice",
+   "[their signal]": "I saw your for-rent listing",
+   "[their source]": "your for-rent listing"
+  },
+  "P04": {
+   "[name]": "Grace",
+   "[street]": "Coquina Bay Ct",
+   "[area]": "Lakewood Ranch",
+   "[their signal]": "James Brandt passed along your name",
+   "[their source]": "James Brandt"
+  },
+  "P12": {
+   "[name]": "Linda",
+   "[street]": "Ninth Ave W",
+   "[area]": "Bradenton",
+   "[their signal]": "Coralwick Rentals LLC passed along your name",
+   "[their source]": "Coralwick Rentals LLC"
+  }
+ },
+ "fill_leads": 13,
+ "practice": {
+  "lead": "P01",
+  "rep_turns": 13,
+  "owner_turns": 13,
+  "cards_used": [
+   "Pk",
+   "0ne",
+   "0q",
+   "0s",
+   "R",
+   "4",
+   "R",
+   "Vol",
+   "Sm",
+   "Ai",
+   "8",
+   "Wh"
+  ],
+  "adlibs": 1,
+  "stage_from": "New lead",
+  "stage_to": "Walk-through booked",
+  "date": "2026-11-19",
+  "weekday": "Thursday",
+  "questions": 9,
+  "disposition": "Booked"
+ },
+ "touch_steps": 4,
+ "calling_rules": 6,
+ "dispositions": 6
+}

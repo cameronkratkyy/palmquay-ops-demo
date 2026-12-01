@@ -1,0 +1,5 @@
+# Phase 4c (the owner calls) may not change these records; it may only add crm/calls/out/ and rows in audit/crm-log.*
+57835d43249c2e2304d4880bc964543473657799682f0f5c824a6bd64b1384a1  crm/calls/call-script.md
+8c73fdd97837b506e9a3a531bef594b749eb976ac38c842e4a9eb57ffcc097c6  crm/calls/practice-call.json
+d58c21791f8faa029b305b84b66ebd051a50aff2424deb0c8b60d5c4e625e99c  crm/calls/rules.json
+bb264d3a45ee3e7ae24eeebb8cdef2e8d4549f0dbb35052c53e6068226cba516  crm/out/crm.json

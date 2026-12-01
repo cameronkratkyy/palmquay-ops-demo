@@ -1,0 +1,616 @@
+{
+ "status_date": "2026-11-12",
+ "team": {
+  "rep": "Rafael Ibarra",
+  "rep_role": "Owner Growth Lead",
+  "sheet_editor": "Talia Brooks",
+  "sheet_editor_role": "Owner Onboarding Coordinator",
+  "conflicts_decided_by": "Owner Growth Lead"
+ },
+ "stage_odds_note": "The odds are Palmquay's own planning assumptions, not measured win rates. A viewer can disagree with them; the counts and fees don't depend on them.",
+ "won": [
+  {
+   "id": "brandt",
+   "name": "James Brandt; Kelly Brandt",
+   "property": "3906 Gullhaven Ter, Bradenton, FL 34209 (fictional)",
+   "county": "Manatee",
+   "home_type": "Single-family house",
+   "rent_cents": 205000,
+   "monthly_fee_cents": 18450,
+   "onboarding_status": "READY",
+   "acceptance": "ACCEPT",
+   "open_items": 0
+  },
+  {
+   "id": "coralwick",
+   "name": "Coralwick Rentals LLC",
+   "property": "6032 Driftmark Way, Lakewood Ranch, FL 34202 (fictional)",
+   "county": "Manatee",
+   "home_type": "Townhome",
+   "rent_cents": 260000,
+   "monthly_fee_cents": 23400,
+   "onboarding_status": "BLOCKED",
+   "acceptance": "ACCEPT",
+   "open_items": 1
+  },
+  {
+   "id": "fontaine",
+   "name": "Claire Fontaine",
+   "property": "915 Brinemoor Dr, Venice, FL 34285 (fictional)",
+   "county": "Sarasota",
+   "home_type": "Single-family house",
+   "rent_cents": 200000,
+   "monthly_fee_cents": 18000,
+   "onboarding_status": "BLOCKED",
+   "acceptance": "ACCEPT",
+   "open_items": 1
+  },
+  {
+   "id": "haddad",
+   "name": "Beverly Haddad",
+   "property": "1340 Lanternfish Cir, Venice, FL 34293 (fictional)",
+   "county": "Sarasota",
+   "home_type": "Single-family house",
+   "rent_cents": 235000,
+   "monthly_fee_cents": 21150,
+   "onboarding_status": "BLOCKED",
+   "acceptance": "ACCEPT",
+   "open_items": 2
+  },
+  {
+   "id": "marsh",
+   "name": "Helen Marsh",
+   "property": "Unit 2B, 410 Seagrape Hollow Way, Bradenton, FL 34210 (fictional)",
+   "county": "Manatee",
+   "home_type": "Condo",
+   "rent_cents": 195000,
+   "monthly_fee_cents": 17550,
+   "onboarding_status": "HOLD",
+   "acceptance": "CONDITIONAL",
+   "open_items": 1
+  },
+  {
+   "id": "petrakis",
+   "name": "Nadia Petrakis",
+   "property": "4410 Kestrelwood Ct, Sarasota, FL 34238 (fictional)",
+   "county": "Sarasota",
+   "home_type": "Single-family house",
+   "rent_cents": 295000,
+   "monthly_fee_cents": 26550,
+   "onboarding_status": "BLOCKED",
+   "acceptance": "ACCEPT",
+   "open_items": 1
+  },
+  {
+   "id": "varma",
+   "name": "Sunita Varma",
+   "property": "Unit 304, 120 Heronmark Blvd, Sarasota, FL 34236 (fictional)",
+   "county": "Sarasota",
+   "home_type": "Condo",
+   "rent_cents": 250000,
+   "monthly_fee_cents": 22500,
+   "onboarding_status": "BLOCKED",
+   "acceptance": "ACCEPT",
+   "open_items": 2
+  },
+  {
+   "id": "whitlock",
+   "name": "Gregory Whitlock; Ana Whitlock",
+   "property": "2217 Saltwhistle Ln, Sarasota, FL 34232 (fictional)",
+   "county": "Sarasota",
+   "home_type": "Single-family house",
+   "rent_cents": 235000,
+   "monthly_fee_cents": 21150,
+   "onboarding_status": "BLOCKED",
+   "acceptance": "CONDITIONAL",
+   "open_items": 2
+  }
+ ],
+ "won_monthly_total": 168750,
+ "deals": [
+  {
+   "id": "P01",
+   "owner_name": "Marcus Delgado",
+   "property": "2809 Pelican Shoal Dr (fictional)",
+   "city": "Sarasota",
+   "county": "Sarasota",
+   "home_type": "Single-family house",
+   "doors": 1,
+   "est_rent": 2400,
+   "signal": "County record: bought 2026-09-18, no homestead exemption",
+   "stage": "New lead",
+   "rep": "Rafael Ibarra",
+   "last_touch": "2026-11-10",
+   "next_step": "First call",
+   "next_step_date": "2026-11-13",
+   "loss_reason": "",
+   "version": 1,
+   "monthly_fee_cents": 21600,
+   "flags": []
+  },
+  {
+   "id": "P02",
+   "owner_name": "Priya Raman",
+   "property": "Unit 5, 77 Sandpiper Row (fictional)",
+   "city": "Venice",
+   "county": "Sarasota",
+   "home_type": "Condo",
+   "doors": 1,
+   "est_rent": 1950,
+   "signal": "Listed for rent by owner 34 days, no manager named",
+   "stage": "New lead",
+   "rep": "Rafael Ibarra",
+   "last_touch": "2026-11-11",
+   "next_step": "Intro email",
+   "next_step_date": "2026-11-14",
+   "loss_reason": "",
+   "version": 1,
+   "monthly_fee_cents": 17550,
+   "flags": []
+  },
+  {
+   "id": "P03",
+   "owner_name": "Tomas Lindqvist",
+   "property": "4512 Marsh Wren Ave (fictional)",
+   "city": "Bradenton",
+   "county": "Manatee",
+   "home_type": "Duplex",
+   "doors": 2,
+   "est_rent": 1700,
+   "signal": "Out-of-state mailing address on the tax roll (Minnesota)",
+   "stage": "New lead",
+   "rep": "Rafael Ibarra",
+   "last_touch": "2026-11-09",
+   "next_step": "First call",
+   "next_step_date": "2026-11-13",
+   "loss_reason": "",
+   "version": 1,
+   "monthly_fee_cents": 30600,
+   "flags": []
+  },
+  {
+   "id": "P04",
+   "owner_name": "Grace Achebe",
+   "property": "1188 Coquina Bay Ct (fictional)",
+   "city": "Lakewood Ranch",
+   "county": "Manatee",
+   "home_type": "Townhome",
+   "doors": 1,
+   "est_rent": 2550,
+   "signal": "Referral from an existing owner (James Brandt)",
+   "stage": "Walk-through booked",
+   "rep": "Rafael Ibarra",
+   "last_touch": "2026-11-12",
+   "next_step": "Walk-through",
+   "next_step_date": "2026-11-15",
+   "loss_reason": "",
+   "version": 2,
+   "monthly_fee_cents": 22950,
+   "flags": []
+  },
+  {
+   "id": "P05",
+   "owner_name": "Daniel Okafor",
+   "property": "3021 Heron Lagoon Way (fictional)",
+   "city": "Sarasota",
+   "county": "Sarasota",
+   "home_type": "Single-family house",
+   "doors": 1,
+   "est_rent": 2700,
+   "signal": "Current manager leaving 2026-12-31 (takeover)",
+   "stage": "Contacted",
+   "rep": "Rafael Ibarra",
+   "last_touch": "2026-11-06",
+   "next_step": "Send the takeover checklist",
+   "next_step_date": "2026-11-13",
+   "loss_reason": "",
+   "version": 1,
+   "monthly_fee_cents": 24300,
+   "flags": []
+  },
+  {
+   "id": "P06",
+   "owner_name": "Elena Vasquez",
+   "property": "655 Tarpon Drift Ln (fictional)",
+   "city": "North Port",
+   "county": "Sarasota",
+   "home_type": "Single-family house",
+   "doors": 1,
+   "est_rent": 2100,
+   "signal": "County record: bought 2026-08-02, no homestead exemption",
+   "stage": "Contacted",
+   "rep": "Rafael Ibarra",
+   "last_touch": "2026-11-03",
+   "next_step": "Second call",
+   "next_step_date": "2026-11-10",
+   "loss_reason": "",
+   "version": 1,
+   "monthly_fee_cents": 18900,
+   "flags": [
+    "PAST_DUE"
+   ]
+  },
+  {
+   "id": "P07",
+   "owner_name": "Harold Kim",
+   "property": "Unit 12, 900 Gulf Breeze Blvd (fictional)",
+   "city": "Sarasota",
+   "county": "Sarasota",
+   "home_type": "Condo",
+   "doors": 1,
+   "est_rent": 2300,
+   "signal": "Condo association approves every lease; the owner asked for help",
+   "stage": "Contacted",
+   "rep": "Rafael Ibarra",
+   "last_touch": "2026-11-07",
+   "next_step": "Send the association checklist",
+   "next_step_date": "2026-11-13",
+   "loss_reason": "",
+   "version": 2,
+   "monthly_fee_cents": 20700,
+   "flags": []
+  },
+  {
+   "id": "P08",
+   "owner_name": "Wendy Abernathy",
+   "property": "2290 Old Mill Pond Rd (fictional)",
+   "city": "Palmetto",
+   "county": "Manatee",
+   "home_type": "Single-family house",
+   "doors": 1,
+   "est_rent": 1850,
+   "signal": "Listed for rent by owner 51 days",
+   "stage": "Walk-through booked",
+   "rep": "Rafael Ibarra",
+   "last_touch": "2026-11-09",
+   "next_step": "",
+   "next_step_date": "",
+   "loss_reason": "",
+   "version": 1,
+   "monthly_fee_cents": 16650,
+   "flags": [
+    "NO_NEXT_STEP"
+   ]
+  },
+  {
+   "id": "P09",
+   "owner_name": "Samuel Ortega",
+   "property": "3340 Sabal Crest Dr (fictional)",
+   "city": "Sarasota",
+   "county": "Sarasota",
+   "home_type": "Single-family house",
+   "doors": 1,
+   "est_rent": 2850,
+   "signal": "Inherited home; an estate attorney referred the owner",
+   "stage": "Proposal sent",
+   "rep": "Rafael Ibarra",
+   "last_touch": "2026-11-12",
+   "next_step": "Send the proposal",
+   "next_step_date": "2026-11-14",
+   "loss_reason": "",
+   "version": 2,
+   "monthly_fee_cents": 25650,
+   "flags": []
+  },
+  {
+   "id": "P10",
+   "owner_name": "Mei Tanaka",
+   "property": "118 Mangrove Light Ln (fictional)",
+   "city": "Venice",
+   "county": "Sarasota",
+   "home_type": "Single-family house",
+   "doors": 1,
+   "est_rent": 2250,
+   "signal": "Out-of-state mailing address on the tax roll (New Jersey)",
+   "stage": "Walk-through booked",
+   "rep": "Rafael Ibarra",
+   "last_touch": "2026-11-11",
+   "next_step": "Walk-through",
+   "next_step_date": "2026-11-14",
+   "loss_reason": "",
+   "version": 1,
+   "monthly_fee_cents": 20250,
+   "flags": []
+  },
+  {
+   "id": "P11",
+   "owner_name": "Robert Ashcombe",
+   "property": "4 Starboard Key Ct (fictional)",
+   "city": "Bradenton",
+   "county": "Manatee",
+   "home_type": "Single-family house",
+   "doors": 1,
+   "est_rent": 2600,
+   "signal": "Current manager leaving (takeover)",
+   "stage": "Proposal sent",
+   "rep": "Rafael Ibarra",
+   "last_touch": "2026-10-20",
+   "next_step": "Follow up on the proposal",
+   "next_step_date": "2026-11-20",
+   "loss_reason": "",
+   "version": 1,
+   "monthly_fee_cents": 23400,
+   "flags": [
+    "STALE"
+   ]
+  },
+  {
+   "id": "P12",
+   "owner_name": "Linda Okonkwo",
+   "property": "1502 Ninth Ave W, 4 units (fictional)",
+   "city": "Bradenton",
+   "county": "Manatee",
+   "home_type": "Small apartment building",
+   "doors": 4,
+   "est_rent": 1350,
+   "signal": "Referral from an existing owner (Coralwick Rentals LLC)",
+   "stage": "Proposal sent",
+   "rep": "Rafael Ibarra",
+   "last_touch": "2026-11-07",
+   "next_step": "Answer the fee questions",
+   "next_step_date": "2026-11-13",
+   "loss_reason": "",
+   "version": 1,
+   "monthly_fee_cents": 48600,
+   "flags": []
+  },
+  {
+   "id": "P13",
+   "owner_name": "Dan Okafor",
+   "property": "3021 Heron Lagoon Way (fictional)",
+   "city": "Sarasota",
+   "county": "Sarasota",
+   "home_type": "Single-family house",
+   "doors": 1,
+   "est_rent": 2700,
+   "signal": "Current manager leaving (takeover)",
+   "stage": "New lead",
+   "rep": "Rafael Ibarra",
+   "last_touch": "2026-11-11",
+   "next_step": "First call",
+   "next_step_date": "2026-11-13",
+   "loss_reason": "",
+   "version": 1,
+   "monthly_fee_cents": 24300,
+   "flags": [
+    "DUPLICATE"
+   ]
+  },
+  {
+   "id": "P14",
+   "owner_name": "Carmen Ruiz",
+   "property": "2675 Siesta Palms Cir (fictional)",
+   "city": "Sarasota",
+   "county": "Sarasota",
+   "home_type": "Single-family house",
+   "doors": 1,
+   "est_rent": 3100,
+   "signal": "Listed for rent by owner 22 days",
+   "stage": "Agreement out",
+   "rep": "Rafael Ibarra",
+   "last_touch": "2026-11-10",
+   "next_step": "Review the agreement together",
+   "next_step_date": "2026-11-16",
+   "loss_reason": "",
+   "version": 1,
+   "monthly_fee_cents": 27900,
+   "flags": []
+  },
+  {
+   "id": "P15",
+   "owner_name": "Beverly Haddad",
+   "property": "1340 Lanternfish Cir (fictional)",
+   "city": "Venice",
+   "county": "Sarasota",
+   "home_type": "Single-family house",
+   "doors": 1,
+   "est_rent": 2350,
+   "signal": "Current manager leaving 2026-11-14 (takeover)",
+   "stage": "New lead",
+   "rep": "Rafael Ibarra",
+   "last_touch": "2026-11-04",
+   "next_step": "First call",
+   "next_step_date": "2026-11-12",
+   "loss_reason": "",
+   "version": 1,
+   "monthly_fee_cents": 21150,
+   "flags": [
+    "ALREADY_CLIENT"
+   ]
+  },
+  {
+   "id": "P16",
+   "owner_name": "Victor Lindgren",
+   "property": "801 Bayou Point Rd (fictional)",
+   "city": "Osprey",
+   "county": "Sarasota",
+   "home_type": "Single-family house",
+   "doors": 1,
+   "est_rent": 2000,
+   "signal": "County record: bought 2026-07-15, no homestead exemption",
+   "stage": "Lost",
+   "rep": "Rafael Ibarra",
+   "last_touch": "2026-10-29",
+   "next_step": "",
+   "next_step_date": "",
+   "loss_reason": "Chose to self-manage after comparing fees",
+   "version": 1,
+   "monthly_fee_cents": 18000,
+   "flags": []
+  }
+ ],
+ "funnel": [
+  {
+   "id": "New lead",
+   "count": 3,
+   "fees": 69750,
+   "odds": 5,
+   "weighted": 3488
+  },
+  {
+   "id": "Contacted",
+   "count": 3,
+   "fees": 63900,
+   "odds": 10,
+   "weighted": 6390
+  },
+  {
+   "id": "Walk-through booked",
+   "count": 3,
+   "fees": 59850,
+   "odds": 25,
+   "weighted": 14963
+  },
+  {
+   "id": "Proposal sent",
+   "count": 3,
+   "fees": 97650,
+   "odds": 50,
+   "weighted": 48825
+  },
+  {
+   "id": "Agreement out",
+   "count": 1,
+   "fees": 27900,
+   "odds": 80,
+   "weighted": 22320
+  }
+ ],
+ "lost": {
+  "count": 1,
+  "fees": 18000
+ },
+ "totals": {
+  "rows": 13,
+  "doors": 17,
+  "fees": 319050,
+  "weighted": 95986,
+  "skipped": [
+   "P13",
+   "P15"
+  ]
+ },
+ "sync": {
+  "export_rows": 16,
+  "applied": [
+   "P04",
+   "P07"
+  ],
+  "held": [
+   "P09"
+  ],
+  "activities": 3
+ },
+ "conflicts": [
+  {
+   "deal_id": "P09",
+   "field": "next_step",
+   "sheet_value": "",
+   "db_value": "Send the proposal",
+   "sheet_version": 1,
+   "db_version": 2,
+   "decides": "Owner Growth Lead"
+  },
+  {
+   "deal_id": "P09",
+   "field": "next_step_date",
+   "sheet_value": "",
+   "db_value": "2026-11-14",
+   "sheet_version": 1,
+   "db_version": 2,
+   "decides": "Owner Growth Lead"
+  },
+  {
+   "deal_id": "P09",
+   "field": "stage",
+   "sheet_value": "Lost",
+   "db_value": "Proposal sent",
+   "sheet_version": 1,
+   "db_version": 2,
+   "decides": "Owner Growth Lead"
+  }
+ ],
+ "hubspot_rows": 22,
+ "hygiene": [
+  [
+   "DUPLICATE",
+   "an open row with the same property address as an earlier row (by ID): a person merges them"
+  ],
+  [
+   "ALREADY_CLIENT",
+   "a prospect whose property is already an owner in onboarding"
+  ],
+  [
+   "NO_NEXT_STEP",
+   "an open row with no next step or no date for it"
+  ],
+  [
+   "PAST_DUE",
+   "a next-step date before the status date"
+  ],
+  [
+   "STALE",
+   "an open row with no touch in more than 14 days before the status date"
+  ]
+ ],
+ "forecast": [
+  {
+   "id": "Commit",
+   "count": 1,
+   "fees": 27900,
+   "stages": [
+    "Agreement out"
+   ]
+  },
+  {
+   "id": "Best case",
+   "count": 3,
+   "fees": 97650,
+   "stages": [
+    "Proposal sent"
+   ]
+  },
+  {
+   "id": "Pipeline",
+   "count": 9,
+   "fees": 193500,
+   "stages": [
+    "New lead",
+    "Contacted",
+    "Walk-through booked"
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "n": 1,
+   "at": "2026-11-12",
+   "deal_id": "P09",
+   "who": "Rafael Ibarra",
+   "what": "Call logged after the walk-through: the owner wants a proposal",
+   "source": "database"
+  },
+  {
+   "n": 2,
+   "at": "2026-11-12",
+   "deal_id": "P04",
+   "who": "Talia Brooks",
+   "what": "Edited in the sheet: stage, next_step, next_step_date, last_touch",
+   "source": "sheet"
+  },
+  {
+   "n": 3,
+   "at": "2026-11-12",
+   "deal_id": "P07",
+   "who": "Talia Brooks",
+   "what": "Edited in the sheet: next_step_date",
+   "source": "sheet"
+  }
+ ],
+ "notes": {
+  "qualified_note": "The walk-through is where Palmquay checks fit (the home, the rent it can get, what the owner wants), so Walk-through booked is this pipeline's qualified stage.",
+  "stale_note": "14 days is two missed weekly touches, Palmquay's follow-up rhythm for open leads (its own policy).",
+  "forecast_note": "Each open deal falls in a category by its stage; a person can move one. Counted deals only, so duplicates and existing clients stay out.",
+  "term_note": "Amount assumes a 12-month management agreement (12 times the monthly fee). Close Date is blank because no record gives one. Deal Owner is the Owner Growth Lead on every row, an assumption for the 8 owners in onboarding. HubSpot only matches a stage name that already exists in the pipeline, and a real import would also link each deal to its contact; these sample rows have no contact emails."
+ }
+}

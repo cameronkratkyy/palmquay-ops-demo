@@ -1,0 +1,143 @@
+{
+ "_note": "Palmquay's owner pipeline rules (sample policy for a fictional company). crm/crm.py reads these, crm/inputs/, and the new-owner records (owners/, money/), and nothing else. Added 12/1/2026; locked in tests/LOCK.txt before crm/crm.py existed. v2 the same day after an outside review (Perplexity): a loss reason, forecast categories, the qualified-stage and 14-day notes, and a Deal Owner column with the import's term assumption stated. v2.1 after blind review 27: the 8 owners are \"In onboarding\", not closed-won, since not all have signed and no acceptance decision is recorded.",
+ "status_date": "2026-11-12",
+ "status_date_note": "The same frozen date as the Project tab: the latest date in the records. Nothing after it happens.",
+ "team": {
+  "rep": "Rafael Ibarra",
+  "rep_role": "Owner Growth Lead",
+  "sheet_editor": "Talia Brooks",
+  "sheet_editor_role": "Owner Onboarding Coordinator",
+  "conflicts_decided_by": "Owner Growth Lead"
+ },
+ "stages": [
+  [
+   "New lead",
+   5
+  ],
+  [
+   "Contacted",
+   10
+  ],
+  [
+   "Walk-through booked",
+   25
+  ],
+  [
+   "Proposal sent",
+   50
+  ],
+  [
+   "Agreement out",
+   80
+  ],
+  [
+   "Won",
+   100
+  ],
+  [
+   "Lost",
+   0
+  ]
+ ],
+ "stage_odds_note": "The odds are Palmquay's own planning assumptions, not measured win rates. A viewer can disagree with them; the counts and fees don't depend on them.",
+ "fee": "the expected monthly management fee is 9% of the expected rent times the doors (money/inputs/fee-schedule.json), in cents",
+ "weighted": "each stage's expected monthly fees times that stage's odds, rounded half up to the cent",
+ "hygiene": [
+  [
+   "DUPLICATE",
+   "an open row with the same property address as an earlier row (by ID): a person merges them"
+  ],
+  [
+   "ALREADY_CLIENT",
+   "a prospect whose property is already an owner in onboarding"
+  ],
+  [
+   "NO_NEXT_STEP",
+   "an open row with no next step or no date for it"
+  ],
+  [
+   "PAST_DUE",
+   "a next-step date before the status date"
+  ],
+  [
+   "STALE",
+   "an open row with no touch in more than 14 days before the status date"
+  ]
+ ],
+ "stale_days": 14,
+ "pipeline_totals_skip": [
+  "DUPLICATE",
+  "ALREADY_CLIENT"
+ ],
+ "export_columns": [
+  "id",
+  "owner_name",
+  "property",
+  "city",
+  "county",
+  "home_type",
+  "doors",
+  "est_rent",
+  "signal",
+  "stage",
+  "rep",
+  "last_touch",
+  "next_step",
+  "next_step_date",
+  "loss_reason",
+  "version"
+ ],
+ "editable_in_sheet": [
+  "stage",
+  "next_step",
+  "next_step_date",
+  "last_touch"
+ ],
+ "sync_rule": "Each row carries the version it had when the sheet was exported. An edited row comes back into the database only if the database row still has that version; if the database changed it since the export, the row is held for a person and nothing is overwritten. Every applied change adds an activity row.",
+ "hubspot": {
+  "columns": [
+   "Deal Name",
+   "Pipeline",
+   "Deal Stage",
+   "Amount",
+   "Close Date",
+   "Deal Owner"
+  ],
+  "pipeline": "Owner pipeline",
+  "stage_names": {
+   "Won": "In onboarding",
+   "Lost": "Closed lost"
+  },
+  "amount": "the expected yearly management fee in dollars (12 times the monthly fee)",
+  "skip": [
+   "DUPLICATE",
+   "ALREADY_CLIENT"
+  ],
+  "term_note": "Amount assumes a 12-month management agreement (12 times the monthly fee). Close Date is blank because no record gives one. Deal Owner is the Owner Growth Lead on every row, an assumption for the 8 owners in onboarding. HubSpot only matches a stage name that already exists in the pipeline, and a real import would also link each deal to its contact; these sample rows have no contact emails."
+ },
+ "qualified_note": "The walk-through is where Palmquay checks fit (the home, the rent it can get, what the owner wants), so Walk-through booked is this pipeline's qualified stage.",
+ "stale_note": "14 days is two missed weekly touches, Palmquay's follow-up rhythm for open leads (its own policy).",
+ "forecast_categories": [
+  [
+   "Commit",
+   [
+    "Agreement out"
+   ]
+  ],
+  [
+   "Best case",
+   [
+    "Proposal sent"
+   ]
+  ],
+  [
+   "Pipeline",
+   [
+    "New lead",
+    "Contacted",
+    "Walk-through booked"
+   ]
+  ]
+ ],
+ "forecast_note": "Each open deal falls in a category by its stage; a person can move one. Counted deals only, so duplicates and existing clients stay out."
+}

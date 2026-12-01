@@ -1,0 +1,758 @@
+{
+ "rep": "Rafael Ibarra, Owner Growth Lead",
+ "groups": [
+  [
+   "Start of the call",
+   [
+    "Pk",
+    "G",
+    "0e",
+    "0ne",
+    "0q",
+    "0s",
+    "R",
+    "Vol",
+    "Tn"
+   ]
+  ],
+  [
+   "They ask how it works",
+   [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ]
+  ],
+  [
+   "When it happens",
+   [
+    "Hd",
+    "Sm",
+    "Lt",
+    "Th",
+    "Pt",
+    "L",
+    "Sh",
+    "Ai",
+    "Fx",
+    "W",
+    "Wh"
+   ]
+  ],
+  [
+   "They call you back",
+   [
+    "0in",
+    "0c",
+    "0cb"
+   ]
+  ],
+  [
+   "No answer",
+   [
+    "VMc",
+    "VM"
+   ]
+  ]
+ ],
+ "cards": [
+  {
+   "id": "Pk",
+   "title": "They pick up (they talk first)",
+   "group": "Start of the call",
+   "text": "Hi, is this [name]? This is Rafael Ibarra with Palmquay Properties.",
+   "lines": [
+    "Hi, is this [name]? This is Rafael Ibarra with Palmquay Properties."
+   ]
+  },
+  {
+   "id": "G",
+   "title": "Front desk or someone else answers",
+   "group": "Start of the call",
+   "text": "Hi, this is Rafael Ibarra with Palmquay Properties. This is a sales call for [name], about the home on [street], so is [he or she] around? \"What's it about?\" We manage rentals around [area], and I had a quick question for [name] about the home on [street].",
+   "lines": [
+    "Hi, this is Rafael Ibarra with Palmquay Properties. This is a sales call for [name], about the home on [street], so is [he or she] around?",
+    "\"What's it about?\" We manage rentals around [area], and I had a quick question for [name] about the home on [street]."
+   ]
+  },
+  {
+   "id": "0e",
+   "title": "Opener, emailed",
+   "group": "Start of the call",
+   "text": "I'm calling about the home on [street]; I emailed you about it on [day]. Do you have thirty seconds?",
+   "lines": [
+    "I'm calling about the home on [street]; I emailed you about it on [day]. Do you have thirty seconds?"
+   ]
+  },
+  {
+   "id": "0ne",
+   "title": "Opener, no email",
+   "group": "Start of the call",
+   "text": "I'm calling about the home on [street] because [their signal]. Do you have thirty seconds?",
+   "lines": [
+    "I'm calling about the home on [street] because [their signal]. Do you have thirty seconds?"
+   ]
+  },
+  {
+   "id": "0q",
+   "title": "\"How did you get my number?\"",
+   "group": "Start of the call",
+   "text": "From [their source], and if you'd rather not hear from us, I'll take you off our list right now. Is the home on [street] a rental, or do you live there?",
+   "lines": [
+    "From [their source], and if you'd rather not hear from us, I'll take you off our list right now. Is the home on [street] a rental, or do you live there?"
+   ]
+  },
+  {
+   "id": "0s",
+   "title": "30 Seconds",
+   "group": "Start of the call",
+   "text": "Thanks. My guess is that the hard part of renting out [home] isn't finding a tenant; it's the repair calls at night. Is that how it's going for you?",
+   "lines": [
+    "Thanks. My guess is that the hard part of renting out [home] isn't finding a tenant; it's the repair calls at night. Is that how it's going for you?"
+   ]
+  },
+  {
+   "id": "R",
+   "title": "Reply",
+   "group": "Start of the call",
+   "text": "Every time they answer, use these four in order: Agree: \"That's helpful, and [their pain] is exactly what owners hand us.\" If they asked a question instead: \"That's a smart thing to ask before you sign anything.\" Objection (they manage it themselves, or they have a manager): \"Since [their objection], I'd start by looking at what you'd actually get for the fee, and I wouldn't promise a rent I haven't checked.\" Answer: the step they asked for (1-8). Question: \"On [their pain], what happened the last time it came up?\"",
+   "lines": [
+    "Every time they answer, use these four in order:",
+    "Agree: \"That's helpful, and [their pain] is exactly what owners hand us.\" If they asked a question instead: \"That's a smart thing to ask before you sign anything.\"",
+    "Objection (they manage it themselves, or they have a manager): \"Since [their objection], I'd start by looking at what you'd actually get for the fee, and I wouldn't promise a rent I haven't checked.\"",
+    "Answer: the step they asked for (1-8).",
+    "Question: \"On [their pain], what happened the last time it came up?\""
+   ]
+  },
+  {
+   "id": "Vol",
+   "title": "How many",
+   "group": "Start of the call",
+   "text": "How many rentals do you own around here, and is [home] rented right now or empty?",
+   "lines": [
+    "How many rentals do you own around here, and is [home] rented right now or empty?"
+   ]
+  },
+  {
+   "id": "Tn",
+   "title": "Already rented and running fine",
+   "group": "Start of the call",
+   "text": "That makes sense, so let me ask about the next lease: when this tenant moves out, who handles the turnover and finding the next one?",
+   "lines": [
+    "That makes sense, so let me ask about the next lease: when this tenant moves out, who handles the turnover and finding the next one?"
+   ]
+  },
+  {
+   "id": "1",
+   "title": "What",
+   "group": "They ask how it works",
+   "text": "We manage the rental for you: we find and screen the tenant, sign the lease, collect the rent, handle repairs, and pay you each month, and you keep the say on anything big.",
+   "lines": [
+    "We manage the rental for you: we find and screen the tenant, sign the lease, collect the rent, handle repairs, and pay you each month, and you keep the say on anything big."
+   ]
+  },
+  {
+   "id": "2",
+   "title": "How",
+   "group": "They ask how it works",
+   "text": "It works in four steps: first, we look at the home and three leased homes like it nearby, and the middle one is the rent we'd plan on; second, you sign the management agreement and send the owner forms; third, we list it and screen applicants; fourth, once it's leased, rent comes in and you get a statement and a payout every month.",
+   "lines": [
+    "It works in four steps: first, we look at the home and three leased homes like it nearby, and the middle one is the rent we'd plan on; second, you sign the management agreement and send the owner forms; third, we list it and screen applicants; fourth, once it's leased, rent comes in and you get a statement and a payout every month."
+   ]
+  },
+  {
+   "id": "3",
+   "title": "Safe",
+   "group": "They ask how it works",
+   "text": "Tenant deposits and rent sit in a separate trust account, the way Florida requires of a broker, and any repair over $500 waits for your OK before we pay it.",
+   "lines": [
+    "Tenant deposits and rent sit in a separate trust account, the way Florida requires of a broker, and any repair over $500 waits for your OK before we pay it."
+   ]
+  },
+  {
+   "id": "4",
+   "title": "Pay",
+   "group": "They ask how it works",
+   "text": "We charge 9% of the rent we actually collect, so no rent, no fee. Placing a tenant, a renewal, and the repair reserve each have their own line in the agreement, and I'll walk you through them at the walk-through. What were you expecting to pay?",
+   "lines": [
+    "We charge 9% of the rent we actually collect, so no rent, no fee. Placing a tenant, a renewal, and the repair reserve each have their own line in the agreement, and I'll walk you through them at the walk-through. What were you expecting to pay?"
+   ]
+  },
+  {
+   "id": "5",
+   "title": "When",
+   "group": "They ask how it works",
+   "text": "Once your agreement and forms are in, four people on our side sign off (management, accounting, leasing, and setup), and then we list it; the forms are what holds most owners up.",
+   "lines": [
+    "Once your agreement and forms are in, four people on our side sign off (management, accounting, leasing, and setup), and then we list it; the forms are what holds most owners up."
+   ]
+  },
+  {
+   "id": "6",
+   "title": "After",
+   "group": "They ask how it works",
+   "text": "You get a statement and a payout on the 10th of each month, and you see every repair bill and what we were paid for the month.",
+   "lines": [
+    "You get a statement and a payout on the 10th of each month, and you see every repair bill and what we were paid for the month."
+   ]
+  },
+  {
+   "id": "7",
+   "title": "Proof",
+   "group": "They ask how it works",
+   "text": "I'll be straight with you: I can't promise you a rent until we've seen the home, but I can show you the three leased homes we'd compare yours to, and we manage 14 buildings and homes like yours across Sarasota and Manatee.",
+   "lines": [
+    "I'll be straight with you: I can't promise you a rent until we've seen the home, but I can show you the three leased homes we'd compare yours to, and we manage 14 buildings and homes like yours across Sarasota and Manatee."
+   ]
+  },
+  {
+   "id": "8",
+   "title": "Next",
+   "group": "They ask how it works",
+   "text": "The first step is a free walk-through, where we look at the home and I bring the three comparables, so does [day 1] at [time 1] or [day 2] at [time 2] work better?",
+   "lines": [
+    "The first step is a free walk-through, where we look at the home and I bring the three comparables, so does [day 1] at [time 1] or [day 2] at [time 2] work better?"
+   ]
+  },
+  {
+   "id": "Hd",
+   "title": "\"How much would I make?\"",
+   "group": "When it happens",
+   "text": "That's the right thing to want to know first. I could throw out a number, but it would be a guess until we see the home; after the walk-through I'll show you the rent to plan on and what lands in your account after the 9%.",
+   "lines": [
+    "That's the right thing to want to know first. I could throw out a number, but it would be a guess until we see the home; after the walk-through I'll show you the rent to plan on and what lands in your account after the 9%."
+   ]
+  },
+  {
+   "id": "Sm",
+   "title": "\"It's only one house\"",
+   "group": "When it happens",
+   "text": "That makes sense, and with one home it may not be worth it for you, and I'd tell you that at the walk-through before you signed anything.",
+   "lines": [
+    "That makes sense, and with one home it may not be worth it for you, and I'd tell you that at the walk-through before you signed anything."
+   ]
+  },
+  {
+   "id": "Lt",
+   "title": "\"Not now\" or \"call me later\"",
+   "group": "When it happens",
+   "text": "Understood, and I'm not asking you to sign anything today. Since [their timing], would a free walk-through before then help you decide? If they still say no: Sounds good, I'll call you [the date they gave]. Thanks for your time today, [name], and have a good rest of your day.",
+   "lines": [
+    "Understood, and I'm not asking you to sign anything today. Since [their timing], would a free walk-through before then help you decide?",
+    "If they still say no: Sounds good, I'll call you [the date they gave]. Thanks for your time today, [name], and have a good rest of your day."
+   ]
+  },
+  {
+   "id": "Th",
+   "title": "\"Let me think about it\"",
+   "group": "When it happens",
+   "text": "Totally fair, and I'd want to think it over too before I let someone run my rental. Just so I understand, what's the main thing you'd want to think through?",
+   "lines": [
+    "Totally fair, and I'd want to think it over too before I let someone run my rental. Just so I understand, what's the main thing you'd want to think through?"
+   ]
+  },
+  {
+   "id": "Pt",
+   "title": "\"My spouse or co-owner decides\"",
+   "group": "When it happens",
+   "text": "That makes sense, and we'd need both of you to sign anyway. Which part do you think they'd push back on, and would it help if they came to the walk-through?",
+   "lines": [
+    "That makes sense, and we'd need both of you to sign anyway. Which part do you think they'd push back on, and would it help if they came to the walk-through?"
+   ]
+  },
+  {
+   "id": "L",
+   "title": "Legal",
+   "group": "When it happens",
+   "text": "(the agreement, who's liable, how to end it) Good questions, and I'll answer them straight: it's all in the management agreement, which our Broker of Record signs, and I'll send it to you before the walk-through so you can read it first.",
+   "lines": [
+    "(the agreement, who's liable, how to end it) Good questions, and I'll answer them straight: it's all in the management agreement, which our Broker of Record signs, and I'll send it to you before the walk-through so you can read it first."
+   ]
+  },
+  {
+   "id": "Sh",
+   "title": "\"Have you done this before?\"",
+   "group": "When it happens",
+   "text": "Yes: Palmquay manages 14 buildings, and homes and condos for owners around Sarasota and Manatee, and I'm happy to walk you through how a takeover works when an owner's old manager is leaving.",
+   "lines": [
+    "Yes: Palmquay manages 14 buildings, and homes and condos for owners around Sarasota and Manatee, and I'm happy to walk you through how a takeover works when an owner's old manager is leaving."
+   ]
+  },
+  {
+   "id": "Ai",
+   "title": "\"Can't I just do this myself with an app?\"",
+   "group": "When it happens",
+   "text": "You can, and plenty of owners do. The part apps don't do is the night calls, showing the home, and the deposit rules, and that's most of what the 9% pays for.",
+   "lines": [
+    "You can, and plenty of owners do. The part apps don't do is the night calls, showing the home, and the deposit rules, and that's most of what the 9% pays for."
+   ]
+  },
+  {
+   "id": "Fx",
+   "title": "Walk-back",
+   "group": "When it happens",
+   "text": "(the moment you say something that isn't true) Let me correct one thing, because I said it wrong, and I'd rather fix it now than have you find it later. [The true fact.]",
+   "lines": [
+    "(the moment you say something that isn't true) Let me correct one thing, because I said it wrong, and I'd rather fix it now than have you find it later. [The true fact.]"
+   ]
+  },
+  {
+   "id": "W",
+   "title": "Website",
+   "group": "When it happens",
+   "text": "I'd rather not send you to a website; I can email you the management agreement to read first, if that's easier.",
+   "lines": [
+    "I'd rather not send you to a website; I can email you the management agreement to read first, if that's easier."
+   ]
+  },
+  {
+   "id": "Wh",
+   "title": "Who handles it",
+   "group": "When it happens",
+   "text": "Before I let you go, if it's not you, who handles the rental day to day?",
+   "lines": [
+    "Before I let you go, if it's not you, who handles the rental day to day?"
+   ]
+  },
+  {
+   "id": "0in",
+   "title": "They call you back",
+   "group": "They call you back",
+   "text": "Hi [name], yes, this is Rafael, and thanks for calling me back. What made you call?",
+   "lines": [
+    "Hi [name], yes, this is Rafael, and thanks for calling me back. What made you call?"
+   ]
+  },
+  {
+   "id": "0c",
+   "title": "They call back after the voicemail",
+   "group": "They call you back",
+   "text": "Thanks for calling me back. I'd called because owners around [area] with a home like yours usually have one question, and it's usually about what it would rent for.",
+   "lines": [
+    "Thanks for calling me back. I'd called because owners around [area] with a home like yours usually have one question, and it's usually about what it would rent for."
+   ]
+  },
+  {
+   "id": "0cb",
+   "title": "You return their callback",
+   "group": "They call you back",
+   "text": "Hi [name], it's Rafael Ibarra with Palmquay Properties. Thanks for calling me back, and sorry I missed you.",
+   "lines": [
+    "Hi [name], it's Rafael Ibarra with Palmquay Properties. Thanks for calling me back, and sorry I missed you."
+   ]
+  },
+  {
+   "id": "VMc",
+   "title": "Voicemail, attempt 1",
+   "group": "No answer",
+   "text": "Hi [name], it's Rafael Ibarra with Palmquay Properties about the home on [street]. I'll try you again later this week, or you can reach me at the number on your screen.",
+   "lines": [
+    "Hi [name], it's Rafael Ibarra with Palmquay Properties about the home on [street]. I'll try you again later this week, or you can reach me at the number on your screen."
+   ]
+  },
+  {
+   "id": "VM",
+   "title": "Voicemail, attempt 3",
+   "group": "No answer",
+   "text": "Hi [name], it's Rafael Ibarra with Palmquay Properties, and this is my last call about the home on [street]. If you ever want to know what it would rent for, call me back and I'll walk you through it.",
+   "lines": [
+    "Hi [name], it's Rafael Ibarra with Palmquay Properties, and this is my last call about the home on [street]. If you ever want to know what it would rent for, call me back and I'll walk you through it."
+   ]
+  }
+ ],
+ "leads": [
+  {
+   "id": "P01",
+   "owner": "Marcus Delgado",
+   "stage": "New lead",
+   "fills": {
+    "[name]": "Marcus",
+    "[street]": "Pelican Shoal Dr",
+    "[area]": "Sarasota",
+    "[their signal]": "the county record shows you bought it in September",
+    "[their source]": "the public county record",
+    "[home]": "the home on Pelican Shoal Dr"
+   }
+  },
+  {
+   "id": "P02",
+   "owner": "Priya Raman",
+   "stage": "New lead",
+   "fills": {
+    "[name]": "Priya",
+    "[street]": "Sandpiper Row",
+    "[area]": "Venice",
+    "[their signal]": "I saw your for-rent listing",
+    "[their source]": "your for-rent listing",
+    "[home]": "the home on Sandpiper Row"
+   }
+  },
+  {
+   "id": "P03",
+   "owner": "Tomas Lindqvist",
+   "stage": "New lead",
+   "fills": {
+    "[name]": "Tomas",
+    "[street]": "Marsh Wren Ave",
+    "[area]": "Bradenton",
+    "[their signal]": "the tax roll shows a mailing address out of state",
+    "[their source]": "the public tax roll",
+    "[home]": "the home on Marsh Wren Ave"
+   }
+  },
+  {
+   "id": "P04",
+   "owner": "Grace Achebe",
+   "stage": "Walk-through booked",
+   "fills": {
+    "[name]": "Grace",
+    "[street]": "Coquina Bay Ct",
+    "[area]": "Lakewood Ranch",
+    "[their signal]": "James Brandt passed along your name",
+    "[their source]": "James Brandt",
+    "[home]": "the home on Coquina Bay Ct"
+   }
+  },
+  {
+   "id": "P05",
+   "owner": "Daniel Okafor",
+   "stage": "Contacted",
+   "fills": {
+    "[name]": "Daniel",
+    "[street]": "Heron Lagoon Way",
+    "[area]": "Sarasota",
+    "[their signal]": "I heard your current manager is leaving",
+    "[their source]": "our own records",
+    "[home]": "the home on Heron Lagoon Way"
+   }
+  },
+  {
+   "id": "P06",
+   "owner": "Elena Vasquez",
+   "stage": "Contacted",
+   "fills": {
+    "[name]": "Elena",
+    "[street]": "Tarpon Drift Ln",
+    "[area]": "North Port",
+    "[their signal]": "the county record shows you bought it in August",
+    "[their source]": "the public county record",
+    "[home]": "the home on Tarpon Drift Ln"
+   }
+  },
+  {
+   "id": "P07",
+   "owner": "Harold Kim",
+   "stage": "Contacted",
+   "fills": {
+    "[name]": "Harold",
+    "[street]": "Gulf Breeze Blvd",
+    "[area]": "Sarasota",
+    "[their signal]": "you asked about your association's lease approval",
+    "[their source]": "your message asking for help",
+    "[home]": "the home on Gulf Breeze Blvd"
+   }
+  },
+  {
+   "id": "P08",
+   "owner": "Wendy Abernathy",
+   "stage": "Walk-through booked",
+   "fills": {
+    "[name]": "Wendy",
+    "[street]": "Old Mill Pond Rd",
+    "[area]": "Palmetto",
+    "[their signal]": "I saw your for-rent listing",
+    "[their source]": "your for-rent listing",
+    "[home]": "the home on Old Mill Pond Rd"
+   }
+  },
+  {
+   "id": "P09",
+   "owner": "Samuel Ortega",
+   "stage": "Proposal sent",
+   "fills": {
+    "[name]": "Samuel",
+    "[street]": "Sabal Crest Dr",
+    "[area]": "Sarasota",
+    "[their signal]": "it came to you through an estate",
+    "[their source]": "your estate attorney",
+    "[home]": "the home on Sabal Crest Dr"
+   }
+  },
+  {
+   "id": "P10",
+   "owner": "Mei Tanaka",
+   "stage": "Walk-through booked",
+   "fills": {
+    "[name]": "Mei",
+    "[street]": "Mangrove Light Ln",
+    "[area]": "Venice",
+    "[their signal]": "the tax roll shows a mailing address out of state",
+    "[their source]": "the public tax roll",
+    "[home]": "the home on Mangrove Light Ln"
+   }
+  },
+  {
+   "id": "P11",
+   "owner": "Robert Ashcombe",
+   "stage": "Proposal sent",
+   "fills": {
+    "[name]": "Robert",
+    "[street]": "Starboard Key Ct",
+    "[area]": "Bradenton",
+    "[their signal]": "I heard your current manager is leaving",
+    "[their source]": "our own records",
+    "[home]": "the home on Starboard Key Ct"
+   }
+  },
+  {
+   "id": "P12",
+   "owner": "Linda Okonkwo",
+   "stage": "Proposal sent",
+   "fills": {
+    "[name]": "Linda",
+    "[street]": "Ninth Ave W",
+    "[area]": "Bradenton",
+    "[their signal]": "Coralwick Rentals LLC passed along your name",
+    "[their source]": "Coralwick Rentals LLC",
+    "[home]": "the home on Ninth Ave W"
+   }
+  },
+  {
+   "id": "P14",
+   "owner": "Carmen Ruiz",
+   "stage": "Agreement out",
+   "fills": {
+    "[name]": "Carmen",
+    "[street]": "Siesta Palms Cir",
+    "[area]": "Sarasota",
+    "[their signal]": "I saw your for-rent listing",
+    "[their source]": "your for-rent listing",
+    "[home]": "the home on Siesta Palms Cir"
+   }
+  }
+ ],
+ "fill_help": {
+  "[name]": "the owner's first name",
+  "[street]": "the home's street, without the number or unit",
+  "[home]": "the home on [street]",
+  "[area]": "the city",
+  "[their signal]": "why we're calling, said out loud by the rules below",
+  "[their source]": "where the number came from, by the same rules"
+ },
+ "practice": {
+  "lead": "P01",
+  "owner": "Marcus Delgado",
+  "turns": [
+   {
+    "who": "owner",
+    "text": "Hello?"
+   },
+   {
+    "who": "rep",
+    "card": "Pk",
+    "text": "Hi, is this Marcus? This is Rafael Ibarra with Palmquay Properties."
+   },
+   {
+    "who": "owner",
+    "text": "Yeah, what's this about?"
+   },
+   {
+    "who": "rep",
+    "card": "0ne",
+    "text": "I'm calling about the home on Pelican Shoal Dr because the county record shows you bought it in September. Do you have thirty seconds?"
+   },
+   {
+    "who": "owner",
+    "text": "How did you get my number?"
+   },
+   {
+    "who": "rep",
+    "card": "0q",
+    "text": "From the public county record, and if you'd rather not hear from us, I'll take you off our list right now. Is the home on Pelican Shoal Dr a rental, or do you live there?"
+   },
+   {
+    "who": "owner",
+    "text": "It's a rental. I bought it to rent out. Go ahead."
+   },
+   {
+    "who": "rep",
+    "card": "0s",
+    "text": "Thanks. My guess is that the hard part of renting out the home on Pelican Shoal Dr isn't finding a tenant; it's the repair calls at night. Is that how it's going for you?"
+   },
+   {
+    "who": "owner",
+    "text": "Pretty much. I'm in Tampa most weeks, so a repair at night is what worries me."
+   },
+   {
+    "who": "rep",
+    "card": "R",
+    "parts": [
+     "Agree",
+     "Question"
+    ],
+    "text": "That's helpful, and getting a repair call at night is exactly what owners hand us. On getting a repair call at night, what happened the last time it came up?"
+   },
+   {
+    "who": "owner",
+    "text": "The AC went out on a Saturday and I drove down. What do you charge?"
+   },
+   {
+    "who": "rep",
+    "card": "4",
+    "text": "We charge 9% of the rent we actually collect, so no rent, no fee. Placing a tenant, a renewal, and the repair reserve each have their own line in the agreement, and I'll walk you through them at the walk-through. What were you expecting to pay?"
+   },
+   {
+    "who": "owner",
+    "text": "More like 7%, honestly."
+   },
+   {
+    "who": "rep",
+    "card": "R",
+    "parts": [
+     "Objection"
+    ],
+    "text": "Since you were expecting closer to 7%, I'd start by looking at what you'd actually get for the fee, and I wouldn't promise a rent I haven't checked."
+   },
+   {
+    "who": "owner",
+    "text": "Okay, that's fair."
+   },
+   {
+    "who": "rep",
+    "card": "Vol",
+    "text": "How many rentals do you own around here, and is the home on Pelican Shoal Dr rented right now or empty?"
+   },
+   {
+    "who": "owner",
+    "text": "Just this one, and it's been empty since I bought it."
+   },
+   {
+    "who": "rep",
+    "card": "Sm",
+    "text": "That makes sense, and with one home it may not be worth it for you, and I'd tell you that at the walk-through before you signed anything."
+   },
+   {
+    "who": "owner",
+    "text": "I might just rent it out myself with an app."
+   },
+   {
+    "who": "rep",
+    "card": "Ai",
+    "text": "You can, and plenty of owners do. The part apps don't do is the night calls, showing the home, and the deposit rules, and that's most of what the 9% pays for."
+   },
+   {
+    "who": "owner",
+    "text": "Fair. What would a walk-through look like?"
+   },
+   {
+    "who": "rep",
+    "card": "8",
+    "text": "The first step is a free walk-through, where we look at the home and I bring the three comparables, so does Tuesday the 17th at ten or Thursday the 19th at two work better?"
+   },
+   {
+    "who": "owner",
+    "text": "Thursday at two."
+   },
+   {
+    "who": "rep",
+    "card": "Wh",
+    "text": "Before I let you go, if it's not you, who handles the rental day to day?"
+   },
+   {
+    "who": "owner",
+    "text": "That's me."
+   },
+   {
+    "who": "rep",
+    "card": null,
+    "text": "Great, Thursday the 19th at two. Thanks, Marcus, and have a good rest of your day.",
+    "note": "the one ad-lib: the goodbye"
+   }
+  ],
+  "outcome": {
+   "stage_from": "New lead",
+   "stage_to": "Walk-through booked",
+   "next_step": "Walk-through",
+   "next_step_date": "2026-11-19",
+   "logged": false
+  },
+  "disposition": "Booked",
+  "talk": {
+   "questions": 9,
+   "rep_words": 354,
+   "owner_words": 93
+  },
+  "cards_used": [
+   "Pk",
+   "0ne",
+   "0q",
+   "0s",
+   "R",
+   "4",
+   "R",
+   "Vol",
+   "Sm",
+   "Ai",
+   "8",
+   "Wh"
+  ],
+  "rules": [
+   "a card's words are read as written, with only its [brackets] filled",
+   "at most one ad-lib, and only the goodbye",
+   "Pk or G comes first; 0s comes after an opener; 8 comes before the booking; Wh comes before the goodbye",
+   "the rep uses the cards the owner's answers call for, not every card"
+  ],
+  "note": "One practice call, sample only: the Owner Growth Lead calls lead P01 for its first call. The owner pushes back on the fee and says he might do it himself. A practice call; nothing here is logged in the CRM. Owner lines are made up for the demo."
+ },
+ "touch_plan": [
+  [
+   "1",
+   "day 1",
+   "call; no answer: voicemail VMc"
+  ],
+  [
+   "2",
+   "day 3",
+   "call; no voicemail"
+  ],
+  [
+   "3",
+   "day 8",
+   "call; no answer: voicemail VM, the last one"
+  ],
+  [
+   "stop",
+   "after attempt 3",
+   "no more calls unless they call back (0in, 0c, 0cb)"
+  ]
+ ],
+ "touch_note": "Palmquay's own policy: three tries, then stop. Every number is checked against the do-not-call lists before attempt 1.",
+ "calling_rules": [
+  "Calls only between 8 AM and 8 PM in the owner's time zone (Florida's telemarketing statute; 8 PM is the safe reading after its 2023 change).",
+  "No more than three calls in 24 hours about the same thing.",
+  "Every number is checked first against Florida's no-sales-solicitation list, the federal do-not-call registry, and Palmquay's own list; anyone who says no goes on Palmquay's list that day.",
+  "A live person dials and leaves any voicemail: no autodialer, prerecorded message, or ringless voicemail without written consent.",
+  "The rep gives a true first and last name and Palmquay's name at the start, and caller ID shows Palmquay's own number.",
+  "The rep works under Palmquay's Broker of Record, who decides whether booking walk-throughs needs a license, and a lawyer checks these rules before any real calling."
+ ],
+ "dispositions": [
+  "No answer",
+  "Voicemail left",
+  "Front desk or spouse",
+  "Not interested (onto Palmquay's do-not-call list)",
+  "Call back",
+  "Booked"
+ ],
+ "frozen_note": "Frozen at the same status date as the other tabs (2026-11-12), so the times offered fall the week after.",
+ "rules_note": "Palmquay's own policy, drafted from Florida's telemarketing rules for a lawyer to check before any real calling; not legal advice.",
+ "skipped": [
+  "P13",
+  "P15"
+ ],
+ "skip_note": "Leads flagged as a duplicate or as an existing owner aren't called until a person merges them."
+}

@@ -1,0 +1,133 @@
+{
+ "_note": "One practice call, sample only: the Owner Growth Lead calls lead P01 for its first call. The owner pushes back on the fee and says he might do it himself. A practice call; nothing here is logged in the CRM. Owner lines are made up for the demo.",
+ "lead": "P01",
+ "fills": {
+  "[their pain]": "getting a repair call at night",
+  "[day 1]": "Tuesday the 17th",
+  "[time 1]": "ten",
+  "[day 2]": "Thursday the 19th",
+  "[time 2]": "two",
+  "[their objection]": "you were expecting closer to 7%"
+ },
+ "turns": [
+  {
+   "who": "owner",
+   "says": "Hello?"
+  },
+  {
+   "who": "rep",
+   "card": "Pk"
+  },
+  {
+   "who": "owner",
+   "says": "Yeah, what's this about?"
+  },
+  {
+   "who": "rep",
+   "card": "0ne"
+  },
+  {
+   "who": "owner",
+   "says": "How did you get my number?"
+  },
+  {
+   "who": "rep",
+   "card": "0q"
+  },
+  {
+   "who": "owner",
+   "says": "It's a rental. I bought it to rent out. Go ahead."
+  },
+  {
+   "who": "rep",
+   "card": "0s"
+  },
+  {
+   "who": "owner",
+   "says": "Pretty much. I'm in Tampa most weeks, so a repair at night is what worries me."
+  },
+  {
+   "who": "rep",
+   "card": "R",
+   "parts": [
+    "Agree",
+    "Question"
+   ]
+  },
+  {
+   "who": "owner",
+   "says": "The AC went out on a Saturday and I drove down. What do you charge?"
+  },
+  {
+   "who": "rep",
+   "card": "4"
+  },
+  {
+   "who": "owner",
+   "says": "More like 7%, honestly."
+  },
+  {
+   "who": "rep",
+   "card": "R",
+   "parts": [
+    "Objection"
+   ]
+  },
+  {
+   "who": "owner",
+   "says": "Okay, that's fair."
+  },
+  {
+   "who": "rep",
+   "card": "Vol"
+  },
+  {
+   "who": "owner",
+   "says": "Just this one, and it's been empty since I bought it."
+  },
+  {
+   "who": "rep",
+   "card": "Sm"
+  },
+  {
+   "who": "owner",
+   "says": "I might just rent it out myself with an app."
+  },
+  {
+   "who": "rep",
+   "card": "Ai"
+  },
+  {
+   "who": "owner",
+   "says": "Fair. What would a walk-through look like?"
+  },
+  {
+   "who": "rep",
+   "card": "8"
+  },
+  {
+   "who": "owner",
+   "says": "Thursday at two."
+  },
+  {
+   "who": "rep",
+   "card": "Wh"
+  },
+  {
+   "who": "owner",
+   "says": "That's me."
+  },
+  {
+   "who": "rep",
+   "adlib": "Great, Thursday the 19th at two. Thanks, Marcus, and have a good rest of your day."
+  }
+ ],
+ "outcome": {
+  "stage_from": "New lead",
+  "stage_to": "Walk-through booked",
+  "next_step": "Walk-through",
+  "next_step_date": "2026-11-19",
+  "logged": false
+ },
+ "disposition": "Booked"
+}

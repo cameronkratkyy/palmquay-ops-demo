@@ -1,0 +1,5 @@
+when,id,who,what,field,new_value
+2026-11-12,P09,Rafael Ibarra,"Call logged after the walk-through: the owner wants a proposal",stage,Proposal sent
+2026-11-12,P09,Rafael Ibarra,"Call logged after the walk-through: the owner wants a proposal",next_step,Send the proposal
+2026-11-12,P09,Rafael Ibarra,"Call logged after the walk-through: the owner wants a proposal",next_step_date,2026-11-14
+2026-11-12,P09,Rafael Ibarra,"Call logged after the walk-through: the owner wants a proposal",last_touch,2026-11-12

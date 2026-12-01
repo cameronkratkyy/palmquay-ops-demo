@@ -24,3 +24,25 @@ e3ed1b6a77a4c41b177ac8a5389442651a2a7f1df1a4946039442ff5497052a1  company/pm-rul
 3b282511af49057cee666b6b4b8dd9052e0b4c5b915ad4c9e4a766baa9200815  tests/frozen-4a.txt  re-locked 2026-12-01 12:07: names the v2 rules file; hashes of 48 records
 fc4dab8a5338aab0b6ee0a4a5f24961c9aa526bf79ffc86820e1458e07cc4588  company/pm-rules.json  re-locked 2026-12-01 12:16: rules v2.1 after blind review 26 (RACI rows name the drafted package so the AI never reads as approving; the charter row has the Facilities Manager as R); answer key unchanged
 381559c957098c37cf80364ba76050b4ad05c96333e6fb859d74d410c9d1f90f  tests/frozen-4a.txt  re-locked 2026-12-01 12:16: names the v2.1 rules file; hashes of 48 records
+42935fa17d2695dfb69a0479498d8f325fe5b19837017200f76b7dfe7b489fd7  answer-key-4b.json  locked 2026-12-01 12:27 before crm/crm.py existed (Phase 4b, the owner pipeline CRM)
+bb84e635188294839a7e3c913f28576dadaf114c2c37d772b9651ae006782942  crm/rules.json  locked 2026-12-01 12:27: the pipeline rules, before crm/crm.py existed
+d435b14543b56eb0388468ef3e0d114af3d1a0f3a8556627a67f0acfd08665a1  tests/frozen-4b.txt  locked 2026-12-01 12:27: hashes of 95 records Phase 4b may not change (its inputs included)
+cd1d4b50a9543909ecb8c8116cea0f2e97f663cc672d6a9a9999b1cc5bce26fe  answer-key-4b.json  re-locked 2026-12-01 12:38: v2 written by hand after the outside review (Perplexity, 12/1), before crm/crm.py v2 (forecast categories, open onboarding items, the loss reason, a Deal Owner column); v1 outputs were never published
+5145857ae8359699d2ee2805a7c4e410519763b5c20e55c40477197599185bc4  crm/rules.json  re-locked 2026-12-01 12:38: rules v2 after the same review
+4465ebe4e2b2378206f8ca90bb55a1d2c8af3379d217b905a6dc395411a2839d  tests/frozen-4b.txt  re-locked 2026-12-01 12:38: the v2 rules and inputs (a loss_reason column); hashes of 95 records
+aa4a9770a5e3bd27768b8c68f727e41be1ac49daa2101afca1faa36bcc4bf0ed  crm/rules.json  re-locked 2026-12-01 12:43: rules v2.1 after blind review 27 (the 8 owners are "Accepted for onboarding" in the HubSpot file, not closed-won; the import caveats name the assumed Deal Owner and that HubSpot needs the stage names); answer key unchanged
+01ce41b3c5837a492bbf9582a240463468cb39cfce3f6ff39096c99648ad9097  tests/frozen-4b.txt  re-locked 2026-12-01 12:43: names the v2.1 rules; hashes of 95 records
+be21e0475389d98bad802b2a44820bdb9451fe7d9193104dbb45b124ebe57c32  crm/rules.json  re-locked 2026-12-01 12:44: rules v2.2 after review 27 round 2 (the 8 owners are "In onboarding": no acceptance decision is recorded; the ALREADY_CLIENT rule names an owner in onboarding); answer key unchanged
+220da164b613279cdb551a2878fca3626260c1769808fcc7c398a7b3c9c2a34a  tests/frozen-4b.txt  re-locked 2026-12-01 12:44: names the v2.2 rules; hashes of 95 records
+de96fb0bbfc7f66b36c7674951c06b6b1933414b23efd782d8fa2952e3e02a0f  answer-key-4c.json  locked 2026-12-01 13:06 before crm/calls/calls.py existed (Phase 4c, the owner calls)
+42508f7cb5d63c0c24f485f387d0f70331a3b6062c64a63004a89651b1ea1663  crm/calls/rules.json  locked 2026-12-01 13:06: the call rules, before crm/calls/calls.py existed
+5f295d6c216c34b453f7c0419641df56b2b513b4781025dfdbcd87e1075784d2  tests/frozen-4c.txt  locked 2026-12-01 13:06: hashes of the 4 inputs Phase 4c reads (the call cards he OK'd, D505)
+d2a82e0808d14e573e172c51a970a8a258b4e78727102ede76b6166bb018993c  answer-key-4c.json  re-locked 2026-12-01 13:14: v2 by hand after the outside review (Perplexity, 12/1), before calls.py v2 (a practice call with an objection, calling rules, call outcomes); the card words he OK'd are unchanged
+27926504afe91ec3f27362e702253fed0e28530f7c8818b9ca88ffcfb0c46bb5  crm/calls/rules.json  re-locked 2026-12-01 13:14: rules v2 (calling rules, outcomes, frozen-date note)
+73b7df01c2b4e2aa3ab0f07be687ba865d3d02ae94237e74da646bd620231f7e  tests/frozen-4c.txt  re-locked 2026-12-01 13:14: the v2 practice call and rules
+9c3f077c68c01601329c5f932e223ca7da1665d48d064fb81059fa9931e5ecdf  answer-key-4c.json  re-locked 2026-12-01 13:19: v3 by hand after blind review 28 and his go-ahead on the card fixes (D506)
+a73d950449d1dcf6366c6d3b9b13d46513c698bb341d71413d88a882ecc2aaa8  crm/calls/rules.json  re-locked 2026-12-01 13:19: rules v3 (a source line per lead, flagged leads skipped, the not-legal-advice lead-in)
+3ee97b3029658b72abba9e0b3bae655e086a001d5f70ef5d4faab86e58838b00  tests/frozen-4c.txt  re-locked 2026-12-01 13:19: the tightened cards (D506), rules v3, the practice call v3
+04d2a29362866831f38c090e067031d8bfab749d376edd375e66cd406635ae0f  answer-key-4c.json  re-locked 2026-12-01 13:21: v4 after review 28 round 2 (manager-leaving source; the R Objection line in the practice call)
+d58c21791f8faa029b305b84b66ebd051a50aff2424deb0c8b60d5c4e625e99c  crm/calls/rules.json  re-locked 2026-12-01 13:21: rules v4
+56a61c2e32e632a94645f8c85911c000dd63d1ee6b70ff8925e175f1f1394afe  tests/frozen-4c.txt  re-locked 2026-12-01 13:21: rules v4 and practice call v4

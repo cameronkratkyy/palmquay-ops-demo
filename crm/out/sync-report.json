@@ -1,0 +1,44 @@
+{
+ "status_date": "2026-11-12",
+ "export_rows": 16,
+ "applied": [
+  "P04",
+  "P07"
+ ],
+ "held": [
+  "P09"
+ ],
+ "activities": 3,
+ "conflicts": [
+  {
+   "deal_id": "P09",
+   "field": "next_step",
+   "sheet_value": "",
+   "db_value": "Send the proposal",
+   "sheet_version": 1,
+   "db_version": 2,
+   "decides": "Owner Growth Lead"
+  },
+  {
+   "deal_id": "P09",
+   "field": "next_step_date",
+   "sheet_value": "",
+   "db_value": "2026-11-14",
+   "sheet_version": 1,
+   "db_version": 2,
+   "decides": "Owner Growth Lead"
+  },
+  {
+   "deal_id": "P09",
+   "field": "stage",
+   "sheet_value": "Lost",
+   "db_value": "Proposal sent",
+   "sheet_version": 1,
+   "db_version": 2,
+   "decides": "Owner Growth Lead"
+  }
+ ],
+ "rule": "Each row carries the version it had when the sheet was exported. An edited row comes back into the database only if the database row still has that version; if the database changed it since the export, the row is held for a person and nothing is overwritten. Every applied change adds an activity row.",
+ "sheet_editor": "Talia Brooks",
+ "decides": "Owner Growth Lead"
+}

@@ -305,7 +305,7 @@ def main():
     if os.path.exists(p("tests", "frozen-4a.txt")) and locked.get("tests/frozen-4a.txt") == sha("tests/frozen-4a.txt"):
         later |= {ln.split()[1] for ln in read("tests/frozen-4a.txt").splitlines() if ln and not ln.startswith("#")}
     later_out = re.compile(r"^(vendors/[a-z-]+/documents/coi-check\.json|audit/documents-log\.(csv|chain\.txt)|audit/owners-log\.(csv|chain\.txt)"
-                           r"|projects/unit-4b/pm/(pm\.json|charter\.md|schedule\.md|raid\.md|gates\.md|status\.md|raci\.md|lessons\.md)|audit/pm-log\.(csv|chain\.txt))$")
+                           r"|projects/unit-4b/pm/(pm\.json|charter\.md|schedule\.md|raid\.md|gates\.md|status\.md|raci\.md|lessons\.md)|audit/pm-log\.(csv|chain\.txt)|audit/crm-log\.(csv|chain\.txt))$")  # 12/1: + Phase 4b's crm log; its crm/ folder isn't watched here
     extra = [a for a in added if a not in EXPECTED_NEW and a not in later and not later_out.match(a)]
     absent = [e for e in EXPECTED_NEW if e not in added]
     rec(frozen and not changed and not extra and not absent, "D4 0 earlier records changed; the only new record files are the expected outputs",

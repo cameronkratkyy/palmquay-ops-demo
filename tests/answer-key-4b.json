@@ -1,0 +1,118 @@
+{
+ "_note": "Phase 4b (the owner pipeline CRM), written by hand from crm/inputs/, crm/rules.json, owners/*/intake.json, and money/out/acceptance.json on 12/1/2026, and locked in tests/LOCK.txt before crm/crm.py existed. Money in cents. Sample records for a fictional company. v2 written by hand the same day after an outside review, before crm/crm.py v2: forecast categories, open onboarding items per won owner, the loss reason, and a sixth HubSpot column.",
+ "won": {
+  "brandt": 18450,
+  "coralwick": 23400,
+  "fontaine": 18000,
+  "haddad": 21150,
+  "marsh": 17550,
+  "petrakis": 26550,
+  "varma": 22500,
+  "whitlock": 21150
+ },
+ "won_monthly_total": 168750,
+ "prospects": 16,
+ "stages_final": {
+  "New lead": 5,
+  "Contacted": 3,
+  "Walk-through booked": 3,
+  "Proposal sent": 3,
+  "Agreement out": 1,
+  "Lost": 1
+ },
+ "flags": {
+  "P06": [
+   "PAST_DUE"
+  ],
+  "P08": [
+   "NO_NEXT_STEP"
+  ],
+  "P11": [
+   "STALE"
+  ],
+  "P13": [
+   "DUPLICATE"
+  ],
+  "P15": [
+   "ALREADY_CLIENT"
+  ]
+ },
+ "sync": {
+  "export_rows": 16,
+  "applied": [
+   "P04",
+   "P07"
+  ],
+  "held": [
+   "P09"
+  ],
+  "activities": 3,
+  "p09_stage_in_db": "Proposal sent",
+  "p04_stage_in_db": "Walk-through booked",
+  "p07_next_step_date": "2026-11-13"
+ },
+ "funnel_counted": {
+  "New lead": [
+   3,
+   69750,
+   3488
+  ],
+  "Contacted": [
+   3,
+   63900,
+   6390
+  ],
+  "Walk-through booked": [
+   3,
+   59850,
+   14963
+  ],
+  "Proposal sent": [
+   3,
+   97650,
+   48825
+  ],
+  "Agreement out": [
+   1,
+   27900,
+   22320
+  ]
+ },
+ "open_counted_rows": 13,
+ "open_counted_doors": 17,
+ "open_counted_fees": 319050,
+ "weighted_total": 95986,
+ "skipped_from_totals": [
+  "P13",
+  "P15"
+ ],
+ "hubspot_rows": 22,
+ "forecast": {
+  "Commit": [
+   1,
+   27900
+  ],
+  "Best case": [
+   3,
+   97650
+  ],
+  "Pipeline": [
+   9,
+   193500
+  ]
+ },
+ "open_items": {
+  "brandt": 0,
+  "coralwick": 1,
+  "fontaine": 1,
+  "haddad": 2,
+  "marsh": 1,
+  "petrakis": 1,
+  "varma": 2,
+  "whitlock": 2
+ },
+ "loss_reasons": {
+  "P16": "Chose to self-manage after comparing fees"
+ },
+ "hubspot_columns": 6
+}

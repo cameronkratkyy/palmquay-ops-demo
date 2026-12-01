@@ -48,7 +48,7 @@ MEANING = {
     "CLAIM_CONTRADICTED": "A supplier said all delivered; the receipt disagrees",
     "MISSING_DISCLOSURE": "No conflict-of-interest disclosure", "PAID_SOLICITATION": "Someone was paid to help win the work",
     "FORMAL_BID_REQUIRED": "Too large for quotes: needs a formal bid", "FUNDS_SHORT": "The budget line doesn't cover it"}
-TABS = [("overview", "Overview"), ("approve", "Approve and watch it land"), ("byhand", "By hand vs. system"), ("onboarding", "Onboarding"), ("owners", "New owners"), ("buying", "Buying"), ("project", "Project"), ("checks", "Checks"),
+TABS = [("overview", "Overview"), ("approve", "Approve and watch it land"), ("byhand", "By hand vs. system"), ("onboarding", "Onboarding"), ("owners", "New owners"), ("buying", "Buying"), ("project", "Project"), ("pipeline", "Pipeline"), ("calls", "Calls"), ("checks", "Checks"),
         ("audit", "Audit log"), ("map", "Map")]
 
 K = {}  # every tagged fact on the page: key -> value
@@ -1446,6 +1446,10 @@ def checks():
                                      "the trust reconciliation, and the firm's numbers, recounted to the cent from the inputs"),
              "phase4a": ("Phase 4a", "The Project tab: the charter, the schedule against its baseline, the RAID log, and the five gates, each recounted "
                                      "from the raw records against a locked answer key, plus the Start here by role links"),
+             "phase4b": ("Phase 4b", "The Pipeline tab: the owner CRM's database, the two-way spreadsheet sync, the data-quality flags, the funnel, and the "
+                                     "HubSpot-ready export, each recounted from the inputs against a locked answer key"),
+             "phase4c": ("Phase 4c", "The Calls tab: every call card word for word as OK'd, each lead's lines filled by written rules, the practice call "
+                                     "rendered from the cards, and the live fill pressed in a headless browser"),
              "phase3i": ("Phase 3i", "The Approve and watch it land tab: every value recounted from the raw records, each problem's fingerprint "
                                      "worked out its own way, and the buttons pressed in a headless browser")}
     for f, n in SUITE_AFTER:
@@ -2056,7 +2060,7 @@ table.sw-fields{border:0;border-radius:0;margin:0}.sw-fields td{font-size:13px;p
 .tl i{position:absolute;top:0;height:12px}.tl-bar{border-radius:6px;opacity:.55}.tl-bar.late{background:var(--crit)}.tl-bar.early{background:var(--good)}
 .tl-base{width:10px;margin-left:-5px;border:2px solid var(--ink2);border-radius:6px;background:var(--card);box-sizing:border-box}
 .tl-dot{width:10px;margin-left:-5px;border-radius:6px;background:var(--accent)}
-.pm-path{font-size:11px;color:var(--ink2)}.pm-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px;align-items:start}
+.pm-path{font-size:11px;color:var(--ink2)}.calls-pick label{margin-right:14px}.calls-filled{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;max-height:520px;overflow:auto}.callcard,.callfill{padding:6px 0;border-top:1px solid var(--line)}.callsub{padding-left:14px;color:var(--ink2)}.calltitle{color:var(--ink2)}.callgroup{margin:14px 0 4px;font-size:14px}.turn-rep td:last-child{font-weight:500}mark{background:#fff2b3}.flagc .n{color:var(--crit);font-weight:600}.pm-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px;align-items:start}
 .pm-box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px}.pm-list{margin:6px 0 0;padding-left:18px}
 @media (max-width:1000px){.pm-grid{grid-template-columns:1fr}}
 """
@@ -2397,6 +2401,175 @@ def project_tab():
     return head + words + status + change + charter + schedule + raid + raci + gates + lessons + limits
 
 
+# ------------------------------------------------------------- Phase 4b: the Pipeline tab (12/1) -------------------------------------------------------------
+# Reads only crm/out/crm.json (written by crm/crm.py). Every value is a data-crm span with its path into crm.json;
+# tests/check_phase4b.py C9 compares each one.
+def cv(path_, value, money=False):
+    if money:
+        shown = f"${value // 100:,}.{value % 100:02d}"
+    elif isinstance(value, list):
+        shown = ", ".join(map(str, value))
+    elif isinstance(value, int):
+        shown = f"{value:,}"
+    else:
+        shown = str(value)
+    return f'<span class="n" data-crm="{E(path_)}">{E(shown)}</span>'
+
+
+def pipeline_tab():
+    f = path("crm", "out", "crm.json")
+    if not os.path.exists(f):
+        return "<h2>Pipeline</h2><p class=\"lead\">Not built yet: run <code>python -I -X utf8 crm/crm.py</code>.</p>"
+    j = jread("crm", "out", "crm.json")
+    t, tm = j["totals"], j["team"]
+    head = ('<h2>Owner pipeline (CRM)</h2><p class="lead">Palmquay\'s own sales: homeowners it would like to manage. The source of truth is a small '
+            f'database ({pm_file("crm/crm.db")}) kept by a plain script, <code>crm/crm.py</code>, with no AI model in it. The {E(tm["sheet_editor_role"])} works in a '
+            'spreadsheet exported from it, and edits come back through the same script. A row changed in both places is held for a person, never overwritten. Sample records, frozen at the same status date as '
+            f'the Project tab ({cv("status_date", j["status_date"])}).</p>'
+            f'<p class="pm-now"><b>Pipeline:</b> {cv("totals.rows", t["rows"])} open deals counted ({cv("totals.doors", t["doors"])} doors), '
+            f'{cv("totals.fees", t["fees"], True)} a month in expected management fees, {cv("totals.weighted", t["weighted"], True)} a month weighted by stage. '
+            f'Left out of the totals until a person merges them: {cv("totals.skipped", t["skipped"])} (a duplicate and an existing client). '
+            f'In onboarding: {len(j["won"])} owners, {cv("won_monthly_total", j["won_monthly_total"], True)} a month once their homes are rented.</p>'
+            f'<p class="muted">Why three counts: {len(j["deals"])} leads in all; {t["rows"]} counted (2 wait for a person, a duplicate to merge and an existing client, and 1 is lost); '
+            f'{j["hubspot_rows"]} rows in the HubSpot file, which are the {len(j["deals"]) - 2} leads not flagged as a duplicate or an existing client, plus the {len(j["won"])} owners in onboarding.</p>')
+    frows = "".join(f'<tr><td>{E(x["id"])}</td><td class="num">{cv("funnel." + x["id"] + ".count", x["count"])}</td>'
+                    f'<td class="num">{cv("funnel." + x["id"] + ".fees", x["fees"], True)}</td><td class="num">{cv("funnel." + x["id"] + ".odds", x["odds"])}%</td>'
+                    f'<td class="num">{cv("funnel." + x["id"] + ".weighted", x["weighted"], True)}</td></tr>' for x in j["funnel"])
+    funnel = ('<h2>By stage</h2><p class="lead">Expected monthly fee = 9% of the expected rent times the doors. '
+              f'{E(j["notes"]["qualified_note"])} {E(j["stage_odds_note"])} With a history of won and lost deals, each stage\'s odds would come from '
+              'its real conversion rate; 16 sample leads are too few for that, so the odds stay assumptions.</p>'
+              '<table><thead><tr><th>Stage</th><th class="num">Deals</th><th class="num">Expected monthly fees</th><th class="num">Odds (assumption)</th>'
+              '<th class="num">Weighted</th></tr></thead><tbody>' + frows + '</tbody></table>'
+              f'<p class="muted">Lost: {cv("lost.count", j["lost"]["count"])} deal, not counted.</p>'
+              '<h4>Forecast categories</h4><p class="lead">' + E(j["notes"]["forecast_note"]) + '</p>'
+              '<table><thead><tr><th>Category</th><th>Stages</th><th class="num">Deals</th><th class="num">Expected monthly fees</th></tr></thead><tbody>'
+              + "".join(f'<tr><td>{E(x["id"])}</td><td>{E(", ".join(x["stages"]))}</td><td class="num">{cv("forecast." + x["id"] + ".count", x["count"])}</td>'
+                        f'<td class="num">{cv("forecast." + x["id"] + ".fees", x["fees"], True)}</td></tr>' for x in j["forecast"]) + '</tbody></table>')
+    drows = []
+    for d in j["deals"]:
+        p_ = "deals." + d["id"]
+        fl = cv(p_ + ".flags", d["flags"]) if d["flags"] else ""
+        drows.append(f'<tr><td>{cv(p_ + ".id", d["id"])}</td><td>{cv(p_ + ".owner_name", d["owner_name"])}</td><td>{E(d["property"])}, {E(d["city"])}</td>'
+                     f'<td class="num">{cv(p_ + ".doors", d["doors"])}</td><td class="num">${cv(p_ + ".est_rent", d["est_rent"])}</td><td>{E(d["signal"])}</td>'
+                     f'<td>{cv(p_ + ".stage", d["stage"])}</td><td class="nowrap">{cv(p_ + ".last_touch", d["last_touch"])}</td>'
+                     f'<td>{E(d["next_step"])}{(" " + cv(p_ + ".next_step_date", d["next_step_date"])) if d["next_step_date"] else ""}'
+                     f'{("Loss reason: " + cv(p_ + ".loss_reason", d["loss_reason"])) if d.get("loss_reason") else ""}</td>'
+                     f'<td class="flagc">{fl}</td></tr>')
+    rules_list = "".join(f"<li><b>{E(a)}</b>: {E(b)}{(' (' + E(j['notes']['stale_note']) + ')') if a == 'STALE' else ''}</li>" for a, b in j["hygiene"])
+    deals = ('<h2>Every deal</h2><p class="lead">Each lead names the signal that made it one (a county record, a for-rent listing with no manager, '
+             f'a manager leaving, a referral). The {E(tm["rep_role"])}, {E(tm["rep"])}, owns every row. Flags come from written data-quality rules:</p>'
+             f'<ul class="pm-list">{rules_list}</ul>'
+             '<table><thead><tr><th>ID</th><th>Owner</th><th>Home</th><th class="num">Doors</th><th class="num">Expected rent</th><th>Why it\'s a lead</th>'
+             '<th>Stage</th><th>Last touch</th><th>Next step</th><th>Flags</th></tr></thead><tbody>' + "".join(drows) + "</tbody></table>")
+    crows = "".join(f'<tr><td>{E(c["deal_id"])}</td><td>{E(c["field"])}</td><td>{E(c["sheet_value"] or "(blank)")}</td><td>{E(c["db_value"] or "(blank)")}</td>'
+                    f'<td class="num">{c["sheet_version"]} vs {c["db_version"]}</td><td>{E(c["decides"])}</td></tr>' for c in j["conflicts"])
+    s = j["sync"]
+    sync = ('<h2>The spreadsheet, both ways</h2><p class="lead">The sheet went out with '
+            f'{cv("sync.export_rows", s["export_rows"])} rows, each carrying its version. After the export, {E(tm["rep"])} logged a call in the database (P09 asked for a proposal). '
+            f'The sheet came back from {E(tm["sheet_editor"])} with three rows edited. Applied: {cv("sync.applied", s["applied"])}, each one adding an activity row '
+            f'({cv("sync.activities", s["activities"])} activities in all). Held for a person: {cv("sync.held", s["held"])}, because the database had changed that row '
+            'since the export; the sheet says Lost and the database says Proposal sent, and nothing was overwritten.</p>'
+            '<table><thead><tr><th>Deal</th><th>Field</th><th>In the sheet</th><th>In the database</th><th class="num">Versions (sheet vs database)</th><th>Decides</th></tr></thead><tbody>'
+            + crows + "</tbody></table>"
+            '<p class="muted">Files: <a href="../crm/out/pipeline-export.csv">the sheet as exported</a> &middot; <a href="../crm/out/pipeline-current.csv">the sheet now</a> &middot; '
+            '<a href="../crm/out/sync-report.json">the sync report</a> &middot; <a href="../crm/out/hubspot-deals.csv">a HubSpot-ready import file</a> '
+            f'({cv("hubspot_rows", j["hubspot_rows"])} deals; flagged rows left out until a person merges them). {E(j["notes"]["term_note"])}</p>'
+            '<h4>Activity history</h4><table><thead><tr><th>#</th><th>When</th><th>Deal</th><th>Who</th><th>What</th><th>Where</th></tr></thead><tbody>'
+            + "".join(f'<tr><td>{a["n"]}</td><td class="nowrap">{E(a["at"])}</td><td>{E(a["deal_id"])}</td><td>{E(a["who"])}</td><td>{E(a["what"])}</td><td>{E(a["source"])}</td></tr>'
+                      for a in j["activities"]) + '</tbody></table>')
+    wrows = "".join(f'<tr><td>{E(w["name"])}</td><td>{E(w["property"])}</td><td>{E(w["home_type"])}</td><td>{E(w["onboarding_status"])}</td><td>{E(w["acceptance"])}</td>'
+                    f'<td class="num">{cv("won." + w["id"] + ".open_items", w["open_items"])}</td>'
+                    f'<td class="num">{cv("won." + w["id"] + ".rent_cents", w["rent_cents"], True)}</td><td class="num">{cv("won." + w["id"] + ".monthly_fee_cents", w["monthly_fee_cents"], True)}</td></tr>'
+                    for w in j["won"])
+    won = ('<h2>In onboarding</h2><p class="lead">The eight owners on the New owners tab, now accounts in the CRM. Not all have signed: one '
+           'co-owner has not signed the agreement, one condo waits on its association, and the acceptance decisions are still blank, so none is counted as closed. '
+           'Shown: onboarding status from their packets (each open item is on the New owners tab), the rent to plan on from the acceptance review, and the 9% fee it brings in once rented.</p>'
+           '<table><thead><tr><th>Owner</th><th>Home</th><th>Type</th><th>Onboarding</th><th>Acceptance</th><th class="num">Open items</th><th class="num">Rent to plan on</th>'
+           '<th class="num">Monthly fee</th></tr></thead><tbody>' + wrows
+           + f'<tr><th colspan="7">Total</th><td class="num">{cv("won_monthly_total", j["won_monthly_total"], True)}</td></tr></tbody></table>')
+    limits = ('<p class="muted">What this is and isn\'t: no CRM product is connected; the HubSpot file is in its import format and goes nowhere on its own. The stage odds are '
+              'assumptions. A plain script sorts, flags, and syncs; a person calls, emails, merges duplicates, and decides every held row. There is no outreach here: '
+              'no call or email content, which a sales manager would ask about.</p>')
+    return head + funnel + deals + sync + won + limits
+
+
+# ------------------------------------------------------------- Phase 4c: the Calls tab (12/1) -------------------------------------------------------------
+# Reads only crm/calls/out/calls.json (written by crm/calls/calls.py). Every card's words are data-src spans quoted from
+# crm/calls/call-script.md; tests/check_phase4c.py K6 checks the cards, the practice call, the touch plan, and the live fill.
+def calls_tab():
+    f = path("crm", "calls", "out", "calls.json")
+    if not os.path.exists(f):
+        return "<h2>Calls</h2><p class=\"lead\">Not built yet: run <code>python -I -X utf8 crm/calls/calls.py</code>.</p>"
+    j = jread("crm", "calls", "out", "calls.json")
+    rel = "crm/calls/call-script.md"
+    head = ('<h2>Owner calls</h2><p class="lead">Every card the Owner Growth Lead reads from, for every kind of call: someone picks up, a front desk or '
+            'spouse answers, an opener with or without an email first, "How did you get my number?", the questions owners ask, the objections, '
+            'call-backs, and voicemails. Pick a lead and every line fills in for that owner; the [brackets] left are what the rep fills live from '
+            'what they hear. Sample records: nothing here dials anyone. Before any real call, the number gets checked against the do-not-call lists.</p>')
+    opts = "".join(f'<option value="{E(l["id"])}">{E(l["id"])} &middot; {E(l["owner"])} ({E(l["stage"])})</option>' for l in j["leads"])
+    picker = ('<div class="pm-box calls-pick"><label>Lead <select id="calls-lead">' + opts + '</select></label> '
+              '<label>Search <input id="calls-search" type="search" placeholder="a word, a code, an objection"></label>'
+              f'<span class="muted"> {E(j["skip_note"])} Left out: {E(", ".join(j["skipped"]))}.</span></div>'
+              '<div id="calls-filled" class="calls-filled"><p class="muted">Pick a lead to fill every line.</p></div><!-- /calls-filled -->')
+    groups = []
+    by = {c["id"]: c for c in j["cards"]}
+    for g, codes in j["groups"]:
+        items = []
+        for c in codes:
+            card = by[c]
+            lines = "".join(f'<div class="callsub">{q(rel, l)}</div>' for l in card["lines"][1:])
+            first = q(rel, card["lines"][0]) if card["lines"] else ""
+            items.append(f'<div class="callcard" data-card="{E(c)}"><b>{E(c)}.</b> <span class="calltitle">{E(card["title"])}</span><div>{first}</div>{lines}</div>')
+        groups.append(f'<h3 class="callgroup">{E(g)}</h3>' + "".join(items))
+    cards = ('<h2>Every card, as written</h2><p class="lead">The same codes and moments as the author\'s own call notes, so every card has a twin. '
+             f'File: {pm_file(rel)}</p><div class="calllist">' + "".join(groups) + '</div>')
+    pr = j["practice"]
+    rows = []
+    for i, t in enumerate(pr["turns"]):
+        who = "Rep" if t["who"] == "rep" else "Owner"
+        code = t.get("card") or ("ad-lib" if t["who"] == "rep" else "")
+        rows.append(f'<tr data-turn="{i}" class="turn-{t["who"]}"><td>{who}</td><td>{E(code)}</td><td>{E(t["text"])}</td></tr>')
+    o = pr["outcome"]
+    practice = ('<h2>A practice call</h2><p class="lead">' + E(pr["note"]) + ' Rules it keeps: ' + E("; ".join(pr["rules"])) + '.</p>'
+                '<table class="calltbl"><thead><tr><th>Who</th><th>Card</th><th>Said</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table>'
+                f'<p class="pm-now"><b>What the rep would log</b> (practice call, so it is not logged): outcome {E(pr["disposition"])}; {E(pr["lead"])} {E(pr["owner"])} moves from {E(o["stage_from"])} '
+                f'to {E(o["stage_to"])}, next step {E(o["next_step"])} on {E(o["next_step_date"])}. {E(j["frozen_note"])}</p>'
+                f'<p class="muted">Talk and questions, counted from the lines above: the rep says {pr["talk"]["rep_words"]} words and the owner {pr["talk"]["owner_words"]}, '
+                f'so the rep talks about {round(100 * pr["talk"]["rep_words"] / (pr["talk"]["rep_words"] + pr["talk"]["owner_words"]))}% of the time and asks {pr["talk"]["questions"]} questions. '
+                'That is too much talking for a cold call; the cards are long on purpose so the rep can find any answer, and a real call uses the first sentence or two.</p>')
+    trows = "".join(f'<tr data-touch="{E(a)}"><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td></tr>' for a, b, c in j["touch_plan"])
+    touch = ('<h2>Touch plan</h2><p class="lead">' + E(j["touch_note"]) + '</p><table><thead><tr><th>Attempt</th><th>When</th><th>What</th></tr></thead><tbody>'
+             + trows + '</tbody></table>'
+             '<h4>Calling rules</h4><p class="lead">' + E(j["rules_note"]) + '</p><ul class="pm-list">' + "".join(f"<li>{E(x)}</li>" for x in j["calling_rules"]) + '</ul>'
+             '<h4>Call outcomes the rep picks after every call</h4><p>' + " &middot; ".join(E(x) for x in j["dispositions"]) + '</p>')
+    payload = json.dumps({"groups": j["groups"], "cards": [{"id": c["id"], "title": c["title"], "lines": c["lines"]} for c in j["cards"]],
+                          "leads": j["leads"]}, ensure_ascii=False).replace("</", "<\\/")
+    limits = ('<p class="muted">What this is and isn\'t: the cards are the words the rep reads, and the practice call is one sample conversation with made-up owner '
+              'lines. No phone system is connected and no call is logged in the CRM. A practice-call video is the next step.</p>')
+    return head + picker + practice + cards + touch + limits + f'<script id="calls-data" type="application/json">{payload}</script>'
+
+
+CALLS_JS = r"""
+(function(){
+  var sec=document.querySelector('section[data-tab="calls"]');if(!sec)return;
+  var el=document.getElementById('calls-data');if(!el)return;
+  var d=JSON.parse(el.textContent),sel=document.getElementById('calls-lead'),pane=document.getElementById('calls-filled'),srch=document.getElementById('calls-search');
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function put(t,f){var ks=Object.keys(f).sort(function(a,b){return b.length-a.length;});ks.forEach(function(k){t=t.split(k).join(f[k]);});return t;}
+  var byId={};d.cards.forEach(function(c){byId[c.id]=c;});
+  function render(id){var lead=null;d.leads.forEach(function(l){if(l.id===id)lead=l;});if(!lead)lead=d.leads[0];sel.value=lead.id;
+    var q=(srch.value||'').toLowerCase(),h='<p class="muted">Every line for '+esc(lead.owner)+' ('+esc(lead.id)+'). Yellow brackets: fill live.</p>';
+    d.groups.forEach(function(g){var part='';g[1].forEach(function(c){var card=byId[c];if(!card)return;
+      var txt=card.lines.map(function(l){return put(l,lead.fills);});var all=(c+' '+card.title+' '+txt.join(' ')).toLowerCase();if(q&&all.indexOf(q)<0)return;
+      part+='<div class="callfill"><b>'+esc(c)+'.</b> <span class="calltitle">'+esc(card.title)+'</span>'+txt.map(function(l){return '<div>'+esc(l).replace(/\[[^\]]+\]/g,function(m){return '<mark>'+m+'</mark>';})+'</div>';}).join('')+'</div>';});
+      if(part)h+='<h4>'+esc(g[0])+'</h4>'+part;});
+    pane.innerHTML=h;}
+  function fromHash(){var m=/(?:^|&)lead=(\w+)/.exec(location.hash.replace('#',''));render(m?m[1]:sel.value);}
+  sel.addEventListener('change',function(){render(sel.value);});srch.addEventListener('input',function(){render(sel.value);});
+  window.addEventListener('hashchange',fromHash);fromHash();
+})();
+"""
+
 ROLE_LINKS = [("Project management", [("project", "Project", "charter, schedule, RAID log, gates"), ("buying", "Buying", "the work itself, step by step"),
                                       ("approve", "Approve and watch it land", "decisions with the proof"), ("checks", "Checks", "how the results are tested"),
                                       ("map", "Map", "how it all fits on one page")]),
@@ -2405,7 +2578,9 @@ ROLE_LINKS = [("Project management", [("project", "Project", "charter, schedule,
               ("Customer success", [("owners", "New owners", "owner onboarding, acceptance review, the month's money"),
                                     ("onboarding", "Onboarding", "an implementation checklist run on each contractor"),
                                     ("approve", "Approve and watch it land", "fixes a person approves"), ("byhand", "By hand vs. system", "the time it saves")]),
-              ("Sales", [("byhand", "By hand vs. system", "this sample shows no outbound work; it shows the numbers to sell it with"), ("owners", "New owners", "what the firm earns per door"),
+              ("Sales", [("pipeline", "Pipeline", "a CRM of owner leads, with a spreadsheet that syncs both ways and a HubSpot-ready export"),
+                         ("calls", "Calls", "every call card, filled for each lead, and a practice call"),
+                         ("byhand", "By hand vs. system", "demo numbers to sell it with"), ("owners", "New owners", "what the firm earns per door"),
                          ("approve", "Approve and watch it land", "what a buyer would press in a demo")])]
 
 
@@ -2423,7 +2598,7 @@ def roles_row():
 def page():
     stamp = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
     head_tiles = tiles()
-    secs = {"overview": overview(), "approve": approve_tab(), "byhand": byhand(), "onboarding": onboarding(), "owners": owners_tab(), "buying": buying(), "project": project_tab(), "checks": checks(), "audit": audit(), "map": diagram()}
+    secs = {"overview": overview(), "approve": approve_tab(), "byhand": byhand(), "onboarding": onboarding(), "owners": owners_tab(), "buying": buying(), "project": project_tab(), "pipeline": pipeline_tab(), "calls": calls_tab(), "checks": checks(), "audit": audit(), "map": diagram()}
     nav = "".join(f'<button type="button" data-for="{t}" data-tab-label="{lab}" aria-selected="false">{lab}</button>' for t, lab in TABS)
     body = "".join(f'<section data-tab="{t}" id="tab-{t}"{" class=on" if t == "overview" else ""}>{secs[t]}</section>' for t, _ in TABS)
     body = body.replace('<div class="replay">', '<div class="replay" id="replay" data-rstep="0">')
@@ -2438,7 +2613,7 @@ def page():
             f'a test recounts every number in its tiles and tables. <a href="../video/">Watch the walkthrough</a></div></div>'
             f"{head_tiles}<nav>{nav}</nav></header><main>{body}</main>"
             + data("replay-data", events) + data("replay-vendors", rvendors) + data("replay-acts", racts)
-            + f"<script>{JS}{APPROVE_JS}</script></body></html>")
+            + f"<script>{JS}{APPROVE_JS}{CALLS_JS}</script></body></html>")
 
 
 def main():
