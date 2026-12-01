@@ -48,7 +48,7 @@ MEANING = {
     "CLAIM_CONTRADICTED": "A supplier said all delivered; the receipt disagrees",
     "MISSING_DISCLOSURE": "No conflict-of-interest disclosure", "PAID_SOLICITATION": "Someone was paid to help win the work",
     "FORMAL_BID_REQUIRED": "Too large for quotes: needs a formal bid", "FUNDS_SHORT": "The budget line doesn't cover it"}
-TABS = [("overview", "Overview"), ("approve", "Approve and watch it land"), ("byhand", "By hand vs. system"), ("onboarding", "Onboarding"), ("owners", "New owners"), ("buying", "Buying"), ("project", "Project"), ("pipeline", "Pipeline"), ("calls", "Calls"), ("checks", "Checks"),
+TABS = [("overview", "Overview"), ("approve", "Approve and watch it land"), ("byhand", "By hand vs. system"), ("onboarding", "Onboarding"), ("owners", "New owners"), ("buying", "Buying"), ("project", "Project"), ("pipeline", "Pipeline"), ("calls", "Calls"), ("finances", "Finances"), ("checks", "Checks"),
         ("audit", "Audit log"), ("map", "Map")]
 
 K = {}  # every tagged fact on the page: key -> value
@@ -1450,6 +1450,8 @@ def checks():
                                      "HubSpot-ready export, each recounted from the inputs against a locked answer key"),
              "phase4c": ("Phase 4c", "The Calls tab: every call card word for word as OK'd, each lead's lines filled by written rules, the practice call "
                                      "rendered from the cards, and the live fill pressed in a headless browser"),
+             "phase4d": ("Phase 4d", "The Finances tab: the owner team's bills, income, runway, break-even doors, and the project budget line, recounted "
+                                     "from the inputs and the records against a locked answer key"),
              "phase3i": ("Phase 3i", "The Approve and watch it land tab: every value recounted from the raw records, each problem's fingerprint "
                                      "worked out its own way, and the buttons pressed in a headless browser")}
     for f, n in SUITE_AFTER:
@@ -2063,6 +2065,7 @@ table.sw-fields{border:0;border-radius:0;margin:0}.sw-fields td{font-size:13px;p
 .pm-path{font-size:11px;color:var(--ink2)}.calls-pick label{margin-right:14px}.calls-filled{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;max-height:520px;overflow:auto}.callcard,.callfill{padding:6px 0;border-top:1px solid var(--line)}.callsub{padding-left:14px;color:var(--ink2)}.calltitle{color:var(--ink2)}.callgroup{margin:14px 0 4px;font-size:14px}.turn-rep td:last-child{font-weight:500}mark{background:#fff2b3}.flagc .n{color:var(--crit);font-weight:600}.pm-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px;align-items:start}
 .pm-box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px}.pm-list{margin:6px 0 0;padding-left:18px}
 @media (max-width:1000px){.pm-grid{grid-template-columns:1fr}}
+@media (max-width:760px){html,body{max-width:100%;overflow-x:hidden}header{padding:12px 12px 0}main{padding:6px 12px 40px}nav{flex-wrap:wrap}nav button{padding:7px 9px}table{display:block;max-width:100%;overflow-x:auto}.calls-pick label{display:block;margin:4px 0}.calls-pick select,.calls-pick input{max-width:100%}.top{display:block}.stamp{margin-top:4px}section[data-tab="map"]{overflow-x:auto}}
 """
 
 JS = """
@@ -2570,11 +2573,62 @@ CALLS_JS = r"""
 })();
 """
 
+# ------------------------------------------------------------- Phase 4d: the Finances tab (12/1) -------------------------------------------------------------
+# Reads only finance/out/finance.json (written by finance/finance.py). Each value is a data-fin span with its path; tests/check_phase4d.py F7 compares each.
+def fv(path_, value, money=False):
+    if money:
+        shown = ("-" if value < 0 else "") + f"${abs(value) // 100:,}.{abs(value) % 100:02d}"
+    elif isinstance(value, int):
+        shown = f"{value:,}"
+    else:
+        shown = str(value)
+    return f'<span class="n" data-fin="{E(path_)}">{E(shown)}</span>'
+
+
+def finances_tab():
+    f = path("finance", "out", "finance.json")
+    if not os.path.exists(f):
+        return "<h2>Finances</h2><p class=\"lead\">Not built yet: run <code>python -I -X utf8 finance/finance.py</code>.</p>"
+    j = jread("finance", "out", "finance.json")
+    head = ('<h2>Finances: the owner team\'s own money</h2><p class="lead">Bills and income, what is due '
+            'through month end, alerts before yearly bills, cash runway, and a project budget line. Sample records: every amount is a sample or an estimate '
+            'unless its note names the record it comes from. Owners\' rent and deposits sit in the trust account (the New owners tab) and are never counted '
+            f'here. Frozen at the same status date as the other tabs ({fv("status_date", j["status_date"])}).</p>')
+    u = j["unit_4b"]
+    now = ('<p class="pm-now"><b>Where the money stands:</b> '
+           f'{fv("operating_balance", j["operating_balance"], True)} in the operating account. Gross burn: bills run {fv("monthly_burn", j["monthly_burn"], True)} a month '
+           f'(yearly bills spread by month, an average; the cash for a yearly bill leaves on its date); net burn after today\'s fees: {fv("net_burn_now", j["net_burn_now"], True)}. Fees bring in {fv("income_now", j["income_now"], True)} now and {fv("income_all_rented", j["income_all_rented"], True)} '
+           f'once all {fv("doors_now", j["doors_now"])} homes are rented. Due by {E(j["month_end"])}: {fv("due_through_month_end.cents", j["due_through_month_end"]["cents"], True)}, '
+           f'leaving {fv("left_at_month_end", j["left_at_month_end"], True)}. Runway: {fv("runway_months_now", j["runway_months_now"])} months at today\'s fees, '
+           f'{fv("runway_months_all_rented", j["runway_months_all_rented"])} with every home rented, {fv("runway_months_now_bills_10pct_higher", j["runway_months_now_bills_10pct_higher"])} if bills run 10% higher. '
+           'Most lines are estimates, so these are a range, not a forecast.</p>'
+           f'<p class="lead">Covering the bills takes {fv("break_even_doors", j["break_even_doors"])} doors; the team has {j["doors_now"]}. That assumes the full-rent average of '
+           f'{fv("revenue_per_door", j["revenue_per_door"], True)} a door a month (today\'s fees average less, since most homes aren\'t rented yet) and costs that don\'t grow with doors. '
+           f'Every counted deal on the Pipeline tab (not flagged as a duplicate or an existing owner) would bring it to {fv("doors_with_pipeline", j["doors_with_pipeline"])}, still short, and that is the best case.</p>')
+    due = "".join(f"<li>{E(x)}</li>" for x in j["due_through_month_end"]["items"])
+    al = "".join(f"<li>{E(x)}</li>" for x in j["alerts"]) or "<li>none</li>"
+    lists = (f'<div class="pm-grid"><div class="pm-box"><b>Due through {E(j["month_end"])}</b> ({fv("due_through_month_end.count", j["due_through_month_end"]["count"])} bills)'
+             f'<ul class="pm-list">{due}</ul></div><div class="pm-box"><b>Yearly bills within {j["alert_days"]} days</b><ul class="pm-list">{al}</ul></div></div>')
+    rows = "".join(f'<tr><td>{E(i["item"])}</td><td class="num">{fv("items." + i["id"] + ".amount", i["amount"], True)}</td><td>{E(i["recurrence"])}</td>'
+                   f'<td class="nowrap">{fv("items." + i["id"] + ".bill_date", i["bill_date"])}</td><td>{E(i["category"])}</td><td>{E(i["type"])}</td>'
+                   f'<td>{fv("items." + i["id"] + ".confirmed", i["confirmed"])}</td><td class="muted">{E(i["notes"])}</td></tr>' for i in j["items"])
+    items = ('<h2>Every bill and income line</h2><table><thead><tr><th>Item</th><th class="num">Amount</th><th>How often</th><th>Next date</th><th>Category</th>'
+             '<th>Type</th><th>Confirmed or estimate</th><th>Notes</th></tr></thead><tbody>' + rows + '</tbody></table>')
+    proj = ('<h2>Project budget line: Unit 4B (FAC-TURN-2026)</h2><table><tbody>'
+            f'<tr><th>Budget</th><td class="num">{fv("unit_4b.budget", u["budget"], True)}</td></tr><tr><th>Committed (order PQ-1042)</th><td class="num">{fv("unit_4b.committed", u["committed"], True)}</td></tr>'
+            f'<tr><th>Invoiced so far</th><td class="num">{fv("unit_4b.invoiced", u["invoiced"], True)}</td></tr><tr><th>Held (part of the invoiced; a billing mismatch)</th><td class="num">{fv("unit_4b.held", u["held"], True)}</td></tr>'
+            f'<tr><th>Paid</th><td class="num">{fv("unit_4b.paid", u["paid"], True)}</td></tr><tr><th>Left on the line</th><td class="num">{fv("unit_4b.left", u["left"], True)}</td></tr>'
+            f'<tr><th>If change request CR-001 is approved as written</th><td class="num">{fv("unit_4b.with_cr001", u["with_cr001"], True)}, '
+            f'{fv("unit_4b.over_with_cr001", u["over_with_cr001"], True)} over</td></tr></tbody></table>')
+    limits = '<p class="muted">What this is and isn\'t: no bank or accounting software is connected, nothing is paid or moved, and every estimate is labeled as one.</p>'
+    return head + now + lists + items + proj + limits
+
+
 ROLE_LINKS = [("Project management", [("project", "Project", "charter, schedule, RAID log, gates"), ("buying", "Buying", "the work itself, step by step"),
-                                      ("approve", "Approve and watch it land", "decisions with the proof"), ("checks", "Checks", "how the results are tested"),
+                                      ("approve", "Approve and watch it land", "decisions with the proof"), ("checks", "Checks", "how the results are tested"), ("finances", "Finances", "budget against spend, runway"),
                                       ("map", "Map", "how it all fits on one page")]),
               ("Procurement", [("buying", "Buying", "quotes, approvals, three-way match, close-out"), ("onboarding", "Onboarding", "contractor vetting and controls"),
-                               ("audit", "Audit log", "every action, in order"), ("checks", "Checks", "how the match and controls are tested")]),
+                               ("audit", "Audit log", "every action, in order"), ("finances", "Finances", "bills, invoices held, the project budget line"), ("checks", "Checks", "how the match and controls are tested")]),
               ("Customer success", [("owners", "New owners", "owner onboarding, acceptance review, the month's money"),
                                     ("onboarding", "Onboarding", "an implementation checklist run on each contractor"),
                                     ("approve", "Approve and watch it land", "fixes a person approves"), ("byhand", "By hand vs. system", "the time it saves")]),
@@ -2598,7 +2652,7 @@ def roles_row():
 def page():
     stamp = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
     head_tiles = tiles()
-    secs = {"overview": overview(), "approve": approve_tab(), "byhand": byhand(), "onboarding": onboarding(), "owners": owners_tab(), "buying": buying(), "project": project_tab(), "pipeline": pipeline_tab(), "calls": calls_tab(), "checks": checks(), "audit": audit(), "map": diagram()}
+    secs = {"overview": overview(), "approve": approve_tab(), "byhand": byhand(), "onboarding": onboarding(), "owners": owners_tab(), "buying": buying(), "project": project_tab(), "pipeline": pipeline_tab(), "calls": calls_tab(), "finances": finances_tab(), "checks": checks(), "audit": audit(), "map": diagram()}
     nav = "".join(f'<button type="button" data-for="{t}" data-tab-label="{lab}" aria-selected="false">{lab}</button>' for t, lab in TABS)
     body = "".join(f'<section data-tab="{t}" id="tab-{t}"{" class=on" if t == "overview" else ""}>{secs[t]}</section>' for t, _ in TABS)
     body = body.replace('<div class="replay">', '<div class="replay" id="replay" data-rstep="0">')

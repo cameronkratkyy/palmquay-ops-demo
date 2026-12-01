@@ -1,0 +1,39 @@
+{
+ "_note": "Phase 4d (the Finances tab), written by hand from finance/inputs/, money/out/economics.json, and the Unit 4B records on 12/1/2026; locked before finance/finance.py existed. Money in cents. Sample records. v2 by hand after an outside review (Perplexity): employer payroll taxes added, the coordinator line named for pay only, a runway with bills 10% higher. v3 after blind review 29: the separate payroll-tax line removed, since money/inputs/assumptions.json says the $25 an hour already covers pay plus taxes and benefits.",
+ "items": 9,
+ "monthly_expenses": 561000,
+ "yearly_expenses": 315000,
+ "monthly_burn": 587250,
+ "income_now": 39600,
+ "income_all_rented": 168750,
+ "due_through_month_end": {
+  "count": 4,
+  "cents": 471000,
+  "items": [
+   "Owner Onboarding Coordinator (loaded cost: pay, taxes, benefits)",
+   "Property management software",
+   "Phone system",
+   "E-signature tool"
+  ]
+ },
+ "left_at_month_end": 1379000,
+ "alerts": [
+  "Errors and omissions insurance"
+ ],
+ "runway_months_now": "3.4",
+ "runway_months_all_rented": "4.4",
+ "break_even_doors": 28,
+ "doors_now": 8,
+ "doors_with_pipeline": 25,
+ "unit_4b": {
+  "budget": 520000,
+  "committed": 489800,
+  "invoiced": 140700,
+  "held": 87200,
+  "paid": 0,
+  "left": 30200,
+  "with_cr001": 530800,
+  "over_with_cr001": 10800
+ },
+ "runway_months_now_bills_10pct_higher": "3.1"
+}

@@ -1,0 +1,4 @@
+timestamp,actor,project,action,detail,result
+2026-12-01T14:39:59,finance-assistant,owner-team,finance_round,"finance/out/finance.json; 9 items, burn 587250 cents a month, 4 bills due through 2026-11-30, 1 alert(s), break-even 28 doors",DRAFTED for people; nothing paid or moved
+2026-12-01T14:44:20,finance-assistant,owner-team,finance_round,"finance/out/finance.json; 10 items, burn 620336 cents a month, 5 bills due through 2026-11-30, 1 alert(s), break-even 30 doors",DRAFTED for people; nothing paid or moved
+2026-12-01T14:47:35,finance-assistant,owner-team,finance_round,"finance/out/finance.json; 9 items, burn 587250 cents a month, 4 bills due through 2026-11-30, 1 alert(s), break-even 28 doors",DRAFTED for people; nothing paid or moved

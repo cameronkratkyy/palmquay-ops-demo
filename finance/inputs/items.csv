@@ -1,0 +1,10 @@
+item,amount,recurrence,bill_date,status,category,type,account,confirmed,notes,remind_days
+Management fees (owner homes),396.00,Monthly,2026-12-10,Active,Fees,Income,Operating,Confirmed,December's fees from the New owners tab (money/out/economics.json),3
+Property management software,280.00,Monthly,2026-11-15,Active,Software,Expense,Operating,Confirmed,Sample price for a small team plan,3
+E-signature tool,45.00,Monthly,2026-11-20,Active,Software,Expense,Operating,Estimate,Sample price,3
+Phone system,60.00,Monthly,2026-11-18,Active,Software,Expense,Operating,Estimate,Sample price,3
+"Owner Onboarding Coordinator (loaded cost: pay, taxes, benefits)",4325.00,Monthly,2026-11-15,Active,Payroll,Expense,Operating,Estimate,$25 an hour x 173 hours; money/inputs/assumptions.json says $25 already includes pay plus taxes and benefits,3
+Office share,900.00,Monthly,2026-12-01,Active,Office,Expense,Operating,Estimate,Sample rent for desks in a shared office,5
+Errors and omissions insurance,1800.00,Yearly,2026-12-05,Active,Insurance,Expense,Operating,Estimate,Sample premium,30
+General liability insurance,1200.00,Yearly,2027-02-01,Active,Insurance,Expense,Operating,Estimate,Sample premium,30
+Broker license renewal,150.00,Yearly,2027-03-31,Active,Licensing,Expense,Operating,Estimate,Sample fee,30

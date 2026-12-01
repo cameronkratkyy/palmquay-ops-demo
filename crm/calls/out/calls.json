@@ -6,6 +6,7 @@
    [
     "Pk",
     "G",
+    "Gcb",
     "0e",
     "0ne",
     "0q",
@@ -56,6 +57,7 @@
    "No answer",
    [
     "VMc",
+    "VMcb",
     "VM"
    ]
   ]
@@ -78,6 +80,15 @@
    "lines": [
     "Hi, this is Rafael Ibarra with Palmquay Properties. This is a sales call for [name], about the home on [street], so is [he or she] around?",
     "\"What's it about?\" We manage rentals around [area], and I had a quick question for [name] about the home on [street]."
+   ]
+  },
+  {
+   "id": "Gcb",
+   "title": "Front desk, and they called you first",
+   "group": "Start of the call",
+   "text": "Hi, this is Rafael Ibarra with Palmquay Properties. [name] gave me a call back about the home on [street], and we've been playing phone tag. Do you know if [he or she] is in?",
+   "lines": [
+    "Hi, this is Rafael Ibarra with Palmquay Properties. [name] gave me a call back about the home on [street], and we've been playing phone tag. Do you know if [he or she] is in?"
    ]
   },
   {
@@ -353,6 +364,15 @@
    "text": "Hi [name], it's Rafael Ibarra with Palmquay Properties about the home on [street]. I'll try you again later this week, or you can reach me at the number on your screen.",
    "lines": [
     "Hi [name], it's Rafael Ibarra with Palmquay Properties about the home on [street]. I'll try you again later this week, or you can reach me at the number on your screen."
+   ]
+  },
+  {
+   "id": "VMcb",
+   "title": "Callback voicemail",
+   "group": "No answer",
+   "text": "Hi [name], this is Rafael Ibarra with Palmquay Properties, returning your call about the home on [street], and sorry I missed you. Give me a call back when you get a minute at the number on your screen.",
+   "lines": [
+    "Hi [name], this is Rafael Ibarra with Palmquay Properties, returning your call about the home on [street], and sorry I missed you. Give me a call back when you get a minute at the number on your screen."
    ]
   },
   {

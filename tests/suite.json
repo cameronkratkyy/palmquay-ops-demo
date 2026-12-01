@@ -15,6 +15,7 @@
   "check_phase3i.py": 6,
   "check_phase4a.py": 10,
   "check_phase4b.py": 10,
-  "check_phase4c.py": 9
+  "check_phase4c.py": 9,
+  "check_phase4d.py": 9
  }
 }

@@ -1,0 +1,9 @@
+# Phase 4d (the Finances tab) may not change these records; it may only add finance/out/ and audit/finance-log.*
+51b43174e2709dd8856b6619dd2cff1f30a708bca69c92f5bf63eebc9a31d366  finance/inputs/items.csv
+41b768aa1d8d69f9b458ef649e05f2710d6288efc31bf7d4537dabb50857c827  finance/inputs/accounts.json
+006fc3b95edf34f7b8bc9d698648a29d24e92ded8774ef90106128c34ef04167  money/out/economics.json
+028f516b2835e32f9bc255bd911156d9051908db309da268872cecb01b31215c  money/inputs/assumptions.json
+3b72e3ca5fd433d5da1a8e692d688e330443f2695853687cc0ea244a4c2901c2  projects/unit-4b/controls/contract-summary.json
+99b510314ebd453b972c5e2a9173478dc403e7c7765a8b4b5c1bca09f3cd4b49  projects/unit-4b/funding.md
+2c1e3bc96d8b803c99eb69abb962fa8a3d28554937135c3265c6046a2b152965  projects/unit-4b/out/change-request-CR-001.json
+bb264d3a45ee3e7ae24eeebb8cdef2e8d4549f0dbb35052c53e6068226cba516  crm/out/crm.json

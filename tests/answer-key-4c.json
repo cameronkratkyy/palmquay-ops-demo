@@ -1,12 +1,12 @@
 {
- "_note": "Phase 4c (the owner calls), written by hand from crm/calls/ and crm/out/crm.json on 12/1/2026 and locked before crm/calls/calls.py existed. Sample records for a fictional company. v2 written by hand the same day after an outside review, before calls.py v2: a practice call with an objection (12 rep lines, 12 owner lines, 5 questions), the calling rules, six call outcomes. v3 by hand after blind review 28 and his go-ahead on the card fixes (D506): flagged leads aren't filled, a source line per lead, 9 questions. v4: the manager-leaving source is 'our own records'; the rep answers the 7% pushback with R's Objection part.",
- "cards": 33,
+ "_note": "Phase 4c (the owner calls), written by hand from crm/calls/ and crm/out/crm.json on 12/1/2026 and locked before crm/calls/calls.py existed. Sample records for a fictional company. v2 written by hand the same day after an outside review, before calls.py v2: a practice call with an objection (12 rep lines, 12 owner lines, 5 questions), the calling rules, six call outcomes. v3 by hand after blind review 28 and his go-ahead on the card fixes (D506): flagged leads aren't filled, a source line per lead, 9 questions. v4: the manager-leaving source is 'our own records'; the rep answers the 7% pushback with R's Objection part. v5: 35 cards (Gcb and VMcb, matching his notes' 12/1 additions).",
+ "cards": 35,
  "groups": {
-  "Start of the call": 9,
+  "Start of the call": 10,
   "They ask how it works": 8,
   "When it happens": 11,
   "They call you back": 3,
-  "No answer": 2
+  "No answer": 3
  },
  "fills": {
   "P01": {

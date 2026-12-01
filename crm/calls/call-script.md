@@ -1,6 +1,6 @@
 # Palmquay owner calls: every card
 
-*Sample records for a demo. Fictional company, fictional rep, fictional owners. The words were OK'd by the author on 12/1/2026; Pk, G, 0e, 0ne, 0q, 0s, 4, Sh, and W were tightened the same day at his word, after an outside review. Every fee and rule below comes from `money/inputs/fee-schedule.json`, `company/owner-rules.json`, or `crm/rules.json`; nothing else is promised.*
+*Sample records for a demo. Fictional company, fictional rep, fictional owners. The words were OK'd by the author on 12/1/2026; Pk, G, 0e, 0ne, 0q, 0s, 4, Sh, and W were tightened the same day at his word, after an outside review; Gcb and VMcb were added to match the two cards he added to his own notes that day. Every fee and rule below comes from `money/inputs/fee-schedule.json`, `company/owner-rules.json`, or `crm/rules.json`; nothing else is promised.*
 
 Who calls: Rafael Ibarra, Owner Growth Lead (sample person). Who he calls: homeowners in the CRM (`crm/out/crm.json`), each with the signal that made them a lead. Same codes and the same moments as the author's own call notes, so each card has a twin.
 
@@ -14,6 +14,8 @@ Who calls: Rafael Ibarra, Owner Growth Lead (sample person). Who he calls: homeo
 
 [G. Front desk or someone else answers] Hi, this is Rafael Ibarra with Palmquay Properties. This is a sales call for [name], about the home on [street], so is [he or she] around?
 - "What's it about?" We manage rentals around [area], and I had a quick question for [name] about the home on [street].
+
+[Gcb. Front desk, and they called you first] Hi, this is Rafael Ibarra with Palmquay Properties. [name] gave me a call back about the home on [street], and we've been playing phone tag. Do you know if [he or she] is in?
 
 [0e. Opener, emailed] I'm calling about the home on [street]; I emailed you about it on [day]. Do you have thirty seconds?
 
@@ -83,5 +85,7 @@ Who calls: Rafael Ibarra, Owner Growth Lead (sample person). Who he calls: homeo
 
 ## No answer
 [VMc. Voicemail, attempt 1] Hi [name], it's Rafael Ibarra with Palmquay Properties about the home on [street]. I'll try you again later this week, or you can reach me at the number on your screen.
+
+[VMcb. Callback voicemail] Hi [name], this is Rafael Ibarra with Palmquay Properties, returning your call about the home on [street], and sorry I missed you. Give me a call back when you get a minute at the number on your screen.
 
 [VM. Voicemail, attempt 3] Hi [name], it's Rafael Ibarra with Palmquay Properties, and this is my last call about the home on [street]. If you ever want to know what it would rent for, call me back and I'll walk you through it.

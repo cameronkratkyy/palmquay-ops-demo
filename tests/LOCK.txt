@@ -46,3 +46,14 @@ a73d950449d1dcf6366c6d3b9b13d46513c698bb341d71413d88a882ecc2aaa8  crm/calls/rule
 04d2a29362866831f38c090e067031d8bfab749d376edd375e66cd406635ae0f  answer-key-4c.json  re-locked 2026-12-01 13:21: v4 after review 28 round 2 (manager-leaving source; the R Objection line in the practice call)
 d58c21791f8faa029b305b84b66ebd051a50aff2424deb0c8b60d5c4e625e99c  crm/calls/rules.json  re-locked 2026-12-01 13:21: rules v4
 56a61c2e32e632a94645f8c85911c000dd63d1ee6b70ff8925e175f1f1394afe  tests/frozen-4c.txt  re-locked 2026-12-01 13:21: rules v4 and practice call v4
+0d8cb661ae01228d054bf556bff9521261f291438d20c65b69df7a8b0498813e  answer-key-4c.json  re-locked 2026-12-01 14:34: v5, 35 cards (Gcb and VMcb added to match his own notes of 12/1)
+9e803f45aab2f5e33cfa175b4a47fc8130203fb4950721f8c7d0500c9a0cd24e  crm/calls/rules.json  re-locked 2026-12-01 14:34: the two new cards in their groups
+a5afb1504b610fde85cd599a6a9812eb9983c9f529a2d18cd1d588ca9509bd7a  tests/frozen-4c.txt  re-locked 2026-12-01 14:34: 35 cards
+81a9d7ae07e1e013b8891723dffb7722fa3a52527e255a75170044ecd621dacb  answer-key-4d.json  locked 2026-12-01 14:38 before finance/finance.py existed (Phase 4d, the Finances tab)
+68123da4e95c0bb390e862da0548b677816c16f4350b3546783701eac4d2f977  tests/frozen-4d.txt  locked 2026-12-01 14:38: hashes of the 8 inputs Phase 4d reads
+0f503c4e71f509c6df622ae53da28fa3519993583ccf7fbbc9bc6470bd80c0f3  answer-key-4d.json  re-locked 2026-12-01 14:41: the due-through-month-end list put in the stated order (by date, then name); two bills share 11/15; no amount changed
+0f080f3e517fd8efc1a6dfc6d518edbad07463c9e47128581a90e295673ee25a  answer-key-4d.json  re-locked 2026-12-01 14:44: v2 by hand after the outside review (employer payroll taxes, pay-only coordinator line, the 10%-higher runway)
+eaa5d82cf416f0780442be7d8a8c350cad7afec13e4236112435787380561df0  tests/frozen-4d.txt  re-locked 2026-12-01 14:44: items v2
+8d642647e003d20c09af31a9d571be5863af43d78b58588793552966fdf19cf7  answer-key-4d.json  re-locked 2026-12-01 14:47: v3 after blind review 29 (payroll-tax line removed: the record says $25 an hour already includes pay, taxes, and benefits)
+fd725577dbac8e0aff9a1cc4ecdd35bf67756f3ae64da3f0f004302f40b47d0e  tests/frozen-4d.txt  re-locked 2026-12-01 14:47: items v3
+9d9778e0f2ffee4d399d2fe7ea3d9983f18282addfe291c6afbd4a2e73647727  tests/frozen-4d.txt  re-locked 2026-12-01 14:47: the coordinator item quoted (its name has commas; the check caught the misread)
