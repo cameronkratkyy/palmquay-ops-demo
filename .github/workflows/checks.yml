@@ -58,6 +58,9 @@ jobs:
       - name: Phase 3i (approve and watch it land, pressed in a headless browser)
         if: success() || failure()
         run: python -I -X utf8 tests/check_phase3i.py --copy
+      - name: Phase 4a (the project layer - charter, schedule, RAID log, phase gates)
+        if: success() || failure()
+        run: python -I -X utf8 tests/check_phase4a.py --copy
       - name: Phase 3f (by hand vs. system, one check count everywhere)
         if: success() || failure()
         run: python -I -X utf8 tests/check_phase3f.py --copy

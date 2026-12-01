@@ -1,0 +1,283 @@
+{
+ "_note": "Palmquay's project rules (sample policy for a fictional company). The project layer (tools/pm.py) reads these and the project's records, and nothing else. Added 12/1/2026; v2 the same day after an outside review (Perplexity): a gate can pass with an exception, plus RAG, RACI, and communications rules. v2.1 the same day after blind review 26: RACI rows name the drafted package, so the AI is never shown doing an approval. Locked in tests/LOCK.txt.",
+ "project": "unit-4b",
+ "status_date_rule": "The status date is the latest date printed in the project's tracking, receipt, invoice, and completion records. Nothing after it is known.",
+ "roles": {
+  "sponsor": "Property Manager",
+  "project_manager": "Facilities Manager",
+  "budget_owner": "Finance"
+ },
+ "raid_owners": [
+  "Property Manager",
+  "Facilities Manager",
+  "Finance"
+ ],
+ "delivery_states": [
+  [
+   "DONE",
+   "tracking says delivered"
+  ],
+  [
+   "ON_HOLD",
+   "tracking says on hold for a change request, so there is no date"
+  ],
+  [
+   "LATE",
+   "the tracking date is after the promised date on the order"
+  ],
+  [
+   "AT_RISK",
+   "on time, but an open follow-up task names the item"
+  ],
+  [
+   "ON_TRACK",
+   "on time with no open task"
+  ]
+ ],
+ "install_rule": "The install forecast is the latest tracking date of any item not yet delivered. It is AT_RISK while that date is after the install date or any item has no date, until the install date passes.",
+ "gates": [
+  {
+   "id": "G1",
+   "focus_area": "Initiating",
+   "plain": "Is the work asked for and paid for?",
+   "exit": [
+    "a written request with rooms, budget, and install date",
+    "money available on a budget line",
+    "the charter signed by the sponsor"
+   ],
+   "signs": "Property Manager",
+   "evidence": [
+    "projects/unit-4b/request.md",
+    "projects/unit-4b/funding.md"
+   ]
+  },
+  {
+   "id": "G2",
+   "focus_area": "Planning",
+   "plain": "Do we know what to buy, from whom, and for how much?",
+   "exit": [
+    "every product checked against the design plan",
+    "quotes compared",
+    "an order approved within the budget"
+   ],
+   "signs": "Facilities Manager",
+   "evidence": [
+    "projects/unit-4b/out/approval.md",
+    "projects/unit-4b/out/quotes.md",
+    "projects/unit-4b/approved/po-PQ-1042.md"
+   ]
+  },
+  {
+   "id": "G3",
+   "focus_area": "Executing",
+   "plain": "Is everything ordered arriving?",
+   "exit": [
+    "every order line received at the unit"
+   ],
+   "signs": "Facilities Manager",
+   "evidence": [
+    "projects/unit-4b/deliveries/tracking-2026-11-12.md",
+    "projects/unit-4b/received/receipt-2026-11-12.md"
+   ]
+  },
+  {
+   "id": "G4",
+   "focus_area": "Monitoring and Controlling",
+   "plain": "Has a person decided every change and problem?",
+   "exit": [
+    "every change request decided",
+    "every invoice matched or settled",
+    "every follow-up task closed",
+    "every written justification on file"
+   ],
+   "signs": "Facilities Manager and Finance",
+   "evidence": [
+    "projects/unit-4b/out/change-request-CR-001.md",
+    "projects/unit-4b/out/match.md",
+    "projects/unit-4b/out/tasks.md",
+    "projects/unit-4b/controls/approval-request.md"
+   ]
+  },
+  {
+   "id": "G5",
+   "focus_area": "Closing",
+   "plain": "Is it done, checked, and signed?",
+   "exit": [
+    "the close-out ready to sign",
+    "the supplier and the Facilities Manager sign the completion certificate"
+   ],
+   "signs": "the supplier and the Facilities Manager",
+   "evidence": [
+    "projects/unit-4b/controls/contract-summary.md",
+    "projects/unit-4b/controls/completion-certificate.md"
+   ]
+  }
+ ],
+ "gate_states": [
+  [
+   "PASSED",
+   "every exit item is on record, signed where a signature is needed"
+  ],
+  [
+   "PASSED_WITH_EXCEPTION",
+   "the work went ahead and the other exit items are on record, but a required signature is missing; the gap is a RAID issue with an owner"
+  ],
+  [
+   "IN_PROGRESS",
+   "the work is under way and nothing is blocked yet"
+  ],
+  [
+   "HELD",
+   "it waits on a decision by a named person"
+  ],
+  [
+   "NOT_READY",
+   "an earlier gate isn't through, so nobody signs"
+  ]
+ ],
+ "terms": {
+  "project charter": "One page that says why the project exists, what it must deliver, the budget and dates, and who decides. The sponsor signs it.",
+  "sponsor": "The person who asked for the work and answers for the result.",
+  "baseline": "The dates and costs everyone agreed to at the start. Progress is measured against them.",
+  "slip": "How many days later (or earlier) a date is than its baseline.",
+  "RAID log": "One list of Risks (what might go wrong), Assumptions (what we're treating as true), Issues (what is going wrong now), and Dependencies (what has to happen first).",
+  "phase gate": "A checkpoint where a named person confirms the stage is done before the next one starts.",
+  "focus area": "PMI's five names for where in the life of a project the work sits: Initiating, Planning, Executing, Monitoring and Controlling, Closing.",
+  "RAG status": "Red, amber, or green for each area, by the written rules on the status report, so the color isn't a mood.",
+  "RACI": "For each deliverable: who does the work (Responsible), the one person who answers for it (Accountable), who is asked first (Consulted), and who is told (Informed)."
+ },
+ "rag": {
+  "schedule": [
+   [
+    "RED",
+    "the install forecast is after the install date"
+   ],
+   [
+    "AMBER",
+    "an item is on hold, late, or at risk"
+   ],
+   [
+    "GREEN",
+    "every item on track"
+   ]
+  ],
+  "budget": [
+   [
+    "RED",
+    "the order is over the budget"
+   ],
+   [
+    "AMBER",
+    "a pending change would put it over the budget"
+   ],
+   [
+    "GREEN",
+    "inside the budget with nothing pending"
+   ]
+  ],
+  "scope": [
+   [
+    "RED",
+    "a plan line has no product"
+   ],
+   [
+    "AMBER",
+    "an assumption about the scope is still open"
+   ],
+   [
+    "GREEN",
+    "every line set and every scope assumption confirmed"
+   ]
+  ],
+  "overall": "the worst of the three"
+ },
+ "raci_roles": [
+  "Property Manager",
+  "Facilities Manager",
+  "Finance",
+  "Suppliers",
+  "AI assistant (drafts only)"
+ ],
+ "raci": [
+  {
+   "deliverable": "Project charter",
+   "R": "Facilities Manager",
+   "A": "Property Manager",
+   "C": [
+    "Finance"
+   ],
+   "I": []
+  },
+  {
+   "deliverable": "Order PQ-1042 package (drafted) and its approval",
+   "R": "AI assistant (drafts only)",
+   "A": "Facilities Manager",
+   "C": [],
+   "I": [
+    "Property Manager",
+    "Finance"
+   ]
+  },
+  {
+   "deliverable": "Change request CR-001 package (drafted) and its decision",
+   "R": "AI assistant (drafts only)",
+   "A": "Facilities Manager",
+   "C": [
+    "Finance"
+   ],
+   "I": [
+    "Property Manager",
+    "Suppliers"
+   ]
+  },
+  {
+   "deliverable": "Deliveries and receiving",
+   "R": "Suppliers",
+   "A": "Facilities Manager",
+   "C": [],
+   "I": [
+    "Property Manager"
+   ]
+  },
+  {
+   "deliverable": "Three-way invoice match (drafted) and payment",
+   "R": "AI assistant (drafts only)",
+   "A": "Finance",
+   "C": [
+    "Facilities Manager"
+   ],
+   "I": [
+    "Suppliers"
+   ]
+  },
+  {
+   "deliverable": "Close-out and completion certificate",
+   "R": "Suppliers",
+   "A": "Facilities Manager",
+   "C": [
+    "Finance"
+   ],
+   "I": [
+    "Property Manager"
+   ]
+  }
+ ],
+ "comms": {
+  "Property Manager": [
+   "the install date and anything that moves it",
+   "an email from the Facilities Manager when a date moves, and the weekly status report"
+  ],
+  "Facilities Manager": [
+   "every exception and every decision waiting",
+   "the Waiting on people list, daily"
+  ],
+  "Finance": [
+   "spend against the budget line, and invoices to pay or hold",
+   "the weekly status report, and a direct ask before any spend over the budget line"
+  ],
+  "Supplier": [
+   "order changes, delivery problems, and invoice problems",
+   "an email from the Facilities Manager for each issue"
+  ]
+ }
+}

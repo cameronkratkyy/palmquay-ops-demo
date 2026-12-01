@@ -1,0 +1,15 @@
+*Sample records for a demo. The AI drafted this from the records named below; a named person checks it and signs. Nothing here was signed, sent, ordered, or paid by the AI.*
+
+# Phase gates: Unit 4B
+
+Five checkpoints, one per PMI focus area. Focus areas aren't phases; this small project runs them in order, so each checkpoint takes one focus area's name. Monitoring and Controlling runs alongside Executing, so G4 can be held while G3 is still in progress. G1 passes with an exception: the request and its money are on record, but no charter was signed (RAID I8). G2 counts as passed on the order a person approved; no separate gate sign-off exists for it. States as of 2026-11-12.
+
+| Gate | Focus area | The question | Exit items | Who signs | State | On record |
+|---|---|---|---|---|---|---|
+| G1 | Initiating | Is the work asked for and paid for? | a written request with rooms, budget, and install date; money available on a budget line; the charter signed by the sponsor | Property Manager | PASSED_WITH_EXCEPTION 2026-11-05 | Request on record 2026-11-05; $5,200 available on FAC-TURN-2026. Exception: no signed charter (RAID I8); the one written afterward for the file waits for the sponsor. |
+| G2 | Planning | Do we know what to buy, from whom, and for how much? | every product checked against the design plan; quotes compared; an order approved within the budget | Facilities Manager | PASSED 2026-11-06 | Order PQ-1042 approved by Dana Reyes on 2026-11-06 at $4,898, $302 under budget; that approval set the baseline. Carried forward: assumptions A1 and A2, and the approval request's two missing single-source reasons (held at G4). |
+| G3 | Executing | Is everything ordered arriving? | every order line received at the unit | Facilities Manager | IN_PROGRESS | 3 of 8 order lines received by 2026-11-12. |
+| G4 | Monitoring and Controlling | Has a person decided every change and problem? | every change request decided; every invoice matched or settled; every follow-up task closed; every written justification on file | Facilities Manager and Finance | HELD | 5 open items wait on people (the two single-source reasons sit on one approval request, so they count as one): CR-001 and tasks T1 and T2 (Facilities Manager), INV-KC-3307 (Finance), and the single-source reasons for GW-BED-Q, MH-DR-60 (Facilities Manager). Monitoring and Controlling runs alongside Executing, so G4 is held while G3 is still in progress. |
+| G5 | Closing | Is it done, checked, and signed? | the close-out ready to sign; the supplier and the Facilities Manager sign the completion certificate | the supplier and the Facilities Manager | NOT_READY | The completion certificate says not ready to sign; both signatures are blank; Gulfweave's completion claim was refused. |
+
+Open items at gate G4: CR-001; INV-KC-3307; T1; T2; GW-BED-Q, MH-DR-60 justifications. The dashboard's Waiting on people list is longer: it also counts each draft a person sends and each sign-off a person owes on the project's records.

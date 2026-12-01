@@ -1,0 +1,758 @@
+{
+ "project": "unit-4b",
+ "status_date": "2026-11-12",
+ "charter": {
+  "budget": 5200,
+  "budget_line": "FAC-TURN-2026",
+  "order_total": 4898,
+  "left": 302,
+  "request_date": "2026-11-05",
+  "order_approved": "2026-11-06",
+  "install_by": "2026-11-20",
+  "plan_lines": 8,
+  "suppliers": 3,
+  "sponsor": "Lena Ortiz",
+  "project_manager": "Dana Reyes",
+  "budget_owner": "Finance",
+  "approval_tier_signers": [
+   "Facilities Manager"
+  ],
+  "tier_max": 10000
+ },
+ "schedule": [
+  {
+   "id": "S01",
+   "what": "Request received",
+   "sku": null,
+   "baseline": null,
+   "date": "2026-11-05",
+   "state": "DONE",
+   "slip": null,
+   "source": "projects/unit-4b/request.md",
+   "note": "From Lena Ortiz, Property Manager (fictional)"
+  },
+  {
+   "id": "S02",
+   "what": "Order PQ-1042 approved",
+   "sku": null,
+   "baseline": null,
+   "date": "2026-11-06",
+   "state": "DONE",
+   "slip": null,
+   "source": "projects/unit-4b/approved/po-PQ-1042.md",
+   "note": "Approved by Dana Reyes, Facilities Manager (fictional) at $4,898"
+  },
+  {
+   "id": "S03",
+   "what": "Sofa backorder notice; change request CR-001 raised",
+   "sku": null,
+   "baseline": null,
+   "date": "2026-11-07",
+   "state": "WAITING",
+   "slip": null,
+   "source": "projects/unit-4b/events/2026-11-07-backorder.md",
+   "note": "CR-001 waits for the Facilities Manager"
+  },
+  {
+   "id": "S04",
+   "what": "Delivered: floor lamp",
+   "sku": "KC-LMP-14N",
+   "baseline": "2026-11-10",
+   "date": "2026-11-10",
+   "state": "DONE",
+   "slip": 0,
+   "source": "projects/unit-4b/deliveries/tracking-2026-11-12.md",
+   "note": "Delivered; 2 of 2 on the receipt"
+  },
+  {
+   "id": "S05",
+   "what": "Delivered: area rug",
+   "sku": "KC-RUG-96",
+   "baseline": "2026-11-11",
+   "date": "2026-11-11",
+   "state": "DONE",
+   "slip": 0,
+   "source": "projects/unit-4b/deliveries/tracking-2026-11-12.md",
+   "note": "Delivered; 1 of 1 on the receipt"
+  },
+  {
+   "id": "S06",
+   "what": "Delivered: accent chair",
+   "sku": "MH-CHR-32",
+   "baseline": "2026-11-13",
+   "date": "2026-11-13",
+   "state": "ON_TRACK",
+   "slip": 0,
+   "source": "projects/unit-4b/deliveries/tracking-2026-11-12.md",
+   "note": "Tracking says in transit"
+  },
+  {
+   "id": "S07",
+   "what": "Delivered: sofa",
+   "sku": "MH-SOF-118",
+   "baseline": "2026-11-13",
+   "date": null,
+   "state": "ON_HOLD",
+   "slip": null,
+   "source": "projects/unit-4b/deliveries/tracking-2026-11-12.md",
+   "note": "On hold for change request CR-001, so no date"
+  },
+  {
+   "id": "S08",
+   "what": "Delivered: dresser",
+   "sku": "MH-DR-60",
+   "baseline": "2026-11-15",
+   "date": "2026-11-15",
+   "state": "AT_RISK",
+   "slip": 0,
+   "source": "projects/unit-4b/deliveries/tracking-2026-11-12.md",
+   "note": "On time, but task T2 is open: ADDRESS_MISMATCH"
+  },
+  {
+   "id": "S09",
+   "what": "Delivered: coffee table",
+   "sku": "GW-CT-48",
+   "baseline": "2026-11-16",
+   "date": "2026-11-16",
+   "state": "ON_TRACK",
+   "slip": 0,
+   "source": "projects/unit-4b/deliveries/tracking-2026-11-12.md",
+   "note": "Tracking says in transit"
+  },
+  {
+   "id": "S10",
+   "what": "Delivered: bed frame, queen",
+   "sku": "GW-BED-Q",
+   "baseline": "2026-11-18",
+   "date": "2026-11-25",
+   "state": "LATE",
+   "slip": 7,
+   "source": "projects/unit-4b/deliveries/tracking-2026-11-12.md",
+   "note": "7 days past the promised date; task T1"
+  },
+  {
+   "id": "S11",
+   "what": "Delivered: nightstand",
+   "sku": "GW-NS-22",
+   "baseline": "2026-11-18",
+   "date": "2026-11-12",
+   "state": "DONE",
+   "slip": -6,
+   "source": "projects/unit-4b/deliveries/tracking-2026-11-12.md",
+   "note": "Delivered; 2 of 2 on the receipt"
+  },
+  {
+   "id": "S12",
+   "what": "Both rooms installed",
+   "sku": null,
+   "baseline": "2026-11-20",
+   "date": "2026-11-25",
+   "state": "AT_RISK",
+   "slip": 5,
+   "source": "projects/unit-4b/request.md",
+   "note": "Forecast = the latest tracking date of any item not yet delivered (2026-11-25); the sofa has no date"
+  },
+  {
+   "id": "S13",
+   "what": "Invoices matched and approved for payment",
+   "sku": null,
+   "baseline": null,
+   "date": null,
+   "state": "WAITING",
+   "slip": null,
+   "source": "projects/unit-4b/out/match.md",
+   "note": "1 of 2 match; held: INV-KC-3307"
+  },
+  {
+   "id": "S14",
+   "what": "Close-out signed",
+   "sku": null,
+   "baseline": null,
+   "date": null,
+   "state": "NOT_READY",
+   "slip": null,
+   "source": "projects/unit-4b/controls/contract-summary.md",
+   "note": "Completion certificate not ready to sign; both signatures blank"
+  }
+ ],
+ "received_lines": 3,
+ "order_lines": 8,
+ "raid": [
+  {
+   "id": "R1",
+   "type": "Risk",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/deliveries/tracking-2026-11-12.md",
+   "quote": "Gulfweave Furnishings | delayed | 2026-11-25",
+   "text": "The rooms won't be ready by 2026-11-20 unless the bed comes early: tracking says 2026-11-25, and the sofa has no date.",
+   "response": "Tell Lena Ortiz now: the drafted update covers the bed and the dresser, so add the sofa; a $92.50 freight credit request to Gulfweave is drafted.",
+   "status": "Open",
+   "raised": "2026-11-12",
+   "related": [
+    "I3",
+    "D1"
+   ]
+  },
+  {
+   "id": "R2",
+   "type": "Risk",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/out/change-request-CR-001.md",
+   "quote": "the change puts the project $108 over budget",
+   "text": "If CR-001 is approved as written, the project goes $108 over its $5,200 budget.",
+   "response": "The Facilities Manager decides CR-001; Finance owns the budget line, so it should be asked before going over it.",
+   "status": "Open",
+   "raised": "2026-11-07",
+   "related": [
+    "D4",
+    "I1"
+   ]
+  },
+  {
+   "id": "R3",
+   "type": "Risk",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/controls/approval-request.md",
+   "quote": "Only Gulfweave Furnishings offers an in-spec bed frame, queen.",
+   "text": "The bed and the dresser each come from one supplier, so there is no fallback if either slips again.",
+   "response": "The Facilities Manager writes the single-source reason on the approval request.",
+   "status": "Open",
+   "raised": "2026-11-06",
+   "related": [
+    "I7",
+    "I3"
+   ]
+  },
+  {
+   "id": "A1",
+   "type": "Assumption",
+   "owner": "Property Manager",
+   "source": "projects/unit-4b/out/brief.md",
+   "quote": "a king needs 124 in (76 in + 24 in each side)",
+   "text": "The bed is a queen, not the king that was asked for: a king needs 124 in and the shortest known bedroom wall is 120 in.",
+   "response": "Lena Ortiz confirms the queen (the brief's question).",
+   "status": "Open until confirmed",
+   "raised": "2026-11-05",
+   "related": [
+    "A2"
+   ]
+  },
+  {
+   "id": "A2",
+   "type": "Assumption",
+   "owner": "Property Manager",
+   "source": "projects/unit-4b/out/brief.md",
+   "quote": "MISSING: ask once",
+   "text": "Bedroom wall B was never measured; the plan treats wall A (10 ft) as the shortest wall.",
+   "response": "Lena Ortiz sends the wall B length (the brief's question).",
+   "status": "Open until measured",
+   "raised": "2026-11-05",
+   "related": [
+    "A1"
+   ]
+  },
+  {
+   "id": "A3",
+   "type": "Assumption",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/approved/po-PQ-1042.md",
+   "quote": "The accent chair's fabric was confirmed as performance fabric by Dana Reyes on 2026-11-06.",
+   "text": "The accent chair's listing didn't name its fabric, so it was treated as unknown until a person checked it.",
+   "response": "Confirmed by the Facilities Manager before the order.",
+   "status": "Confirmed",
+   "raised": "2026-11-06",
+   "related": []
+  },
+  {
+   "id": "I1",
+   "type": "Issue",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/events/2026-11-07-backorder.md",
+   "quote": "backordered; new ship date 2026-12-01",
+   "text": "The sofa is backordered to 2026-12-01, 11 days after the install date.",
+   "response": "Change request CR-001 offers a substitute; it waits for the Facilities Manager.",
+   "status": "Open",
+   "raised": "2026-11-07",
+   "related": [
+    "I2",
+    "D1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I2",
+   "type": "Issue",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/out/change-request-CR-001.md",
+   "quote": "Status: awaiting approval by Facilities Manager (Dana Reyes).",
+   "text": "CR-001 dates the substitute sofa 2026-11-09, a date that passed while it waited (status date 2026-11-12).",
+   "response": "Get a new delivery date from Gulfweave before anyone signs CR-001.",
+   "status": "Open",
+   "raised": "2026-11-12",
+   "related": [
+    "I1"
+   ]
+  },
+  {
+   "id": "I3",
+   "type": "Issue",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/out/tasks.md",
+   "quote": "ETA 2026-11-25, 5 days after the install date 2026-11-20",
+   "text": "The bed is 7 days past its promised date (2026-11-18 to 2026-11-25).",
+   "response": "Task T1; the freight credit request is drafted.",
+   "status": "Open",
+   "raised": "2026-11-12",
+   "related": [
+    "R1",
+    "D1",
+    "R3"
+   ]
+  },
+  {
+   "id": "I4",
+   "type": "Issue",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/out/tasks.md",
+   "quote": "shipping to 'Bayfront Commons, Unit 4D",
+   "text": "The dresser is shipping to Unit 4D instead of 4B.",
+   "response": "Task T2.",
+   "status": "Open",
+   "raised": "2026-11-12",
+   "related": []
+  },
+  {
+   "id": "I5",
+   "type": "Issue",
+   "owner": "Finance",
+   "source": "projects/unit-4b/out/match.md",
+   "quote": "INV-KC-3307 | KC-LMP-14N | 3 x $139 | 2 x $129",
+   "text": "Keystone billed 3 lamps at $139; the order was 2 at $129. Billed $872, owed $713: $159 held.",
+   "response": "Finance holds the invoice until the difference is settled.",
+   "status": "Held",
+   "raised": "2026-11-12",
+   "related": [
+    "D2"
+   ]
+  },
+  {
+   "id": "I6",
+   "type": "Issue",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/controls/contract-summary.md",
+   "quote": "CLAIM_CONTRADICTED; not delivered: GW-BED-Q, GW-CT-48",
+   "text": "Gulfweave says everything is delivered; the bed and the coffee table weren't, so its completion notice is refused.",
+   "response": "A reply is drafted for the Facilities Manager (not sent).",
+   "status": "Open",
+   "raised": "2026-11-12",
+   "related": [
+    "D3"
+   ]
+  },
+  {
+   "id": "I7",
+   "type": "Issue",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/controls/approval-request.md",
+   "quote": "Still needs a person's written justification: GW-BED-Q, MH-DR-60.",
+   "text": "The approval request still needs a written reason for the two single-source lines (bed, dresser).",
+   "response": "The Facilities Manager writes both reasons; the AI never writes them.",
+   "status": "Open",
+   "raised": "2026-11-06",
+   "related": [
+    "R3"
+   ]
+  },
+  {
+   "id": "D1",
+   "type": "Dependency",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/deliveries/tracking-2026-11-12.md",
+   "quote": "on hold (change request)",
+   "text": "Installing the rooms needs the bed (due 2026-11-25) and a decision on the sofa (CR-001).",
+   "response": "Watch S10 and CR-001.",
+   "status": "Open",
+   "raised": "2026-11-12",
+   "related": [
+    "R1",
+    "I1",
+    "I3"
+   ]
+  },
+  {
+   "id": "D2",
+   "type": "Dependency",
+   "owner": "Finance",
+   "source": "projects/unit-4b/out/match.md",
+   "quote": "Payment is approved by Finance",
+   "text": "Paying Keystone needs the $159 difference settled first.",
+   "response": "Finance approves payment after that.",
+   "status": "Open",
+   "raised": "2026-11-12",
+   "related": [
+    "I5"
+   ]
+  },
+  {
+   "id": "D3",
+   "type": "Dependency",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/controls/contract-summary.md",
+   "quote": "Close-out status: NOT_READY.",
+   "text": "Closing needs all 8 lines received, the held invoice cleared, CR-001 decided, and tasks T1 and T2 closed.",
+   "response": "Gate G5 opens only after these.",
+   "status": "Open",
+   "raised": "2026-11-12",
+   "related": [
+    "I6"
+   ]
+  },
+  {
+   "id": "D4",
+   "type": "Dependency",
+   "owner": "Finance",
+   "source": "projects/unit-4b/funding.md",
+   "quote": "Available: $5,200",
+   "text": "CR-001 as written spends more than the budget line holds: FAC-TURN-2026 has $5,200, and the change makes the total $5,308.",
+   "response": "Finance owns that budget line, so it should be asked; or the change is reworked.",
+   "status": "Open",
+   "raised": "2026-11-07",
+   "related": [
+    "R2"
+   ]
+  },
+  {
+   "id": "I8",
+   "type": "Issue",
+   "owner": "Property Manager",
+   "source": "projects/unit-4b/approved/po-PQ-1042.md",
+   "quote": "Approved on: 2026-11-06",
+   "text": "The order went ahead with no signed charter: no record names one, so nobody signed what the project is for before money was committed.",
+   "response": "Lena Ortiz signs the charter written for the file, or says what to change in it.",
+   "status": "Open: sponsor signature outstanding",
+   "raised": "2026-11-06",
+   "related": [
+    "G1"
+   ]
+  }
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "focus_area": "Initiating",
+   "plain": "Is the work asked for and paid for?",
+   "exit": [
+    "a written request with rooms, budget, and install date",
+    "money available on a budget line",
+    "the charter signed by the sponsor"
+   ],
+   "signs": "Property Manager",
+   "evidence": [
+    "projects/unit-4b/request.md",
+    "projects/unit-4b/funding.md"
+   ],
+   "state": "PASSED_WITH_EXCEPTION",
+   "date": "2026-11-05",
+   "note": "Request on record 2026-11-05; $5,200 available on FAC-TURN-2026. Exception: no signed charter (RAID I8); the one written afterward for the file waits for the sponsor."
+  },
+  {
+   "id": "G2",
+   "focus_area": "Planning",
+   "plain": "Do we know what to buy, from whom, and for how much?",
+   "exit": [
+    "every product checked against the design plan",
+    "quotes compared",
+    "an order approved within the budget"
+   ],
+   "signs": "Facilities Manager",
+   "evidence": [
+    "projects/unit-4b/out/approval.md",
+    "projects/unit-4b/out/quotes.md",
+    "projects/unit-4b/approved/po-PQ-1042.md"
+   ],
+   "state": "PASSED",
+   "date": "2026-11-06",
+   "note": "Order PQ-1042 approved by Dana Reyes on 2026-11-06 at $4,898, $302 under budget; that approval set the baseline. Carried forward: assumptions A1 and A2, and the approval request's two missing single-source reasons (held at G4)."
+  },
+  {
+   "id": "G3",
+   "focus_area": "Executing",
+   "plain": "Is everything ordered arriving?",
+   "exit": [
+    "every order line received at the unit"
+   ],
+   "signs": "Facilities Manager",
+   "evidence": [
+    "projects/unit-4b/deliveries/tracking-2026-11-12.md",
+    "projects/unit-4b/received/receipt-2026-11-12.md"
+   ],
+   "state": "IN_PROGRESS",
+   "date": null,
+   "note": "3 of 8 order lines received by 2026-11-12."
+  },
+  {
+   "id": "G4",
+   "focus_area": "Monitoring and Controlling",
+   "plain": "Has a person decided every change and problem?",
+   "exit": [
+    "every change request decided",
+    "every invoice matched or settled",
+    "every follow-up task closed",
+    "every written justification on file"
+   ],
+   "signs": "Facilities Manager and Finance",
+   "evidence": [
+    "projects/unit-4b/out/change-request-CR-001.md",
+    "projects/unit-4b/out/match.md",
+    "projects/unit-4b/out/tasks.md",
+    "projects/unit-4b/controls/approval-request.md"
+   ],
+   "state": "HELD",
+   "date": null,
+   "note": "5 open items wait on people (the two single-source reasons sit on one approval request, so they count as one): CR-001 and tasks T1 and T2 (Facilities Manager), INV-KC-3307 (Finance), and the single-source reasons for GW-BED-Q, MH-DR-60 (Facilities Manager). Monitoring and Controlling runs alongside Executing, so G4 is held while G3 is still in progress."
+  },
+  {
+   "id": "G5",
+   "focus_area": "Closing",
+   "plain": "Is it done, checked, and signed?",
+   "exit": [
+    "the close-out ready to sign",
+    "the supplier and the Facilities Manager sign the completion certificate"
+   ],
+   "signs": "the supplier and the Facilities Manager",
+   "evidence": [
+    "projects/unit-4b/controls/contract-summary.md",
+    "projects/unit-4b/controls/completion-certificate.md"
+   ],
+   "state": "NOT_READY",
+   "date": null,
+   "note": "The completion certificate says not ready to sign; both signatures are blank; Gulfweave's completion claim was refused."
+  }
+ ],
+ "open_decisions": [
+  "CR-001",
+  "INV-KC-3307",
+  "T1",
+  "T2",
+  "GW-BED-Q, MH-DR-60 justifications"
+ ],
+ "rag": {
+  "schedule": {
+   "state": "RED",
+   "why": "the install forecast 2026-11-25 is after the install date 2026-11-20"
+  },
+  "budget": {
+   "state": "AMBER",
+   "why": "inside the budget now ($4,898 of $5,200), but CR-001 would make it $5,308"
+  },
+  "scope": {
+   "state": "AMBER",
+   "why": "the bed size (A1) and bedroom wall B (A2) are still open"
+  },
+  "overall": {
+   "state": "RED",
+   "why": "the worst of the three"
+  }
+ },
+ "change_log": [
+  {
+   "id": "CR-001",
+   "raised": "2026-11-07",
+   "old_sku": "MH-SOF-118",
+   "new_sku": "GW-SOF-205",
+   "cost_change": 410,
+   "new_total": 5308,
+   "over_budget_by": 108,
+   "old_date": "2026-11-13",
+   "new_date": "2026-11-09",
+   "decides": "Facilities Manager",
+   "status": "AWAITING_APPROVAL",
+   "why": "Mangrove's notice: the sofa is backordered to 2026-12-01",
+   "note": "The baseline (order PQ-1042) stays as approved until a person decides; the substitute's date, 2026-11-09, passed while it waited (I2)."
+  }
+ ],
+ "raci": [
+  {
+   "id": "X1",
+   "deliverable": "Project charter",
+   "R": "Facilities Manager",
+   "A": "Property Manager",
+   "C": [
+    "Finance"
+   ],
+   "I": []
+  },
+  {
+   "id": "X2",
+   "deliverable": "Order PQ-1042 package (drafted) and its approval",
+   "R": "AI assistant (drafts only)",
+   "A": "Facilities Manager",
+   "C": [],
+   "I": [
+    "Property Manager",
+    "Finance"
+   ]
+  },
+  {
+   "id": "X3",
+   "deliverable": "Change request CR-001 package (drafted) and its decision",
+   "R": "AI assistant (drafts only)",
+   "A": "Facilities Manager",
+   "C": [
+    "Finance"
+   ],
+   "I": [
+    "Property Manager",
+    "Suppliers"
+   ]
+  },
+  {
+   "id": "X4",
+   "deliverable": "Deliveries and receiving",
+   "R": "Suppliers",
+   "A": "Facilities Manager",
+   "C": [],
+   "I": [
+    "Property Manager"
+   ]
+  },
+  {
+   "id": "X5",
+   "deliverable": "Three-way invoice match (drafted) and payment",
+   "R": "AI assistant (drafts only)",
+   "A": "Finance",
+   "C": [
+    "Facilities Manager"
+   ],
+   "I": [
+    "Suppliers"
+   ]
+  },
+  {
+   "id": "X6",
+   "deliverable": "Close-out and completion certificate",
+   "R": "Suppliers",
+   "A": "Facilities Manager",
+   "C": [
+    "Finance"
+   ],
+   "I": [
+    "Property Manager"
+   ]
+  }
+ ],
+ "stakeholders": [
+  {
+   "id": "K1",
+   "name": "Lena Ortiz",
+   "role": "Property Manager, sponsor",
+   "needs": "the install date and anything that moves it",
+   "how": "an email from the Facilities Manager when a date moves, and the weekly status report",
+   "drafts": [
+    "projects/unit-4b/out/drafts/update-2026-11-12.md"
+   ],
+   "next": "the drafted date update goes out (the Facilities Manager sends it)"
+  },
+  {
+   "id": "K2",
+   "name": "Dana Reyes",
+   "role": "Facilities Manager, project manager",
+   "needs": "every exception and every decision waiting",
+   "how": "the Waiting on people list, daily",
+   "drafts": [],
+   "next": "decide CR-001; close tasks T1 and T2; write the single-source reasons"
+  },
+  {
+   "id": "K3",
+   "name": "Tom Becker",
+   "role": "Finance (Controller), budget owner",
+   "needs": "spend against the budget line, and invoices to pay or hold",
+   "how": "the weekly status report, and a direct ask before any spend over the budget line",
+   "drafts": [],
+   "next": "to be asked about CR-001 ($108 over the budget line); holds INV-KC-3307"
+  },
+  {
+   "id": "K4",
+   "name": "Gulfweave Furnishings",
+   "role": "Supplier",
+   "needs": "order changes, delivery problems, and invoice problems",
+   "how": "an email from the Facilities Manager for each issue",
+   "drafts": [
+    "projects/unit-4b/exceptions/credit-request-gulfweave-2026-11-12.md",
+    "projects/unit-4b/controls/drafts/reply-gulfweave-2026-11-12.md"
+   ],
+   "next": "a new date for the bed, the freight credit request, and the reply refusing the completion claim"
+  },
+  {
+   "id": "K5",
+   "name": "Keystone Coast Furniture",
+   "role": "Supplier",
+   "needs": "order changes, delivery problems, and invoice problems",
+   "how": "an email from the Facilities Manager for each issue",
+   "drafts": [],
+   "next": "a corrected invoice: billed $872, owed $713 (no draft on record yet)"
+  },
+  {
+   "id": "K6",
+   "name": "Mangrove Home Supply",
+   "role": "Supplier",
+   "needs": "order changes, delivery problems, and invoice problems",
+   "how": "an email from the Facilities Manager for each issue",
+   "drafts": [],
+   "next": "the sofa decision (CR-001) and the dresser's ship-to fixed to Unit 4B (task T2; no draft on record yet)"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "L1",
+   "cites": [
+    "I8"
+   ],
+   "what": "The order was approved before any charter existed, so nobody signed what the project was for.",
+   "next_time": "The sponsor signs a one-page charter before the first order."
+  },
+  {
+   "id": "L2",
+   "cites": [
+    "A2",
+    "A1"
+   ],
+   "what": "Bedroom wall B was never measured, so the queen-bed decision rests on one wall.",
+   "next_time": "The brief's measurement question is answered before ordering."
+  },
+  {
+   "id": "L3",
+   "cites": [
+    "R3",
+    "I3"
+   ],
+   "what": "Two lines had only one supplier, and one of them (the bed) slipped 7 days.",
+   "next_time": "Before ordering, ask the approved suppliers for a second in-spec option on single-source lines, or set the install date around the one source's lead time."
+  },
+  {
+   "id": "L4",
+   "cites": [
+    "I2"
+   ],
+   "what": "CR-001 waited past its own proposed delivery date.",
+   "next_time": "Every change request carries a decide-by date."
+  }
+ ],
+ "purpose": "Furnish the living room and bedroom by 2026-11-20, as requested by Lena Ortiz, Property Manager (fictional) on 2026-11-05.",
+ "must_have": "pet-friendly performance fabric on upholstered pieces",
+ "plan_items": [
+  "Sofa",
+  "Area rug",
+  "Coffee table",
+  "Floor lamp",
+  "Accent chair",
+  "Bed frame, queen",
+  "Nightstand",
+  "Dresser"
+ ],
+ "supplier_names": [
+  "Gulfweave Furnishings",
+  "Keystone Coast Furniture",
+  "Mangrove Home Supply"
+ ]
+}

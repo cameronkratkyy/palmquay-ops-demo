@@ -1,0 +1,319 @@
+{
+ "_note": "Phase 4a (the project layer for Unit 4B), written by hand from the records on 12/1/2026 and locked in tests/LOCK.txt before tools/pm.py existed. v2 written by hand the same day after an outside review, before tools/pm.py v2: G1 passes with an exception (the charter is unsigned), RAID issue I8, and the status report, change log, RACI, stakeholders, and lessons. Sample records for a fictional company.",
+ "status_date": "2026-11-12",
+ "charter": {
+  "budget": 5200,
+  "budget_line": "FAC-TURN-2026",
+  "order_total": 4898,
+  "left": 302,
+  "request_date": "2026-11-05",
+  "order_approved": "2026-11-06",
+  "install_by": "2026-11-20",
+  "plan_lines": 8,
+  "suppliers": 3,
+  "sponsor": "Lena Ortiz",
+  "project_manager": "Dana Reyes",
+  "budget_owner": "Finance",
+  "approval_tier_signers": [
+   "Facilities Manager"
+  ]
+ },
+ "schedule": [
+  {
+   "id": "S01",
+   "sku": null,
+   "baseline": null,
+   "date": "2026-11-05",
+   "state": "DONE",
+   "slip": null
+  },
+  {
+   "id": "S02",
+   "sku": null,
+   "baseline": null,
+   "date": "2026-11-06",
+   "state": "DONE",
+   "slip": null
+  },
+  {
+   "id": "S03",
+   "sku": null,
+   "baseline": null,
+   "date": "2026-11-07",
+   "state": "WAITING",
+   "slip": null
+  },
+  {
+   "id": "S04",
+   "sku": "KC-LMP-14N",
+   "baseline": "2026-11-10",
+   "date": "2026-11-10",
+   "state": "DONE",
+   "slip": 0
+  },
+  {
+   "id": "S05",
+   "sku": "KC-RUG-96",
+   "baseline": "2026-11-11",
+   "date": "2026-11-11",
+   "state": "DONE",
+   "slip": 0
+  },
+  {
+   "id": "S06",
+   "sku": "MH-CHR-32",
+   "baseline": "2026-11-13",
+   "date": "2026-11-13",
+   "state": "ON_TRACK",
+   "slip": 0
+  },
+  {
+   "id": "S07",
+   "sku": "MH-SOF-118",
+   "baseline": "2026-11-13",
+   "date": null,
+   "state": "ON_HOLD",
+   "slip": null
+  },
+  {
+   "id": "S08",
+   "sku": "MH-DR-60",
+   "baseline": "2026-11-15",
+   "date": "2026-11-15",
+   "state": "AT_RISK",
+   "slip": 0
+  },
+  {
+   "id": "S09",
+   "sku": "GW-CT-48",
+   "baseline": "2026-11-16",
+   "date": "2026-11-16",
+   "state": "ON_TRACK",
+   "slip": 0
+  },
+  {
+   "id": "S10",
+   "sku": "GW-BED-Q",
+   "baseline": "2026-11-18",
+   "date": "2026-11-25",
+   "state": "LATE",
+   "slip": 7
+  },
+  {
+   "id": "S11",
+   "sku": "GW-NS-22",
+   "baseline": "2026-11-18",
+   "date": "2026-11-12",
+   "state": "DONE",
+   "slip": -6
+  },
+  {
+   "id": "S12",
+   "sku": null,
+   "baseline": "2026-11-20",
+   "date": "2026-11-25",
+   "state": "AT_RISK",
+   "slip": 5
+  },
+  {
+   "id": "S13",
+   "sku": null,
+   "baseline": null,
+   "date": null,
+   "state": "WAITING",
+   "slip": null
+  },
+  {
+   "id": "S14",
+   "sku": null,
+   "baseline": null,
+   "date": null,
+   "state": "NOT_READY",
+   "slip": null
+  }
+ ],
+ "received_lines": 3,
+ "order_lines": 8,
+ "raid": [
+  {
+   "id": "R1",
+   "type": "Risk",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/deliveries/tracking-2026-11-12.md"
+  },
+  {
+   "id": "R2",
+   "type": "Risk",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/out/change-request-CR-001.md"
+  },
+  {
+   "id": "R3",
+   "type": "Risk",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/controls/approval-request.md"
+  },
+  {
+   "id": "A1",
+   "type": "Assumption",
+   "owner": "Property Manager",
+   "source": "projects/unit-4b/out/brief.md"
+  },
+  {
+   "id": "A2",
+   "type": "Assumption",
+   "owner": "Property Manager",
+   "source": "projects/unit-4b/out/brief.md"
+  },
+  {
+   "id": "A3",
+   "type": "Assumption",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/approved/po-PQ-1042.md"
+  },
+  {
+   "id": "I1",
+   "type": "Issue",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/events/2026-11-07-backorder.md"
+  },
+  {
+   "id": "I2",
+   "type": "Issue",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/out/change-request-CR-001.md"
+  },
+  {
+   "id": "I3",
+   "type": "Issue",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/out/tasks.md"
+  },
+  {
+   "id": "I4",
+   "type": "Issue",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/out/tasks.md"
+  },
+  {
+   "id": "I5",
+   "type": "Issue",
+   "owner": "Finance",
+   "source": "projects/unit-4b/out/match.md"
+  },
+  {
+   "id": "I6",
+   "type": "Issue",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/controls/contract-summary.md"
+  },
+  {
+   "id": "I7",
+   "type": "Issue",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/controls/approval-request.md"
+  },
+  {
+   "id": "D1",
+   "type": "Dependency",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/deliveries/tracking-2026-11-12.md"
+  },
+  {
+   "id": "D2",
+   "type": "Dependency",
+   "owner": "Finance",
+   "source": "projects/unit-4b/out/match.md"
+  },
+  {
+   "id": "D3",
+   "type": "Dependency",
+   "owner": "Facilities Manager",
+   "source": "projects/unit-4b/controls/contract-summary.md"
+  },
+  {
+   "id": "D4",
+   "type": "Dependency",
+   "owner": "Finance",
+   "source": "projects/unit-4b/funding.md"
+  },
+  {
+   "id": "I8",
+   "type": "Issue",
+   "owner": "Property Manager",
+   "source": "projects/unit-4b/approved/po-PQ-1042.md"
+  }
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "state": "PASSED_WITH_EXCEPTION",
+   "date": "2026-11-05"
+  },
+  {
+   "id": "G2",
+   "state": "PASSED",
+   "date": "2026-11-06"
+  },
+  {
+   "id": "G3",
+   "state": "IN_PROGRESS",
+   "date": null
+  },
+  {
+   "id": "G4",
+   "state": "HELD",
+   "date": null
+  },
+  {
+   "id": "G5",
+   "state": "NOT_READY",
+   "date": null
+  }
+ ],
+ "open_decisions": [
+  "CR-001",
+  "INV-KC-3307",
+  "T1",
+  "T2",
+  "GW-BED-Q, MH-DR-60 justifications"
+ ],
+ "rag": {
+  "schedule": "RED",
+  "budget": "AMBER",
+  "scope": "AMBER",
+  "overall": "RED"
+ },
+ "change_log": [
+  {
+   "id": "CR-001",
+   "raised": "2026-11-07",
+   "old_sku": "MH-SOF-118",
+   "new_sku": "GW-SOF-205",
+   "cost_change": 410,
+   "new_total": 5308,
+   "over_budget_by": 108,
+   "old_date": "2026-11-13",
+   "new_date": "2026-11-09",
+   "decides": "Facilities Manager",
+   "status": "AWAITING_APPROVAL"
+  }
+ ],
+ "raci_accountable": [
+  "Property Manager",
+  "Facilities Manager",
+  "Facilities Manager",
+  "Facilities Manager",
+  "Finance",
+  "Facilities Manager"
+ ],
+ "stakeholders": [
+  "Lena Ortiz",
+  "Dana Reyes",
+  "Tom Becker",
+  "Gulfweave Furnishings",
+  "Keystone Coast Furniture",
+  "Mangrove Home Supply"
+ ],
+ "lessons": 4
+}

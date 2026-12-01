@@ -48,7 +48,7 @@ MEANING = {
     "CLAIM_CONTRADICTED": "A supplier said all delivered; the receipt disagrees",
     "MISSING_DISCLOSURE": "No conflict-of-interest disclosure", "PAID_SOLICITATION": "Someone was paid to help win the work",
     "FORMAL_BID_REQUIRED": "Too large for quotes: needs a formal bid", "FUNDS_SHORT": "The budget line doesn't cover it"}
-TABS = [("overview", "Overview"), ("approve", "Approve and watch it land"), ("byhand", "By hand vs. system"), ("onboarding", "Onboarding"), ("owners", "New owners"), ("buying", "Buying"), ("checks", "Checks"),
+TABS = [("overview", "Overview"), ("approve", "Approve and watch it land"), ("byhand", "By hand vs. system"), ("onboarding", "Onboarding"), ("owners", "New owners"), ("buying", "Buying"), ("project", "Project"), ("checks", "Checks"),
         ("audit", "Audit log"), ("map", "Map")]
 
 K = {}  # every tagged fact on the page: key -> value
@@ -579,7 +579,7 @@ def overview():
     problems = ('<h2>Problems caught, by cause</h2><p class="lead">Each one was planted in the sample data on purpose, written into a locked answer '
                 'key first, and caught by the step named here.</p><table data-audit><thead><tr><th>Half</th><th>Code</th><th>What it means</th>'
                 '<th>Caught by</th><th>Where</th><th class="num">Count</th></tr></thead><tbody>' + "".join(prow) + "</tbody></table>")
-    return org_chart() + waiting + problems
+    return org_chart() + roles_row() + waiting + problems
 
 
 def Counter_codes():
@@ -1444,6 +1444,8 @@ def checks():
                                      "the setup sheets, the owners log, and every number on that tab"),
              "phase3h": ("Phase 3h", "The business side of the New owners tab: the acceptance review, the month's statements and payment batch, "
                                      "the trust reconciliation, and the firm's numbers, recounted to the cent from the inputs"),
+             "phase4a": ("Phase 4a", "The Project tab: the charter, the schedule against its baseline, the RAID log, and the five gates, each recounted "
+                                     "from the raw records against a locked answer key, plus the Start here by role links"),
              "phase3i": ("Phase 3i", "The Approve and watch it land tab: every value recounted from the raw records, each problem's fingerprint "
                                      "worked out its own way, and the buttons pressed in a headless browser")}
     for f, n in SUITE_AFTER:
@@ -2047,6 +2049,16 @@ table.sw-fields{border:0;border-radius:0;margin:0}.sw-fields td{font-size:13px;p
 .ap-box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:12px}.ap-box h4{margin:2px 0 6px}
 .ap-stuck,.ap-mini{margin:0 0 4px;padding-left:18px;font-size:12.5px}.ap-stuck li,.ap-mini li{margin:3px 0}.ap-empty{font-size:12.5px;margin:0}
 @media (max-width:1000px){.ap-grid{grid-template-columns:1fr}.ap-proof{grid-template-columns:1fr}}
+.roles{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 14px 10px;margin:10px 0 6px}.roles h2{margin-top:10px}
+.role{padding:5px 0;border-top:1px solid var(--line)}.role b{display:inline-block;min-width:170px}.role a{color:var(--accent)}
+.pm-now{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;max-width:980px}.pm-terms{margin:6px 0;padding-left:18px}
+.tlc{min-width:150px}.tl{position:relative;height:12px;margin-top:4px;background:var(--soft);border-radius:6px}
+.tl i{position:absolute;top:0;height:12px}.tl-bar{border-radius:6px;opacity:.55}.tl-bar.late{background:var(--crit)}.tl-bar.early{background:var(--good)}
+.tl-base{width:10px;margin-left:-5px;border:2px solid var(--ink2);border-radius:6px;background:var(--card);box-sizing:border-box}
+.tl-dot{width:10px;margin-left:-5px;border-radius:6px;background:var(--accent)}
+.pm-path{font-size:11px;color:var(--ink2)}.pm-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px;align-items:start}
+.pm-box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px}.pm-list{margin:6px 0 0;padding-left:18px}
+@media (max-width:1000px){.pm-grid{grid-template-columns:1fr}}
 """
 
 JS = """
@@ -2195,10 +2207,223 @@ APPROVE_JS = r"""
 """
 
 
+# ------------------------------------------------------------- Phase 4a: the Project tab and Start here by role (12/1) -------------------------------------------------------------
+# 12/1 (the author: build Palmquay out to cover every lane he applies to; project management first, D493). Reads only
+# projects/unit-4b/pm/pm.json (written by tools/pm.py from the records) and company/pm-rules.json. Every value it shows is a
+# data-pm span with its path into pm.json, and every quote a data-src span; tests/check_phase4a.py Q6 compares each one.
+PM_STATE_CLS = {"DONE": "DONE", "ON_TRACK": "OK", "AT_RISK": "HOLD", "LATE": "FAIL", "ON_HOLD": "HOLD", "WAITING": "WAITING",
+                "NOT_READY": "BLOCKED", "PASSED": "PASS", "IN_PROGRESS": "WAITING", "HELD": "HOLD", "READY": "READY",
+                "PASSED_WITH_EXCEPTION": "HOLD", "RED": "FAIL", "AMBER": "HOLD", "GREEN": "PASS", "AWAITING_APPROVAL": "WAITING"}
+PM_ICON = {"DONE": "&#10003;", "OK": "&#10003;", "PASS": "&#10003;", "READY": "&#10003;", "HOLD": "&#10074;&#10074;", "WAITING": "&#8230;",
+           "FAIL": "!", "BLOCKED": "&#10005;"}
+
+
+def pv(path_, value):
+    """A value from pm.json, tagged with its path so the check can find it."""
+    if isinstance(value, int) and not isinstance(value, bool):
+        shown = f"{value:+d}" if path_.endswith(".slip") and value else (f"${value:,}" if path_.split(".")[-1] in ("budget", "order_total", "left", "tier_max", "cost_change", "new_total", "over_budget_by") else f"{value:,}")
+    else:
+        shown = str(value)
+    return f'<span class="n" data-pm="{path_}">{E(shown)}</span>'
+
+
+def pm_chip(path_, state):
+    cls = PM_STATE_CLS.get(state, "SUBMITTED")
+    return f'<span class="chip st-{cls}"><i aria-hidden="true">{PM_ICON.get(cls, "&#8226;")}</i>{pv(path_, state)}</span>'
+
+
+def pm_file(rel):
+    return f'<code class="pm-path" data-file="{rel}">{E(rel)}</code>'
+
+
+def pm_bar(r, start, span):
+    """A small timeline: a hollow mark at the baseline, a dot at the actual or forecast date, a bar between them."""
+    if not r["baseline"] and not r["date"]:
+        return ""
+    pos = lambda d: max(0.0, min(100.0, (dt.date.fromisoformat(d) - start).days / span * 100))
+    b, a = (pos(r["baseline"]) if r["baseline"] else None), (pos(r["date"]) if r["date"] else None)
+    parts = []
+    if b is not None and a is not None and a != b:
+        lo, hi = min(a, b), max(a, b)
+        parts.append(f'<i class="tl-bar {"late" if a > b else "early"}" style="left:{lo:.1f}%;width:{hi - lo:.1f}%"></i>')
+    if b is not None:
+        parts.append(f'<i class="tl-base" style="left:{b:.1f}%" title="baseline"></i>')
+    if a is not None:
+        parts.append(f'<i class="tl-dot" style="left:{a:.1f}%" title="actual or forecast"></i>')
+    return '<div class="tl" aria-hidden="true">' + "".join(parts) + "</div>"
+
+
+def project_tab():
+    f = path("projects", PROJECT, "pm", "pm.json")
+    if not os.path.exists(f):
+        return "<h2>Project</h2><p class=\"lead\">Not built yet: run <code>python -I -X utf8 tools/pm.py</code>.</p>"
+    pm = jread("projects", PROJECT, "pm", "pm.json")
+    pr = jread("company", "pm-rules.json")
+    c = pm["charter"]
+    inst = next(r for r in pm["schedule"] if r["what"] == "Both rooms installed")
+    n_pass = sum(1 for g in pm["gates"] if g["state"] == "PASSED")
+    n_exc = sum(1 for g in pm["gates"] if g["state"] == "PASSED_WITH_EXCEPTION")
+    head = ('<h2>Unit 4B, run as a project</h2><p class="lead">The same furnishing work as the Buying tab, reported the way a project manager '
+            'would: a weekly status report first, then the change log, the charter, the dates against the plan, what could go wrong, who does what, '
+            'and five checkpoints where a named person signs off. The AI drafts all of it from the sample records and redraws it each time '
+            '<code>tools/pm.py</code> runs; it signs nothing.</p>'
+            f'<p class="pm-now"><b>A frozen scenario.</b> The story stops at the status date, {pv("status_date", pm["status_date"])}, the latest date in the records. '
+            f'Nothing after it happens, so the install date ({pv("charter.install_by", c["install_by"])}) never arrives here. On that date: '
+            f'{pv("received_lines", pm["received_lines"])} of {pv("order_lines", pm["order_lines"])} order lines received; install forecast '
+            f'{pv("schedule." + inst["id"] + ".date", inst["date"])} ({pv("schedule." + inst["id"] + ".slip", inst["slip"])} days); '
+            f'{n_pass} gate passed, {n_exc} passed with an exception; {len(pm["open_decisions"])} open items wait on people at gate G4.</p>')
+    # status report
+    rrows = "".join(f'<tr><th>{E(a.capitalize())}</th><td>{pm_chip("rag." + a + ".state", pm["rag"][a]["state"])}</td><td>{E(pm["rag"][a]["why"])}</td></tr>'
+                    for a in ("schedule", "budget", "scope", "overall"))
+    rules_rag = "; ".join(f"{E(a)}: " + ", ".join(f"{E(s)} when {E(w)}" for s, w in pr["rag"][a]) for a in ("schedule", "budget", "scope"))
+    owner = {"CR-001": pr["roles"]["project_manager"], "T1": pr["roles"]["project_manager"], "T2": pr["roles"]["project_manager"]}
+    held = [x for x in pm["open_decisions"] if x.startswith("INV-")]
+    owner.update({h: pr["roles"]["budget_owner"] for h in held})
+    drows = "".join(f'<li>{E(d)}: <b>{E(owner.get(d, pr["roles"]["project_manager"]))}</b></li>' for d in pm["open_decisions"])
+    drows += "<li>The charter's sponsor signature (I8, gate G1's exception): <b>" + E(pr["roles"]["sponsor"]) + "</b></li>"
+    nrows = "".join(f'<tr><td>{pv("raid." + r["id"] + ".id", r["id"])}</td><td>{E(r["owner"])}</td><td>{E(r["response"])}</td></tr>'
+                    for r in pm["raid"] if r["type"] == "Issue" and r["status"].startswith("Open"))
+    status = ('<h2>Weekly status report</h2><p class="lead">The first report on record, so there is no earlier week to compare with. '
+              f'Each color follows a written rule ({rules_rag}; overall: {E(pr["rag"]["overall"])}).</p>'
+              '<div class="pm-grid"><table><thead><tr><th>Area</th><th>RAG</th><th>Why</th></tr></thead><tbody>' + rrows + '</tbody></table>'
+              f'<div class="pm-box"><b>Decisions needed</b><ul class="pm-list">{drows}</ul></div></div>'
+              '<h4>Next steps on open issues</h4><table><thead><tr><th>ID</th><th>Owner</th><th>Next step</th></tr></thead><tbody>' + nrows + '</tbody></table>')
+    ch = []
+    for x in pm["change_log"]:
+        p_ = "change_log." + x["id"]
+        ch.append(f'<tr><td>{pv(p_ + ".id", x["id"])}</td><td class="nowrap">{pv(p_ + ".raised", x["raised"])}</td><td>{ident(x["old_sku"])} to {ident(x["new_sku"])}</td>'
+                  f'<td>{E(x["why"])}</td><td>+{pv(p_ + ".cost_change", x["cost_change"])}: total {pv(p_ + ".new_total", x["new_total"])}, '
+                  f'{pv(p_ + ".over_budget_by", x["over_budget_by"])} over</td><td class="nowrap">{pv(p_ + ".old_date", x["old_date"])} to {pv(p_ + ".new_date", x["new_date"])}</td>'
+                  f'<td>{pv(p_ + ".decides", x["decides"])}</td><td>{pm_chip(p_ + ".status", x["status"])}</td><td class="muted">{E(x["note"])}</td></tr>')
+    change = ('<h2>Change log</h2><p class="lead">Every change to the approved order, with what it does to cost and dates and who decides. '
+              'The baseline is order PQ-1042 as Dana Reyes approved it on ' + pv("charter.order_approved", c["order_approved"]) + '; it changes only when a person approves a change.</p>'
+              '<table><thead><tr><th>ID</th><th>Raised</th><th>Change</th><th>Why</th><th>Cost</th><th>Delivery</th><th>Decides</th><th>Status</th><th>Note</th></tr></thead><tbody>'
+              + "".join(ch) + "</tbody></table>" + f'<p class="muted">File: {pm_file("projects/unit-4b/pm/status.md")}</p>')
+    # charter
+    crow = [("Purpose", E(pm["purpose"]) + " Must have: " + q("projects/unit-4b/request.md", pm["must_have"]) + "."),
+            ("Sponsor (signs the charter)", f'{pv("charter.sponsor", c["sponsor"])}, {E(pr["roles"]["sponsor"])}. Signature: <span class="muted">blank (RAID I8)</span>'),
+            ("Project manager", f'{pv("charter.project_manager", c["project_manager"])}, {E(pr["roles"]["project_manager"])}'),
+            ("Budget", f'{pv("charter.budget", c["budget"])} on {pv("charter.budget_line", c["budget_line"])}, owned by {pv("charter.budget_owner", c["budget_owner"])}; '
+                       f'the order is {pv("charter.order_total", c["order_total"])}, leaving {pv("charter.left", c["left"])}'),
+            ("Dates", f'requested {pv("charter.request_date", c["request_date"])}; order approved {pv("charter.order_approved", c["order_approved"])}; '
+                      f'install by {pv("charter.install_by", c["install_by"])}'),
+            ("Scope", f'in: the {pv("charter.plan_lines", c["plan_lines"])} lines of the design plan from {pv("charter.suppliers", c["suppliers"])} approved suppliers; '
+                      'out: anything not on the plan'),
+            ("Approval", f'{E(", ".join(c["approval_tier_signers"]))} (the order is in the tier up to {pv("charter.tier_max", c["tier_max"])})'),
+            ("File", pm_file("projects/unit-4b/pm/charter.md"))]
+    charter = ('<h2>Charter</h2><p class="lead">A charter should authorize the work before it starts. This one was written for the file after the '
+               'order was approved, so the missing signature is logged as an issue (I8) and gate G1 passes only with that exception.</p>'
+               '<table><tbody>' + "".join(f"<tr><th>{E(a)}</th><td>{b}</td></tr>" for a, b in crow) + "</tbody></table>")
+    # schedule
+    dates = [r[x] for r in pm["schedule"] for x in ("baseline", "date") if r[x]]
+    start = dt.date.fromisoformat(min(dates))
+    span = max(1, (dt.date.fromisoformat(max(dates)) - start).days)
+    srows = []
+    for r in pm["schedule"]:
+        p_ = "schedule." + r["id"]
+        what = E(r["what"]) + (f" {ident(r['sku'])}" if r["sku"] else "")
+        srows.append(f'<tr><td>{pv(p_ + ".id", r["id"])}</td><td>{what}</td><td class="nowrap">{pv(p_ + ".baseline", r["baseline"]) if r["baseline"] else ""}</td>'
+                     f'<td class="nowrap">{pv(p_ + ".date", r["date"]) if r["date"] else ""}</td>'
+                     f'<td class="num">{pv(p_ + ".slip", r["slip"]) if r["slip"] is not None else ""}</td><td>{pm_chip(p_ + ".state", r["state"])}</td>'
+                     f'<td class="tlc">{pm_bar(r, start, span)}</td><td class="muted">{E(r["note"])}</td></tr>')
+    legend = "; ".join(f"{E(a)}: {E(b)}" for a, b in pr["delivery_states"])
+    schedule = ('<h2>Schedule against the baseline</h2><p class="lead">The baseline is the promised date on order PQ-1042 and the install date on '
+                'the request; the actual or forecast date comes from tracking. Slip is days later (+) or earlier (-) than the baseline. '
+                f'In the bar, the hollow mark is the baseline and the dot is the actual or forecast date. Delivery states: {legend}. '
+                'No float or critical path is worked out: with one install date waiting on every item, the latest delivery is the path.</p>'
+                '<table><thead><tr><th>ID</th><th>Milestone</th><th>Baseline</th><th>Actual or forecast</th><th class="num">Slip (days)</th><th>State</th>'
+                '<th>Timeline</th><th>Note</th></tr></thead><tbody>' + "".join(srows) + "</tbody></table>"
+                + f'<p class="muted">File: {pm_file("projects/unit-4b/pm/schedule.md")}</p>')
+    # RAID
+    rrows = []
+    for r in pm["raid"]:
+        p_ = "raid." + r["id"]
+        rrows.append(f'<tr><td>{pv(p_ + ".id", r["id"])}</td><td>{pv(p_ + ".type", r["type"])}</td><td class="nowrap">{pv(p_ + ".raised", r["raised"])}</td><td>{E(r["text"])}</td>'
+                     f'<td>{pv(p_ + ".owner", r["owner"])}</td><td>{E(r["response"])}</td><td>{pv(p_ + ".status", r["status"])}</td>'
+                     f'<td class="muted">{E(", ".join(r["related"]))}</td>'
+                     f'<td>{q(r["source"], r["quote"])}<br>{pm_file(r["source"])}</td></tr>')
+    counts = {t: sum(1 for r in pm["raid"] if r["type"] == t) for t in ("Risk", "Assumption", "Issue", "Dependency")}
+    raid = ('<h2>RAID log</h2><p class="lead">One list of Risks (what might go wrong), Assumptions (what we\'re treating as true), Issues (what is '
+            f'going wrong now), and Dependencies (what has to happen first): {counts["Risk"]} risks, {counts["Assumption"]} assumptions, '
+            f'{counts["Issue"]} issues, {counts["Dependency"]} dependencies. Each row quotes the record it comes from, word for word, and links the rows '
+            'it overlaps with. No likelihood or impact scores: the records give nothing to score them on, so the log doesn\'t guess. '
+            f'It has more rows than gate G4\'s {len(pm["open_decisions"])} open items because not every issue waits on a decision.</p>'
+            '<table><thead><tr><th>ID</th><th>Type</th><th>Raised</th><th>What</th><th>Owner</th><th>Response</th><th>Status</th><th>Related</th><th>From the record</th></tr></thead><tbody>'
+            + "".join(rrows) + "</tbody></table>" + f'<p class="muted">File: {pm_file("projects/unit-4b/pm/raid.md")}</p>')
+    # RACI and stakeholders
+    roles = pr["raci_roles"]
+    xrows = []
+    for r in pm["raci"]:
+        cells = []
+        for role in roles:
+            tags = [x for x, ok in (("R", r["R"] == role), ("A", r["A"] == role), ("C", role in r["C"]), ("I", role in r["I"])) if ok]
+            cells.append("<td>" + " ".join((f"<b>{t_}</b>" if t_ == "A" else t_) for t_ in tags) + "</td>")
+        xrows.append(f'<tr><td>{E(r["deliverable"])}</td>{"".join(cells)}<td>{pv("raci." + r["id"] + ".A", r["A"])}</td></tr>')
+    krows = "".join(f'<tr><td>{pv("stakeholders." + s["id"] + ".name", s["name"])}</td><td>{E(s["role"])}</td><td>{E(s["needs"])}</td><td>{E(s["how"])}</td>'
+                    f'<td>{" ".join(pm_file(d) for d in s["drafts"]) or "<span class=muted>none on record</span>"}</td><td>{E(s["next"])}</td></tr>' for s in pm["stakeholders"])
+    raci = ('<h2>Who does what (RACI) and who hears what</h2><p class="lead">R = Responsible (does the work), A = Accountable (the one person '
+            'who answers for it), C = Consulted, I = Informed. Exactly one A per row. The AI is Responsible only for drafts; a person is always the A.</p>'
+            '<table><thead><tr><th>Deliverable</th>' + "".join(f"<th>{E(r_)}</th>" for r_ in roles) + '<th>Accountable</th></tr></thead><tbody>' + "".join(xrows) + "</tbody></table>"
+            '<h4>Stakeholder register and communications</h4><table><thead><tr><th>Who</th><th>Role</th><th>Needs</th><th>How and how often</th>'
+            '<th>Drafted and waiting</th><th>Next</th></tr></thead><tbody>' + krows + "</tbody></table>"
+            + f'<p class="muted">File: {pm_file("projects/unit-4b/pm/raci.md")}</p>')
+    # gates
+    grows = []
+    for g in pm["gates"]:
+        p_ = "gates." + g["id"]
+        ev = " ".join(pm_file(e) for e in g["evidence"])
+        grows.append(f'<tr><td>{pv(p_ + ".id", g["id"])}</td><td>{pv(p_ + ".focus_area", g["focus_area"])}</td><td>{E(g["plain"])}</td>'
+                     f'<td>{E("; ".join(g["exit"]))}</td><td>{pv(p_ + ".signs", g["signs"])}</td>'
+                     f'<td>{pm_chip(p_ + ".state", g["state"])}{(" " + pv(p_ + ".date", g["date"])) if g["date"] else ""}</td>'
+                     f'<td>{E(g["note"])}<br>{ev}</td></tr>')
+    gates = ('<h2>Phase gates: one checkpoint per focus area</h2><p class="lead">PMI\'s five focus areas (defined under What the project words mean) aren\'t phases, '
+             'and Monitoring and Controlling runs alongside Executing; this small project still checks them in order, one checkpoint each. A gate passes when every '
+             'exit item is on record, signed where a signature is needed. G1 passes with an exception (no signed charter, RAID I8); G2 counts as passed on the order a '
+             'person approved, with no separate gate sign-off.</p>'
+             '<table><thead><tr><th>Gate</th><th>Focus area</th><th>The question</th><th>Exit items</th><th>Who signs</th><th>State</th><th>On record</th></tr></thead><tbody>'
+             + "".join(grows) + "</tbody></table>"
+             + f'<p class="muted">Open items at gate G4: {E("; ".join(pm["open_decisions"]))}. The two single-source reasons sit on one approval request, so they count as one. '
+             'The Overview\'s Waiting on people list is longer: it also counts each draft a person sends and each sign-off a person owes on this project\'s records. '
+             f'File: {pm_file("projects/unit-4b/pm/gates.md")}</p>')
+    lrows = "".join(f'<tr><td>{E(l["id"])}</td><td>{E(l["what"])}</td><td>{E(l["next_time"])}</td><td>{E(", ".join(l["cites"]))}</td></tr>' for l in pm["lessons"])
+    lessons = ('<h2>Lessons learned so far</h2><p class="lead">Drafted from the records for the project team to review at close-out; each one cites the RAID rows behind it.</p>'
+               '<table><thead><tr><th>ID</th><th>What happened</th><th>Next time</th><th>RAID</th></tr></thead><tbody>' + lrows + "</tbody></table>"
+               + f'<p class="muted">File: {pm_file("projects/unit-4b/pm/lessons.md")}</p>')
+    terms = "".join(f"<li><b>{E(t)}</b>: {E(d)}</li>" for t, d in pr["terms"].items())
+    words = details("What the project words mean", f'<ul class="pm-terms">{terms}</ul>')
+    limits = ('<p class="muted">Limits, plainly: the dates are the sample records\' own, and the story stops at the status date. '
+              'Every document here is a draft written by <code>tools/pm.py</code>; no project-management software is connected, and every sign-off waits for a person. '
+              'The checks prove each number matches the records; they don\'t prove the project calls are right. A person judges those.</p>')
+    return head + words + status + change + charter + schedule + raid + raci + gates + lessons + limits
+
+
+ROLE_LINKS = [("Project management", [("project", "Project", "charter, schedule, RAID log, gates"), ("buying", "Buying", "the work itself, step by step"),
+                                      ("approve", "Approve and watch it land", "decisions with the proof"), ("checks", "Checks", "how the results are tested"),
+                                      ("map", "Map", "how it all fits on one page")]),
+              ("Procurement", [("buying", "Buying", "quotes, approvals, three-way match, close-out"), ("onboarding", "Onboarding", "contractor vetting and controls"),
+                               ("audit", "Audit log", "every action, in order"), ("checks", "Checks", "how the match and controls are tested")]),
+              ("Customer success", [("owners", "New owners", "owner onboarding, acceptance review, the month's money"),
+                                    ("onboarding", "Onboarding", "an implementation checklist run on each contractor"),
+                                    ("approve", "Approve and watch it land", "fixes a person approves"), ("byhand", "By hand vs. system", "the time it saves")]),
+              ("Sales", [("byhand", "By hand vs. system", "this sample shows no outbound work; it shows the numbers to sell it with"), ("owners", "New owners", "what the firm earns per door"),
+                         ("approve", "Approve and watch it land", "what a buyer would press in a demo")])]
+
+
+def roles_row():
+    have = {t for t, _ in TABS}
+    out = []
+    for role, links in ROLE_LINKS:
+        ls = " &middot; ".join(f'<a href="#tab={t}">{E(lab)}</a> <span class="muted">({E(why)})</span>' for t, lab, why in links if t in have)
+        out.append(f'<div class="role" data-role="{E(role)}"><b>{E(role)}</b> {ls}</div>')
+    return ('<div class="roles" data-roles><h2>Start here by role</h2><p class="lead">Pick the work you do; each link opens the tab that shows it.</p>'
+            + "".join(out) + "</div><!-- /roles -->")
+
+
+
 def page():
     stamp = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
     head_tiles = tiles()
-    secs = {"overview": overview(), "approve": approve_tab(), "byhand": byhand(), "onboarding": onboarding(), "owners": owners_tab(), "buying": buying(), "checks": checks(), "audit": audit(), "map": diagram()}
+    secs = {"overview": overview(), "approve": approve_tab(), "byhand": byhand(), "onboarding": onboarding(), "owners": owners_tab(), "buying": buying(), "project": project_tab(), "checks": checks(), "audit": audit(), "map": diagram()}
     nav = "".join(f'<button type="button" data-for="{t}" data-tab-label="{lab}" aria-selected="false">{lab}</button>' for t, lab in TABS)
     body = "".join(f'<section data-tab="{t}" id="tab-{t}"{" class=on" if t == "overview" else ""}>{secs[t]}</section>' for t, _ in TABS)
     body = body.replace('<div class="replay">', '<div class="replay" id="replay" data-rstep="0">')
