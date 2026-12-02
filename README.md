@@ -4,7 +4,7 @@
 
 **An AI that reads contractor and purchasing paperwork, catches what's wrong, drafts the next step, and leaves every signature, email, and payment to a named person.** It runs a fictional property company's contractor approvals, furniture buying, and new-owner onboarding, end to end, on sample records, and reports the furniture work the way a project manager would: a weekly status report, change log, charter, schedule, RAID log, RACI, and phase gates.
 
-- **Watch the walkthrough (3½ minutes):** [`video/palmquay-demo.mp4`](video/palmquay-demo.mp4), or the "Watch the walkthrough" link at the top of the live dashboard.
+- **Watch the walkthrough (7 minutes, every tab):** [`video/palmquay-demo-v2.mp4`](video/palmquay-demo-v2.mp4), or the "Watch the walkthrough" link at the top of the live dashboard. It says what each of the 18 tabs is, who does that work at a real company, and how a team starts on its own records. The earlier 3½-minute version of the first tabs, in the author's voice: [`video/palmquay-demo.mp4`](video/palmquay-demo.mp4).
 - **Open the live dashboard:** the website link in this repo's About box. It's a static page built from the sample records; nothing loads from outside.
 - **Proof, not promises:** 170 pass/fail checks recount every result from the records and run again on every push, and a second AI, told to only read, reviews the work (it caught every error planted for it).
 - **By hand vs. with the system:** a dashboard tab counts every email, check, lookup, retyped field, packet, and sign-off the same work takes by hand, next to what a person still does with the system. The counts come from the sample records; the minutes are labeled assumptions a viewer can change.
@@ -58,9 +58,9 @@ Industry names for the whole chain: **procure-to-pay (P2P)**, and for furniture 
 Run the Phase 3a check: `python -I -X utf8 tests/check_phase3a.py` (add `--selftest` to prove it can fail).
 
 ## Phase 3b: showing it
-- **Dashboard:** double-click `dashboard/index.html` (no server, no internet). Nine tabs: Overview, Approve and watch it land, By hand vs. system, Onboarding, New owners, Buying, Checks, Audit log (with a replay), Map. Rebuild with `python -I -X utf8 dashboard/build.py`. Rules and proof: `dashboard/README.md`.
+- **Dashboard:** double-click `dashboard/index.html` (no server, no internet). Eighteen tabs: Overview, Approve and watch it land, By hand vs. system, Onboarding, New owners, Buying, Project, Pipeline, Calls, Contacts, Finances, Customer success, Sign-offs, Documents, Marketing, Checks, Audit log (with a replay), Map. Rebuild with `python -I -X utf8 dashboard/build.py`. Rules and proof: `dashboard/README.md`.
 - **One-page diagram:** `docs/diagram.png` (for sharing) and `docs/diagram.pdf` (for email), both made from `docs/diagram.html`.
-- **3-minute video:** script `docs/video-script.md`; the recorded walkthrough (the author's voice over the live dashboard) is at `video/index.html`.
+- **Videos:** `video/index.html` plays the 7-minute walkthrough of every tab (script `docs/video-script-v2.md`, natural text-to-speech voice). The first 3-minute video's script is `docs/video-script.md` (the author's voice over the live dashboard).
 - **Explainer:** `docs/explainer.md` and `docs/explainer.pdf`, one page to talk from.
 - Re-make the pictures: `python -I -X utf8 tools/render.py`. Check everything: `python -I -X utf8 tests/check_phase3b.py` (add `--selftest` to prove it can fail).
 
