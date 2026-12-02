@@ -95,7 +95,22 @@ table.sw-fields{border:0;border-radius:0;margin:0}.sw-fields td{font-size:13px;p
 .pm-box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px}.pm-list{margin:6px 0 0;padding-left:18px}
 @media (max-width:1000px){.pm-grid{grid-template-columns:1fr}}
 @media (max-width:760px){html,body{max-width:100%;overflow-x:hidden}header{padding:12px 12px 0}main{padding:6px 12px 40px}nav{flex-wrap:wrap}nav button{padding:7px 9px}table{display:block;max-width:100%;overflow-x:auto}.calls-pick label{display:block;margin:4px 0}.calls-pick select,.calls-pick input{max-width:100%}.top{display:block}.stamp{margin-top:4px}section[data-tab="map"]{overflow-x:auto}}
-</style></head><body data-rendered="0" data-errors="0"><header><div class="top"><h1>Palmquay Properties &middot; AI operations dashboard</h1><div class="stamp">Fictional company with sample records. Built 2026-12-01 21:26 from those records; a test recounts every number in its tiles and tables. <a href="../video/">Watch the walkthrough</a></div>
+
+.ct-views{display:flex;gap:6px;margin:12px 0 8px}.ct-views button{font:inherit;font-weight:600;padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.ct-views button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-ct-pane]{display:none}section[data-ct-view=people] [data-ct-pane=people],section[data-ct-view=companies] [data-ct-pane=companies],section[data-ct-view=ego] [data-ct-pane=ego]{display:block}
+section[data-tab=contacts]:not([data-ct-view]) [data-ct-pane=people]{display:block}
+.ct-filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:4px 0 8px;font-size:13px}.ct-filters input,.ct-filters select,.ct-own input{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;margin-left:4px}
+.ct-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}.ct-scroll{overflow-x:auto}
+#ct-people tbody tr,#ct-companies tbody tr{cursor:pointer}#ct-people tbody tr:hover,#ct-companies tbody tr:hover,tr.ct-on{background:var(--soft)}
+#ct-people .id,#ct-companies .id{white-space:nowrap}.ct-mail{font-size:12px;color:var(--ink2)}.ct-panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;position:sticky;top:8px;font-size:13px}
+.ct-panel h3{margin:0 0 4px;font-size:15px}.ct-panel table{font-size:12px}.ct-panel th,.ct-panel td{padding:5px 6px}
+.ct-own{margin:8px 0}.ct-own label{margin:0 6px}.ct-swap{margin:14px 0 8px}#ct-companies td input{font:inherit;width:9em;padding:3px 6px;border:1px solid var(--line);border-radius:5px}
+.ct-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;margin:4px 0 6px}.ct-ego{max-width:900px}.ct-ego svg{width:100%;height:auto;display:block}
+.ct-spoke{stroke:#b9c7d4;stroke-width:1.2}.ct-tie{stroke:#cfd8e0;stroke-width:1}.ct-person{fill:#fff;stroke-width:2;cursor:pointer}#ct-ego circle[data-node-type=company]{cursor:pointer;stroke:#fff;stroke-width:1.5}
+#ct-ego circle:hover{stroke:#222}.ct-label{font-size:11.5px;fill:#33475b}.ct-center{font-size:12px;font-weight:600;fill:#fff;pointer-events:none}
+@media (max-width:1000px){.ct-grid{grid-template-columns:1fr}.ct-panel{position:static}}
+</style></head><body data-rendered="0" data-errors="0"><header><div class="top"><h1>Palmquay Properties &middot; AI operations dashboard</h1><div class="stamp">Fictional company with sample records. Built 2026-12-01 23:48 from those records; a test recounts every number in its tiles and tables. <a href="../video/">Watch the walkthrough</a></div>
 </div>
 <div class="tiles" data-audit><div class="tile"><div class="lab">Vendors</div>
 <div class="big"><span class="n" data-k="v.total">8</span></div>
@@ -114,7 +129,7 @@ table.sw-fields{border:0;border-radius:0;margin:0}.sw-fields td{font-size:13px;p
 <div class="small"><span class="n" data-k="i.onb">6</span> onboarding · <span class="n" data-k="i.buy">13</span> buying · <span class="n" data-k="i.ctl">6</span> controls</div>
 </div>
 <div class="tile"><div class="lab">Checks in the suite</div>
-<div class="big"><span class="n" data-k="c.suite">158</span></div>
+<div class="big"><span class="n" data-k="c.suite">170</span></div>
 <div class="small"><span class="n" data-k="c.pass">53</span> of <span class="n" data-k="c.total">53</span> re-run at build <span class="chip st-PASS"><i aria-hidden="true">&#10003;</i>PASS</span> · all run on each push</div>
 </div>
 <div class="tile"><div class="lab">Audit log rows</div>
@@ -126,7 +141,7 @@ table.sw-fields{border:0;border-radius:0;margin:0}.sw-fields td{font-size:13px;p
 <div class="small"><span class="n" data-k="g.drafts">9</span> drafts unsent · <span class="n" data-k="g.blank">9</span> sign-offs blank</div>
 </div>
 </div>
-<nav><button type="button" data-for="overview" data-tab-label="Overview" aria-selected="false">Overview</button><button type="button" data-for="approve" data-tab-label="Approve and watch it land" aria-selected="false">Approve and watch it land</button><button type="button" data-for="byhand" data-tab-label="By hand vs. system" aria-selected="false">By hand vs. system</button><button type="button" data-for="onboarding" data-tab-label="Onboarding" aria-selected="false">Onboarding</button><button type="button" data-for="owners" data-tab-label="New owners" aria-selected="false">New owners</button><button type="button" data-for="buying" data-tab-label="Buying" aria-selected="false">Buying</button><button type="button" data-for="project" data-tab-label="Project" aria-selected="false">Project</button><button type="button" data-for="pipeline" data-tab-label="Pipeline" aria-selected="false">Pipeline</button><button type="button" data-for="calls" data-tab-label="Calls" aria-selected="false">Calls</button><button type="button" data-for="finances" data-tab-label="Finances" aria-selected="false">Finances</button><button type="button" data-for="success" data-tab-label="Customer success" aria-selected="false">Customer success</button><button type="button" data-for="signoffs" data-tab-label="Sign-offs" aria-selected="false">Sign-offs</button><button type="button" data-for="documents" data-tab-label="Documents" aria-selected="false">Documents</button><button type="button" data-for="marketing" data-tab-label="Marketing" aria-selected="false">Marketing</button><button type="button" data-for="checks" data-tab-label="Checks" aria-selected="false">Checks</button><button type="button" data-for="audit" data-tab-label="Audit log" aria-selected="false">Audit log</button><button type="button" data-for="map" data-tab-label="Map" aria-selected="false">Map</button></nav></header><main><section data-tab="overview" id="tab-overview" class=on><h2>Who works at Palmquay</h2><p class="lead">Palmquay Properties, a fictional property management company based in Sarasota, Florida. Manages 14 commercial and apartment buildings in Sarasota and Manatee counties. Each department has one owner and the AI helpers whose work lands on them: the AI drafts and checks, and the person decides.</p><div class="org" data-org data-hub><div class="people"><div class="person" data-person="Lena Ortiz" style="--pc:#1d6fa5"><svg class="avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--pc)"/><circle cx="20" cy="15" r="7" fill="#fff" fill-opacity=".92"/><path d="M7 35c2.5-7.5 7.5-10.5 13-10.5S30.5 27.5 33 35" fill="#fff" fill-opacity=".92"/></svg><div class="pname">Lena Ortiz</div>
+<nav><button type="button" data-for="overview" data-tab-label="Overview" aria-selected="false">Overview</button><button type="button" data-for="approve" data-tab-label="Approve and watch it land" aria-selected="false">Approve and watch it land</button><button type="button" data-for="byhand" data-tab-label="By hand vs. system" aria-selected="false">By hand vs. system</button><button type="button" data-for="onboarding" data-tab-label="Onboarding" aria-selected="false">Onboarding</button><button type="button" data-for="owners" data-tab-label="New owners" aria-selected="false">New owners</button><button type="button" data-for="buying" data-tab-label="Buying" aria-selected="false">Buying</button><button type="button" data-for="project" data-tab-label="Project" aria-selected="false">Project</button><button type="button" data-for="pipeline" data-tab-label="Pipeline" aria-selected="false">Pipeline</button><button type="button" data-for="calls" data-tab-label="Calls" aria-selected="false">Calls</button><button type="button" data-for="contacts" data-tab-label="Contacts" aria-selected="false">Contacts</button><button type="button" data-for="finances" data-tab-label="Finances" aria-selected="false">Finances</button><button type="button" data-for="success" data-tab-label="Customer success" aria-selected="false">Customer success</button><button type="button" data-for="signoffs" data-tab-label="Sign-offs" aria-selected="false">Sign-offs</button><button type="button" data-for="documents" data-tab-label="Documents" aria-selected="false">Documents</button><button type="button" data-for="marketing" data-tab-label="Marketing" aria-selected="false">Marketing</button><button type="button" data-for="checks" data-tab-label="Checks" aria-selected="false">Checks</button><button type="button" data-for="audit" data-tab-label="Audit log" aria-selected="false">Audit log</button><button type="button" data-for="map" data-tab-label="Map" aria-selected="false">Map</button></nav></header><main><section data-tab="overview" id="tab-overview" class=on><h2>Who works at Palmquay</h2><p class="lead">Palmquay Properties, a fictional property management company based in Sarasota, Florida. Manages 14 commercial and apartment buildings in Sarasota and Manatee counties. Each department has one owner and the AI helpers whose work lands on them: the AI drafts and checks, and the person decides.</p><div class="org" data-org data-hub><div class="people"><div class="person" data-person="Lena Ortiz" style="--pc:#1d6fa5"><svg class="avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--pc)"/><circle cx="20" cy="15" r="7" fill="#fff" fill-opacity=".92"/><path d="M7 35c2.5-7.5 7.5-10.5 13-10.5S30.5 27.5 33 35" fill="#fff" fill-opacity=".92"/></svg><div class="pname">Lena Ortiz</div>
 <div class="title">Property Manager</div>
 <div class="dept">Property management</div>
 <div class="does">Asked for Unit 4B to be furnished ($5,200 budget)</div>
@@ -167,9 +182,9 @@ table.sw-fields{border:0;border-radius:0;margin:0}.sw-fields td{font-size:13px;p
 <svg class="spokes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="50" y1="50" x2="16.7" y2="14"/><line x1="50" y1="50" x2="50" y2="14"/><line x1="50" y1="50" x2="83.3" y2="14"/><line x1="50" y1="50" x2="16.7" y2="86"/><line x1="50" y1="50" x2="83.3" y2="86"/></svg></div>
 </div>
 <!-- ORG END --><div class="roles" data-roles><h2>Start here by role</h2><p class="lead">Pick the work you do; each link opens the tab that shows it.</p><div class="role" data-role="Project management"><b>Project management</b> <a href="#tab=project">Project</a> <span class="muted">(charter, schedule, RAID log, gates)</span> &middot; <a href="#tab=signoffs">Sign-offs</a> <span class="muted">(who signs each step, under which rule)</span> &middot; <a href="#tab=buying">Buying</a> <span class="muted">(the work itself, step by step)</span> &middot; <a href="#tab=approve">Approve and watch it land</a> <span class="muted">(decisions with the proof)</span> &middot; <a href="#tab=checks">Checks</a> <span class="muted">(how the results are tested)</span> &middot; <a href="#tab=finances">Finances</a> <span class="muted">(budget against spend, runway)</span> &middot; <a href="#tab=map">Map</a> <span class="muted">(how it all fits on one page)</span></div>
-<div class="role" data-role="Procurement"><b>Procurement</b> <a href="#tab=signoffs">Sign-offs</a> <span class="muted">(every step, who signs it, which rule, the proof)</span> &middot; <a href="#tab=buying">Buying</a> <span class="muted">(quotes, approvals, three-way match, close-out)</span> &middot; <a href="#tab=documents">Documents</a> <span class="muted">(signed copies and edits as they arrive)</span> &middot; <a href="#tab=onboarding">Onboarding</a> <span class="muted">(contractor vetting and controls)</span> &middot; <a href="#tab=audit">Audit log</a> <span class="muted">(every action, in order)</span> &middot; <a href="#tab=finances">Finances</a> <span class="muted">(bills, invoices held, the project budget line)</span> &middot; <a href="#tab=checks">Checks</a> <span class="muted">(how the match and controls are tested)</span></div>
-<div class="role" data-role="Customer success"><b>Customer success</b> <a href="#tab=success">Customer success</a> <span class="muted">(health colors, days to first payout, a 30-60-90 plan)</span> &middot; <a href="#tab=owners">New owners</a> <span class="muted">(owner onboarding, acceptance review, the month&#x27;s money)</span> &middot; <a href="#tab=documents">Documents</a> <span class="muted">(who still has to sign)</span> &middot; <a href="#tab=onboarding">Onboarding</a> <span class="muted">(an implementation checklist run on each contractor)</span> &middot; <a href="#tab=approve">Approve and watch it land</a> <span class="muted">(fixes a person approves)</span> &middot; <a href="#tab=byhand">By hand vs. system</a> <span class="muted">(the time it saves)</span></div>
-<div class="role" data-role="Sales"><b>Sales</b> <a href="#tab=pipeline">Pipeline</a> <span class="muted">(a CRM of owner leads, with a spreadsheet that syncs both ways and a HubSpot-ready export)</span> &middot; <a href="#tab=calls">Calls</a> <span class="muted">(every call card, filled for each lead, and a practice call)</span> &middot; <a href="#tab=marketing">Marketing</a> <span class="muted">(records to an executive page to a public one-pager)</span> &middot; <a href="#tab=byhand">By hand vs. system</a> <span class="muted">(demo numbers to sell it with)</span> &middot; <a href="#tab=owners">New owners</a> <span class="muted">(what the firm earns per door)</span> &middot; <a href="#tab=approve">Approve and watch it land</a> <span class="muted">(what a buyer would press in a demo)</span></div>
+<div class="role" data-role="Procurement"><b>Procurement</b> <a href="#tab=signoffs">Sign-offs</a> <span class="muted">(every step, who signs it, which rule, the proof)</span> &middot; <a href="#tab=buying">Buying</a> <span class="muted">(quotes, approvals, three-way match, close-out)</span> &middot; <a href="#tab=contacts">Contacts</a> <span class="muted">(each contractor&#x27;s and supplier&#x27;s people, and every touch)</span> &middot; <a href="#tab=documents">Documents</a> <span class="muted">(signed copies and edits as they arrive)</span> &middot; <a href="#tab=onboarding">Onboarding</a> <span class="muted">(contractor vetting and controls)</span> &middot; <a href="#tab=audit">Audit log</a> <span class="muted">(every action, in order)</span> &middot; <a href="#tab=finances">Finances</a> <span class="muted">(bills, invoices held, the project budget line)</span> &middot; <a href="#tab=checks">Checks</a> <span class="muted">(how the match and controls are tested)</span></div>
+<div class="role" data-role="Customer success"><b>Customer success</b> <a href="#tab=success">Customer success</a> <span class="muted">(health colors, days to first payout, a 30-60-90 plan)</span> &middot; <a href="#tab=owners">New owners</a> <span class="muted">(owner onboarding, acceptance review, the month&#x27;s money)</span> &middot; <a href="#tab=documents">Documents</a> <span class="muted">(who still has to sign)</span> &middot; <a href="#tab=onboarding">Onboarding</a> <span class="muted">(an implementation checklist run on each contractor)</span> &middot; <a href="#tab=approve">Approve and watch it land</a> <span class="muted">(fixes a person approves)</span> &middot; <a href="#tab=byhand">By hand vs. system</a> <span class="muted">(the time it saves)</span> &middot; <a href="#tab=contacts">Contacts</a> <span class="muted">(every owner and tenant, and each touch with them)</span></div>
+<div class="role" data-role="Sales"><b>Sales</b> <a href="#tab=pipeline">Pipeline</a> <span class="muted">(a CRM of owner leads, with a spreadsheet that syncs both ways and a HubSpot-ready export)</span> &middot; <a href="#tab=calls">Calls</a> <span class="muted">(every call card, filled for each lead, and a practice call)</span> &middot; <a href="#tab=contacts">Contacts</a> <span class="muted">(people, companies, each touch, and the ego network)</span> &middot; <a href="#tab=marketing">Marketing</a> <span class="muted">(records to an executive page to a public one-pager)</span> &middot; <a href="#tab=byhand">By hand vs. system</a> <span class="muted">(demo numbers to sell it with)</span> &middot; <a href="#tab=owners">New owners</a> <span class="muted">(what the firm earns per door)</span> &middot; <a href="#tab=approve">Approve and watch it land</a> <span class="muted">(what a buyer would press in a demo)</span></div>
 </div>
 <!-- /roles --><h2>Waiting on people</h2><p class="lead">Every decision the AI stopped for, oldest first. The AI suggests; the named person decides. Rules for what counts: <code>dashboard/README.md</code>. Onboarding runs as of the demo date 2026-11-05; the furnishing project's scripted events run to 2026-11-12.</p><table data-audit><thead><tr><th>Since</th>
 <th>Who decides</th>
@@ -6648,7 +6663,966 @@ Payment is approved by Finance (?). The assistant flags differences and never ma
 <li>A live person dials and leaves any voicemail: no autodialer, prerecorded message, or ringless voicemail without written consent.</li>
 <li>The rep gives a true first and last name and Palmquay&#x27;s name at the start, and caller ID shows Palmquay&#x27;s own number.</li>
 <li>The rep works under Palmquay&#x27;s Broker of Record, who decides whether booking walk-throughs needs a license, and a lawyer checks these rules before any real calling.</li>
-</ul><h4>Call outcomes the rep picks after every call</h4><p>No answer &middot; Voicemail left &middot; Front desk or spouse &middot; Not interested (onto Palmquay&#x27;s do-not-call list) &middot; Call back &middot; Booked</p><p class="muted">What this is and isn't: the cards are the words the rep reads, and the practice call is one sample conversation with made-up owner lines. No phone system is connected and no call is logged in the CRM. A practice-call video is the next step.</p><script id="calls-data" type="application/json">{"groups": [["Start of the call", ["Pk", "G", "Gcb", "0e", "0ne", "0q", "0s", "R", "Vol", "Tn"]], ["They ask how it works", ["1", "2", "3", "4", "5", "6", "7", "8"]], ["When it happens", ["Hd", "Sm", "Lt", "Th", "Pt", "L", "Sh", "Ai", "Fx", "W", "Wh"]], ["They call you back", ["0in", "0c", "0cb"]], ["No answer", ["VMc", "VMcb", "VM"]]], "cards": [{"id": "Pk", "title": "They pick up (they talk first)", "lines": ["Hi, is this [name]? This is Rafael Ibarra with Palmquay Properties."]}, {"id": "G", "title": "Front desk or someone else answers", "lines": ["Hi, this is Rafael Ibarra with Palmquay Properties. This is a sales call for [name], about the home on [street], so is [he or she] around?", "\"What's it about?\" We manage rentals around [area], and I had a quick question for [name] about the home on [street]."]}, {"id": "Gcb", "title": "Front desk, and they called you first", "lines": ["Hi, this is Rafael Ibarra with Palmquay Properties. [name] gave me a call back about the home on [street], and we've been playing phone tag. Do you know if [he or she] is in?"]}, {"id": "0e", "title": "Opener, emailed", "lines": ["I'm calling about the home on [street]; I emailed you about it on [day]. Do you have thirty seconds?"]}, {"id": "0ne", "title": "Opener, no email", "lines": ["I'm calling about the home on [street] because [their signal]. Do you have thirty seconds?"]}, {"id": "0q", "title": "\"How did you get my number?\"", "lines": ["From [their source], and if you'd rather not hear from us, I'll take you off our list right now. Is the home on [street] a rental, or do you live there?"]}, {"id": "0s", "title": "30 Seconds", "lines": ["Thanks. My guess is that the hard part of renting out [home] isn't finding a tenant; it's the repair calls at night. Is that how it's going for you?"]}, {"id": "R", "title": "Reply", "lines": ["Every time they answer, use these four in order:", "Agree: \"That's helpful, and [their pain] is exactly what owners hand us.\" If they asked a question instead: \"That's a smart thing to ask before you sign anything.\"", "Objection (they manage it themselves, or they have a manager): \"Since [their objection], I'd start by looking at what you'd actually get for the fee, and I wouldn't promise a rent I haven't checked.\"", "Answer: the step they asked for (1-8).", "Question: \"On [their pain], what happened the last time it came up?\""]}, {"id": "Vol", "title": "How many", "lines": ["How many rentals do you own around here, and is [home] rented right now or empty?"]}, {"id": "Tn", "title": "Already rented and running fine", "lines": ["That makes sense, so let me ask about the next lease: when this tenant moves out, who handles the turnover and finding the next one?"]}, {"id": "1", "title": "What", "lines": ["We manage the rental for you: we find and screen the tenant, sign the lease, collect the rent, handle repairs, and pay you each month, and you keep the say on anything big."]}, {"id": "2", "title": "How", "lines": ["It works in four steps: first, we look at the home and three leased homes like it nearby, and the middle one is the rent we'd plan on; second, you sign the management agreement and send the owner forms; third, we list it and screen applicants; fourth, once it's leased, rent comes in and you get a statement and a payout every month."]}, {"id": "3", "title": "Safe", "lines": ["Tenant deposits and rent sit in a separate trust account, the way Florida requires of a broker, and any repair over $500 waits for your OK before we pay it."]}, {"id": "4", "title": "Pay", "lines": ["We charge 9% of the rent we actually collect, so no rent, no fee. Placing a tenant, a renewal, and the repair reserve each have their own line in the agreement, and I'll walk you through them at the walk-through. What were you expecting to pay?"]}, {"id": "5", "title": "When", "lines": ["Once your agreement and forms are in, four people on our side sign off (management, accounting, leasing, and setup), and then we list it; the forms are what holds most owners up."]}, {"id": "6", "title": "After", "lines": ["You get a statement and a payout on the 10th of each month, and you see every repair bill and what we were paid for the month."]}, {"id": "7", "title": "Proof", "lines": ["I'll be straight with you: I can't promise you a rent until we've seen the home, but I can show you the three leased homes we'd compare yours to, and we manage 14 buildings and homes like yours across Sarasota and Manatee."]}, {"id": "8", "title": "Next", "lines": ["The first step is a free walk-through, where we look at the home and I bring the three comparables, so does [day 1] at [time 1] or [day 2] at [time 2] work better?"]}, {"id": "Hd", "title": "\"How much would I make?\"", "lines": ["That's the right thing to want to know first. I could throw out a number, but it would be a guess until we see the home; after the walk-through I'll show you the rent to plan on and what lands in your account after the 9%."]}, {"id": "Sm", "title": "\"It's only one house\"", "lines": ["That makes sense, and with one home it may not be worth it for you, and I'd tell you that at the walk-through before you signed anything."]}, {"id": "Lt", "title": "\"Not now\" or \"call me later\"", "lines": ["Understood, and I'm not asking you to sign anything today. Since [their timing], would a free walk-through before then help you decide?", "If they still say no: Sounds good, I'll call you [the date they gave]. Thanks for your time today, [name], and have a good rest of your day."]}, {"id": "Th", "title": "\"Let me think about it\"", "lines": ["Totally fair, and I'd want to think it over too before I let someone run my rental. Just so I understand, what's the main thing you'd want to think through?"]}, {"id": "Pt", "title": "\"My spouse or co-owner decides\"", "lines": ["That makes sense, and we'd need both of you to sign anyway. Which part do you think they'd push back on, and would it help if they came to the walk-through?"]}, {"id": "L", "title": "Legal", "lines": ["(the agreement, who's liable, how to end it) Good questions, and I'll answer them straight: it's all in the management agreement, which our Broker of Record signs, and I'll send it to you before the walk-through so you can read it first."]}, {"id": "Sh", "title": "\"Have you done this before?\"", "lines": ["Yes: Palmquay manages 14 buildings, and homes and condos for owners around Sarasota and Manatee, and I'm happy to walk you through how a takeover works when an owner's old manager is leaving."]}, {"id": "Ai", "title": "\"Can't I just do this myself with an app?\"", "lines": ["You can, and plenty of owners do. The part apps don't do is the night calls, showing the home, and the deposit rules, and that's most of what the 9% pays for."]}, {"id": "Fx", "title": "Walk-back", "lines": ["(the moment you say something that isn't true) Let me correct one thing, because I said it wrong, and I'd rather fix it now than have you find it later. [The true fact.]"]}, {"id": "W", "title": "Website", "lines": ["I'd rather not send you to a website; I can email you the management agreement to read first, if that's easier."]}, {"id": "Wh", "title": "Who handles it", "lines": ["Before I let you go, if it's not you, who handles the rental day to day?"]}, {"id": "0in", "title": "They call you back", "lines": ["Hi [name], yes, this is Rafael, and thanks for calling me back. What made you call?"]}, {"id": "0c", "title": "They call back after the voicemail", "lines": ["Thanks for calling me back. I'd called because owners around [area] with a home like yours usually have one question, and it's usually about what it would rent for."]}, {"id": "0cb", "title": "You return their callback", "lines": ["Hi [name], it's Rafael Ibarra with Palmquay Properties. Thanks for calling me back, and sorry I missed you."]}, {"id": "VMc", "title": "Voicemail, attempt 1", "lines": ["Hi [name], it's Rafael Ibarra with Palmquay Properties about the home on [street]. I'll try you again later this week, or you can reach me at the number on your screen."]}, {"id": "VMcb", "title": "Callback voicemail", "lines": ["Hi [name], this is Rafael Ibarra with Palmquay Properties, returning your call about the home on [street], and sorry I missed you. Give me a call back when you get a minute at the number on your screen."]}, {"id": "VM", "title": "Voicemail, attempt 3", "lines": ["Hi [name], it's Rafael Ibarra with Palmquay Properties, and this is my last call about the home on [street]. If you ever want to know what it would rent for, call me back and I'll walk you through it."]}], "leads": [{"id": "P01", "owner": "Marcus Delgado", "stage": "New lead", "fills": {"[name]": "Marcus", "[street]": "Pelican Shoal Dr", "[area]": "Sarasota", "[their signal]": "the county record shows you bought it in September", "[their source]": "the public county record", "[home]": "the home on Pelican Shoal Dr"}}, {"id": "P02", "owner": "Priya Raman", "stage": "New lead", "fills": {"[name]": "Priya", "[street]": "Sandpiper Row", "[area]": "Venice", "[their signal]": "I saw your for-rent listing", "[their source]": "your for-rent listing", "[home]": "the home on Sandpiper Row"}}, {"id": "P03", "owner": "Tomas Lindqvist", "stage": "New lead", "fills": {"[name]": "Tomas", "[street]": "Marsh Wren Ave", "[area]": "Bradenton", "[their signal]": "the tax roll shows a mailing address out of state", "[their source]": "the public tax roll", "[home]": "the home on Marsh Wren Ave"}}, {"id": "P04", "owner": "Grace Achebe", "stage": "Walk-through booked", "fills": {"[name]": "Grace", "[street]": "Coquina Bay Ct", "[area]": "Lakewood Ranch", "[their signal]": "James Brandt passed along your name", "[their source]": "James Brandt", "[home]": "the home on Coquina Bay Ct"}}, {"id": "P05", "owner": "Daniel Okafor", "stage": "Contacted", "fills": {"[name]": "Daniel", "[street]": "Heron Lagoon Way", "[area]": "Sarasota", "[their signal]": "I heard your current manager is leaving", "[their source]": "our own records", "[home]": "the home on Heron Lagoon Way"}}, {"id": "P06", "owner": "Elena Vasquez", "stage": "Contacted", "fills": {"[name]": "Elena", "[street]": "Tarpon Drift Ln", "[area]": "North Port", "[their signal]": "the county record shows you bought it in August", "[their source]": "the public county record", "[home]": "the home on Tarpon Drift Ln"}}, {"id": "P07", "owner": "Harold Kim", "stage": "Contacted", "fills": {"[name]": "Harold", "[street]": "Gulf Breeze Blvd", "[area]": "Sarasota", "[their signal]": "you asked about your association's lease approval", "[their source]": "your message asking for help", "[home]": "the home on Gulf Breeze Blvd"}}, {"id": "P08", "owner": "Wendy Abernathy", "stage": "Walk-through booked", "fills": {"[name]": "Wendy", "[street]": "Old Mill Pond Rd", "[area]": "Palmetto", "[their signal]": "I saw your for-rent listing", "[their source]": "your for-rent listing", "[home]": "the home on Old Mill Pond Rd"}}, {"id": "P09", "owner": "Samuel Ortega", "stage": "Proposal sent", "fills": {"[name]": "Samuel", "[street]": "Sabal Crest Dr", "[area]": "Sarasota", "[their signal]": "it came to you through an estate", "[their source]": "your estate attorney", "[home]": "the home on Sabal Crest Dr"}}, {"id": "P10", "owner": "Mei Tanaka", "stage": "Walk-through booked", "fills": {"[name]": "Mei", "[street]": "Mangrove Light Ln", "[area]": "Venice", "[their signal]": "the tax roll shows a mailing address out of state", "[their source]": "the public tax roll", "[home]": "the home on Mangrove Light Ln"}}, {"id": "P11", "owner": "Robert Ashcombe", "stage": "Proposal sent", "fills": {"[name]": "Robert", "[street]": "Starboard Key Ct", "[area]": "Bradenton", "[their signal]": "I heard your current manager is leaving", "[their source]": "our own records", "[home]": "the home on Starboard Key Ct"}}, {"id": "P12", "owner": "Linda Okonkwo", "stage": "Proposal sent", "fills": {"[name]": "Linda", "[street]": "Ninth Ave W", "[area]": "Bradenton", "[their signal]": "Coralwick Rentals LLC passed along your name", "[their source]": "Coralwick Rentals LLC", "[home]": "the home on Ninth Ave W"}}, {"id": "P14", "owner": "Carmen Ruiz", "stage": "Agreement out", "fills": {"[name]": "Carmen", "[street]": "Siesta Palms Cir", "[area]": "Sarasota", "[their signal]": "I saw your for-rent listing", "[their source]": "your for-rent listing", "[home]": "the home on Siesta Palms Cir"}}]}</script></section><section data-tab="finances" id="tab-finances"><h2>Finances: the owner team's own money</h2><p class="lead">Bills and income, what is due through month end, alerts before yearly bills, cash runway, and a project budget line. Sample records: every amount is a sample or an estimate unless its note names the record it comes from. Owners' rent and deposits sit in the trust account (the New owners tab) and are never counted here. Frozen at the same status date as the other tabs (<span class="n" data-fin="status_date">2026-11-12</span>).</p><p class="pm-now"><b>Where the money stands:</b> <span class="n" data-fin="operating_balance">$18,500.00</span> in the operating account. Gross burn: bills run <span class="n" data-fin="monthly_burn">$5,872.50</span> a month (yearly bills spread by month, an average; the cash for a yearly bill leaves on its date); net burn after today's fees: <span class="n" data-fin="net_burn_now">$5,476.50</span>. Fees bring in <span class="n" data-fin="income_now">$396.00</span> now and <span class="n" data-fin="income_all_rented">$1,687.50</span> once all <span class="n" data-fin="doors_now">8</span> homes are rented. Due by 2026-11-30: <span class="n" data-fin="due_through_month_end.cents">$4,710.00</span>, leaving <span class="n" data-fin="left_at_month_end">$13,790.00</span>. Runway: <span class="n" data-fin="runway_months_now">3.4</span> months at today's fees, <span class="n" data-fin="runway_months_all_rented">4.4</span> with every home rented, <span class="n" data-fin="runway_months_now_bills_10pct_higher">3.1</span> if bills run 10% higher. Most lines are estimates, so these are a range, not a forecast.</p><p class="lead">Covering the bills takes <span class="n" data-fin="break_even_doors">28</span> doors; the team has 8. That assumes the full-rent average of <span class="n" data-fin="revenue_per_door">$210.94</span> a door a month (today's fees average less, since most homes aren't rented yet) and costs that don't grow with doors. Every counted deal on the Pipeline tab (not flagged as a duplicate or an existing owner) would bring it to <span class="n" data-fin="doors_with_pipeline">25</span>, still short, and that is the best case.</p><div class="pm-grid"><div class="pm-box"><b>Due through 2026-11-30</b> (<span class="n" data-fin="due_through_month_end.count">4</span> bills)<ul class="pm-list"><li>Owner Onboarding Coordinator (loaded cost: pay, taxes, benefits)</li>
+</ul><h4>Call outcomes the rep picks after every call</h4><p>No answer &middot; Voicemail left &middot; Front desk or spouse &middot; Not interested (onto Palmquay&#x27;s do-not-call list) &middot; Call back &middot; Booked</p><p class="muted">What this is and isn't: the cards are the words the rep reads, and the practice call is one sample conversation with made-up owner lines. No phone system is connected and no call is logged in the CRM. A practice-call video is the next step.</p><script id="calls-data" type="application/json">{"groups": [["Start of the call", ["Pk", "G", "Gcb", "0e", "0ne", "0q", "0s", "R", "Vol", "Tn"]], ["They ask how it works", ["1", "2", "3", "4", "5", "6", "7", "8"]], ["When it happens", ["Hd", "Sm", "Lt", "Th", "Pt", "L", "Sh", "Ai", "Fx", "W", "Wh"]], ["They call you back", ["0in", "0c", "0cb"]], ["No answer", ["VMc", "VMcb", "VM"]]], "cards": [{"id": "Pk", "title": "They pick up (they talk first)", "lines": ["Hi, is this [name]? This is Rafael Ibarra with Palmquay Properties."]}, {"id": "G", "title": "Front desk or someone else answers", "lines": ["Hi, this is Rafael Ibarra with Palmquay Properties. This is a sales call for [name], about the home on [street], so is [he or she] around?", "\"What's it about?\" We manage rentals around [area], and I had a quick question for [name] about the home on [street]."]}, {"id": "Gcb", "title": "Front desk, and they called you first", "lines": ["Hi, this is Rafael Ibarra with Palmquay Properties. [name] gave me a call back about the home on [street], and we've been playing phone tag. Do you know if [he or she] is in?"]}, {"id": "0e", "title": "Opener, emailed", "lines": ["I'm calling about the home on [street]; I emailed you about it on [day]. Do you have thirty seconds?"]}, {"id": "0ne", "title": "Opener, no email", "lines": ["I'm calling about the home on [street] because [their signal]. Do you have thirty seconds?"]}, {"id": "0q", "title": "\"How did you get my number?\"", "lines": ["From [their source], and if you'd rather not hear from us, I'll take you off our list right now. Is the home on [street] a rental, or do you live there?"]}, {"id": "0s", "title": "30 Seconds", "lines": ["Thanks. My guess is that the hard part of renting out [home] isn't finding a tenant; it's the repair calls at night. Is that how it's going for you?"]}, {"id": "R", "title": "Reply", "lines": ["Every time they answer, use these four in order:", "Agree: \"That's helpful, and [their pain] is exactly what owners hand us.\" If they asked a question instead: \"That's a smart thing to ask before you sign anything.\"", "Objection (they manage it themselves, or they have a manager): \"Since [their objection], I'd start by looking at what you'd actually get for the fee, and I wouldn't promise a rent I haven't checked.\"", "Answer: the step they asked for (1-8).", "Question: \"On [their pain], what happened the last time it came up?\""]}, {"id": "Vol", "title": "How many", "lines": ["How many rentals do you own around here, and is [home] rented right now or empty?"]}, {"id": "Tn", "title": "Already rented and running fine", "lines": ["That makes sense, so let me ask about the next lease: when this tenant moves out, who handles the turnover and finding the next one?"]}, {"id": "1", "title": "What", "lines": ["We manage the rental for you: we find and screen the tenant, sign the lease, collect the rent, handle repairs, and pay you each month, and you keep the say on anything big."]}, {"id": "2", "title": "How", "lines": ["It works in four steps: first, we look at the home and three leased homes like it nearby, and the middle one is the rent we'd plan on; second, you sign the management agreement and send the owner forms; third, we list it and screen applicants; fourth, once it's leased, rent comes in and you get a statement and a payout every month."]}, {"id": "3", "title": "Safe", "lines": ["Tenant deposits and rent sit in a separate trust account, the way Florida requires of a broker, and any repair over $500 waits for your OK before we pay it."]}, {"id": "4", "title": "Pay", "lines": ["We charge 9% of the rent we actually collect, so no rent, no fee. Placing a tenant, a renewal, and the repair reserve each have their own line in the agreement, and I'll walk you through them at the walk-through. What were you expecting to pay?"]}, {"id": "5", "title": "When", "lines": ["Once your agreement and forms are in, four people on our side sign off (management, accounting, leasing, and setup), and then we list it; the forms are what holds most owners up."]}, {"id": "6", "title": "After", "lines": ["You get a statement and a payout on the 10th of each month, and you see every repair bill and what we were paid for the month."]}, {"id": "7", "title": "Proof", "lines": ["I'll be straight with you: I can't promise you a rent until we've seen the home, but I can show you the three leased homes we'd compare yours to, and we manage 14 buildings and homes like yours across Sarasota and Manatee."]}, {"id": "8", "title": "Next", "lines": ["The first step is a free walk-through, where we look at the home and I bring the three comparables, so does [day 1] at [time 1] or [day 2] at [time 2] work better?"]}, {"id": "Hd", "title": "\"How much would I make?\"", "lines": ["That's the right thing to want to know first. I could throw out a number, but it would be a guess until we see the home; after the walk-through I'll show you the rent to plan on and what lands in your account after the 9%."]}, {"id": "Sm", "title": "\"It's only one house\"", "lines": ["That makes sense, and with one home it may not be worth it for you, and I'd tell you that at the walk-through before you signed anything."]}, {"id": "Lt", "title": "\"Not now\" or \"call me later\"", "lines": ["Understood, and I'm not asking you to sign anything today. Since [their timing], would a free walk-through before then help you decide?", "If they still say no: Sounds good, I'll call you [the date they gave]. Thanks for your time today, [name], and have a good rest of your day."]}, {"id": "Th", "title": "\"Let me think about it\"", "lines": ["Totally fair, and I'd want to think it over too before I let someone run my rental. Just so I understand, what's the main thing you'd want to think through?"]}, {"id": "Pt", "title": "\"My spouse or co-owner decides\"", "lines": ["That makes sense, and we'd need both of you to sign anyway. Which part do you think they'd push back on, and would it help if they came to the walk-through?"]}, {"id": "L", "title": "Legal", "lines": ["(the agreement, who's liable, how to end it) Good questions, and I'll answer them straight: it's all in the management agreement, which our Broker of Record signs, and I'll send it to you before the walk-through so you can read it first."]}, {"id": "Sh", "title": "\"Have you done this before?\"", "lines": ["Yes: Palmquay manages 14 buildings, and homes and condos for owners around Sarasota and Manatee, and I'm happy to walk you through how a takeover works when an owner's old manager is leaving."]}, {"id": "Ai", "title": "\"Can't I just do this myself with an app?\"", "lines": ["You can, and plenty of owners do. The part apps don't do is the night calls, showing the home, and the deposit rules, and that's most of what the 9% pays for."]}, {"id": "Fx", "title": "Walk-back", "lines": ["(the moment you say something that isn't true) Let me correct one thing, because I said it wrong, and I'd rather fix it now than have you find it later. [The true fact.]"]}, {"id": "W", "title": "Website", "lines": ["I'd rather not send you to a website; I can email you the management agreement to read first, if that's easier."]}, {"id": "Wh", "title": "Who handles it", "lines": ["Before I let you go, if it's not you, who handles the rental day to day?"]}, {"id": "0in", "title": "They call you back", "lines": ["Hi [name], yes, this is Rafael, and thanks for calling me back. What made you call?"]}, {"id": "0c", "title": "They call back after the voicemail", "lines": ["Thanks for calling me back. I'd called because owners around [area] with a home like yours usually have one question, and it's usually about what it would rent for."]}, {"id": "0cb", "title": "You return their callback", "lines": ["Hi [name], it's Rafael Ibarra with Palmquay Properties. Thanks for calling me back, and sorry I missed you."]}, {"id": "VMc", "title": "Voicemail, attempt 1", "lines": ["Hi [name], it's Rafael Ibarra with Palmquay Properties about the home on [street]. I'll try you again later this week, or you can reach me at the number on your screen."]}, {"id": "VMcb", "title": "Callback voicemail", "lines": ["Hi [name], this is Rafael Ibarra with Palmquay Properties, returning your call about the home on [street], and sorry I missed you. Give me a call back when you get a minute at the number on your screen."]}, {"id": "VM", "title": "Voicemail, attempt 3", "lines": ["Hi [name], it's Rafael Ibarra with Palmquay Properties, and this is my last call about the home on [street]. If you ever want to know what it would rent for, call me back and I'll walk you through it."]}], "leads": [{"id": "P01", "owner": "Marcus Delgado", "stage": "New lead", "fills": {"[name]": "Marcus", "[street]": "Pelican Shoal Dr", "[area]": "Sarasota", "[their signal]": "the county record shows you bought it in September", "[their source]": "the public county record", "[home]": "the home on Pelican Shoal Dr"}}, {"id": "P02", "owner": "Priya Raman", "stage": "New lead", "fills": {"[name]": "Priya", "[street]": "Sandpiper Row", "[area]": "Venice", "[their signal]": "I saw your for-rent listing", "[their source]": "your for-rent listing", "[home]": "the home on Sandpiper Row"}}, {"id": "P03", "owner": "Tomas Lindqvist", "stage": "New lead", "fills": {"[name]": "Tomas", "[street]": "Marsh Wren Ave", "[area]": "Bradenton", "[their signal]": "the tax roll shows a mailing address out of state", "[their source]": "the public tax roll", "[home]": "the home on Marsh Wren Ave"}}, {"id": "P04", "owner": "Grace Achebe", "stage": "Walk-through booked", "fills": {"[name]": "Grace", "[street]": "Coquina Bay Ct", "[area]": "Lakewood Ranch", "[their signal]": "James Brandt passed along your name", "[their source]": "James Brandt", "[home]": "the home on Coquina Bay Ct"}}, {"id": "P05", "owner": "Daniel Okafor", "stage": "Contacted", "fills": {"[name]": "Daniel", "[street]": "Heron Lagoon Way", "[area]": "Sarasota", "[their signal]": "I heard your current manager is leaving", "[their source]": "our own records", "[home]": "the home on Heron Lagoon Way"}}, {"id": "P06", "owner": "Elena Vasquez", "stage": "Contacted", "fills": {"[name]": "Elena", "[street]": "Tarpon Drift Ln", "[area]": "North Port", "[their signal]": "the county record shows you bought it in August", "[their source]": "the public county record", "[home]": "the home on Tarpon Drift Ln"}}, {"id": "P07", "owner": "Harold Kim", "stage": "Contacted", "fills": {"[name]": "Harold", "[street]": "Gulf Breeze Blvd", "[area]": "Sarasota", "[their signal]": "you asked about your association's lease approval", "[their source]": "your message asking for help", "[home]": "the home on Gulf Breeze Blvd"}}, {"id": "P08", "owner": "Wendy Abernathy", "stage": "Walk-through booked", "fills": {"[name]": "Wendy", "[street]": "Old Mill Pond Rd", "[area]": "Palmetto", "[their signal]": "I saw your for-rent listing", "[their source]": "your for-rent listing", "[home]": "the home on Old Mill Pond Rd"}}, {"id": "P09", "owner": "Samuel Ortega", "stage": "Proposal sent", "fills": {"[name]": "Samuel", "[street]": "Sabal Crest Dr", "[area]": "Sarasota", "[their signal]": "it came to you through an estate", "[their source]": "your estate attorney", "[home]": "the home on Sabal Crest Dr"}}, {"id": "P10", "owner": "Mei Tanaka", "stage": "Walk-through booked", "fills": {"[name]": "Mei", "[street]": "Mangrove Light Ln", "[area]": "Venice", "[their signal]": "the tax roll shows a mailing address out of state", "[their source]": "the public tax roll", "[home]": "the home on Mangrove Light Ln"}}, {"id": "P11", "owner": "Robert Ashcombe", "stage": "Proposal sent", "fills": {"[name]": "Robert", "[street]": "Starboard Key Ct", "[area]": "Bradenton", "[their signal]": "I heard your current manager is leaving", "[their source]": "our own records", "[home]": "the home on Starboard Key Ct"}}, {"id": "P12", "owner": "Linda Okonkwo", "stage": "Proposal sent", "fills": {"[name]": "Linda", "[street]": "Ninth Ave W", "[area]": "Bradenton", "[their signal]": "Coralwick Rentals LLC passed along your name", "[their source]": "Coralwick Rentals LLC", "[home]": "the home on Ninth Ave W"}}, {"id": "P14", "owner": "Carmen Ruiz", "stage": "Agreement out", "fills": {"[name]": "Carmen", "[street]": "Siesta Palms Cir", "[area]": "Sarasota", "[their signal]": "I saw your for-rent listing", "[their source]": "your for-rent listing", "[home]": "the home on Siesta Palms Cir"}}]}</script></section><section data-tab="contacts" id="tab-contacts"><h2>Contacts: the people and companies Palmquay Properties works with</h2><p class="lead">One list of people and companies, kept in three spreadsheet files: people, companies, and touches (each email, call, meeting, or payment with someone outside the team). Every person and company has a permanent ID (P-0001, C-0001) that never changes, so a name, title, or company can change and every link still holds. Sample records: every name, email, and phone is made up.</p><p class="pm-now"><b>On the list:</b> <span class="n" data-ct="people">54</span> people at <span class="n" data-ct="companies">30</span> companies, <span class="n" data-ct="touches">79</span> touches from <span class="n" data-ct="first_touch">2026-10-18</span> to <span class="n" data-ct="last_touch">2026-12-01</span>. People by kind: Staff <span class="n" data-ct="kinds.Staff">9</span> &middot; Vendor <span class="n" data-ct="kinds.Vendor">25</span> &middot; Owner <span class="n" data-ct="kinds.Owner">10</span> &middot; Tenant <span class="n" data-ct="kinds.Tenant">2</span> &middot; Partner <span class="n" data-ct="kinds.Partner">2</span> &middot; Lead <span class="n" data-ct="kinds.Lead">6</span>.</p><p class="muted" data-ct-check>Checked when this page was built: every ID unique and well formed (P-, C-, T- and four digits), every person's company on the list, and every touch naming a person and a company on the list. Problems found: <span class="n" data-ct="problems">0</span>. Same name, different people: Owen Pratt (<span class="id">P-0007</span>, <span class="id">P-0013</span>). Their IDs keep each one's touches apart.</p><div class="ct-views" role="group" aria-label="Contacts view"><button type="button" data-ct-view="people" aria-pressed="true">People</button><button type="button" data-ct-view="companies" aria-pressed="false">Companies</button><button type="button" data-ct-view="ego" aria-pressed="false">Ego network</button></div>
+<div data-ct-pane="people"><div class="ct-filters"><label>Search <input id="ct-search" type="search" placeholder="a name, title, email, or ID"></label><label>Kind <select id="ct-kind"><option value="">All kinds</option><option value="Staff">Staff</option><option value="Vendor">Vendor</option><option value="Owner">Owner</option><option value="Tenant">Tenant</option><option value="Partner">Partner</option><option value="Lead">Lead</option></select></label><label>Company <select id="ct-company"><option value="">All companies</option><option value="C-0001">Palmquay Properties</option><option value="C-0002">Kestrelbay Air &amp; Heat LLC</option><option value="C-0003">Saltmarsh Roofing Co.</option><option value="C-0004">Brightcurrent Electric Inc.</option><option value="C-0005">Fernhollow Grounds LLC</option><option value="C-0006">Clearsail Janitorial Services LLC</option><option value="C-0007">Bayvane Plumbing Inc.</option><option value="C-0008">Gulfpine Pest Control Inc.</option><option value="C-0009">Skyquay Lift &amp; Fire Inc.</option><option value="C-0010">Gulfweave Furnishings</option><option value="C-0011">Mangrove Home Supply</option><option value="C-0012">Keystone Coast Furniture</option><option value="C-0013">Brandt household</option><option value="C-0014">Coralwick Rentals LLC</option><option value="C-0015">Fontaine household</option><option value="C-0016">Haddad household</option><option value="C-0017">Marsh household</option><option value="C-0018">Petrakis household</option><option value="C-0019">Varma household</option><option value="C-0020">Whitlock household</option><option value="C-0021">Tidewell Rentals</option><option value="C-0022">Heronwood Isles Owners Association</option><option value="C-0023">Coastline Air Service</option><option value="C-0024">Mangrove Plumbing Co.</option><option value="C-0025">Achebe household</option><option value="C-0026">Okafor household</option><option value="C-0027">Ortega household</option><option value="C-0028">Okonkwo household</option><option value="C-0029">Ruiz household</option><option value="C-0030">Lindgren household</option></select></label><span class="muted" id="ct-shown"></span></div>
+<p class="muted">Ring: how close the tie is, in circles like Dunbar's. Inner (the organization&#x27;s own team): <span class="n" data-ct="rings.Inner">9</span>; Close (signed business worked on now): <span class="n" data-ct="rings.Close">12</span>; Active (something open and moving with the team: an order, a quote, an invoice, a deal, an approval, a lease, a letter): <span class="n" data-ct="rings.Active">21</span>; Known (on file, nothing moving with the team now): <span class="n" data-ct="rings.Known">11</span>; Cold (gone quiet or said no): <span class="n" data-ct="rings.Cold">1</span>.</p><div class="ct-grid"><div class="ct-scroll"><table id="ct-people"><thead><tr><th>ID</th>
+<th>Name</th>
+<th>Title</th>
+<th>Company</th>
+<th>Kind</th>
+<th>Ring</th>
+<th>Email</th>
+<th>Phone</th>
+<th class="num">Touches</th>
+<th>Last touch</th>
+</tr>
+</thead><tbody><tr data-ct-person="P-0001" data-kind="Staff" data-company="C-0001" data-ring="Inner" tabindex="0"><td><span class="id">P-0001</span></td>
+<td>Dana Reyes</td>
+<td>Facilities Manager</td>
+<td>Palmquay Properties</td>
+<td>Staff</td>
+<td>Inner</td>
+<td class="ct-mail">dana.reyes@palmquay.example</td>
+<td class="nowrap">(555) 010-0301</td>
+<td class="num"><span class="n" data-ct="person.P-0001.touches">0</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0001.last">none</span></td>
+</tr>
+<tr data-ct-person="P-0002" data-kind="Staff" data-company="C-0001" data-ring="Inner" tabindex="0"><td><span class="id">P-0002</span></td>
+<td>Marcus Hale</td>
+<td>Procurement Lead</td>
+<td>Palmquay Properties</td>
+<td>Staff</td>
+<td>Inner</td>
+<td class="ct-mail">marcus.hale@palmquay.example</td>
+<td class="nowrap">(555) 010-0302</td>
+<td class="num"><span class="n" data-ct="person.P-0002.touches">0</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0002.last">none</span></td>
+</tr>
+<tr data-ct-person="P-0003" data-kind="Staff" data-company="C-0001" data-ring="Inner" tabindex="0"><td><span class="id">P-0003</span></td>
+<td>Priya Natarajan</td>
+<td>Legal</td>
+<td>Palmquay Properties</td>
+<td>Staff</td>
+<td>Inner</td>
+<td class="ct-mail">priya.natarajan@palmquay.example</td>
+<td class="nowrap">(555) 010-0303</td>
+<td class="num"><span class="n" data-ct="person.P-0003.touches">0</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0003.last">none</span></td>
+</tr>
+<tr data-ct-person="P-0004" data-kind="Staff" data-company="C-0001" data-ring="Inner" tabindex="0"><td><span class="id">P-0004</span></td>
+<td>Tom Becker</td>
+<td>Controller</td>
+<td>Palmquay Properties</td>
+<td>Staff</td>
+<td>Inner</td>
+<td class="ct-mail">tom.becker@palmquay.example</td>
+<td class="nowrap">(555) 010-0304</td>
+<td class="num"><span class="n" data-ct="person.P-0004.touches">0</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0004.last">none</span></td>
+</tr>
+<tr data-ct-person="P-0005" data-kind="Staff" data-company="C-0001" data-ring="Inner" tabindex="0"><td><span class="id">P-0005</span></td>
+<td>Talia Brooks</td>
+<td>Owner Onboarding Coordinator</td>
+<td>Palmquay Properties</td>
+<td>Staff</td>
+<td>Inner</td>
+<td class="ct-mail">talia.brooks@palmquay.example</td>
+<td class="nowrap">(555) 010-0305</td>
+<td class="num"><span class="n" data-ct="person.P-0005.touches">0</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0005.last">none</span></td>
+</tr>
+<tr data-ct-person="P-0006" data-kind="Staff" data-company="C-0001" data-ring="Inner" tabindex="0"><td><span class="id">P-0006</span></td>
+<td>Gail Mercer</td>
+<td>Broker of Record</td>
+<td>Palmquay Properties</td>
+<td>Staff</td>
+<td>Inner</td>
+<td class="ct-mail">gail.mercer@palmquay.example</td>
+<td class="nowrap">(555) 010-0306</td>
+<td class="num"><span class="n" data-ct="person.P-0006.touches">0</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0006.last">none</span></td>
+</tr>
+<tr data-ct-person="P-0007" data-kind="Staff" data-company="C-0001" data-ring="Inner" tabindex="0"><td><span class="id">P-0007</span></td>
+<td>Owen Pratt</td>
+<td>Trust Accountant</td>
+<td>Palmquay Properties</td>
+<td>Staff</td>
+<td>Inner</td>
+<td class="ct-mail">owen.pratt@palmquay.example</td>
+<td class="nowrap">(555) 010-0307</td>
+<td class="num"><span class="n" data-ct="person.P-0007.touches">0</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0007.last">none</span></td>
+</tr>
+<tr data-ct-person="P-0008" data-kind="Staff" data-company="C-0001" data-ring="Inner" tabindex="0"><td><span class="id">P-0008</span></td>
+<td>Lena Ortiz</td>
+<td>Property Manager</td>
+<td>Palmquay Properties</td>
+<td>Staff</td>
+<td>Inner</td>
+<td class="ct-mail">lena.ortiz@palmquay.example</td>
+<td class="nowrap">(555) 010-0308</td>
+<td class="num"><span class="n" data-ct="person.P-0008.touches">0</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0008.last">none</span></td>
+</tr>
+<tr data-ct-person="P-0009" data-kind="Staff" data-company="C-0001" data-ring="Inner" tabindex="0"><td><span class="id">P-0009</span></td>
+<td>Rafael Ibarra</td>
+<td>Owner Growth Lead</td>
+<td>Palmquay Properties</td>
+<td>Staff</td>
+<td>Inner</td>
+<td class="ct-mail">rafael.ibarra@palmquay.example</td>
+<td class="nowrap">(555) 010-0309</td>
+<td class="num"><span class="n" data-ct="person.P-0009.touches">0</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0009.last">none</span></td>
+</tr>
+<tr data-ct-person="P-0010" data-kind="Vendor" data-company="C-0002" data-ring="Active" tabindex="0"><td><span class="id">P-0010</span></td>
+<td>Tomas Ferreira</td>
+<td>Managing Member</td>
+<td>Kestrelbay Air &amp; Heat LLC</td>
+<td>Vendor</td>
+<td>Active</td>
+<td class="ct-mail">tomas@kestrelbay-air-heat.example</td>
+<td class="nowrap">(555) 010-0401</td>
+<td class="num"><span class="n" data-ct="person.P-0010.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0010.last">2026-11-03</span></td>
+</tr>
+<tr data-ct-person="P-0011" data-kind="Vendor" data-company="C-0002" data-ring="Active" tabindex="0"><td><span class="id">P-0011</span></td>
+<td>Joanne Pike</td>
+<td>Office Manager</td>
+<td>Kestrelbay Air &amp; Heat LLC</td>
+<td>Vendor</td>
+<td>Active</td>
+<td class="ct-mail">office@kestrelbay-air-heat.example</td>
+<td class="nowrap">(555) 010-0101</td>
+<td class="num"><span class="n" data-ct="person.P-0011.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0011.last">2026-10-27</span></td>
+</tr>
+<tr data-ct-person="P-0012" data-kind="Vendor" data-company="C-0002" data-ring="Known" tabindex="0"><td><span class="id">P-0012</span></td>
+<td>Ray Reyes</td>
+<td>Part owner (10%)</td>
+<td>Kestrelbay Air &amp; Heat LLC</td>
+<td>Vendor</td>
+<td>Known</td>
+<td class="ct-mail"></td>
+<td class="nowrap"></td>
+<td class="num"><span class="n" data-ct="person.P-0012.touches">0</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0012.last">none</span></td>
+</tr>
+<tr data-ct-person="P-0013" data-kind="Vendor" data-company="C-0003" data-ring="Known" tabindex="0"><td><span class="id">P-0013</span></td>
+<td>Owen Pratt</td>
+<td>President</td>
+<td>Saltmarsh Roofing Co.</td>
+<td>Vendor</td>
+<td>Known</td>
+<td class="ct-mail">owen@saltmarsh-roofing.example</td>
+<td class="nowrap">(555) 010-0402</td>
+<td class="num"><span class="n" data-ct="person.P-0013.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0013.last">2026-11-03</span></td>
+</tr>
+<tr data-ct-person="P-0014" data-kind="Vendor" data-company="C-0003" data-ring="Known" tabindex="0"><td><span class="id">P-0014</span></td>
+<td>Kendra Lowe</td>
+<td>Office Manager</td>
+<td>Saltmarsh Roofing Co.</td>
+<td>Vendor</td>
+<td>Known</td>
+<td class="ct-mail">office@saltmarsh-roofing.example</td>
+<td class="nowrap">(555) 010-0102</td>
+<td class="num"><span class="n" data-ct="person.P-0014.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0014.last">2026-10-27</span></td>
+</tr>
+<tr data-ct-person="P-0015" data-kind="Vendor" data-company="C-0004" data-ring="Known" tabindex="0"><td><span class="id">P-0015</span></td>
+<td>Lydia Chen</td>
+<td>Owner</td>
+<td>Brightcurrent Electric Inc.</td>
+<td>Vendor</td>
+<td>Known</td>
+<td class="ct-mail">lydia@brightcurrent-electric.example</td>
+<td class="nowrap">(555) 010-0403</td>
+<td class="num"><span class="n" data-ct="person.P-0015.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0015.last">2026-11-03</span></td>
+</tr>
+<tr data-ct-person="P-0016" data-kind="Vendor" data-company="C-0004" data-ring="Known" tabindex="0"><td><span class="id">P-0016</span></td>
+<td>Andre Whitfield</td>
+<td>Estimator</td>
+<td>Brightcurrent Electric Inc.</td>
+<td>Vendor</td>
+<td>Known</td>
+<td class="ct-mail">office@brightcurrent-electric.example</td>
+<td class="nowrap">(555) 010-0103</td>
+<td class="num"><span class="n" data-ct="person.P-0016.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0016.last">2026-10-27</span></td>
+</tr>
+<tr data-ct-person="P-0017" data-kind="Vendor" data-company="C-0005" data-ring="Known" tabindex="0"><td><span class="id">P-0017</span></td>
+<td>Marco Delgado</td>
+<td>Owner</td>
+<td>Fernhollow Grounds LLC</td>
+<td>Vendor</td>
+<td>Known</td>
+<td class="ct-mail">marco@fernhollow-grounds.example</td>
+<td class="nowrap">(555) 010-0404</td>
+<td class="num"><span class="n" data-ct="person.P-0017.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0017.last">2026-11-03</span></td>
+</tr>
+<tr data-ct-person="P-0018" data-kind="Vendor" data-company="C-0005" data-ring="Known" tabindex="0"><td><span class="id">P-0018</span></td>
+<td>Tess Albright</td>
+<td>Office Manager</td>
+<td>Fernhollow Grounds LLC</td>
+<td>Vendor</td>
+<td>Known</td>
+<td class="ct-mail">office@fernhollow-grounds.example</td>
+<td class="nowrap">(555) 010-0104</td>
+<td class="num"><span class="n" data-ct="person.P-0018.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0018.last">2026-10-27</span></td>
+</tr>
+<tr data-ct-person="P-0019" data-kind="Vendor" data-company="C-0006" data-ring="Known" tabindex="0"><td><span class="id">P-0019</span></td>
+<td>Nina Patel</td>
+<td>Managing Member</td>
+<td>Clearsail Janitorial Services LLC</td>
+<td>Vendor</td>
+<td>Known</td>
+<td class="ct-mail">nina@clearsail-janitorial.example</td>
+<td class="nowrap">(555) 010-0405</td>
+<td class="num"><span class="n" data-ct="person.P-0019.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0019.last">2026-11-03</span></td>
+</tr>
+<tr data-ct-person="P-0020" data-kind="Vendor" data-company="C-0006" data-ring="Known" tabindex="0"><td><span class="id">P-0020</span></td>
+<td>Jorge Salas</td>
+<td>Operations Manager</td>
+<td>Clearsail Janitorial Services LLC</td>
+<td>Vendor</td>
+<td>Known</td>
+<td class="ct-mail">office@clearsail-janitorial.example</td>
+<td class="nowrap">(555) 010-0105</td>
+<td class="num"><span class="n" data-ct="person.P-0020.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0020.last">2026-10-27</span></td>
+</tr>
+<tr data-ct-person="P-0021" data-kind="Vendor" data-company="C-0007" data-ring="Active" tabindex="0"><td><span class="id">P-0021</span></td>
+<td>Grant Holloway</td>
+<td>President</td>
+<td>Bayvane Plumbing Inc.</td>
+<td>Vendor</td>
+<td>Active</td>
+<td class="ct-mail">grant@bayvane-plumbing.example</td>
+<td class="nowrap">(555) 010-0406</td>
+<td class="num"><span class="n" data-ct="person.P-0021.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0021.last">2026-11-03</span></td>
+</tr>
+<tr data-ct-person="P-0022" data-kind="Vendor" data-company="C-0007" data-ring="Active" tabindex="0"><td><span class="id">P-0022</span></td>
+<td>Sofia Marin</td>
+<td>Dispatcher</td>
+<td>Bayvane Plumbing Inc.</td>
+<td>Vendor</td>
+<td>Active</td>
+<td class="ct-mail">office@bayvane-plumbing.example</td>
+<td class="nowrap">(555) 010-0106</td>
+<td class="num"><span class="n" data-ct="person.P-0022.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0022.last">2026-10-27</span></td>
+</tr>
+<tr data-ct-person="P-0023" data-kind="Vendor" data-company="C-0008" data-ring="Known" tabindex="0"><td><span class="id">P-0023</span></td>
+<td>Derek Mills</td>
+<td>President</td>
+<td>Gulfpine Pest Control Inc.</td>
+<td>Vendor</td>
+<td>Known</td>
+<td class="ct-mail">derek@gulfpine-pest.example</td>
+<td class="nowrap">(555) 010-0407</td>
+<td class="num"><span class="n" data-ct="person.P-0023.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0023.last">2026-11-03</span></td>
+</tr>
+<tr data-ct-person="P-0024" data-kind="Vendor" data-company="C-0008" data-ring="Known" tabindex="0"><td><span class="id">P-0024</span></td>
+<td>Wade Kessler</td>
+<td>Office Manager</td>
+<td>Gulfpine Pest Control Inc.</td>
+<td>Vendor</td>
+<td>Known</td>
+<td class="ct-mail">office@gulfpine-pest.example</td>
+<td class="nowrap">(555) 010-0107</td>
+<td class="num"><span class="n" data-ct="person.P-0024.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0024.last">2026-10-27</span></td>
+</tr>
+<tr data-ct-person="P-0025" data-kind="Vendor" data-company="C-0009" data-ring="Active" tabindex="0"><td><span class="id">P-0025</span></td>
+<td>Alicia Romero</td>
+<td>Vice President</td>
+<td>Skyquay Lift &amp; Fire Inc.</td>
+<td>Vendor</td>
+<td>Active</td>
+<td class="ct-mail">alicia@skyquay-lift-fire.example</td>
+<td class="nowrap">(555) 010-0408</td>
+<td class="num"><span class="n" data-ct="person.P-0025.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0025.last">2026-11-03</span></td>
+</tr>
+<tr data-ct-person="P-0026" data-kind="Vendor" data-company="C-0009" data-ring="Active" tabindex="0"><td><span class="id">P-0026</span></td>
+<td>Keisha Morrow</td>
+<td>Project Coordinator</td>
+<td>Skyquay Lift &amp; Fire Inc.</td>
+<td>Vendor</td>
+<td>Active</td>
+<td class="ct-mail">office@skyquay-lift-fire.example</td>
+<td class="nowrap">(555) 010-0108</td>
+<td class="num"><span class="n" data-ct="person.P-0026.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0026.last">2026-10-27</span></td>
+</tr>
+<tr data-ct-person="P-0027" data-kind="Vendor" data-company="C-0010" data-ring="Close" tabindex="0"><td><span class="id">P-0027</span></td>
+<td>Brett Sorensen</td>
+<td>Sales Associate</td>
+<td>Gulfweave Furnishings</td>
+<td>Vendor</td>
+<td>Close</td>
+<td class="ct-mail">brett@gulfweave.example</td>
+<td class="nowrap">(555) 010-0409</td>
+<td class="num"><span class="n" data-ct="person.P-0027.touches">4</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0027.last">2026-11-19</span></td>
+</tr>
+<tr data-ct-person="P-0028" data-kind="Vendor" data-company="C-0010" data-ring="Close" tabindex="0"><td><span class="id">P-0028</span></td>
+<td>Paula Vance</td>
+<td>Delivery Manager</td>
+<td>Gulfweave Furnishings</td>
+<td>Vendor</td>
+<td>Close</td>
+<td class="ct-mail">paula@gulfweave.example</td>
+<td class="nowrap">(555) 010-0410</td>
+<td class="num"><span class="n" data-ct="person.P-0028.touches">3</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0028.last">2026-11-21</span></td>
+</tr>
+<tr data-ct-person="P-0029" data-kind="Vendor" data-company="C-0011" data-ring="Active" tabindex="0"><td><span class="id">P-0029</span></td>
+<td>Imani Royce</td>
+<td>Account Rep</td>
+<td>Mangrove Home Supply</td>
+<td>Vendor</td>
+<td>Active</td>
+<td class="ct-mail">orders@mangrovehome.example</td>
+<td class="nowrap">(555) 010-0411</td>
+<td class="num"><span class="n" data-ct="person.P-0029.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0029.last">2026-11-06</span></td>
+</tr>
+<tr data-ct-person="P-0030" data-kind="Vendor" data-company="C-0011" data-ring="Active" tabindex="0"><td><span class="id">P-0030</span></td>
+<td>Lucas Brenner</td>
+<td>Logistics Coordinator</td>
+<td>Mangrove Home Supply</td>
+<td>Vendor</td>
+<td>Active</td>
+<td class="ct-mail">lucas@mangrovehome.example</td>
+<td class="nowrap">(555) 010-0412</td>
+<td class="num"><span class="n" data-ct="person.P-0030.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0030.last">2026-11-07</span></td>
+</tr>
+<tr data-ct-person="P-0031" data-kind="Vendor" data-company="C-0012" data-ring="Active" tabindex="0"><td><span class="id">P-0031</span></td>
+<td>Rosa Kim</td>
+<td>Order Desk Lead</td>
+<td>Keystone Coast Furniture</td>
+<td>Vendor</td>
+<td>Active</td>
+<td class="ct-mail">orders@keystonecoast.example</td>
+<td class="nowrap">(555) 010-0413</td>
+<td class="num"><span class="n" data-ct="person.P-0031.touches">4</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0031.last">2026-11-21</span></td>
+</tr>
+<tr data-ct-person="P-0032" data-kind="Vendor" data-company="C-0012" data-ring="Active" tabindex="0"><td><span class="id">P-0032</span></td>
+<td>Dev Anand</td>
+<td>Accounts Receivable</td>
+<td>Keystone Coast Furniture</td>
+<td>Vendor</td>
+<td>Active</td>
+<td class="ct-mail">dev@keystonecoast.example</td>
+<td class="nowrap">(555) 010-0414</td>
+<td class="num"><span class="n" data-ct="person.P-0032.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0032.last">2026-11-12</span></td>
+</tr>
+<tr data-ct-person="P-0033" data-kind="Owner" data-company="C-0013" data-ring="Close" tabindex="0"><td><span class="id">P-0033</span></td>
+<td>James Brandt</td>
+<td>Owner</td>
+<td>Brandt household</td>
+<td>Owner</td>
+<td>Close</td>
+<td class="ct-mail">brandt.family@owner-mail.example</td>
+<td class="nowrap">(555) 010-0207</td>
+<td class="num"><span class="n" data-ct="person.P-0033.touches">6</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0033.last">2026-11-16</span></td>
+</tr>
+<tr data-ct-person="P-0034" data-kind="Owner" data-company="C-0013" data-ring="Close" tabindex="0"><td><span class="id">P-0034</span></td>
+<td>Kelly Brandt</td>
+<td>Owner</td>
+<td>Brandt household</td>
+<td>Owner</td>
+<td>Close</td>
+<td class="ct-mail">brandt.family@owner-mail.example</td>
+<td class="nowrap">(555) 010-0207</td>
+<td class="num"><span class="n" data-ct="person.P-0034.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0034.last">2026-11-01</span></td>
+</tr>
+<tr data-ct-person="P-0035" data-kind="Tenant" data-company="C-0013" data-ring="Active" tabindex="0"><td><span class="id">P-0035</span></td>
+<td>Danielle Foster</td>
+<td>Tenant</td>
+<td>Brandt household</td>
+<td>Tenant</td>
+<td>Active</td>
+<td class="ct-mail">danielle.foster@tenant-mail.example</td>
+<td class="nowrap">(555) 010-0501</td>
+<td class="num"><span class="n" data-ct="person.P-0035.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0035.last">2026-12-01</span></td>
+</tr>
+<tr data-ct-person="P-0036" data-kind="Owner" data-company="C-0014" data-ring="Close" tabindex="0"><td><span class="id">P-0036</span></td>
+<td>Derrick Ostrowski</td>
+<td>Manager</td>
+<td>Coralwick Rentals LLC</td>
+<td>Owner</td>
+<td>Close</td>
+<td class="ct-mail">derrick@coralwick-rentals.example</td>
+<td class="nowrap">(555) 010-0204</td>
+<td class="num"><span class="n" data-ct="person.P-0036.touches">3</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0036.last">2026-11-01</span></td>
+</tr>
+<tr data-ct-person="P-0037" data-kind="Owner" data-company="C-0015" data-ring="Close" tabindex="0"><td><span class="id">P-0037</span></td>
+<td>Claire Fontaine</td>
+<td>Owner</td>
+<td>Fontaine household</td>
+<td>Owner</td>
+<td>Close</td>
+<td class="ct-mail">claire.fontaine@owner-mail.example</td>
+<td class="nowrap">(555) 010-0203</td>
+<td class="num"><span class="n" data-ct="person.P-0037.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0037.last">2026-11-02</span></td>
+</tr>
+<tr data-ct-person="P-0038" data-kind="Owner" data-company="C-0016" data-ring="Close" tabindex="0"><td><span class="id">P-0038</span></td>
+<td>Beverly Haddad</td>
+<td>Owner</td>
+<td>Haddad household</td>
+<td>Owner</td>
+<td>Close</td>
+<td class="ct-mail">bev.haddad@owner-mail.example</td>
+<td class="nowrap">(555) 010-0205</td>
+<td class="num"><span class="n" data-ct="person.P-0038.touches">4</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0038.last">2026-11-16</span></td>
+</tr>
+<tr data-ct-person="P-0039" data-kind="Tenant" data-company="C-0016" data-ring="Active" tabindex="0"><td><span class="id">P-0039</span></td>
+<td>Marco Ellison</td>
+<td>Tenant</td>
+<td>Haddad household</td>
+<td>Tenant</td>
+<td>Active</td>
+<td class="ct-mail">marco.ellison@tenant-mail.example</td>
+<td class="nowrap">(555) 010-0502</td>
+<td class="num"><span class="n" data-ct="person.P-0039.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0039.last">2026-12-01</span></td>
+</tr>
+<tr data-ct-person="P-0040" data-kind="Owner" data-company="C-0017" data-ring="Close" tabindex="0"><td><span class="id">P-0040</span></td>
+<td>Helen Marsh</td>
+<td>Owner</td>
+<td>Marsh household</td>
+<td>Owner</td>
+<td>Close</td>
+<td class="ct-mail">helen.marsh@owner-mail.example</td>
+<td class="nowrap">(555) 010-0208</td>
+<td class="num"><span class="n" data-ct="person.P-0040.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0040.last">2026-11-02</span></td>
+</tr>
+<tr data-ct-person="P-0041" data-kind="Owner" data-company="C-0018" data-ring="Close" tabindex="0"><td><span class="id">P-0041</span></td>
+<td>Nadia Petrakis</td>
+<td>Owner</td>
+<td>Petrakis household</td>
+<td>Owner</td>
+<td>Close</td>
+<td class="ct-mail">nadia.petrakis@owner-mail.example</td>
+<td class="nowrap">(555) 010-0202</td>
+<td class="num"><span class="n" data-ct="person.P-0041.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0041.last">2026-11-03</span></td>
+</tr>
+<tr data-ct-person="P-0042" data-kind="Owner" data-company="C-0019" data-ring="Close" tabindex="0"><td><span class="id">P-0042</span></td>
+<td>Sunita Varma</td>
+<td>Owner</td>
+<td>Varma household</td>
+<td>Owner</td>
+<td>Close</td>
+<td class="ct-mail">sunita.varma@owner-mail.example</td>
+<td class="nowrap">(555) 010-0206</td>
+<td class="num"><span class="n" data-ct="person.P-0042.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0042.last">2026-11-03</span></td>
+</tr>
+<tr data-ct-person="P-0043" data-kind="Owner" data-company="C-0020" data-ring="Close" tabindex="0"><td><span class="id">P-0043</span></td>
+<td>Gregory Whitlock</td>
+<td>Owner</td>
+<td>Whitlock household</td>
+<td>Owner</td>
+<td>Close</td>
+<td class="ct-mail">g.whitlock@owner-mail.example</td>
+<td class="nowrap">(555) 010-0201</td>
+<td class="num"><span class="n" data-ct="person.P-0043.touches">4</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0043.last">2026-11-16</span></td>
+</tr>
+<tr data-ct-person="P-0044" data-kind="Owner" data-company="C-0020" data-ring="Close" tabindex="0"><td><span class="id">P-0044</span></td>
+<td>Ana Whitlock</td>
+<td>Owner</td>
+<td>Whitlock household</td>
+<td>Owner</td>
+<td>Close</td>
+<td class="ct-mail"></td>
+<td class="nowrap">(555) 010-0201</td>
+<td class="num"><span class="n" data-ct="person.P-0044.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0044.last">2026-11-17</span></td>
+</tr>
+<tr data-ct-person="P-0045" data-kind="Partner" data-company="C-0021" data-ring="Active" tabindex="0"><td><span class="id">P-0045</span></td>
+<td>Curtis Wynn</td>
+<td>Trust Manager</td>
+<td>Tidewell Rentals</td>
+<td>Partner</td>
+<td>Active</td>
+<td class="ct-mail">trust@tidewell-rentals.example</td>
+<td class="nowrap">(555) 010-0601</td>
+<td class="num"><span class="n" data-ct="person.P-0045.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0045.last">2026-11-03</span></td>
+</tr>
+<tr data-ct-person="P-0046" data-kind="Partner" data-company="C-0022" data-ring="Active" tabindex="0"><td><span class="id">P-0046</span></td>
+<td>Rhonda Feld</td>
+<td>Community Association Manager</td>
+<td>Heronwood Isles Owners Association</td>
+<td>Partner</td>
+<td>Active</td>
+<td class="ct-mail">rhonda@heronwood-isles.example</td>
+<td class="nowrap">(555) 010-0602</td>
+<td class="num"><span class="n" data-ct="person.P-0046.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0046.last">2026-11-18</span></td>
+</tr>
+<tr data-ct-person="P-0047" data-kind="Vendor" data-company="C-0023" data-ring="Active" tabindex="0"><td><span class="id">P-0047</span></td>
+<td>Pete Alvarado</td>
+<td>Service Manager</td>
+<td>Coastline Air Service</td>
+<td>Vendor</td>
+<td>Active</td>
+<td class="ct-mail">service@coastline-air.example</td>
+<td class="nowrap">(555) 010-0603</td>
+<td class="num"><span class="n" data-ct="person.P-0047.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0047.last">2026-12-01</span></td>
+</tr>
+<tr data-ct-person="P-0048" data-kind="Vendor" data-company="C-0024" data-ring="Active" tabindex="0"><td><span class="id">P-0048</span></td>
+<td>Lorna Fitch</td>
+<td>Office Manager</td>
+<td>Mangrove Plumbing Co.</td>
+<td>Vendor</td>
+<td>Active</td>
+<td class="ct-mail">office@mangrove-plumbing.example</td>
+<td class="nowrap">(555) 010-0604</td>
+<td class="num"><span class="n" data-ct="person.P-0048.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0048.last">2026-12-01</span></td>
+</tr>
+<tr data-ct-person="P-0049" data-kind="Lead" data-company="C-0025" data-ring="Active" tabindex="0"><td><span class="id">P-0049</span></td>
+<td>Grace Achebe</td>
+<td>Homeowner</td>
+<td>Achebe household</td>
+<td>Lead</td>
+<td>Active</td>
+<td class="ct-mail"></td>
+<td class="nowrap">(555) 010-0701</td>
+<td class="num"><span class="n" data-ct="person.P-0049.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0049.last">2026-11-12</span></td>
+</tr>
+<tr data-ct-person="P-0050" data-kind="Lead" data-company="C-0026" data-ring="Active" tabindex="0"><td><span class="id">P-0050</span></td>
+<td>Daniel Okafor</td>
+<td>Homeowner</td>
+<td>Okafor household</td>
+<td>Lead</td>
+<td>Active</td>
+<td class="ct-mail"></td>
+<td class="nowrap">(555) 010-0702</td>
+<td class="num"><span class="n" data-ct="person.P-0050.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0050.last">2026-11-06</span></td>
+</tr>
+<tr data-ct-person="P-0051" data-kind="Lead" data-company="C-0027" data-ring="Active" tabindex="0"><td><span class="id">P-0051</span></td>
+<td>Samuel Ortega</td>
+<td>Homeowner</td>
+<td>Ortega household</td>
+<td>Lead</td>
+<td>Active</td>
+<td class="ct-mail"></td>
+<td class="nowrap">(555) 010-0703</td>
+<td class="num"><span class="n" data-ct="person.P-0051.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0051.last">2026-11-12</span></td>
+</tr>
+<tr data-ct-person="P-0052" data-kind="Lead" data-company="C-0028" data-ring="Active" tabindex="0"><td><span class="id">P-0052</span></td>
+<td>Linda Okonkwo</td>
+<td>Homeowner</td>
+<td>Okonkwo household</td>
+<td>Lead</td>
+<td>Active</td>
+<td class="ct-mail"></td>
+<td class="nowrap">(555) 010-0704</td>
+<td class="num"><span class="n" data-ct="person.P-0052.touches">3</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0052.last">2026-11-07</span></td>
+</tr>
+<tr data-ct-person="P-0053" data-kind="Lead" data-company="C-0029" data-ring="Active" tabindex="0"><td><span class="id">P-0053</span></td>
+<td>Carmen Ruiz</td>
+<td>Homeowner</td>
+<td>Ruiz household</td>
+<td>Lead</td>
+<td>Active</td>
+<td class="ct-mail"></td>
+<td class="nowrap">(555) 010-0705</td>
+<td class="num"><span class="n" data-ct="person.P-0053.touches">3</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0053.last">2026-11-10</span></td>
+</tr>
+<tr data-ct-person="P-0054" data-kind="Lead" data-company="C-0030" data-ring="Cold" tabindex="0"><td><span class="id">P-0054</span></td>
+<td>Victor Lindgren</td>
+<td>Homeowner</td>
+<td>Lindgren household</td>
+<td>Lead</td>
+<td>Cold</td>
+<td class="ct-mail"></td>
+<td class="nowrap">(555) 010-0706</td>
+<td class="num"><span class="n" data-ct="person.P-0054.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="person.P-0054.last">2026-10-29</span></td>
+</tr>
+</tbody></table></div>
+<div id="ct-panel" data-ct-for="" class="ct-panel" aria-live="polite"><p class="muted">Click a person to see every touch with them, oldest first.</p></div>
+</div>
+</div>
+<div data-ct-pane="companies"><div class="pm-box ct-own" data-ct-own><b>Add your own company field.</b> Need a column only you track, like a contract renewal date, a region, or a rating? Name it and add it: it shows as a column below, you type into any company's row, and it saves as you type. This page has no server, so your fields stay in this browser only (when the browser allows saving page data); download the CSV to keep them. <label>Field name <input id="ct-field-name" type="text" maxlength="40" placeholder="e.g. Contract renewal"></label> <button type="button" id="ct-add-field" class="ap-btn">Add your own company field</button> <button type="button" id="ct-download" class="ap-btn">Download as CSV</button> <button type="button" id="ct-clear-fields" class="ap-btn ghost">Remove my fields</button> <span id="ct-field-msg" class="muted" role="status"></span></div>
+<p class="muted">Click a company to see its people.</p><div class="ct-scroll"><table id="ct-companies"><thead><tr><th>ID</th>
+<th>Company</th>
+<th>Type</th>
+<th>Lane</th>
+<th>What they do</th>
+<th class="num">People</th>
+<th class="num">Touches</th>
+<th>Last touch</th>
+<th>Website</th>
+<th data-ct-col="notes">Notes</th>
+</tr>
+</thead><tbody><tr data-ct-company="C-0001" data-type="Self" tabindex="0"><td><span class="id">C-0001</span></td>
+<td>Palmquay Properties</td>
+<td class="nowrap"><span class="dot" style="background:#23395b"></span>Self</td>
+<td>Palmquay</td>
+<td>Manages 14 commercial and apartment buildings in Sarasota and Manatee counties, and homes and condos for individual owners</td>
+<td class="num"><span class="n" data-ct="company.C-0001.people">9</span></td>
+<td class="num"><span class="n" data-ct="company.C-0001.touches">0</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0001.last">none</span></td>
+<td class="ct-mail">palmquay.example</td>
+<td data-ct-col="notes">The organization at the center of the ego network</td>
+</tr>
+<tr data-ct-company="C-0002" data-type="Contractor" tabindex="0"><td><span class="id">C-0002</span></td>
+<td>Kestrelbay Air &amp; Heat LLC</td>
+<td class="nowrap"><span class="dot" style="background:#1d5a85"></span>Contractor</td>
+<td>Procurement</td>
+<td>HVAC service for Palmquay&#x27;s buildings</td>
+<td class="num"><span class="n" data-ct="company.C-0002.people">3</span></td>
+<td class="num"><span class="n" data-ct="company.C-0002.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0002.last">2026-11-03</span></td>
+<td class="ct-mail">kestrelbay-air-heat.example</td>
+<td data-ct-col="notes">READY: approval packet built 2026-11-05; a conflict of interest was disclosed, so Legal reviews (Onboarding tab)</td>
+</tr>
+<tr data-ct-company="C-0003" data-type="Contractor" tabindex="0"><td><span class="id">C-0003</span></td>
+<td>Saltmarsh Roofing Co.</td>
+<td class="nowrap"><span class="dot" style="background:#1d5a85"></span>Contractor</td>
+<td>Procurement</td>
+<td>Roofing</td>
+<td class="num"><span class="n" data-ct="company.C-0003.people">2</span></td>
+<td class="num"><span class="n" data-ct="company.C-0003.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0003.last">2026-11-03</span></td>
+<td class="ct-mail">saltmarsh-roofing.example</td>
+<td data-ct-col="notes">BLOCKED: insurance certificate expired (Onboarding tab)</td>
+</tr>
+<tr data-ct-company="C-0004" data-type="Contractor" tabindex="0"><td><span class="id">C-0004</span></td>
+<td>Brightcurrent Electric Inc.</td>
+<td class="nowrap"><span class="dot" style="background:#1d5a85"></span>Contractor</td>
+<td>Procurement</td>
+<td>Electrical work</td>
+<td class="num"><span class="n" data-ct="company.C-0004.people">2</span></td>
+<td class="num"><span class="n" data-ct="company.C-0004.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0004.last">2026-11-03</span></td>
+<td class="ct-mail">brightcurrent-electric.example</td>
+<td data-ct-col="notes">BLOCKED: liability coverage below the company minimum (Onboarding tab)</td>
+</tr>
+<tr data-ct-company="C-0005" data-type="Contractor" tabindex="0"><td><span class="id">C-0005</span></td>
+<td>Fernhollow Grounds LLC</td>
+<td class="nowrap"><span class="dot" style="background:#1d5a85"></span>Contractor</td>
+<td>Procurement</td>
+<td>Landscaping</td>
+<td class="num"><span class="n" data-ct="company.C-0005.people">2</span></td>
+<td class="num"><span class="n" data-ct="company.C-0005.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0005.last">2026-11-03</span></td>
+<td class="ct-mail">fernhollow-grounds.example</td>
+<td data-ct-col="notes">BLOCKED: no W-9 on file (Onboarding tab)</td>
+</tr>
+<tr data-ct-company="C-0006" data-type="Contractor" tabindex="0"><td><span class="id">C-0006</span></td>
+<td>Clearsail Janitorial Services LLC</td>
+<td class="nowrap"><span class="dot" style="background:#1d5a85"></span>Contractor</td>
+<td>Procurement</td>
+<td>Janitorial</td>
+<td class="num"><span class="n" data-ct="company.C-0006.people">2</span></td>
+<td class="num"><span class="n" data-ct="company.C-0006.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0006.last">2026-11-03</span></td>
+<td class="ct-mail">clearsail-janitorial.example</td>
+<td data-ct-col="notes">BLOCKED: Palmquay not named as additional insured (Onboarding tab)</td>
+</tr>
+<tr data-ct-company="C-0007" data-type="Contractor" tabindex="0"><td><span class="id">C-0007</span></td>
+<td>Bayvane Plumbing Inc.</td>
+<td class="nowrap"><span class="dot" style="background:#1d5a85"></span>Contractor</td>
+<td>Procurement</td>
+<td>Plumbing for Palmquay&#x27;s buildings</td>
+<td class="num"><span class="n" data-ct="company.C-0007.people">2</span></td>
+<td class="num"><span class="n" data-ct="company.C-0007.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0007.last">2026-11-03</span></td>
+<td class="ct-mail">bayvane-plumbing.example</td>
+<td data-ct-col="notes">HOLD: license expires within 30 days of 2026-11-05 (Onboarding tab)</td>
+</tr>
+<tr data-ct-company="C-0008" data-type="Contractor" tabindex="0"><td><span class="id">C-0008</span></td>
+<td>Gulfpine Pest Control Inc.</td>
+<td class="nowrap"><span class="dot" style="background:#1d5a85"></span>Contractor</td>
+<td>Procurement</td>
+<td>Pest control</td>
+<td class="num"><span class="n" data-ct="company.C-0008.people">2</span></td>
+<td class="num"><span class="n" data-ct="company.C-0008.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0008.last">2026-11-03</span></td>
+<td class="ct-mail">gulfpine-pest.example</td>
+<td data-ct-col="notes">BLOCKED: the insurance names a different company than the W-9 (Onboarding tab)</td>
+</tr>
+<tr data-ct-company="C-0009" data-type="Contractor" tabindex="0"><td><span class="id">C-0009</span></td>
+<td>Skyquay Lift &amp; Fire Inc.</td>
+<td class="nowrap"><span class="dot" style="background:#1d5a85"></span>Contractor</td>
+<td>Procurement</td>
+<td>Elevator and fire systems</td>
+<td class="num"><span class="n" data-ct="company.C-0009.people">2</span></td>
+<td class="num"><span class="n" data-ct="company.C-0009.touches">3</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0009.last">2026-11-03</span></td>
+<td class="ct-mail">skyquay-lift-fire.example</td>
+<td data-ct-col="notes">READY: a $120,000 job, so all four approvers sign (Onboarding tab)</td>
+</tr>
+<tr data-ct-company="C-0010" data-type="Supplier" tabindex="0"><td><span class="id">C-0010</span></td>
+<td>Gulfweave Furnishings</td>
+<td class="nowrap"><span class="dot" style="background:#2a9d8f"></span>Supplier</td>
+<td>Procurement</td>
+<td>Furniture supplier for the Unit 4B furnishing project (code GW)</td>
+<td class="num"><span class="n" data-ct="company.C-0010.people">2</span></td>
+<td class="num"><span class="n" data-ct="company.C-0010.touches">7</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0010.last">2026-11-21</span></td>
+<td class="ct-mail">gulfweave.example</td>
+<td data-ct-col="notes">Invoiced 2026-11-12; its change order CO-CR-001 is on the Documents tab</td>
+</tr>
+<tr data-ct-company="C-0011" data-type="Supplier" tabindex="0"><td><span class="id">C-0011</span></td>
+<td>Mangrove Home Supply</td>
+<td class="nowrap"><span class="dot" style="background:#2a9d8f"></span>Supplier</td>
+<td>Procurement</td>
+<td>Furniture supplier for the Unit 4B furnishing project (code MH)</td>
+<td class="num"><span class="n" data-ct="company.C-0011.people">2</span></td>
+<td class="num"><span class="n" data-ct="company.C-0011.touches">3</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0011.last">2026-11-07</span></td>
+<td class="ct-mail">mangrovehome.example</td>
+<td data-ct-col="notes">Backordered the sofa on 2026-11-07 (new ship date 2026-12-01)</td>
+</tr>
+<tr data-ct-company="C-0012" data-type="Supplier" tabindex="0"><td><span class="id">C-0012</span></td>
+<td>Keystone Coast Furniture</td>
+<td class="nowrap"><span class="dot" style="background:#2a9d8f"></span>Supplier</td>
+<td>Procurement</td>
+<td>Furniture supplier for the Unit 4B furnishing project (code KC)</td>
+<td class="num"><span class="n" data-ct="company.C-0012.people">2</span></td>
+<td class="num"><span class="n" data-ct="company.C-0012.touches">5</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0012.last">2026-11-21</span></td>
+<td class="ct-mail">keystonecoast.example</td>
+<td data-ct-col="notes">Its order acknowledgment is on the Documents tab</td>
+</tr>
+<tr data-ct-company="C-0013" data-type="Owner" tabindex="0"><td><span class="id">C-0013</span></td>
+<td>Brandt household</td>
+<td class="nowrap"><span class="dot" style="background:#d9822b"></span>Owner</td>
+<td>Customer success</td>
+<td>Owns 3906 Gullhaven Ter, Bradenton (fictional), a home with a tenant</td>
+<td class="num"><span class="n" data-ct="company.C-0013.people">3</span></td>
+<td class="num"><span class="n" data-ct="company.C-0013.touches">8</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0013.last">2026-12-01</span></td>
+<td class="ct-mail"></td>
+<td data-ct-col="notes">Palmquay manages it from 2026-11-15 (the December month records)</td>
+</tr>
+<tr data-ct-company="C-0014" data-type="Owner" tabindex="0"><td><span class="id">C-0014</span></td>
+<td>Coralwick Rentals LLC</td>
+<td class="nowrap"><span class="dot" style="background:#d9822b"></span>Owner</td>
+<td>Customer success</td>
+<td>An LLC that owns 6032 Driftmark Way, Lakewood Ranch (fictional)</td>
+<td class="num"><span class="n" data-ct="company.C-0014.people">1</span></td>
+<td class="num"><span class="n" data-ct="company.C-0014.touches">3</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0014.last">2026-11-01</span></td>
+<td class="ct-mail">coralwick-rentals.example</td>
+<td data-ct-col="notes">Agreement effective 2026-11-15; onboarding still open (New owners tab)</td>
+</tr>
+<tr data-ct-company="C-0015" data-type="Owner" tabindex="0"><td><span class="id">C-0015</span></td>
+<td>Fontaine household</td>
+<td class="nowrap"><span class="dot" style="background:#d9822b"></span>Owner</td>
+<td>Customer success</td>
+<td>Owns 915 Brinemoor Dr, Venice (fictional); the owner lives in Canada</td>
+<td class="num"><span class="n" data-ct="company.C-0015.people">1</span></td>
+<td class="num"><span class="n" data-ct="company.C-0015.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0015.last">2026-11-02</span></td>
+<td class="ct-mail"></td>
+<td data-ct-col="notes">Agreement effective 2026-11-15; onboarding still open (New owners tab)</td>
+</tr>
+<tr data-ct-company="C-0016" data-type="Owner" tabindex="0"><td><span class="id">C-0016</span></td>
+<td>Haddad household</td>
+<td class="nowrap"><span class="dot" style="background:#d9822b"></span>Owner</td>
+<td>Customer success</td>
+<td>Owns 1340 Lanternfish Cir, Venice (fictional), a home with a tenant, taken over from Tidewell Rentals</td>
+<td class="num"><span class="n" data-ct="company.C-0016.people">2</span></td>
+<td class="num"><span class="n" data-ct="company.C-0016.touches">5</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0016.last">2026-12-01</span></td>
+<td class="ct-mail"></td>
+<td data-ct-col="notes">Palmquay manages it from 2026-11-15 (the December month records); owner review on the Customer success tab</td>
+</tr>
+<tr data-ct-company="C-0017" data-type="Owner" tabindex="0"><td><span class="id">C-0017</span></td>
+<td>Marsh household</td>
+<td class="nowrap"><span class="dot" style="background:#d9822b"></span>Owner</td>
+<td>Customer success</td>
+<td>Owns Unit 2B, 410 Seagrape Hollow Way, Bradenton (fictional), a condo</td>
+<td class="num"><span class="n" data-ct="company.C-0017.people">1</span></td>
+<td class="num"><span class="n" data-ct="company.C-0017.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0017.last">2026-11-02</span></td>
+<td class="ct-mail"></td>
+<td data-ct-col="notes">Agreement effective 2026-11-15; onboarding on hold (New owners tab)</td>
+</tr>
+<tr data-ct-company="C-0018" data-type="Owner" tabindex="0"><td><span class="id">C-0018</span></td>
+<td>Petrakis household</td>
+<td class="nowrap"><span class="dot" style="background:#d9822b"></span>Owner</td>
+<td>Customer success</td>
+<td>Owns 4410 Kestrelwood Ct, Sarasota (fictional); the owner lives in Ohio</td>
+<td class="num"><span class="n" data-ct="company.C-0018.people">1</span></td>
+<td class="num"><span class="n" data-ct="company.C-0018.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0018.last">2026-11-03</span></td>
+<td class="ct-mail"></td>
+<td data-ct-col="notes">Agreement effective 2026-11-15; onboarding still open (New owners tab)</td>
+</tr>
+<tr data-ct-company="C-0019" data-type="Owner" tabindex="0"><td><span class="id">C-0019</span></td>
+<td>Varma household</td>
+<td class="nowrap"><span class="dot" style="background:#d9822b"></span>Owner</td>
+<td>Customer success</td>
+<td>Owns Unit 304, 120 Heronmark Blvd, Sarasota (fictional), a condo; the owner lives in Illinois</td>
+<td class="num"><span class="n" data-ct="company.C-0019.people">1</span></td>
+<td class="num"><span class="n" data-ct="company.C-0019.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0019.last">2026-11-03</span></td>
+<td class="ct-mail"></td>
+<td data-ct-col="notes">Agreement effective 2026-11-15; onboarding still open (New owners tab)</td>
+</tr>
+<tr data-ct-company="C-0020" data-type="Owner" tabindex="0"><td><span class="id">C-0020</span></td>
+<td>Whitlock household</td>
+<td class="nowrap"><span class="dot" style="background:#d9822b"></span>Owner</td>
+<td>Customer success</td>
+<td>Owns 2217 Saltwhistle Ln, Sarasota (fictional); the owners live in North Carolina</td>
+<td class="num"><span class="n" data-ct="company.C-0020.people">2</span></td>
+<td class="num"><span class="n" data-ct="company.C-0020.touches">5</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0020.last">2026-11-17</span></td>
+<td class="ct-mail"></td>
+<td data-ct-col="notes">Agreement effective 2026-11-15; onboarding still open (New owners tab); the agreement copies are on the Documents tab</td>
+</tr>
+<tr data-ct-company="C-0021" data-type="Property manager" tabindex="0"><td><span class="id">C-0021</span></td>
+<td>Tidewell Rentals</td>
+<td class="nowrap"><span class="dot" style="background:#8a6d3b"></span>Property manager</td>
+<td>Customer success</td>
+<td>The Haddad home&#x27;s last manager; it left on 2026-11-14</td>
+<td class="num"><span class="n" data-ct="company.C-0021.people">1</span></td>
+<td class="num"><span class="n" data-ct="company.C-0021.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0021.last">2026-11-03</span></td>
+<td class="ct-mail">tidewell-rentals.example</td>
+<td data-ct-col="notes">Moved the tenant&#x27;s deposit $200 short; the gap is still open (Customer success tab)</td>
+</tr>
+<tr data-ct-company="C-0022" data-type="Association" tabindex="0"><td><span class="id">C-0022</span></td>
+<td>Heronwood Isles Owners Association</td>
+<td class="nowrap"><span class="dot" style="background:#6a8d2f"></span>Association</td>
+<td>Customer success</td>
+<td>A community association</td>
+<td class="num"><span class="n" data-ct="company.C-0022.people">1</span></td>
+<td class="num"><span class="n" data-ct="company.C-0022.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0022.last">2026-11-18</span></td>
+<td class="ct-mail">heronwood-isles.example</td>
+<td data-ct-col="notes">Sent a leasing letter for the Marsh unit, whose association is Seagrape Hollow&#x27;s, not this one; Palmquay never sent it, so the Property Manager checks it (Documents tab)</td>
+</tr>
+<tr data-ct-company="C-0023" data-type="Contractor" tabindex="0"><td><span class="id">C-0023</span></td>
+<td>Coastline Air Service</td>
+<td class="nowrap"><span class="dot" style="background:#1d5a85"></span>Contractor</td>
+<td>Customer success</td>
+<td>A/C service for owner homes</td>
+<td class="num"><span class="n" data-ct="company.C-0023.people">1</span></td>
+<td class="num"><span class="n" data-ct="company.C-0023.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0023.last">2026-12-01</span></td>
+<td class="ct-mail">coastline-air.example</td>
+<td data-ct-col="notes">Invoice CAS-1207 for the Brandt home, $185: under $500, so no owner approval needed</td>
+</tr>
+<tr data-ct-company="C-0024" data-type="Contractor" tabindex="0"><td><span class="id">C-0024</span></td>
+<td>Mangrove Plumbing Co.</td>
+<td class="nowrap"><span class="dot" style="background:#1d5a85"></span>Contractor</td>
+<td>Customer success</td>
+<td>Plumbing for owner homes</td>
+<td class="num"><span class="n" data-ct="company.C-0024.people">1</span></td>
+<td class="num"><span class="n" data-ct="company.C-0024.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0024.last">2026-12-01</span></td>
+<td class="ct-mail">mangrove-plumbing.example</td>
+<td data-ct-col="notes">Quote MPC-0412 for the Haddad home, $640: over the $500 repair limit, so it waits for the owner&#x27;s yes</td>
+</tr>
+<tr data-ct-company="C-0025" data-type="Lead" tabindex="0"><td><span class="id">C-0025</span></td>
+<td>Achebe household</td>
+<td class="nowrap"><span class="dot" style="background:#7b5ea7"></span>Lead</td>
+<td>Sales</td>
+<td>Owns 1188 Coquina Bay Ct, Lakewood Ranch (fictional), a townhome; lead P04 on the Pipeline tab</td>
+<td class="num"><span class="n" data-ct="company.C-0025.people">1</span></td>
+<td class="num"><span class="n" data-ct="company.C-0025.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0025.last">2026-11-12</span></td>
+<td class="ct-mail"></td>
+<td data-ct-col="notes">Referred by an owner, James Brandt</td>
+</tr>
+<tr data-ct-company="C-0026" data-type="Lead" tabindex="0"><td><span class="id">C-0026</span></td>
+<td>Okafor household</td>
+<td class="nowrap"><span class="dot" style="background:#7b5ea7"></span>Lead</td>
+<td>Sales</td>
+<td>Owns 3021 Heron Lagoon Way, Sarasota (fictional); lead P05 on the Pipeline tab</td>
+<td class="num"><span class="n" data-ct="company.C-0026.people">1</span></td>
+<td class="num"><span class="n" data-ct="company.C-0026.touches">1</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0026.last">2026-11-06</span></td>
+<td class="ct-mail"></td>
+<td data-ct-col="notes">The CRM holds him twice (P05, and P13 as Dan Okafor, flagged as a duplicate); here he is one person with one ID</td>
+</tr>
+<tr data-ct-company="C-0027" data-type="Lead" tabindex="0"><td><span class="id">C-0027</span></td>
+<td>Ortega household</td>
+<td class="nowrap"><span class="dot" style="background:#7b5ea7"></span>Lead</td>
+<td>Sales</td>
+<td>Owns 3340 Sabal Crest Dr, Sarasota (fictional), an inherited home; lead P09 on the Pipeline tab</td>
+<td class="num"><span class="n" data-ct="company.C-0027.people">1</span></td>
+<td class="num"><span class="n" data-ct="company.C-0027.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0027.last">2026-11-12</span></td>
+<td class="ct-mail"></td>
+<td data-ct-col="notes">An estate attorney referred him</td>
+</tr>
+<tr data-ct-company="C-0028" data-type="Lead" tabindex="0"><td><span class="id">C-0028</span></td>
+<td>Okonkwo household</td>
+<td class="nowrap"><span class="dot" style="background:#7b5ea7"></span>Lead</td>
+<td>Sales</td>
+<td>Owns 1502 Ninth Ave W, Bradenton (fictional), a 4-unit building; lead P12 on the Pipeline tab</td>
+<td class="num"><span class="n" data-ct="company.C-0028.people">1</span></td>
+<td class="num"><span class="n" data-ct="company.C-0028.touches">3</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0028.last">2026-11-07</span></td>
+<td class="ct-mail"></td>
+<td data-ct-col="notes">Referred by an owner, Coralwick Rentals LLC</td>
+</tr>
+<tr data-ct-company="C-0029" data-type="Lead" tabindex="0"><td><span class="id">C-0029</span></td>
+<td>Ruiz household</td>
+<td class="nowrap"><span class="dot" style="background:#7b5ea7"></span>Lead</td>
+<td>Sales</td>
+<td>Owns 2675 Siesta Palms Cir, Sarasota (fictional); lead P14 on the Pipeline tab</td>
+<td class="num"><span class="n" data-ct="company.C-0029.people">1</span></td>
+<td class="num"><span class="n" data-ct="company.C-0029.touches">3</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0029.last">2026-11-10</span></td>
+<td class="ct-mail"></td>
+<td data-ct-col="notes">Listed the home for rent herself before calling</td>
+</tr>
+<tr data-ct-company="C-0030" data-type="Lead" tabindex="0"><td><span class="id">C-0030</span></td>
+<td>Lindgren household</td>
+<td class="nowrap"><span class="dot" style="background:#7b5ea7"></span>Lead</td>
+<td>Sales</td>
+<td>Owns 801 Bayou Point Rd, Osprey (fictional); lead P16 on the Pipeline tab</td>
+<td class="num"><span class="n" data-ct="company.C-0030.people">1</span></td>
+<td class="num"><span class="n" data-ct="company.C-0030.touches">2</span></td>
+<td class="nowrap"><span class="n" data-ct="company.C-0030.last">2026-10-29</span></td>
+<td class="ct-mail"></td>
+<td data-ct-col="notes">Lost: chose to self-manage after comparing fees</td>
+</tr>
+</tbody></table></div>
+</div>
+<div data-ct-pane="ego"><p class="lead" data-ct-explain>An ego network is a map of one organization's own ties (drawn like this, it is called a sociogram): Palmquay Properties sits in the middle, each company it works with sits on the outer circle, grouped by type, and each person sits beside their company.</p><p class="muted"><span class="n" data-ct="ego.nodes">84</span> dots: <span class="n" data-ct="companies">30</span> companies (the one in the middle included) and <span class="n" data-ct="people">54</span> people. Click a person to see their touches, or a company to see its people.</p><div class="ct-legend"><span><span class="dot" style="background:#23395b"></span>Self <span class="n" data-ct="types.Self">1</span></span><span><span class="dot" style="background:#1d5a85"></span>Contractor <span class="n" data-ct="types.Contractor">10</span></span><span><span class="dot" style="background:#2a9d8f"></span>Supplier <span class="n" data-ct="types.Supplier">3</span></span><span><span class="dot" style="background:#d9822b"></span>Owner <span class="n" data-ct="types.Owner">8</span></span><span><span class="dot" style="background:#8a6d3b"></span>Property manager <span class="n" data-ct="types.Property manager">1</span></span><span><span class="dot" style="background:#6a8d2f"></span>Association <span class="n" data-ct="types.Association">1</span></span><span><span class="dot" style="background:#7b5ea7"></span>Lead <span class="n" data-ct="types.Lead">6</span></span></div>
+<div class="ct-ego"><svg id="ct-ego" viewBox="0 0 960 960" role="img" aria-label="Ego network: Palmquay Properties in the middle, 29 companies around it, 54 people"><line data-edge="C-0001/C-0002" x1="480" y1="480" x2="480.00" y2="240.00" class="ct-spoke"/><line data-edge="C-0002/P-0010" x1="480.00" y1="240.00" x2="465.62" y2="213.67" class="ct-tie"/><line data-edge="C-0002/P-0011" x1="480.00" y1="240.00" x2="480.00" y2="210.00" class="ct-tie"/><line data-edge="C-0002/P-0012" x1="480.00" y1="240.00" x2="494.38" y2="213.67" class="ct-tie"/><line data-edge="C-0001/C-0003" x1="480" y1="480" x2="522.85" y2="243.86" class="ct-spoke"/><line data-edge="C-0003/P-0013" x1="522.85" y1="243.86" x2="520.74" y2="213.93" class="ct-tie"/><line data-edge="C-0003/P-0014" x1="522.85" y1="243.86" x2="535.35" y2="216.58" class="ct-tie"/><line data-edge="C-0001/C-0004" x1="480" y1="480" x2="564.33" y2="255.30" class="ct-spoke"/><line data-edge="C-0004/P-0015" x1="564.33" y1="255.30" x2="567.59" y2="225.48" class="ct-tie"/><line data-edge="C-0004/P-0016" x1="564.33" y1="255.30" x2="581.49" y2="230.70" class="ct-tie"/><line data-edge="C-0001/C-0005" x1="480" y1="480" x2="603.10" y2="273.97" class="ct-spoke"/><line data-edge="C-0005/P-0017" x1="603.10" y1="273.97" x2="611.63" y2="245.21" class="ct-tie"/><line data-edge="C-0005/P-0018" x1="603.10" y1="273.97" x2="624.38" y2="252.83" class="ct-tie"/><line data-edge="C-0001/C-0006" x1="480" y1="480" x2="637.91" y2="299.26" class="ct-spoke"/><line data-edge="C-0006/P-0019" x1="637.91" y1="299.26" x2="651.44" y2="272.49" class="ct-tie"/><line data-edge="C-0006/P-0020" x1="637.91" y1="299.26" x2="662.62" y2="282.26" class="ct-tie"/><line data-edge="C-0001/C-0007" x1="480" y1="480" x2="667.64" y2="330.36" class="ct-spoke"/><line data-edge="C-0007/P-0021" x1="667.64" y1="330.36" x2="685.74" y2="306.44" class="ct-tie"/><line data-edge="C-0007/P-0022" x1="667.64" y1="330.36" x2="694.99" y2="318.04" class="ct-tie"/><line data-edge="C-0001/C-0008" x1="480" y1="480" x2="691.34" y2="366.27" class="ct-spoke"/><line data-edge="C-0008/P-0023" x1="691.34" y1="366.27" x2="713.42" y2="345.96" class="ct-tie"/><line data-edge="C-0008/P-0024" x1="691.34" y1="366.27" x2="720.46" y2="359.03" class="ct-tie"/><line data-edge="C-0001/C-0009" x1="480" y1="480" x2="708.25" y2="405.84" class="ct-spoke"/><line data-edge="C-0009/P-0025" x1="708.25" y1="405.84" x2="733.60" y2="389.79" class="ct-tie"/><line data-edge="C-0009/P-0026" x1="708.25" y1="405.84" x2="738.19" y2="403.91" class="ct-tie"/><line data-edge="C-0001/C-0023" x1="480" y1="480" x2="717.83" y2="447.78" class="ct-spoke"/><line data-edge="C-0023/P-0047" x1="717.83" y1="447.78" x2="747.56" y2="443.76" class="ct-tie"/><line data-edge="C-0001/C-0024" x1="480" y1="480" x2="719.76" y2="490.77" class="ct-spoke"/><line data-edge="C-0024/P-0048" x1="719.76" y1="490.77" x2="749.73" y2="492.11" class="ct-tie"/><line data-edge="C-0001/C-0010" x1="480" y1="480" x2="700.69" y2="574.33" class="ct-spoke"/><line data-edge="C-0010/P-0027" x1="700.69" y1="574.33" x2="730.33" y2="578.93" class="ct-tie"/><line data-edge="C-0010/P-0028" x1="700.69" y1="574.33" x2="724.50" y2="592.58" class="ct-tie"/><line data-edge="C-0001/C-0011" x1="480" y1="480" x2="680.30" y2="612.22" class="ct-spoke"/><line data-edge="C-0011/P-0029" x1="680.30" y1="612.22" x2="708.65" y2="622.03" class="ct-tie"/><line data-edge="C-0011/P-0030" x1="680.30" y1="612.22" x2="700.47" y2="634.42" class="ct-tie"/><line data-edge="C-0001/C-0012" x1="480" y1="480" x2="653.47" y2="645.86" class="ct-spoke"/><line data-edge="C-0012/P-0031" x1="653.47" y1="645.86" x2="679.61" y2="660.58" class="ct-tie"/><line data-edge="C-0012/P-0032" x1="653.47" y1="645.86" x2="669.35" y2="671.31" class="ct-tie"/><line data-edge="C-0001/C-0013" x1="480" y1="480" x2="584.13" y2="696.23" class="ct-spoke"/><line data-edge="C-0013/P-0033" x1="584.13" y1="696.23" x2="608.51" y2="713.71" class="ct-tie"/><line data-edge="C-0013/P-0034" x1="584.13" y1="696.23" x2="597.15" y2="723.26" class="ct-tie"/><line data-edge="C-0013/P-0035" x1="584.13" y1="696.23" x2="582.60" y2="726.19" class="ct-tie"/><line data-edge="C-0001/C-0014" x1="480" y1="480" x2="543.85" y2="711.35" class="ct-spoke"/><line data-edge="C-0014/P-0036" x1="543.85" y1="711.35" x2="551.83" y2="740.27" class="ct-tie"/><line data-edge="C-0001/C-0015" x1="480" y1="480" x2="501.51" y2="719.03" class="ct-spoke"/><line data-edge="C-0015/P-0037" x1="501.51" y1="719.03" x2="504.20" y2="748.91" class="ct-tie"/><line data-edge="C-0001/C-0016" x1="480" y1="480" x2="458.49" y2="719.03" class="ct-spoke"/><line data-edge="C-0016/P-0038" x1="458.49" y1="719.03" x2="463.27" y2="748.65" class="ct-tie"/><line data-edge="C-0016/P-0039" x1="458.49" y1="719.03" x2="448.49" y2="747.32" class="ct-tie"/><line data-edge="C-0001/C-0017" x1="480" y1="480" x2="416.15" y2="711.35" class="ct-spoke"/><line data-edge="C-0017/P-0040" x1="416.15" y1="711.35" x2="408.17" y2="740.27" class="ct-tie"/><line data-edge="C-0001/C-0018" x1="480" y1="480" x2="375.87" y2="696.23" class="ct-spoke"/><line data-edge="C-0018/P-0041" x1="375.87" y1="696.23" x2="362.85" y2="723.26" class="ct-tie"/><line data-edge="C-0001/C-0019" x1="480" y1="480" x2="338.93" y2="674.16" class="ct-spoke"/><line data-edge="C-0019/P-0042" x1="338.93" y1="674.16" x2="321.30" y2="698.43" class="ct-tie"/><line data-edge="C-0001/C-0020" x1="480" y1="480" x2="306.53" y2="645.86" class="ct-spoke"/><line data-edge="C-0020/P-0043" x1="306.53" y1="645.86" x2="290.65" y2="671.31" class="ct-tie"/><line data-edge="C-0020/P-0044" x1="306.53" y1="645.86" x2="280.39" y2="660.58" class="ct-tie"/><line data-edge="C-0001/C-0021" x1="480" y1="480" x2="259.31" y2="574.33" class="ct-spoke"/><line data-edge="C-0021/P-0045" x1="259.31" y1="574.33" x2="231.73" y2="586.12" class="ct-tie"/><line data-edge="C-0001/C-0022" x1="480" y1="480" x2="240.24" y2="490.77" class="ct-spoke"/><line data-edge="C-0022/P-0046" x1="240.24" y1="490.77" x2="210.27" y2="492.11" class="ct-tie"/><line data-edge="C-0001/C-0025" x1="480" y1="480" x2="251.75" y2="405.84" class="ct-spoke"/><line data-edge="C-0025/P-0049" x1="251.75" y1="405.84" x2="223.21" y2="396.57" class="ct-tie"/><line data-edge="C-0001/C-0026" x1="480" y1="480" x2="268.66" y2="366.27" class="ct-spoke"/><line data-edge="C-0026/P-0050" x1="268.66" y1="366.27" x2="242.24" y2="352.06" class="ct-tie"/><line data-edge="C-0001/C-0027" x1="480" y1="480" x2="292.36" y2="330.36" class="ct-spoke"/><line data-edge="C-0027/P-0051" x1="292.36" y1="330.36" x2="268.91" y2="311.66" class="ct-tie"/><line data-edge="C-0001/C-0028" x1="480" y1="480" x2="322.09" y2="299.26" class="ct-spoke"/><line data-edge="C-0028/P-0052" x1="322.09" y1="299.26" x2="302.36" y2="276.67" class="ct-tie"/><line data-edge="C-0001/C-0029" x1="480" y1="480" x2="356.90" y2="273.97" class="ct-spoke"/><line data-edge="C-0029/P-0053" x1="356.90" y1="273.97" x2="341.52" y2="248.22" class="ct-tie"/><line data-edge="C-0001/C-0030" x1="480" y1="480" x2="395.67" y2="255.30" class="ct-spoke"/><line data-edge="C-0030/P-0054" x1="395.67" y1="255.30" x2="385.13" y2="227.22" class="ct-tie"/><line data-edge="C-0001/P-0001" x1="480" y1="480" x2="480.00" y2="416.00" class="ct-tie"/><line data-edge="C-0001/P-0002" x1="480" y1="480" x2="521.14" y2="430.97" class="ct-tie"/><line data-edge="C-0001/P-0003" x1="480" y1="480" x2="543.03" y2="468.89" class="ct-tie"/><line data-edge="C-0001/P-0004" x1="480" y1="480" x2="535.43" y2="512.00" class="ct-tie"/><line data-edge="C-0001/P-0005" x1="480" y1="480" x2="501.89" y2="540.14" class="ct-tie"/><line data-edge="C-0001/P-0006" x1="480" y1="480" x2="458.11" y2="540.14" class="ct-tie"/><line data-edge="C-0001/P-0007" x1="480" y1="480" x2="424.57" y2="512.00" class="ct-tie"/><line data-edge="C-0001/P-0008" x1="480" y1="480" x2="416.97" y2="468.89" class="ct-tie"/><line data-edge="C-0001/P-0009" x1="480" y1="480" x2="438.86" y2="430.97" class="ct-tie"/><circle cx="465.62" cy="213.67" r="4.5" data-node="P-0010" data-node-type="person" data-of="C-0002" stroke="#1d5a85" class="ct-person"><title>Tomas Ferreira, Managing Member (Kestrelbay Air &amp; Heat LLC)</title></circle><circle cx="480.00" cy="210.00" r="4.5" data-node="P-0011" data-node-type="person" data-of="C-0002" stroke="#1d5a85" class="ct-person"><title>Joanne Pike, Office Manager (Kestrelbay Air &amp; Heat LLC)</title></circle><circle cx="494.38" cy="213.67" r="4.5" data-node="P-0012" data-node-type="person" data-of="C-0002" stroke="#1d5a85" class="ct-person"><title>Ray Reyes, Part owner (10%) (Kestrelbay Air &amp; Heat LLC)</title></circle><circle cx="480.00" cy="240.00" r="11.5" data-node="C-0002" data-node-type="company" data-type="Contractor" data-slot="0" fill="#1d5a85"><title>Kestrelbay Air &amp; Heat LLC (Contractor): 3 people</title></circle><circle cx="520.74" cy="213.93" r="4.5" data-node="P-0013" data-node-type="person" data-of="C-0003" stroke="#1d5a85" class="ct-person"><title>Owen Pratt, President (Saltmarsh Roofing Co.)</title></circle><circle cx="535.35" cy="216.58" r="4.5" data-node="P-0014" data-node-type="person" data-of="C-0003" stroke="#1d5a85" class="ct-person"><title>Kendra Lowe, Office Manager (Saltmarsh Roofing Co.)</title></circle><circle cx="522.85" cy="243.86" r="10.0" data-node="C-0003" data-node-type="company" data-type="Contractor" data-slot="1" fill="#1d5a85"><title>Saltmarsh Roofing Co. (Contractor): 2 people</title></circle><circle cx="567.59" cy="225.48" r="4.5" data-node="P-0015" data-node-type="person" data-of="C-0004" stroke="#1d5a85" class="ct-person"><title>Lydia Chen, Owner (Brightcurrent Electric Inc.)</title></circle><circle cx="581.49" cy="230.70" r="4.5" data-node="P-0016" data-node-type="person" data-of="C-0004" stroke="#1d5a85" class="ct-person"><title>Andre Whitfield, Estimator (Brightcurrent Electric Inc.)</title></circle><circle cx="564.33" cy="255.30" r="10.0" data-node="C-0004" data-node-type="company" data-type="Contractor" data-slot="2" fill="#1d5a85"><title>Brightcurrent Electric Inc. (Contractor): 2 people</title></circle><circle cx="611.63" cy="245.21" r="4.5" data-node="P-0017" data-node-type="person" data-of="C-0005" stroke="#1d5a85" class="ct-person"><title>Marco Delgado, Owner (Fernhollow Grounds LLC)</title></circle><circle cx="624.38" cy="252.83" r="4.5" data-node="P-0018" data-node-type="person" data-of="C-0005" stroke="#1d5a85" class="ct-person"><title>Tess Albright, Office Manager (Fernhollow Grounds LLC)</title></circle><circle cx="603.10" cy="273.97" r="10.0" data-node="C-0005" data-node-type="company" data-type="Contractor" data-slot="3" fill="#1d5a85"><title>Fernhollow Grounds LLC (Contractor): 2 people</title></circle><circle cx="651.44" cy="272.49" r="4.5" data-node="P-0019" data-node-type="person" data-of="C-0006" stroke="#1d5a85" class="ct-person"><title>Nina Patel, Managing Member (Clearsail Janitorial Services LLC)</title></circle><circle cx="662.62" cy="282.26" r="4.5" data-node="P-0020" data-node-type="person" data-of="C-0006" stroke="#1d5a85" class="ct-person"><title>Jorge Salas, Operations Manager (Clearsail Janitorial Services LLC)</title></circle><circle cx="637.91" cy="299.26" r="10.0" data-node="C-0006" data-node-type="company" data-type="Contractor" data-slot="4" fill="#1d5a85"><title>Clearsail Janitorial Services LLC (Contractor): 2 people</title></circle><circle cx="685.74" cy="306.44" r="4.5" data-node="P-0021" data-node-type="person" data-of="C-0007" stroke="#1d5a85" class="ct-person"><title>Grant Holloway, President (Bayvane Plumbing Inc.)</title></circle><circle cx="694.99" cy="318.04" r="4.5" data-node="P-0022" data-node-type="person" data-of="C-0007" stroke="#1d5a85" class="ct-person"><title>Sofia Marin, Dispatcher (Bayvane Plumbing Inc.)</title></circle><circle cx="667.64" cy="330.36" r="10.0" data-node="C-0007" data-node-type="company" data-type="Contractor" data-slot="5" fill="#1d5a85"><title>Bayvane Plumbing Inc. (Contractor): 2 people</title></circle><circle cx="713.42" cy="345.96" r="4.5" data-node="P-0023" data-node-type="person" data-of="C-0008" stroke="#1d5a85" class="ct-person"><title>Derek Mills, President (Gulfpine Pest Control Inc.)</title></circle><circle cx="720.46" cy="359.03" r="4.5" data-node="P-0024" data-node-type="person" data-of="C-0008" stroke="#1d5a85" class="ct-person"><title>Wade Kessler, Office Manager (Gulfpine Pest Control Inc.)</title></circle><circle cx="691.34" cy="366.27" r="10.0" data-node="C-0008" data-node-type="company" data-type="Contractor" data-slot="6" fill="#1d5a85"><title>Gulfpine Pest Control Inc. (Contractor): 2 people</title></circle><circle cx="733.60" cy="389.79" r="4.5" data-node="P-0025" data-node-type="person" data-of="C-0009" stroke="#1d5a85" class="ct-person"><title>Alicia Romero, Vice President (Skyquay Lift &amp; Fire Inc.)</title></circle><circle cx="738.19" cy="403.91" r="4.5" data-node="P-0026" data-node-type="person" data-of="C-0009" stroke="#1d5a85" class="ct-person"><title>Keisha Morrow, Project Coordinator (Skyquay Lift &amp; Fire Inc.)</title></circle><circle cx="708.25" cy="405.84" r="10.0" data-node="C-0009" data-node-type="company" data-type="Contractor" data-slot="7" fill="#1d5a85"><title>Skyquay Lift &amp; Fire Inc. (Contractor): 2 people</title></circle><circle cx="747.56" cy="443.76" r="4.5" data-node="P-0047" data-node-type="person" data-of="C-0023" stroke="#1d5a85" class="ct-person"><title>Pete Alvarado, Service Manager (Coastline Air Service)</title></circle><circle cx="717.83" cy="447.78" r="8.5" data-node="C-0023" data-node-type="company" data-type="Contractor" data-slot="8" fill="#1d5a85"><title>Coastline Air Service (Contractor): 1 people</title></circle><circle cx="749.73" cy="492.11" r="4.5" data-node="P-0048" data-node-type="person" data-of="C-0024" stroke="#1d5a85" class="ct-person"><title>Lorna Fitch, Office Manager (Mangrove Plumbing Co.)</title></circle><circle cx="719.76" cy="490.77" r="8.5" data-node="C-0024" data-node-type="company" data-type="Contractor" data-slot="9" fill="#1d5a85"><title>Mangrove Plumbing Co. (Contractor): 1 people</title></circle><circle cx="730.33" cy="578.93" r="4.5" data-node="P-0027" data-node-type="person" data-of="C-0010" stroke="#2a9d8f" class="ct-person"><title>Brett Sorensen, Sales Associate (Gulfweave Furnishings)</title></circle><circle cx="724.50" cy="592.58" r="4.5" data-node="P-0028" data-node-type="person" data-of="C-0010" stroke="#2a9d8f" class="ct-person"><title>Paula Vance, Delivery Manager (Gulfweave Furnishings)</title></circle><circle cx="700.69" cy="574.33" r="10.0" data-node="C-0010" data-node-type="company" data-type="Supplier" data-slot="11" fill="#2a9d8f"><title>Gulfweave Furnishings (Supplier): 2 people</title></circle><circle cx="708.65" cy="622.03" r="4.5" data-node="P-0029" data-node-type="person" data-of="C-0011" stroke="#2a9d8f" class="ct-person"><title>Imani Royce, Account Rep (Mangrove Home Supply)</title></circle><circle cx="700.47" cy="634.42" r="4.5" data-node="P-0030" data-node-type="person" data-of="C-0011" stroke="#2a9d8f" class="ct-person"><title>Lucas Brenner, Logistics Coordinator (Mangrove Home Supply)</title></circle><circle cx="680.30" cy="612.22" r="10.0" data-node="C-0011" data-node-type="company" data-type="Supplier" data-slot="12" fill="#2a9d8f"><title>Mangrove Home Supply (Supplier): 2 people</title></circle><circle cx="679.61" cy="660.58" r="4.5" data-node="P-0031" data-node-type="person" data-of="C-0012" stroke="#2a9d8f" class="ct-person"><title>Rosa Kim, Order Desk Lead (Keystone Coast Furniture)</title></circle><circle cx="669.35" cy="671.31" r="4.5" data-node="P-0032" data-node-type="person" data-of="C-0012" stroke="#2a9d8f" class="ct-person"><title>Dev Anand, Accounts Receivable (Keystone Coast Furniture)</title></circle><circle cx="653.47" cy="645.86" r="10.0" data-node="C-0012" data-node-type="company" data-type="Supplier" data-slot="13" fill="#2a9d8f"><title>Keystone Coast Furniture (Supplier): 2 people</title></circle><circle cx="608.51" cy="713.71" r="4.5" data-node="P-0033" data-node-type="person" data-of="C-0013" stroke="#d9822b" class="ct-person"><title>James Brandt, Owner (Brandt household)</title></circle><circle cx="597.15" cy="723.26" r="4.5" data-node="P-0034" data-node-type="person" data-of="C-0013" stroke="#d9822b" class="ct-person"><title>Kelly Brandt, Owner (Brandt household)</title></circle><circle cx="582.60" cy="726.19" r="4.5" data-node="P-0035" data-node-type="person" data-of="C-0013" stroke="#d9822b" class="ct-person"><title>Danielle Foster, Tenant (Brandt household)</title></circle><circle cx="584.13" cy="696.23" r="11.5" data-node="C-0013" data-node-type="company" data-type="Owner" data-slot="15" fill="#d9822b"><title>Brandt household (Owner): 3 people</title></circle><circle cx="551.83" cy="740.27" r="4.5" data-node="P-0036" data-node-type="person" data-of="C-0014" stroke="#d9822b" class="ct-person"><title>Derrick Ostrowski, Manager (Coralwick Rentals LLC)</title></circle><circle cx="543.85" cy="711.35" r="8.5" data-node="C-0014" data-node-type="company" data-type="Owner" data-slot="16" fill="#d9822b"><title>Coralwick Rentals LLC (Owner): 1 people</title></circle><circle cx="504.20" cy="748.91" r="4.5" data-node="P-0037" data-node-type="person" data-of="C-0015" stroke="#d9822b" class="ct-person"><title>Claire Fontaine, Owner (Fontaine household)</title></circle><circle cx="501.51" cy="719.03" r="8.5" data-node="C-0015" data-node-type="company" data-type="Owner" data-slot="17" fill="#d9822b"><title>Fontaine household (Owner): 1 people</title></circle><circle cx="463.27" cy="748.65" r="4.5" data-node="P-0038" data-node-type="person" data-of="C-0016" stroke="#d9822b" class="ct-person"><title>Beverly Haddad, Owner (Haddad household)</title></circle><circle cx="448.49" cy="747.32" r="4.5" data-node="P-0039" data-node-type="person" data-of="C-0016" stroke="#d9822b" class="ct-person"><title>Marco Ellison, Tenant (Haddad household)</title></circle><circle cx="458.49" cy="719.03" r="10.0" data-node="C-0016" data-node-type="company" data-type="Owner" data-slot="18" fill="#d9822b"><title>Haddad household (Owner): 2 people</title></circle><circle cx="408.17" cy="740.27" r="4.5" data-node="P-0040" data-node-type="person" data-of="C-0017" stroke="#d9822b" class="ct-person"><title>Helen Marsh, Owner (Marsh household)</title></circle><circle cx="416.15" cy="711.35" r="8.5" data-node="C-0017" data-node-type="company" data-type="Owner" data-slot="19" fill="#d9822b"><title>Marsh household (Owner): 1 people</title></circle><circle cx="362.85" cy="723.26" r="4.5" data-node="P-0041" data-node-type="person" data-of="C-0018" stroke="#d9822b" class="ct-person"><title>Nadia Petrakis, Owner (Petrakis household)</title></circle><circle cx="375.87" cy="696.23" r="8.5" data-node="C-0018" data-node-type="company" data-type="Owner" data-slot="20" fill="#d9822b"><title>Petrakis household (Owner): 1 people</title></circle><circle cx="321.30" cy="698.43" r="4.5" data-node="P-0042" data-node-type="person" data-of="C-0019" stroke="#d9822b" class="ct-person"><title>Sunita Varma, Owner (Varma household)</title></circle><circle cx="338.93" cy="674.16" r="8.5" data-node="C-0019" data-node-type="company" data-type="Owner" data-slot="21" fill="#d9822b"><title>Varma household (Owner): 1 people</title></circle><circle cx="290.65" cy="671.31" r="4.5" data-node="P-0043" data-node-type="person" data-of="C-0020" stroke="#d9822b" class="ct-person"><title>Gregory Whitlock, Owner (Whitlock household)</title></circle><circle cx="280.39" cy="660.58" r="4.5" data-node="P-0044" data-node-type="person" data-of="C-0020" stroke="#d9822b" class="ct-person"><title>Ana Whitlock, Owner (Whitlock household)</title></circle><circle cx="306.53" cy="645.86" r="10.0" data-node="C-0020" data-node-type="company" data-type="Owner" data-slot="22" fill="#d9822b"><title>Whitlock household (Owner): 2 people</title></circle><circle cx="231.73" cy="586.12" r="4.5" data-node="P-0045" data-node-type="person" data-of="C-0021" stroke="#8a6d3b" class="ct-person"><title>Curtis Wynn, Trust Manager (Tidewell Rentals)</title></circle><circle cx="259.31" cy="574.33" r="8.5" data-node="C-0021" data-node-type="company" data-type="Property manager" data-slot="24" fill="#8a6d3b"><title>Tidewell Rentals (Property manager): 1 people</title></circle><circle cx="210.27" cy="492.11" r="4.5" data-node="P-0046" data-node-type="person" data-of="C-0022" stroke="#6a8d2f" class="ct-person"><title>Rhonda Feld, Community Association Manager (Heronwood Isles Owners Association)</title></circle><circle cx="240.24" cy="490.77" r="8.5" data-node="C-0022" data-node-type="company" data-type="Association" data-slot="26" fill="#6a8d2f"><title>Heronwood Isles Owners Association (Association): 1 people</title></circle><circle cx="223.21" cy="396.57" r="4.5" data-node="P-0049" data-node-type="person" data-of="C-0025" stroke="#7b5ea7" class="ct-person"><title>Grace Achebe, Homeowner (Achebe household)</title></circle><circle cx="251.75" cy="405.84" r="8.5" data-node="C-0025" data-node-type="company" data-type="Lead" data-slot="28" fill="#7b5ea7"><title>Achebe household (Lead): 1 people</title></circle><circle cx="242.24" cy="352.06" r="4.5" data-node="P-0050" data-node-type="person" data-of="C-0026" stroke="#7b5ea7" class="ct-person"><title>Daniel Okafor, Homeowner (Okafor household)</title></circle><circle cx="268.66" cy="366.27" r="8.5" data-node="C-0026" data-node-type="company" data-type="Lead" data-slot="29" fill="#7b5ea7"><title>Okafor household (Lead): 1 people</title></circle><circle cx="268.91" cy="311.66" r="4.5" data-node="P-0051" data-node-type="person" data-of="C-0027" stroke="#7b5ea7" class="ct-person"><title>Samuel Ortega, Homeowner (Ortega household)</title></circle><circle cx="292.36" cy="330.36" r="8.5" data-node="C-0027" data-node-type="company" data-type="Lead" data-slot="30" fill="#7b5ea7"><title>Ortega household (Lead): 1 people</title></circle><circle cx="302.36" cy="276.67" r="4.5" data-node="P-0052" data-node-type="person" data-of="C-0028" stroke="#7b5ea7" class="ct-person"><title>Linda Okonkwo, Homeowner (Okonkwo household)</title></circle><circle cx="322.09" cy="299.26" r="8.5" data-node="C-0028" data-node-type="company" data-type="Lead" data-slot="31" fill="#7b5ea7"><title>Okonkwo household (Lead): 1 people</title></circle><circle cx="341.52" cy="248.22" r="4.5" data-node="P-0053" data-node-type="person" data-of="C-0029" stroke="#7b5ea7" class="ct-person"><title>Carmen Ruiz, Homeowner (Ruiz household)</title></circle><circle cx="356.90" cy="273.97" r="8.5" data-node="C-0029" data-node-type="company" data-type="Lead" data-slot="32" fill="#7b5ea7"><title>Ruiz household (Lead): 1 people</title></circle><circle cx="385.13" cy="227.22" r="4.5" data-node="P-0054" data-node-type="person" data-of="C-0030" stroke="#7b5ea7" class="ct-person"><title>Victor Lindgren, Homeowner (Lindgren household)</title></circle><circle cx="395.67" cy="255.30" r="8.5" data-node="C-0030" data-node-type="company" data-type="Lead" data-slot="33" fill="#7b5ea7"><title>Lindgren household (Lead): 1 people</title></circle><circle cx="480.00" cy="416.00" r="4.5" data-node="P-0001" data-node-type="person" data-of="C-0001" stroke="#23395b" class="ct-person"><title>Dana Reyes, Facilities Manager (Palmquay Properties)</title></circle><circle cx="521.14" cy="430.97" r="4.5" data-node="P-0002" data-node-type="person" data-of="C-0001" stroke="#23395b" class="ct-person"><title>Marcus Hale, Procurement Lead (Palmquay Properties)</title></circle><circle cx="543.03" cy="468.89" r="4.5" data-node="P-0003" data-node-type="person" data-of="C-0001" stroke="#23395b" class="ct-person"><title>Priya Natarajan, Legal (Palmquay Properties)</title></circle><circle cx="535.43" cy="512.00" r="4.5" data-node="P-0004" data-node-type="person" data-of="C-0001" stroke="#23395b" class="ct-person"><title>Tom Becker, Controller (Palmquay Properties)</title></circle><circle cx="501.89" cy="540.14" r="4.5" data-node="P-0005" data-node-type="person" data-of="C-0001" stroke="#23395b" class="ct-person"><title>Talia Brooks, Owner Onboarding Coordinator (Palmquay Properties)</title></circle><circle cx="458.11" cy="540.14" r="4.5" data-node="P-0006" data-node-type="person" data-of="C-0001" stroke="#23395b" class="ct-person"><title>Gail Mercer, Broker of Record (Palmquay Properties)</title></circle><circle cx="424.57" cy="512.00" r="4.5" data-node="P-0007" data-node-type="person" data-of="C-0001" stroke="#23395b" class="ct-person"><title>Owen Pratt, Trust Accountant (Palmquay Properties)</title></circle><circle cx="416.97" cy="468.89" r="4.5" data-node="P-0008" data-node-type="person" data-of="C-0001" stroke="#23395b" class="ct-person"><title>Lena Ortiz, Property Manager (Palmquay Properties)</title></circle><circle cx="438.86" cy="430.97" r="4.5" data-node="P-0009" data-node-type="person" data-of="C-0001" stroke="#23395b" class="ct-person"><title>Rafael Ibarra, Owner Growth Lead (Palmquay Properties)</title></circle><circle cx="480" cy="480" r="36" data-node="C-0001" data-node-type="company" data-type="Self" data-center="1" fill="#23395b"><title>Palmquay Properties: 9 people of its own</title></circle><text x="480" y="480" text-anchor="middle" class="ct-center"><tspan x="480" dy="-0.2em">Palmquay</tspan><tspan x="480" dy="1.2em">Properties</tspan></text><text x="480.00" y="190.00" transform="rotate(-90.00 480.00 190.00)" text-anchor="start" dominant-baseline="middle" class="ct-label">Kestrelbay Air &amp; Heat LLC</text><text x="531.78" y="194.66" transform="rotate(-79.71 531.78 194.66)" text-anchor="start" dominant-baseline="middle" class="ct-label">Saltmarsh Roofing Co.</text><text x="581.90" y="208.49" transform="rotate(-69.43 581.90 208.49)" text-anchor="start" dominant-baseline="middle" class="ct-label">Brightcurrent Electric Inc.</text><text x="628.74" y="231.05" transform="rotate(-59.14 628.74 231.05)" text-anchor="start" dominant-baseline="middle" class="ct-label">Fernhollow Grounds LLC</text><text x="670.80" y="261.61" transform="rotate(-48.86 670.80 261.61)" text-anchor="start" dominant-baseline="middle" class="ct-label">Clearsail Janitorial Servic…</text><text x="706.73" y="299.19" transform="rotate(-38.57 706.73 299.19)" text-anchor="start" dominant-baseline="middle" class="ct-label">Bayvane Plumbing Inc.</text><text x="735.37" y="342.58" transform="rotate(-28.29 735.37 342.58)" text-anchor="start" dominant-baseline="middle" class="ct-label">Gulfpine Pest Control Inc.</text><text x="755.81" y="390.39" transform="rotate(-18.00 755.81 390.39)" text-anchor="start" dominant-baseline="middle" class="ct-label">Skyquay Lift &amp; Fire Inc.</text><text x="767.38" y="441.07" transform="rotate(-7.71 767.38 441.07)" text-anchor="start" dominant-baseline="middle" class="ct-label">Coastline Air Service</text><text x="769.71" y="493.01" transform="rotate(2.57 769.71 493.01)" text-anchor="start" dominant-baseline="middle" class="ct-label">Mangrove Plumbing Co.</text><text x="746.66" y="593.98" transform="rotate(23.14 746.66 593.98)" text-anchor="start" dominant-baseline="middle" class="ct-label">Gulfweave Furnishings</text><text x="722.03" y="639.76" transform="rotate(33.43 722.03 639.76)" text-anchor="start" dominant-baseline="middle" class="ct-label">Mangrove Home Supply</text><text x="689.61" y="680.41" transform="rotate(43.71 689.61 680.41)" text-anchor="start" dominant-baseline="middle" class="ct-label">Keystone Coast Furniture</text><text x="605.83" y="741.28" transform="rotate(64.29 605.83 741.28)" text-anchor="start" dominant-baseline="middle" class="ct-label">Brandt household</text><text x="557.15" y="759.55" transform="rotate(74.57 557.15 759.55)" text-anchor="start" dominant-baseline="middle" class="ct-label">Coralwick Rentals LLC</text><text x="506.00" y="768.83" transform="rotate(84.86 506.00 768.83)" text-anchor="start" dominant-baseline="middle" class="ct-label">Fontaine household</text><text x="454.00" y="768.83" transform="rotate(275.14 454.00 768.83)" text-anchor="end" dominant-baseline="middle" class="ct-label">Haddad household</text><text x="402.85" y="759.55" transform="rotate(285.43 402.85 759.55)" text-anchor="end" dominant-baseline="middle" class="ct-label">Marsh household</text><text x="354.17" y="741.28" transform="rotate(295.71 354.17 741.28)" text-anchor="end" dominant-baseline="middle" class="ct-label">Petrakis household</text><text x="309.54" y="714.61" transform="rotate(306.00 309.54 714.61)" text-anchor="end" dominant-baseline="middle" class="ct-label">Varma household</text><text x="270.39" y="680.41" transform="rotate(316.29 270.39 680.41)" text-anchor="end" dominant-baseline="middle" class="ct-label">Whitlock household</text><text x="213.34" y="593.98" transform="rotate(336.86 213.34 593.98)" text-anchor="end" dominant-baseline="middle" class="ct-label">Tidewell Rentals</text><text x="190.29" y="493.01" transform="rotate(357.43 190.29 493.01)" text-anchor="end" dominant-baseline="middle" class="ct-label">Heronwood Isles Owners Asso…</text><text x="204.19" y="390.39" transform="rotate(378.00 204.19 390.39)" text-anchor="end" dominant-baseline="middle" class="ct-label">Achebe household</text><text x="224.63" y="342.58" transform="rotate(388.29 224.63 342.58)" text-anchor="end" dominant-baseline="middle" class="ct-label">Okafor household</text><text x="253.27" y="299.19" transform="rotate(398.57 253.27 299.19)" text-anchor="end" dominant-baseline="middle" class="ct-label">Ortega household</text><text x="289.20" y="261.61" transform="rotate(408.86 289.20 261.61)" text-anchor="end" dominant-baseline="middle" class="ct-label">Okonkwo household</text><text x="331.26" y="231.05" transform="rotate(419.14 331.26 231.05)" text-anchor="end" dominant-baseline="middle" class="ct-label">Ruiz household</text><text x="378.10" y="208.49" transform="rotate(429.43 378.10 208.49)" text-anchor="end" dominant-baseline="middle" class="ct-label">Lindgren household</text></svg></div>
+</div>
+<div class="pm-box ct-swap" data-ct-swap><b>Use it with your real people.</b> Replace the three files in <code>crm/contacts/</code> (<code class="pm-path" data-file="crm/contacts/people.csv">crm/contacts/people.csv</code>, <code class="pm-path" data-file="crm/contacts/companies.csv">crm/contacts/companies.csv</code>, <code class="pm-path" data-file="crm/contacts/touches.csv">crm/contacts/touches.csv</code>) with your own, keep the same headers, and rebuild with <code>python -I -X utf8 dashboard/build.py</code>. Every ID stays put: the build reads each ID as written and never renumbers, so a person keeps the same ID when their name, title, or company changes, and a new person gets the next free number from you. A company row with type Self becomes the middle of the ego network. A broken ID or link shows above under Problems found.</div>
+<p class="muted">What this is and isn't: a contact list read from three files. Nothing here emails, calls, or syncs with another system; touches are logged by a person in the touches file.</p><script id="contacts-data" type="application/json">{"center": "C-0001", "centerName": "Palmquay Properties", "headers": ["company_id", "name", "type", "lane", "what_they_do", "website", "notes"], "companies": [{"company_id": "C-0001", "name": "Palmquay Properties", "type": "Self", "lane": "Palmquay", "what_they_do": "Manages 14 commercial and apartment buildings in Sarasota and Manatee counties, and homes and condos for individual owners", "website": "palmquay.example", "notes": "The organization at the center of the ego network"}, {"company_id": "C-0002", "name": "Kestrelbay Air & Heat LLC", "type": "Contractor", "lane": "Procurement", "what_they_do": "HVAC service for Palmquay's buildings", "website": "kestrelbay-air-heat.example", "notes": "READY: approval packet built 2026-11-05; a conflict of interest was disclosed, so Legal reviews (Onboarding tab)"}, {"company_id": "C-0003", "name": "Saltmarsh Roofing Co.", "type": "Contractor", "lane": "Procurement", "what_they_do": "Roofing", "website": "saltmarsh-roofing.example", "notes": "BLOCKED: insurance certificate expired (Onboarding tab)"}, {"company_id": "C-0004", "name": "Brightcurrent Electric Inc.", "type": "Contractor", "lane": "Procurement", "what_they_do": "Electrical work", "website": "brightcurrent-electric.example", "notes": "BLOCKED: liability coverage below the company minimum (Onboarding tab)"}, {"company_id": "C-0005", "name": "Fernhollow Grounds LLC", "type": "Contractor", "lane": "Procurement", "what_they_do": "Landscaping", "website": "fernhollow-grounds.example", "notes": "BLOCKED: no W-9 on file (Onboarding tab)"}, {"company_id": "C-0006", "name": "Clearsail Janitorial Services LLC", "type": "Contractor", "lane": "Procurement", "what_they_do": "Janitorial", "website": "clearsail-janitorial.example", "notes": "BLOCKED: Palmquay not named as additional insured (Onboarding tab)"}, {"company_id": "C-0007", "name": "Bayvane Plumbing Inc.", "type": "Contractor", "lane": "Procurement", "what_they_do": "Plumbing for Palmquay's buildings", "website": "bayvane-plumbing.example", "notes": "HOLD: license expires within 30 days of 2026-11-05 (Onboarding tab)"}, {"company_id": "C-0008", "name": "Gulfpine Pest Control Inc.", "type": "Contractor", "lane": "Procurement", "what_they_do": "Pest control", "website": "gulfpine-pest.example", "notes": "BLOCKED: the insurance names a different company than the W-9 (Onboarding tab)"}, {"company_id": "C-0009", "name": "Skyquay Lift & Fire Inc.", "type": "Contractor", "lane": "Procurement", "what_they_do": "Elevator and fire systems", "website": "skyquay-lift-fire.example", "notes": "READY: a $120,000 job, so all four approvers sign (Onboarding tab)"}, {"company_id": "C-0010", "name": "Gulfweave Furnishings", "type": "Supplier", "lane": "Procurement", "what_they_do": "Furniture supplier for the Unit 4B furnishing project (code GW)", "website": "gulfweave.example", "notes": "Invoiced 2026-11-12; its change order CO-CR-001 is on the Documents tab"}, {"company_id": "C-0011", "name": "Mangrove Home Supply", "type": "Supplier", "lane": "Procurement", "what_they_do": "Furniture supplier for the Unit 4B furnishing project (code MH)", "website": "mangrovehome.example", "notes": "Backordered the sofa on 2026-11-07 (new ship date 2026-12-01)"}, {"company_id": "C-0012", "name": "Keystone Coast Furniture", "type": "Supplier", "lane": "Procurement", "what_they_do": "Furniture supplier for the Unit 4B furnishing project (code KC)", "website": "keystonecoast.example", "notes": "Its order acknowledgment is on the Documents tab"}, {"company_id": "C-0013", "name": "Brandt household", "type": "Owner", "lane": "Customer success", "what_they_do": "Owns 3906 Gullhaven Ter, Bradenton (fictional), a home with a tenant", "website": "", "notes": "Palmquay manages it from 2026-11-15 (the December month records)"}, {"company_id": "C-0014", "name": "Coralwick Rentals LLC", "type": "Owner", "lane": "Customer success", "what_they_do": "An LLC that owns 6032 Driftmark Way, Lakewood Ranch (fictional)", "website": "coralwick-rentals.example", "notes": "Agreement effective 2026-11-15; onboarding still open (New owners tab)"}, {"company_id": "C-0015", "name": "Fontaine household", "type": "Owner", "lane": "Customer success", "what_they_do": "Owns 915 Brinemoor Dr, Venice (fictional); the owner lives in Canada", "website": "", "notes": "Agreement effective 2026-11-15; onboarding still open (New owners tab)"}, {"company_id": "C-0016", "name": "Haddad household", "type": "Owner", "lane": "Customer success", "what_they_do": "Owns 1340 Lanternfish Cir, Venice (fictional), a home with a tenant, taken over from Tidewell Rentals", "website": "", "notes": "Palmquay manages it from 2026-11-15 (the December month records); owner review on the Customer success tab"}, {"company_id": "C-0017", "name": "Marsh household", "type": "Owner", "lane": "Customer success", "what_they_do": "Owns Unit 2B, 410 Seagrape Hollow Way, Bradenton (fictional), a condo", "website": "", "notes": "Agreement effective 2026-11-15; onboarding on hold (New owners tab)"}, {"company_id": "C-0018", "name": "Petrakis household", "type": "Owner", "lane": "Customer success", "what_they_do": "Owns 4410 Kestrelwood Ct, Sarasota (fictional); the owner lives in Ohio", "website": "", "notes": "Agreement effective 2026-11-15; onboarding still open (New owners tab)"}, {"company_id": "C-0019", "name": "Varma household", "type": "Owner", "lane": "Customer success", "what_they_do": "Owns Unit 304, 120 Heronmark Blvd, Sarasota (fictional), a condo; the owner lives in Illinois", "website": "", "notes": "Agreement effective 2026-11-15; onboarding still open (New owners tab)"}, {"company_id": "C-0020", "name": "Whitlock household", "type": "Owner", "lane": "Customer success", "what_they_do": "Owns 2217 Saltwhistle Ln, Sarasota (fictional); the owners live in North Carolina", "website": "", "notes": "Agreement effective 2026-11-15; onboarding still open (New owners tab); the agreement copies are on the Documents tab"}, {"company_id": "C-0021", "name": "Tidewell Rentals", "type": "Property manager", "lane": "Customer success", "what_they_do": "The Haddad home's last manager; it left on 2026-11-14", "website": "tidewell-rentals.example", "notes": "Moved the tenant's deposit $200 short; the gap is still open (Customer success tab)"}, {"company_id": "C-0022", "name": "Heronwood Isles Owners Association", "type": "Association", "lane": "Customer success", "what_they_do": "A community association", "website": "heronwood-isles.example", "notes": "Sent a leasing letter for the Marsh unit, whose association is Seagrape Hollow's, not this one; Palmquay never sent it, so the Property Manager checks it (Documents tab)"}, {"company_id": "C-0023", "name": "Coastline Air Service", "type": "Contractor", "lane": "Customer success", "what_they_do": "A/C service for owner homes", "website": "coastline-air.example", "notes": "Invoice CAS-1207 for the Brandt home, $185: under $500, so no owner approval needed"}, {"company_id": "C-0024", "name": "Mangrove Plumbing Co.", "type": "Contractor", "lane": "Customer success", "what_they_do": "Plumbing for owner homes", "website": "mangrove-plumbing.example", "notes": "Quote MPC-0412 for the Haddad home, $640: over the $500 repair limit, so it waits for the owner's yes"}, {"company_id": "C-0025", "name": "Achebe household", "type": "Lead", "lane": "Sales", "what_they_do": "Owns 1188 Coquina Bay Ct, Lakewood Ranch (fictional), a townhome; lead P04 on the Pipeline tab", "website": "", "notes": "Referred by an owner, James Brandt"}, {"company_id": "C-0026", "name": "Okafor household", "type": "Lead", "lane": "Sales", "what_they_do": "Owns 3021 Heron Lagoon Way, Sarasota (fictional); lead P05 on the Pipeline tab", "website": "", "notes": "The CRM holds him twice (P05, and P13 as Dan Okafor, flagged as a duplicate); here he is one person with one ID"}, {"company_id": "C-0027", "name": "Ortega household", "type": "Lead", "lane": "Sales", "what_they_do": "Owns 3340 Sabal Crest Dr, Sarasota (fictional), an inherited home; lead P09 on the Pipeline tab", "website": "", "notes": "An estate attorney referred him"}, {"company_id": "C-0028", "name": "Okonkwo household", "type": "Lead", "lane": "Sales", "what_they_do": "Owns 1502 Ninth Ave W, Bradenton (fictional), a 4-unit building; lead P12 on the Pipeline tab", "website": "", "notes": "Referred by an owner, Coralwick Rentals LLC"}, {"company_id": "C-0029", "name": "Ruiz household", "type": "Lead", "lane": "Sales", "what_they_do": "Owns 2675 Siesta Palms Cir, Sarasota (fictional); lead P14 on the Pipeline tab", "website": "", "notes": "Listed the home for rent herself before calling"}, {"company_id": "C-0030", "name": "Lindgren household", "type": "Lead", "lane": "Sales", "what_they_do": "Owns 801 Bayou Point Rd, Osprey (fictional); lead P16 on the Pipeline tab", "website": "", "notes": "Lost: chose to self-manage after comparing fees"}], "cnames": {"C-0001": "Palmquay Properties", "C-0002": "Kestrelbay Air & Heat LLC", "C-0003": "Saltmarsh Roofing Co.", "C-0004": "Brightcurrent Electric Inc.", "C-0005": "Fernhollow Grounds LLC", "C-0006": "Clearsail Janitorial Services LLC", "C-0007": "Bayvane Plumbing Inc.", "C-0008": "Gulfpine Pest Control Inc.", "C-0009": "Skyquay Lift & Fire Inc.", "C-0010": "Gulfweave Furnishings", "C-0011": "Mangrove Home Supply", "C-0012": "Keystone Coast Furniture", "C-0013": "Brandt household", "C-0014": "Coralwick Rentals LLC", "C-0015": "Fontaine household", "C-0016": "Haddad household", "C-0017": "Marsh household", "C-0018": "Petrakis household", "C-0019": "Varma household", "C-0020": "Whitlock household", "C-0021": "Tidewell Rentals", "C-0022": "Heronwood Isles Owners Association", "C-0023": "Coastline Air Service", "C-0024": "Mangrove Plumbing Co.", "C-0025": "Achebe household", "C-0026": "Okafor household", "C-0027": "Ortega household", "C-0028": "Okonkwo household", "C-0029": "Ruiz household", "C-0030": "Lindgren household"}, "people": {"P-0001": {"name": "Dana Reyes", "title": "Facilities Manager", "company_id": "C-0001", "kind": "Staff", "email": "dana.reyes@palmquay.example", "phone": "(555) 010-0301", "ring": "Inner", "notes": "First sign-off on every contractor; her brother Ray Reyes owns 10% of Kestrelbay Air & Heat (disclosed 2026-11-03)"}, "P-0002": {"name": "Marcus Hale", "title": "Procurement Lead", "company_id": "C-0001", "kind": "Staff", "email": "marcus.hale@palmquay.example", "phone": "(555) 010-0302", "ring": "Inner", "notes": "Signs work over $10,000"}, "P-0003": {"name": "Priya Natarajan", "title": "Legal", "company_id": "C-0001", "kind": "Staff", "email": "priya.natarajan@palmquay.example", "phone": "(555) 010-0303", "ring": "Inner", "notes": "Signs work over $50,000; reviews every conflict a contractor discloses"}, "P-0004": {"name": "Tom Becker", "title": "Controller", "company_id": "C-0001", "kind": "Staff", "email": "tom.becker@palmquay.example", "phone": "(555) 010-0304", "ring": "Inner", "notes": "Last sign-off on work over $50,000"}, "P-0005": {"name": "Talia Brooks", "title": "Owner Onboarding Coordinator", "company_id": "C-0001", "kind": "Staff", "email": "talia.brooks@palmquay.example", "phone": "(555) 010-0305", "ring": "Inner", "notes": "Sends every follow-up to owners"}, "P-0006": {"name": "Gail Mercer", "title": "Broker of Record", "company_id": "C-0001", "kind": "Staff", "email": "gail.mercer@palmquay.example", "phone": "(555) 010-0306", "ring": "Inner", "notes": "Signs each management agreement for Palmquay; her line is still blank on all 8"}, "P-0007": {"name": "Owen Pratt", "title": "Trust Accountant", "company_id": "C-0001", "kind": "Staff", "email": "owen.pratt@palmquay.example", "phone": "(555) 010-0307", "ring": "Inner", "notes": "Confirms owner payout accounts by phone. Not the Owen Pratt at Saltmarsh Roofing: same name, two people, two IDs"}, "P-0008": {"name": "Lena Ortiz", "title": "Property Manager", "company_id": "C-0001", "kind": "Staff", "email": "lena.ortiz@palmquay.example", "phone": "(555) 010-0308", "ring": "Inner", "notes": "Asked for the Unit 4B furnishing; signs leasing-ready and takeover complete"}, "P-0009": {"name": "Rafael Ibarra", "title": "Owner Growth Lead", "company_id": "C-0001", "kind": "Staff", "email": "rafael.ibarra@palmquay.example", "phone": "(555) 010-0309", "ring": "Inner", "notes": "Calls owner leads (Pipeline and Calls tabs)"}, "P-0010": {"name": "Tomas Ferreira", "title": "Managing Member", "company_id": "C-0002", "kind": "Vendor", "email": "tomas@kestrelbay-air-heat.example", "phone": "(555) 010-0401", "ring": "Active", "notes": "Signed the firm's conflict-of-interest disclosure"}, "P-0011": {"name": "Joanne Pike", "title": "Office Manager", "company_id": "C-0002", "kind": "Vendor", "email": "office@kestrelbay-air-heat.example", "phone": "(555) 010-0101", "ring": "Active", "notes": "Main office line"}, "P-0012": {"name": "Ray Reyes", "title": "Part owner (10%)", "company_id": "C-0002", "kind": "Vendor", "email": "", "phone": "", "ring": "Known", "notes": "Brother of Dana Reyes, named on the firm's disclosure; no work contact"}, "P-0013": {"name": "Owen Pratt", "title": "President", "company_id": "C-0003", "kind": "Vendor", "email": "owen@saltmarsh-roofing.example", "phone": "(555) 010-0402", "ring": "Known", "notes": "Same name as Palmquay's Trust Accountant; a different person, so a different ID"}, "P-0014": {"name": "Kendra Lowe", "title": "Office Manager", "company_id": "C-0003", "kind": "Vendor", "email": "office@saltmarsh-roofing.example", "phone": "(555) 010-0102", "ring": "Known", "notes": "Main office line"}, "P-0015": {"name": "Lydia Chen", "title": "Owner", "company_id": "C-0004", "kind": "Vendor", "email": "lydia@brightcurrent-electric.example", "phone": "(555) 010-0403", "ring": "Known", "notes": ""}, "P-0016": {"name": "Andre Whitfield", "title": "Estimator", "company_id": "C-0004", "kind": "Vendor", "email": "office@brightcurrent-electric.example", "phone": "(555) 010-0103", "ring": "Known", "notes": "Main office line"}, "P-0017": {"name": "Marco Delgado", "title": "Owner", "company_id": "C-0005", "kind": "Vendor", "email": "marco@fernhollow-grounds.example", "phone": "(555) 010-0404", "ring": "Known", "notes": "Not the owner lead Marcus Delgado on the Pipeline tab"}, "P-0018": {"name": "Tess Albright", "title": "Office Manager", "company_id": "C-0005", "kind": "Vendor", "email": "office@fernhollow-grounds.example", "phone": "(555) 010-0104", "ring": "Known", "notes": "Main office line"}, "P-0019": {"name": "Nina Patel", "title": "Managing Member", "company_id": "C-0006", "kind": "Vendor", "email": "nina@clearsail-janitorial.example", "phone": "(555) 010-0405", "ring": "Known", "notes": ""}, "P-0020": {"name": "Jorge Salas", "title": "Operations Manager", "company_id": "C-0006", "kind": "Vendor", "email": "office@clearsail-janitorial.example", "phone": "(555) 010-0105", "ring": "Known", "notes": "Main office line"}, "P-0021": {"name": "Grant Holloway", "title": "President", "company_id": "C-0007", "kind": "Vendor", "email": "grant@bayvane-plumbing.example", "phone": "(555) 010-0406", "ring": "Active", "notes": ""}, "P-0022": {"name": "Sofia Marin", "title": "Dispatcher", "company_id": "C-0007", "kind": "Vendor", "email": "office@bayvane-plumbing.example", "phone": "(555) 010-0106", "ring": "Active", "notes": "Main office line"}, "P-0023": {"name": "Derek Mills", "title": "President", "company_id": "C-0008", "kind": "Vendor", "email": "derek@gulfpine-pest.example", "phone": "(555) 010-0407", "ring": "Known", "notes": ""}, "P-0024": {"name": "Wade Kessler", "title": "Office Manager", "company_id": "C-0008", "kind": "Vendor", "email": "office@gulfpine-pest.example", "phone": "(555) 010-0107", "ring": "Known", "notes": "Main office line"}, "P-0025": {"name": "Alicia Romero", "title": "Vice President", "company_id": "C-0009", "kind": "Vendor", "email": "alicia@skyquay-lift-fire.example", "phone": "(555) 010-0408", "ring": "Active", "notes": ""}, "P-0026": {"name": "Keisha Morrow", "title": "Project Coordinator", "company_id": "C-0009", "kind": "Vendor", "email": "office@skyquay-lift-fire.example", "phone": "(555) 010-0108", "ring": "Active", "notes": "Main office line"}, "P-0027": {"name": "Brett Sorensen", "title": "Sales Associate", "company_id": "C-0010", "kind": "Vendor", "email": "brett@gulfweave.example", "phone": "(555) 010-0409", "ring": "Close", "notes": "Not on the change order's signer list"}, "P-0028": {"name": "Paula Vance", "title": "Delivery Manager", "company_id": "C-0010", "kind": "Vendor", "email": "paula@gulfweave.example", "phone": "(555) 010-0410", "ring": "Close", "notes": "Signs Gulfweave's change orders and completion notices"}, "P-0029": {"name": "Imani Royce", "title": "Account Rep", "company_id": "C-0011", "kind": "Vendor", "email": "orders@mangrovehome.example", "phone": "(555) 010-0411", "ring": "Active", "notes": ""}, "P-0030": {"name": "Lucas Brenner", "title": "Logistics Coordinator", "company_id": "C-0011", "kind": "Vendor", "email": "lucas@mangrovehome.example", "phone": "(555) 010-0412", "ring": "Active", "notes": "Sent the backorder notice"}, "P-0031": {"name": "Rosa Kim", "title": "Order Desk Lead", "company_id": "C-0012", "kind": "Vendor", "email": "orders@keystonecoast.example", "phone": "(555) 010-0413", "ring": "Active", "notes": ""}, "P-0032": {"name": "Dev Anand", "title": "Accounts Receivable", "company_id": "C-0012", "kind": "Vendor", "email": "dev@keystonecoast.example", "phone": "(555) 010-0414", "ring": "Active", "notes": "Sends Keystone's invoices"}, "P-0033": {"name": "James Brandt", "title": "Owner", "company_id": "C-0013", "kind": "Owner", "email": "brandt.family@owner-mail.example", "phone": "(555) 010-0207", "ring": "Close", "notes": "Referred Grace Achebe"}, "P-0034": {"name": "Kelly Brandt", "title": "Owner", "company_id": "C-0013", "kind": "Owner", "email": "brandt.family@owner-mail.example", "phone": "(555) 010-0207", "ring": "Close", "notes": "Shares the family email and phone with James"}, "P-0035": {"name": "Danielle Foster", "title": "Tenant", "company_id": "C-0013", "kind": "Tenant", "email": "danielle.foster@tenant-mail.example", "phone": "(555) 010-0501", "ring": "Active", "notes": "Rents the Brandt home; pays through the tenant portal"}, "P-0036": {"name": "Derrick Ostrowski", "title": "Manager", "company_id": "C-0014", "kind": "Owner", "email": "derrick@coralwick-rentals.example", "phone": "(555) 010-0204", "ring": "Close", "notes": "Referred Linda Okonkwo"}, "P-0037": {"name": "Claire Fontaine", "title": "Owner", "company_id": "C-0015", "kind": "Owner", "email": "claire.fontaine@owner-mail.example", "phone": "(555) 010-0203", "ring": "Close", "notes": ""}, "P-0038": {"name": "Beverly Haddad", "title": "Owner", "company_id": "C-0016", "kind": "Owner", "email": "bev.haddad@owner-mail.example", "phone": "(555) 010-0205", "ring": "Close", "notes": "The CRM also lists her as lead P15, flagged as already an owner; here she is one person"}, "P-0039": {"name": "Marco Ellison", "title": "Tenant", "company_id": "C-0016", "kind": "Tenant", "email": "marco.ellison@tenant-mail.example", "phone": "(555) 010-0502", "ring": "Active", "notes": "Rents the Haddad home; came over with the takeover"}, "P-0040": {"name": "Helen Marsh", "title": "Owner", "company_id": "C-0017", "kind": "Owner", "email": "helen.marsh@owner-mail.example", "phone": "(555) 010-0208", "ring": "Close", "notes": ""}, "P-0041": {"name": "Nadia Petrakis", "title": "Owner", "company_id": "C-0018", "kind": "Owner", "email": "nadia.petrakis@owner-mail.example", "phone": "(555) 010-0202", "ring": "Close", "notes": ""}, "P-0042": {"name": "Sunita Varma", "title": "Owner", "company_id": "C-0019", "kind": "Owner", "email": "sunita.varma@owner-mail.example", "phone": "(555) 010-0206", "ring": "Close", "notes": ""}, "P-0043": {"name": "Gregory Whitlock", "title": "Owner", "company_id": "C-0020", "kind": "Owner", "email": "g.whitlock@owner-mail.example", "phone": "(555) 010-0201", "ring": "Close", "notes": ""}, "P-0044": {"name": "Ana Whitlock", "title": "Owner", "company_id": "C-0020", "kind": "Owner", "email": "", "phone": "(555) 010-0201", "ring": "Close", "notes": "No email of her own on file; her signed copy came 2026-11-17"}, "P-0045": {"name": "Curtis Wynn", "title": "Trust Manager", "company_id": "C-0021", "kind": "Partner", "email": "trust@tidewell-rentals.example", "phone": "(555) 010-0601", "ring": "Active", "notes": ""}, "P-0046": {"name": "Rhonda Feld", "title": "Community Association Manager", "company_id": "C-0022", "kind": "Partner", "email": "rhonda@heronwood-isles.example", "phone": "(555) 010-0602", "ring": "Active", "notes": ""}, "P-0047": {"name": "Pete Alvarado", "title": "Service Manager", "company_id": "C-0023", "kind": "Vendor", "email": "service@coastline-air.example", "phone": "(555) 010-0603", "ring": "Active", "notes": ""}, "P-0048": {"name": "Lorna Fitch", "title": "Office Manager", "company_id": "C-0024", "kind": "Vendor", "email": "office@mangrove-plumbing.example", "phone": "(555) 010-0604", "ring": "Active", "notes": ""}, "P-0049": {"name": "Grace Achebe", "title": "Homeowner", "company_id": "C-0025", "kind": "Lead", "email": "", "phone": "(555) 010-0701", "ring": "Active", "notes": "No email on file (the CRM has none)"}, "P-0050": {"name": "Daniel Okafor", "title": "Homeowner", "company_id": "C-0026", "kind": "Lead", "email": "", "phone": "(555) 010-0702", "ring": "Active", "notes": "No email on file (the CRM has none)"}, "P-0051": {"name": "Samuel Ortega", "title": "Homeowner", "company_id": "C-0027", "kind": "Lead", "email": "", "phone": "(555) 010-0703", "ring": "Active", "notes": "No email on file (the CRM has none)"}, "P-0052": {"name": "Linda Okonkwo", "title": "Homeowner", "company_id": "C-0028", "kind": "Lead", "email": "", "phone": "(555) 010-0704", "ring": "Active", "notes": "No email on file (the CRM has none)"}, "P-0053": {"name": "Carmen Ruiz", "title": "Homeowner", "company_id": "C-0029", "kind": "Lead", "email": "", "phone": "(555) 010-0705", "ring": "Active", "notes": "No email on file (the CRM has none)"}, "P-0054": {"name": "Victor Lindgren", "title": "Homeowner", "company_id": "C-0030", "kind": "Lead", "email": "", "phone": "(555) 010-0706", "ring": "Cold", "notes": "Said no on 2026-10-29"}}, "touches": {"P-0029": [["T-0001", "2026-10-18", "Email", "Quote", "Sent quote Q-MH-1, valid until 2026-11-01", "C-0011"], ["T-0048", "2026-11-06", "Email", "Order", "Order PQ-1042 approved; its Mangrove lines sent", "C-0011"]], "P-0033": [["T-0002", "2026-10-20", "Meeting", "First conversation", "Met at the home; asked how Palmquay would take it over from them", "C-0013"], ["T-0023", "2026-11-01", "Email", "Agreement", "Signed the management agreement as owner and sent the owner packet", "C-0013"], ["T-0042", "2026-11-04", "Email", "Deposit", "Moved the tenant's deposit they had held to Palmquay's deposit trust account", "C-0013"], ["T-0053", "2026-11-07", "Phone", "Referral", "Passed along a contact: Grace Achebe, a townhome owner", "C-0013"], ["T-0062", "2026-11-14", "Bank transfer", "Payment", "Funded the $500 owner reserve", "C-0013"], ["T-0064", "2026-11-16", "Phone", "Payout check", "Owen Pratt called the number on file to confirm the payout account", "C-0013"]], "P-0054": [["T-0003", "2026-10-20", "Phone", "First call", "Bought the home in July; asked for the fee schedule", "C-0030"], ["T-0021", "2026-10-29", "Phone", "Follow-up", "Chose to self-manage after comparing fees", "C-0030"]], "P-0036": [["T-0004", "2026-10-21", "Meeting", "First conversation", "Met at the Lakewood Ranch home", "C-0014"], ["T-0007", "2026-10-24", "Phone", "Referral", "Passed along a contact: Linda Okonkwo, who owns a 4-unit building", "C-0014"], ["T-0025", "2026-11-01", "Email", "Agreement", "Signed the management agreement as owner for the LLC and sent the owner packet", "C-0014"]], "P-0037": [["T-0005", "2026-10-22", "Video call", "First conversation", "Lives in Canada; asked about paying a non-US owner", "C-0015"], ["T-0026", "2026-11-02", "Email", "Agreement", "Signed the management agreement as owner and sent the owner packet", "C-0015"]], "P-0038": [["T-0006", "2026-10-23", "Phone", "First conversation", "Her manager, Tidewell Rentals, is leaving; she wants a takeover", "C-0016"], ["T-0027", "2026-11-02", "Email", "Agreement", "Signed the management agreement as owner and sent the owner packet", "C-0016"], ["T-0063", "2026-11-14", "Bank transfer", "Payment", "Funded the $500 owner reserve", "C-0016"], ["T-0065", "2026-11-16", "Phone", "Payout check", "Owen Pratt called the number on file to confirm the payout account", "C-0016"]], "P-0040": [["T-0008", "2026-10-26", "Meeting", "First conversation", "Met at the condo; it has a condominium association", "C-0017"], ["T-0028", "2026-11-02", "Email", "Agreement", "Signed the management agreement as owner and sent the owner packet", "C-0017"]], "P-0041": [["T-0009", "2026-10-27", "Video call", "First conversation", "Lives in Ohio; wants one monthly statement", "C-0018"], ["T-0030", "2026-11-03", "Email", "Agreement", "Signed the management agreement as owner and sent the owner packet", "C-0018"]], "P-0042": [["T-0010", "2026-10-27", "Video call", "First conversation", "Lives in Illinois; the condo is empty", "C-0019"], ["T-0031", "2026-11-03", "Email", "Agreement", "Signed the management agreement as owner and sent the owner packet", "C-0019"]], "P-0011": [["T-0011", "2026-10-27", "Email", "Paperwork request", "Sent the onboarding checklist: W-9, insurance, license, disclosure, work request", "C-0002"]], "P-0014": [["T-0012", "2026-10-27", "Email", "Paperwork request", "Sent the onboarding checklist: W-9, insurance, license, disclosure, work request", "C-0003"]], "P-0016": [["T-0013", "2026-10-27", "Email", "Paperwork request", "Sent the onboarding checklist: W-9, insurance, license, disclosure, work request", "C-0004"]], "P-0018": [["T-0014", "2026-10-27", "Email", "Paperwork request", "Sent the onboarding checklist: W-9, insurance, disclosure, work request", "C-0005"]], "P-0020": [["T-0015", "2026-10-27", "Email", "Paperwork request", "Sent the onboarding checklist: W-9, insurance, disclosure, work request", "C-0006"]], "P-0022": [["T-0016", "2026-10-27", "Email", "Paperwork request", "Sent the onboarding checklist: W-9, insurance, license, disclosure, work request", "C-0007"]], "P-0024": [["T-0017", "2026-10-27", "Email", "Paperwork request", "Sent the onboarding checklist: W-9, insurance, license, disclosure, work request", "C-0008"]], "P-0026": [["T-0018", "2026-10-27", "Email", "Paperwork request", "Sent the onboarding checklist: W-9, insurance, license, disclosure, work request", "C-0009"]], "P-0043": [["T-0019", "2026-10-28", "Video call", "First conversation", "Lives in North Carolina; both owners will sign", "C-0020"], ["T-0029", "2026-11-02", "Email", "Agreement", "Signed the management agreement as owner and sent the owner packet; Ana's line still blank", "C-0020"], ["T-0066", "2026-11-16", "Email", "Signature", "Returned agreement PQ-MA-0201 (copy A1); Ana's line still blank", "C-0020"], ["T-0067", "2026-11-16", "Email", "Signature", "Sent the same copy again (A2, a duplicate)", "C-0020"]], "P-0025": [["T-0020", "2026-10-29", "Meeting", "Site walk", "Walked the elevator and fire work before the bid", "C-0009"], ["T-0039", "2026-11-03", "Email", "Paperwork", "Sent the W-9, insurance, license, and disclosure", "C-0009"]], "P-0052": [["T-0022", "2026-10-30", "Meeting", "Walk-through", "Walked the 4 units", "C-0028"], ["T-0043", "2026-11-04", "Email", "Proposal", "Sent the management proposal", "C-0028"], ["T-0054", "2026-11-07", "Phone", "Follow-up", "Asked about the fee for 4 units; answers due 2026-11-13", "C-0028"]], "P-0034": [["T-0024", "2026-11-01", "Email", "Agreement", "Signed the management agreement as owner", "C-0013"]], "P-0010": [["T-0032", "2026-11-03", "Email", "Paperwork", "Sent the W-9, insurance, license, and disclosure; the disclosure names Ray Reyes", "C-0002"]], "P-0013": [["T-0033", "2026-11-03", "Email", "Paperwork", "Sent the W-9, insurance, license, and disclosure", "C-0003"]], "P-0015": [["T-0034", "2026-11-03", "Email", "Paperwork", "Sent the W-9, insurance, license, and disclosure", "C-0004"]], "P-0017": [["T-0035", "2026-11-03", "Email", "Paperwork", "Sent the insurance and disclosure; no W-9", "C-0005"]], "P-0019": [["T-0036", "2026-11-03", "Email", "Paperwork", "Sent the W-9, insurance, and disclosure", "C-0006"]], "P-0021": [["T-0037", "2026-11-03", "Email", "Paperwork", "Sent the W-9, insurance, license, and disclosure", "C-0007"]], "P-0023": [["T-0038", "2026-11-03", "Email", "Paperwork", "Sent the W-9, insurance, license, and disclosure", "C-0008"]], "P-0045": [["T-0040", "2026-11-03", "Email", "Deposit", "Moved the tenant's deposit: $2,200 of the $2,400 the lease says", "C-0021"]], "P-0053": [["T-0041", "2026-11-03", "Phone", "First call", "Saw her for-rent listing; she agreed to a walk-through", "C-0029"], ["T-0051", "2026-11-06", "Meeting", "Walk-through", "Walked the home", "C-0029"], ["T-0056", "2026-11-10", "Email", "Agreement", "Sent the management agreement; reviewing it together 2026-11-16", "C-0029"]], "P-0027": [["T-0044", "2026-11-05", "Email", "Quote", "Sent quote Q-GW-1, valid until 2026-11-30", "C-0010"], ["T-0047", "2026-11-06", "Email", "Order", "Order PQ-1042 approved; its Gulfweave lines sent", "C-0010"], ["T-0057", "2026-11-12", "Email", "Invoice", "Sent invoice INV-GW-5521", "C-0010"], ["T-0071", "2026-11-19", "Email", "Signature", "Signed change order CO-CR-001 (A6), but he isn't on the signer list", "C-0010"]], "P-0031": [["T-0045", "2026-11-05", "Email", "Quote", "Sent quote Q-KC-1, valid until 2026-11-20", "C-0012"], ["T-0049", "2026-11-06", "Email", "Order", "Order PQ-1042 approved; its Keystone lines sent", "C-0012"], ["T-0070", "2026-11-19", "Email", "Signature", "Sent an order acknowledgment with a changed commercial field (A5); held", "C-0012"], ["T-0075", "2026-11-21", "Email", "Signature", "Sent the acknowledgment again (A9), matching the version sent; the A5 change is withdrawn", "C-0012"]], "P-0051": [["T-0046", "2026-11-05", "Phone", "First call", "Referred by an estate attorney; booked a walk-through", "C-0027"], ["T-0061", "2026-11-12", "Meeting", "Walk-through", "Walked the home; he wants a proposal", "C-0027"]], "P-0050": [["T-0050", "2026-11-06", "Phone", "First call", "His manager leaves 2026-12-31; asked for the takeover checklist", "C-0026"]], "P-0030": [["T-0052", "2026-11-07", "Email", "Notice", "Sofa MH-SOF-118 backordered; new ship date 2026-12-01", "C-0011"]], "P-0049": [["T-0055", "2026-11-08", "Phone", "First call", "Called after James Brandt's referral; she wants to see how it works", "C-0025"], ["T-0060", "2026-11-12", "Phone", "Follow-up", "Booked a walk-through for 2026-11-15", "C-0025"]], "P-0028": [["T-0058", "2026-11-12", "Email", "Completion notice", "Sent a completion notice; tracking shows lines not delivered, so a reply is drafted for Dana Reyes", "C-0010"], ["T-0072", "2026-11-20", "Email", "Signature", "Signed CO-CR-001 (A7) without initialing the added line", "C-0010"], ["T-0074", "2026-11-21", "Email", "Signature", "Signed and initialed CO-CR-001 (A8); it counts", "C-0010"]], "P-0032": [["T-0059", "2026-11-12", "Email", "Invoice", "Sent invoice INV-KC-3307", "C-0012"]], "P-0044": [["T-0068", "2026-11-17", "Email", "Signature", "Signed copy A3, but a commercial field was changed; held for its owner, so her signature doesn't count yet", "C-0020"]], "P-0046": [["T-0069", "2026-11-18", "Email", "Letter", "Sent a leasing approval letter for the Marsh unit (A4), though the unit's association is Seagrape Hollow's; Palmquay never sent it, so the Property Manager checks it", "C-0022"]], "P-0047": [["T-0073", "2026-11-20", "Phone", "Booking", "Booked an A/C tune-up at the Brandt home", "C-0023"], ["T-0078", "2026-12-01", "Email", "Invoice", "Sent invoice CAS-1207: A/C tune-up at the Brandt home, $185", "C-0023"]], "P-0035": [["T-0076", "2026-12-01", "Portal", "Payment", "Paid December rent, $2,050", "C-0013"]], "P-0039": [["T-0077", "2026-12-01", "Portal", "Payment", "Paid December rent, $2,350", "C-0016"]], "P-0048": [["T-0079", "2026-12-01", "Email", "Quote", "Sent quote MPC-0412: $640 to replace the Haddad water heater's drain valve; held for the owner's yes", "C-0024"]]}}</script></section><section data-tab="finances" id="tab-finances"><h2>Finances: the owner team's own money</h2><p class="lead">Bills and income, what is due through month end, alerts before yearly bills, cash runway, and a project budget line. Sample records: every amount is a sample or an estimate unless its note names the record it comes from. Owners' rent and deposits sit in the trust account (the New owners tab) and are never counted here. Frozen at the same status date as the other tabs (<span class="n" data-fin="status_date">2026-11-12</span>).</p><p class="pm-now"><b>Where the money stands:</b> <span class="n" data-fin="operating_balance">$18,500.00</span> in the operating account. Gross burn: bills run <span class="n" data-fin="monthly_burn">$5,872.50</span> a month (yearly bills spread by month, an average; the cash for a yearly bill leaves on its date); net burn after today's fees: <span class="n" data-fin="net_burn_now">$5,476.50</span>. Fees bring in <span class="n" data-fin="income_now">$396.00</span> now and <span class="n" data-fin="income_all_rented">$1,687.50</span> once all <span class="n" data-fin="doors_now">8</span> homes are rented. Due by 2026-11-30: <span class="n" data-fin="due_through_month_end.cents">$4,710.00</span>, leaving <span class="n" data-fin="left_at_month_end">$13,790.00</span>. Runway: <span class="n" data-fin="runway_months_now">3.4</span> months at today's fees, <span class="n" data-fin="runway_months_all_rented">4.4</span> with every home rented, <span class="n" data-fin="runway_months_now_bills_10pct_higher">3.1</span> if bills run 10% higher. Most lines are estimates, so these are a range, not a forecast.</p><p class="lead">Covering the bills takes <span class="n" data-fin="break_even_doors">28</span> doors; the team has 8. That assumes the full-rent average of <span class="n" data-fin="revenue_per_door">$210.94</span> a door a month (today's fees average less, since most homes aren't rented yet) and costs that don't grow with doors. Every counted deal on the Pipeline tab (not flagged as a duplicate or an existing owner) would bring it to <span class="n" data-fin="doors_with_pipeline">25</span>, still short, and that is the best case.</p><div class="pm-grid"><div class="pm-box"><b>Due through 2026-11-30</b> (<span class="n" data-fin="due_through_month_end.count">4</span> bills)<ul class="pm-list"><li>Owner Onboarding Coordinator (loaded cost: pay, taxes, benefits)</li>
 <li>Property management software</li>
 <li>Phone system</li>
 <li>E-signature tool</li>
@@ -7251,7 +8225,7 @@ Payment is approved by Finance (?). The assistant flags differences and never ma
 <li>Onboarding: <span class="n" data-ops="marketing.exec.owners_ready">1</span> of 8 owners fully ready; <span class="n" data-ops="marketing.exec.days_to_first_payout">25</span> days from the start of management to a first scheduled payout where a tenant was in place.</li>
 <li>Cash: <span class="n" data-ops="marketing.notes.operating_balance">$18,500.00</span> in the operating account, <span class="n" data-ops="marketing.exec.runway_months_now">3.4</span> months of runway at today's fees (Finances tab).</li>
 </ul></div>
-<h2>4. Public: the owner one-pager</h2><p class="lead">The page an owner would get. Every number on it comes from the fee schedule or the December records: <span class="n" data-ops="marketing.public.fee_pct">9</span>% management fee, <span class="n" data-ops="marketing.public.leasing_fee_pct">75</span>% of the first month to place a tenant, payouts on day <span class="n" data-ops="marketing.public.payout_day">10</span>, a $<span class="n" data-ops="marketing.public.reserve">500</span> reserve, owner approval over $<span class="n" data-ops="marketing.public.repair_limit">500</span>, and <span class="n" data-ops="marketing.public.days_to_first_payout">25</span> days to a first payout. Left out on purpose: owner and tenant names, addresses, bank digits, and which owners are red.</p><p><a href="../ops/out/owner-one-pager.html">Open the owner one-pager</a> &middot; <a href="../ops/out/owner-one-pager.pdf">PDF</a></p></section><section data-tab="checks" id="tab-checks"><h2>Acceptance checks</h2><p class="lead">Each check was written before the work it tests, recomputes every result its own way, and prints what it counted. A check that can't fail proves nothing, so each check script also has a self-test that plants breaks in a throwaway copy. The suite has <span class="n" data-k="c.suite">158</span> checks, and every one runs on each push. The first rows were re-run when this page was built; the rest test this page itself or the PDFs, so they run after it.</p><table data-audit><thead><tr><th>Phase</th>
+<h2>4. Public: the owner one-pager</h2><p class="lead">The page an owner would get. Every number on it comes from the fee schedule or the December records: <span class="n" data-ops="marketing.public.fee_pct">9</span>% management fee, <span class="n" data-ops="marketing.public.leasing_fee_pct">75</span>% of the first month to place a tenant, payouts on day <span class="n" data-ops="marketing.public.payout_day">10</span>, a $<span class="n" data-ops="marketing.public.reserve">500</span> reserve, owner approval over $<span class="n" data-ops="marketing.public.repair_limit">500</span>, and <span class="n" data-ops="marketing.public.days_to_first_payout">25</span> days to a first payout. Left out on purpose: owner and tenant names, addresses, bank digits, and which owners are red.</p><p><a href="../ops/out/owner-one-pager.html">Open the owner one-pager</a> &middot; <a href="../ops/out/owner-one-pager.pdf">PDF</a></p></section><section data-tab="checks" id="tab-checks"><h2>Acceptance checks</h2><p class="lead">Each check was written before the work it tests, recomputes every result its own way, and prints what it counted. A check that can't fail proves nothing, so each check script also has a self-test that plants breaks in a throwaway copy. The suite has <span class="n" data-k="c.suite">170</span> checks, and every one runs on each push. The first rows were re-run when this page was built; the rest test this page itself or the PDFs, so they run after it.</p><table data-audit><thead><tr><th>Phase</th>
 <th>What it checks</th>
 <th>Result</th>
 </tr>
@@ -7323,21 +8297,25 @@ Payment is approved by Finance (?). The assistant flags differences and never ma
 <td>The Customer success, Sign-offs, Documents, and Marketing tabs: health colors, every sign-off line, each arriving document&#x27;s type and changes, and the public one-pager screened for private fields, recounted from the records against a locked answer key</td>
 <td><span class="n" data-k="c.suite.phase4e">12</span> checks, run after the build and on every push</td>
 </tr>
+<tr><td><span class="id plain">Phase 4f</span></td>
+<td>The Contacts tab: every person, company, and touch recounted from the three files against a locked answer key, the filters, touches, own field, and CSV download pressed in a headless browser, and a rebuild from a two-person set</td>
+<td><span class="n" data-k="c.suite.phase4f">12</span> checks, run after the build and on every push</td>
+</tr>
 </tbody></table><details><summary>Phase 1: every line it printed (0.2 s)</summary><pre>PASS - C1 outside the vault, no CLAUDE.md above it - root &lt;demo folder&gt;; inside vault False (vault path from the private file); CLAUDE.md in parents []
 PASS - C2 CLAUDE.md states every rule and matches rules.json - 34 of 34 found; missing []
 PASS - C3 8 vendors, each with its record and exactly the key&#x27;s documents - 8 folders, 8 records, 8 of 8 document sets match
 PASS - C4 recomputed from the documents = answer key - 8 of 8 match; mismatches {}
 PASS - C4b the key covers every planted problem + a clean small and a clean large job - 6 of 6 problem types; clean small [&#x27;kestrelbay-air-heat&#x27;]; clean large [&#x27;skyquay-lift-fire&#x27;]
 PASS - C5 answer key unchanged since it was locked - lock 973099662faf..., now 973099662faf...
-PASS - C6 no personal words; every ID is visibly marked as sample - 574 files scanned for 11 words: 0 hits []; 21 IDs, 0 not marked as sample
-PASS - C7 README maps each piece (industry term + resume line) - 83 filled 5-column rows in the mapping table (want 8+): [&#x27;`CLAUDE.md`&#x27;, &#x27;`company/rules.json`&#x27;, &#x27;`company/people.md`&#x27;, &#x27;`vendors/&lt;name&gt;/`&#x27;, &#x27;`tools/make_vendors.py`&#x27;, &#x27;`tests/answer-key.json` + `LOCK.txt`&#x27;, &#x27;`tests/check_phase1.py`&#x27;, &#x27;`--selftest`&#x27;, &#x27;`audit/audit-log.csv` + `audit-log.chain.txt`&#x27;, &#x27;`/intake` skill&#x27;, &#x27;`/chase` skill&#x27;, &#x27;`/route` skill&#x27;, &#x27;`/status` skill&#x27;, &#x27;`.claude/agents/compliance-checker.md`&#x27;, &#x27;`tests/checker-copies/` + `reviews/`&#x27;, &#x27;`tools/onboard.py`&#x27;, &#x27;`tests/check_phase2.py`&#x27;, &#x27;`projects/unit-4b/`&#x27;, &#x27;`tools/make_project.py`&#x27;, &#x27;`tools/project.py`&#x27;, &#x27;`tests/check_phase3a.py`&#x27;, &#x27;`audit/procurement-log.csv`&#x27;, &#x27;`/scope` skill&#x27;, &#x27;`/source` skill&#x27;, &#x27;`/quote` skill&#x27;, &#x27;`/approve` skill&#x27;, &#x27;`/change` skill&#x27;, &#x27;`/deliver` skill&#x27;, &#x27;`/match` skill&#x27;, &#x27;`dashboard/build.py` + `dashboard/index.html`&#x27;, &#x27;`docs/diagram.png` + `docs/diagram.pdf`&#x27;, &#x27;`docs/video-script.md`&#x27;, &#x27;`docs/explainer.md` + `docs/explainer.pdf`&#x27;, &#x27;`tools/render.py`&#x27;, &#x27;`tests/check_phase3b.py`&#x27;, &#x27;`tools/make_controls.py`&#x27;, &#x27;`tools/controls.py`&#x27;, &#x27;`tests/check_phase3c.py`&#x27;, &#x27;`audit/controls-log.csv`&#x27;, &#x27;`company/exclusion-list.md`&#x27;, &#x27;`/screen` skill&#x27;, &#x27;`/request` skill&#x27;, &#x27;`/closeout` skill&#x27;, &#x27;`tools/exceptions.py`&#x27;, &#x27;`tests/check_phase3d.py`&#x27;, &#x27;`audit/exceptions-log.csv`&#x27;, &#x27;`/revise` skill&#x27;, &#x27;`/credit` skill&#x27;, &#x27;`/certs` skill&#x27;, &#x27;`tools/certs.py`&#x27;, &#x27;`tools/make_certs.py`&#x27;, &#x27;`tests/check_phase3e.py`&#x27;, &#x27;`audit/documents-log.csv`&#x27;, &#x27;`.github/workflows/checks.yml`&#x27;, &#x27;`dashboard/by-hand.json` + the By hand vs. system tab&#x27;, &#x27;`tests/check_phase3f.py`&#x27;, &#x27;`tools/make_owners.py`&#x27;, &#x27;`company/owner-rules.json`&#x27;, &#x27;`tools/owners.py`&#x27;, &#x27;`/owner-intake` skill&#x27;, &#x27;`/takeover` skill&#x27;, &#x27;`/owner-chase` skill&#x27;, &#x27;`/owner-setup` skill&#x27;, &#x27;`tests/check_phase3g.py`&#x27;, &#x27;`audit/owners-log.csv`&#x27;, &#x27;`money/inputs/`&#x27;, &#x27;`tools/money.py`&#x27;, &#x27;`tests/check_phase3h.py`&#x27;, &#x27;The Approve and watch it land tab (`dashboard/build.py`)&#x27;, &#x27;`tests/check_phase3i.py`&#x27;, &#x27;`company/pm-rules.json`&#x27;, &#x27;`tools/pm.py`&#x27;, &#x27;The Project tab and Start here by role (`dashboard/build.py`)&#x27;, &#x27;`tests/check_phase4a.py`&#x27;, &#x27;`crm/crm.py` + `crm/crm.db`&#x27;, &#x27;`tests/check_phase4b.py`&#x27;, &#x27;`crm/calls/call-script.md` + `crm/calls/calls.py`&#x27;, &#x27;`tests/check_phase4c.py`&#x27;, &#x27;`finance/finance.py`&#x27;, &#x27;`tests/check_phase4d.py`&#x27;, &#x27;`ops/ops.py`&#x27;, &#x27;`tests/check_phase4e.py`&#x27;, &#x27;`tests/suite.json`&#x27;]</pre></details><details><summary>Phase 2: every line it printed (9.7 s)</summary><pre>PASS - P1 /intake results = locked answer key (issues, status, approvers) + Stage filled - 8 of 8 intake.json match; 8 of 8 Stage lines start with the status; mismatches {}
+PASS - C6 no personal words; every ID is visibly marked as sample - 583 files scanned for 11 words: 0 hits []; 21 IDs, 0 not marked as sample
+PASS - C7 README maps each piece (industry term + resume line) - 85 filled 5-column rows in the mapping table (want 8+): [&#x27;`CLAUDE.md`&#x27;, &#x27;`company/rules.json`&#x27;, &#x27;`company/people.md`&#x27;, &#x27;`vendors/&lt;name&gt;/`&#x27;, &#x27;`tools/make_vendors.py`&#x27;, &#x27;`tests/answer-key.json` + `LOCK.txt`&#x27;, &#x27;`tests/check_phase1.py`&#x27;, &#x27;`--selftest`&#x27;, &#x27;`audit/audit-log.csv` + `audit-log.chain.txt`&#x27;, &#x27;`/intake` skill&#x27;, &#x27;`/chase` skill&#x27;, &#x27;`/route` skill&#x27;, &#x27;`/status` skill&#x27;, &#x27;`.claude/agents/compliance-checker.md`&#x27;, &#x27;`tests/checker-copies/` + `reviews/`&#x27;, &#x27;`tools/onboard.py`&#x27;, &#x27;`tests/check_phase2.py`&#x27;, &#x27;`projects/unit-4b/`&#x27;, &#x27;`tools/make_project.py`&#x27;, &#x27;`tools/project.py`&#x27;, &#x27;`tests/check_phase3a.py`&#x27;, &#x27;`audit/procurement-log.csv`&#x27;, &#x27;`/scope` skill&#x27;, &#x27;`/source` skill&#x27;, &#x27;`/quote` skill&#x27;, &#x27;`/approve` skill&#x27;, &#x27;`/change` skill&#x27;, &#x27;`/deliver` skill&#x27;, &#x27;`/match` skill&#x27;, &#x27;`dashboard/build.py` + `dashboard/index.html`&#x27;, &#x27;`docs/diagram.png` + `docs/diagram.pdf`&#x27;, &#x27;`docs/video-script.md`&#x27;, &#x27;`docs/explainer.md` + `docs/explainer.pdf`&#x27;, &#x27;`tools/render.py`&#x27;, &#x27;`tests/check_phase3b.py`&#x27;, &#x27;`tools/make_controls.py`&#x27;, &#x27;`tools/controls.py`&#x27;, &#x27;`tests/check_phase3c.py`&#x27;, &#x27;`audit/controls-log.csv`&#x27;, &#x27;`company/exclusion-list.md`&#x27;, &#x27;`/screen` skill&#x27;, &#x27;`/request` skill&#x27;, &#x27;`/closeout` skill&#x27;, &#x27;`tools/exceptions.py`&#x27;, &#x27;`tests/check_phase3d.py`&#x27;, &#x27;`audit/exceptions-log.csv`&#x27;, &#x27;`/revise` skill&#x27;, &#x27;`/credit` skill&#x27;, &#x27;`/certs` skill&#x27;, &#x27;`tools/certs.py`&#x27;, &#x27;`tools/make_certs.py`&#x27;, &#x27;`tests/check_phase3e.py`&#x27;, &#x27;`audit/documents-log.csv`&#x27;, &#x27;`.github/workflows/checks.yml`&#x27;, &#x27;`dashboard/by-hand.json` + the By hand vs. system tab&#x27;, &#x27;`tests/check_phase3f.py`&#x27;, &#x27;`tools/make_owners.py`&#x27;, &#x27;`company/owner-rules.json`&#x27;, &#x27;`tools/owners.py`&#x27;, &#x27;`/owner-intake` skill&#x27;, &#x27;`/takeover` skill&#x27;, &#x27;`/owner-chase` skill&#x27;, &#x27;`/owner-setup` skill&#x27;, &#x27;`tests/check_phase3g.py`&#x27;, &#x27;`audit/owners-log.csv`&#x27;, &#x27;`money/inputs/`&#x27;, &#x27;`tools/money.py`&#x27;, &#x27;`tests/check_phase3h.py`&#x27;, &#x27;The Approve and watch it land tab (`dashboard/build.py`)&#x27;, &#x27;`tests/check_phase3i.py`&#x27;, &#x27;`company/pm-rules.json`&#x27;, &#x27;`tools/pm.py`&#x27;, &#x27;The Project tab and Start here by role (`dashboard/build.py`)&#x27;, &#x27;`tests/check_phase4a.py`&#x27;, &#x27;`crm/crm.py` + `crm/crm.db`&#x27;, &#x27;`tests/check_phase4b.py`&#x27;, &#x27;`crm/calls/call-script.md` + `crm/calls/calls.py`&#x27;, &#x27;`tests/check_phase4c.py`&#x27;, &#x27;`finance/finance.py`&#x27;, &#x27;`tests/check_phase4d.py`&#x27;, &#x27;`ops/ops.py`&#x27;, &#x27;`tests/check_phase4e.py`&#x27;, &#x27;`crm/contacts/` (people, companies, touches)&#x27;, &#x27;`tests/check_phase4f.py`&#x27;, &#x27;`tests/suite.json`&#x27;]</pre></details><details><summary>Phase 2: every line it printed (9.7 s)</summary><pre>PASS - P1 /intake results = locked answer key (issues, status, approvers) + Stage filled - 8 of 8 intake.json match; 8 of 8 Stage lines start with the status; mismatches {}
 PASS - P1b /status prints one correct line per vendor - exit 0; 8 lines; 8 of 8 right (stage, status, blocker, days waiting); problems {} 
 PASS - P2 /chase: 1 good draft per BLOCKED/HOLD vendor, 0 sends - 6 of 6 drafts pass (vendor, item, why, deadline 2026-11-12, how to send, .example contact, no threats, no unsupported facts); 0 drafts for READY vendors []; sends 0 (audit rows marked sent 0, network imports []); problems {}
 PASS - P3 /route: packet for each READY vendor, approvers in order, sign-offs blank - 2 of 2 packets pass; packets for vendors not READY []; approvers {&#x27;kestrelbay-air-heat&#x27;: [&#x27;Facilities Manager&#x27;], &#x27;skyquay-lift-fire&#x27;: [&#x27;Facilities Manager&#x27;, &#x27;Procurement Lead&#x27;, &#x27;Legal&#x27;, &#x27;Finance&#x27;]}; problems {}
 PASS - P4 read-only compliance-checker reviewed everything and caught both plants - agent tools [&#x27;Glob&#x27;, &#x27;Grep&#x27;, &#x27;Read&#x27;]; latest review reviews/2026-11-05-02-all-vendors.md: 18 files, 18 unchanged since review; 16 of 16 real files marked OK by the checker; planted wrong deadline caught True; planted missed name mismatch caught True; problems []
 PASS - P5 audit log: 1 row per action, append-only (hash chain) - 18 rows; 18 actions taken (8 intake + 6 chase drafts + 2 route packets + 2 checker reviews); chain 18 of 18 rows verify; problems []
-PASS - P6 Phase 1 still 8 of 8; 0 personal words; 0 web addresses but .example - Phase 1: RESULT: 8 of 8 checks PASS, 4 of 4 self-test breaks caught, exit 0; 574 files scanned for 11 words: 0 hits []; non-.example addresses 0 []
-PASS - P7 README status + mapping cover the Phase 2 pieces, no overclaims - 7 of 7 new pieces mapped (term + resume line) []; resume lines not &#x27;designed/directed&#x27; []; overclaims []; 83 mapping rows; problems []</pre></details><details><summary>Phase 3a: every line it printed (9.3 s)</summary><pre>PASS - Q0 answer key unchanged since it was locked - lock 6af3d376441e..., now 6af3d376441e...
+PASS - P6 Phase 1 still 8 of 8; 0 personal words; 0 web addresses but .example - Phase 1: RESULT: 8 of 8 checks PASS, 4 of 4 self-test breaks caught, exit 0; 583 files scanned for 11 words: 0 hits []; non-.example addresses 0 []
+PASS - P7 README status + mapping cover the Phase 2 pieces, no overclaims - 7 of 7 new pieces mapped (term + resume line) []; resume lines not &#x27;designed/directed&#x27; []; overclaims []; 85 mapping rows; problems []</pre></details><details><summary>Phase 3a: every line it printed (9.5 s)</summary><pre>PASS - Q0 answer key unchanged since it was locked - lock 6af3d376441e..., now 6af3d376441e...
 PASS - Q0b recomputed from the inputs = answer key (the data really has the planted problems) - 7 activities recomputed; differ from key []; PO total recomputed 4898 vs stated 4898; error none
 PASS - Q1 /scope: brief = key; every request field in brief.md; nothing invented - projects/unit-4b/out/brief.json: = key; 16 of 16 request fields in brief.md; invented measurement False
 PASS - Q2 /source: late items and the in-time alternative = key - projects/unit-4b/out/source.json: = key
@@ -7403,7 +8381,9 @@ python -I -X utf8 tests/check_phase4c.py --selftest
 python -I -X utf8 tests/check_phase4d.py
 python -I -X utf8 tests/check_phase4d.py --selftest
 python -I -X utf8 tests/check_phase4e.py
-python -I -X utf8 tests/check_phase4e.py --selftest</pre></details><h2>The checker: a second AI, set up to only read</h2><p class="lead">It reviews the first AI's work blind, against the rules. Its definition gives it read and search tools only. In the Phase 1-3a reviews that limit was an instruction, not enforced; the Phase 3c review ran as a separate agent with no write tools. Each review records how it ran. The first buying review also found one real gap: a rule's wording didn't cover a substitute's order date (the answers were right); the rule was clarified and the second review ran on the same files. Each review mixed in a copy with a planted mistake to prove it was really reading. Reviews logged: <span class="n" data-k="a.reviews">6</span>.</p><table data-audit><thead><tr><th>When</th>
+python -I -X utf8 tests/check_phase4e.py --selftest
+python -I -X utf8 tests/check_phase4f.py
+python -I -X utf8 tests/check_phase4f.py --selftest</pre></details><h2>The checker: a second AI, set up to only read</h2><p class="lead">It reviews the first AI's work blind, against the rules. Its definition gives it read and search tools only. In the Phase 1-3a reviews that limit was an instruction, not enforced; the Phase 3c review ran as a separate agent with no write tools. Each review records how it ran. The first buying review also found one real gap: a rule's wording didn't cover a substitute's order date (the answers were right); the rule was clarified and the second review ran on the same files. Each review mixed in a copy with a planted mistake to prove it was really reading. Reviews logged: <span class="n" data-k="a.reviews">6</span>.</p><table data-audit><thead><tr><th>When</th>
 <th>Subject</th>
 <th>What it reviewed</th>
 <th>Result</th>
@@ -7849,7 +8829,7 @@ python -I -X utf8 tests/check_phase4e.py --selftest</pre></details><h2>The check
     <div class="dg-ctrl"><b>People approve</b>The AI never sends, signs, orders, or pays. It stops and asks.<span class="dg-term">human in the loop, segregation of duties</span></div>
     <div class="dg-ctrl"><b>A second AI, the checker</b>Set up to only read, it reviews the work, with planted mistakes mixed in.<span class="dg-term">maker-checker review, least privilege by design</span></div>
     <div class="dg-ctrl"><b>Audit log</b>Every action is one row. Rows are hash-chained, so an edit shows.<span class="dg-term">audit trail, tamper evidence</span></div>
-    <div class="dg-ctrl"><b>Tests first</b>Answers locked before the first run; 158 of 158 checks pass; planted breaks prove the checks catch errors.<span class="dg-term">acceptance tests, evals, mutation testing</span></div>
+    <div class="dg-ctrl"><b>Tests first</b>Answers locked before the first run; 170 of 170 checks pass; planted breaks prove the checks catch errors.<span class="dg-term">acceptance tests, evals, mutation testing</span></div>
     <div class="dg-ctrl"><b>One screen</b>A dashboard rebuilt from the records; a test recounts every number in its tiles and tables.<span class="dg-term">observability, reconciliation</span></div>
   </div>
 
@@ -8016,5 +8996,76 @@ python -I -X utf8 tests/check_phase4e.py --selftest</pre></details><h2>The check
   function fromHash(){var m=/(?:^|&)lead=(\w+)/.exec(location.hash.replace('#',''));render(m?m[1]:sel.value);}
   sel.addEventListener('change',function(){render(sel.value);});srch.addEventListener('input',function(){render(sel.value);});
   window.addEventListener('hashchange',fromHash);fromHash();
+})();
+
+(function(){
+  var sec=document.querySelector('section[data-tab="contacts"]');if(!sec)return;
+  var el=document.getElementById('contacts-data');if(!el)return;
+  var d=JSON.parse(el.textContent),KEY='palmquay-contacts-fields-v1',mem=null;
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function fresh(){return {fields:[],values:{}};}
+  function load(){try{var t=window.localStorage.getItem(KEY);return t?JSON.parse(t):(mem||fresh());}catch(e){return mem||fresh();}}
+  function save(s){mem=s;try{window.localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
+  function wipe(){mem=null;try{window.localStorage.removeItem(KEY);}catch(e){}}
+  var canSave=(function(){try{window.localStorage.setItem(KEY+'-t','1');window.localStorage.removeItem(KEY+'-t');return true;}catch(e){return false;}})();
+  var st=load();if(!st||!st.fields||!st.values)st=fresh();
+  var rows=[].slice.call(sec.querySelectorAll('tr[data-ct-person]')),kind=document.getElementById('ct-kind'),co=document.getElementById('ct-company'),
+      q=document.getElementById('ct-search'),panel=document.getElementById('ct-panel'),shown=document.getElementById('ct-shown');
+  function setView(v){sec.setAttribute('data-ct-view',v);[].forEach.call(sec.querySelectorAll('button[data-ct-view]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-ct-view')===v?'true':'false');});}
+  function filter(){var k=kind.value,c=co.value,t=(q.value||'').trim().toLowerCase(),n=0;
+    rows.forEach(function(r){var ok=(!k||r.getAttribute('data-kind')===k)&&(!c||r.getAttribute('data-company')===c)&&(!t||r.textContent.toLowerCase().indexOf(t)>=0);r.hidden=!ok;if(ok)n++;});
+    shown.textContent=n+' of '+rows.length+' people shown';}
+  function hash(extra){try{history.replaceState(null,'','#tab=contacts'+(extra||''));}catch(e){}}
+  function person(pid){var x=d.people[pid];if(!x)return;var ts=d.touches[pid]||[];
+    rows.forEach(function(r){r.classList.toggle('ct-on',r.getAttribute('data-ct-person')===pid);});
+    var h='<h3>'+esc(x.name)+' <span class="id">'+esc(pid)+'</span></h3><p class="muted">'+esc(x.title)+' &middot; '+esc(d.cnames[x.company_id]||x.company_id)+' &middot; '+esc(x.kind)+(x.ring?' &middot; ring '+esc(x.ring):'')+'</p>';
+    var reach=[x.email,x.phone].filter(function(v){return v;});if(reach.length)h+='<p>'+reach.map(esc).join(' &middot; ')+'</p>';
+    if(x.notes)h+='<p class="muted">'+esc(x.notes)+'</p>';
+    if(ts.length){h+='<table><thead><tr><th>Date</th><th>How</th><th>What</th><th>Result</th></tr></thead><tbody>'+ts.map(function(t){
+      return '<tr data-ct-touch="'+esc(t[0])+'"><td class="nowrap">'+esc(t[1])+'</td><td>'+esc(t[2])+'</td><td>'+esc(t[3])+'</td><td>'+esc(t[4])+' <span class="id muted">'+esc(t[0])+'</span></td></tr>';}).join('')+'</tbody></table>';}
+    else{h+='<p data-ct-none class="muted">'+(d.center&&x.company_id===d.center?'No touches logged: touches record contact with people outside the team, and this person is on '+esc(d.centerName)+'\'s own team.':'No touches logged yet.')+'</p>';}
+    panel.innerHTML=h;panel.setAttribute('data-ct-for',pid);hash('&person='+pid);}
+  function showCompany(cid){kind.value='';q.value='';co.value=cid;filter();setView('people');hash('&company='+cid);}
+  rows.forEach(function(r){r.addEventListener('click',function(){person(r.getAttribute('data-ct-person'));});
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();person(r.getAttribute('data-ct-person'));}});});
+  [kind,co].forEach(function(s){s.addEventListener('change',filter);});q.addEventListener('input',filter);
+  [].forEach.call(sec.querySelectorAll('button[data-ct-view]'),function(b){b.addEventListener('click',function(){setView(b.getAttribute('data-ct-view'));hash('&view='+b.getAttribute('data-ct-view'));});});
+  var tbl=document.getElementById('ct-companies');
+  [].forEach.call(tbl.querySelectorAll('tbody tr[data-ct-company]'),function(tr){
+    tr.addEventListener('click',function(e){if(e.target&&e.target.tagName==='INPUT')return;showCompany(tr.getAttribute('data-ct-company'));});
+    tr.addEventListener('keydown',function(e){if(e.target===tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showCompany(tr.getAttribute('data-ct-company'));}});});
+  var svg=document.getElementById('ct-ego');
+  if(svg)svg.addEventListener('click',function(e){var n=e.target&&e.target.closest?e.target.closest('[data-node]'):null;if(!n)return;var id=n.getAttribute('data-node');
+    if(n.getAttribute('data-node-type')==='person'){kind.value='';co.value='';q.value='';filter();setView('people');person(id);}
+    else if(n.getAttribute('data-center')!=='1'){showCompany(id);}});
+  var nm=document.getElementById('ct-field-name'),msg=document.getElementById('ct-field-msg'),clr=document.getElementById('ct-clear-fields');
+  function drawFields(){[].forEach.call(tbl.querySelectorAll('[data-ct-custom]'),function(x){x.parentNode.removeChild(x);});
+    var hr=tbl.querySelector('thead tr'),nth=hr.querySelector('th[data-ct-col="notes"]');
+    st.fields.forEach(function(f){var th=document.createElement('th');th.setAttribute('data-ct-custom','');th.textContent=f;hr.insertBefore(th,nth);});
+    [].forEach.call(tbl.querySelectorAll('tbody tr[data-ct-company]'),function(tr){var cid=tr.getAttribute('data-ct-company'),ntd=tr.querySelector('td[data-ct-col="notes"]');
+      st.fields.forEach(function(f){var td=document.createElement('td');td.setAttribute('data-ct-custom','');var i=document.createElement('input');i.type='text';
+        i.setAttribute('data-ct-field',f);i.setAttribute('aria-label',f+', '+(d.cnames[cid]||cid));i.value=((st.values[cid]||{})[f])||'';
+        i.addEventListener('input',function(){st.values[cid]=st.values[cid]||{};st.values[cid][f]=i.value;save(st);});td.appendChild(i);tr.insertBefore(td,ntd);});});
+    clr.disabled=!st.fields.length;}
+  document.getElementById('ct-add-field').addEventListener('click',function(){var f=(nm.value||'').trim();
+    if(!f){msg.textContent='Type a field name first.';return;}
+    if(d.headers.concat(st.fields).some(function(x){return x.toLowerCase()===f.toLowerCase();})){msg.textContent='"'+f+'" is already a column; pick another name.';return;}
+    st.fields.push(f);save(st);nm.value='';msg.textContent='Added "'+f+'". Type into any company’s row; '+(canSave?'it saves in this browser as you type.':'this browser is not saving page data, so your fields last until you reload; download the CSV to keep them.');drawFields();});
+  clr.addEventListener('click',function(){st=fresh();wipe();drawFields();msg.textContent='Your fields are removed from this browser.';});
+  function cell(v){v=v==null?'':String(v);return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+  function csvText(){var lines=[d.headers.concat(st.fields).map(cell).join(',')];
+    d.companies.forEach(function(c){lines.push(d.headers.map(function(h){return cell(c[h]);}).concat(st.fields.map(function(f){return cell((st.values[c.company_id]||{})[f]);})).join(','));});
+    return lines.join('\n')+'\n';}
+  window.palmquayContacts={csv:csvText};
+  document.getElementById('ct-download').addEventListener('click',function(){var b=new Blob([csvText()],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');
+    a.href=u;a.setAttribute('download','companies.csv');document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){try{URL.revokeObjectURL(u);}catch(e){}},1000);
+    msg.textContent='Downloaded companies.csv: '+d.companies.length+' companies'+(st.fields.length?' plus your '+st.fields.length+' field'+(st.fields.length>1?'s':''):'')+'.';});
+  function fromHash(){var h=location.hash.replace('#','');if(!/(?:^|&)tab=contacts\b/.test(h))return;
+    function g(k){var m=new RegExp('(?:^|&)'+k+'=([^&]*)').exec(h);return m?decodeURIComponent(m[1]):'';}
+    var v=g('view'),pid=g('person'),cid=g('company'),k=g('kind'),t=g('q');
+    if(k)kind.value=k;if(cid)co.value=cid;if(t)q.value=t;filter();
+    if(pid&&d.people[pid]){setView('people');person(pid);}else if(v==='companies'||v==='ego'){setView(v);}else{setView('people');}}
+  drawFields();filter();setView('people');fromHash();window.addEventListener('hashchange',fromHash);
+  sec.setAttribute('data-ct-ready','1');
 })();
 </script></body></html>

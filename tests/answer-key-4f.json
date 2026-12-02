@@ -1,0 +1,19 @@
+{
+ "_note": "Phase 4f (Contacts) answer key, written 12/1/2026 when the three sample files in crm/contacts/ were written and before the Contacts tab or its builder existed. Sample records. tests/check_phase4f.py compares its own recount of the files with this key and with the page. v2 (12/1/2026, after blind review 31 round 2): the ring counts only, written by hand after 7 people moved from Known to Active under the narrowed ring rules (each has an open item with the team); every other value unchanged.",
+ "people": 54,
+ "companies": 30,
+ "touches": 79,
+ "kinds": {"Staff": 9, "Vendor": 25, "Owner": 10, "Tenant": 2, "Partner": 2, "Lead": 6},
+ "types": {"Self": 1, "Contractor": 10, "Supplier": 3, "Owner": 8, "Property manager": 1, "Association": 1, "Lead": 6},
+ "rings": {"Inner": 9, "Close": 12, "Active": 21, "Known": 11, "Cold": 1},
+ "center": "C-0001",
+ "ego_nodes": 84,
+ "first_touch": "2026-10-18",
+ "last_touch": "2026-12-01",
+ "most_touches": {"P-0033": 6},
+ "no_touches": ["P-0001", "P-0002", "P-0003", "P-0004", "P-0005", "P-0006", "P-0007", "P-0008", "P-0009", "P-0012"],
+ "people_per_company": {"C-0001": 9, "C-0002": 3, "C-0013": 3, "C-0016": 2, "C-0020": 2, "C-0030": 1},
+ "same_name": {"Owen Pratt": ["P-0007", "P-0013"]},
+ "touches_off_company": 0,
+ "problems": 0
+}

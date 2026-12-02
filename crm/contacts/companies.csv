@@ -1,0 +1,31 @@
+company_id,name,type,lane,what_they_do,website,notes
+C-0001,Palmquay Properties,Self,Palmquay,"Manages 14 commercial and apartment buildings in Sarasota and Manatee counties, and homes and condos for individual owners",palmquay.example,The organization at the center of the ego network
+C-0002,Kestrelbay Air & Heat LLC,Contractor,Procurement,HVAC service for Palmquay's buildings,kestrelbay-air-heat.example,"READY: approval packet built 2026-11-05; a conflict of interest was disclosed, so Legal reviews (Onboarding tab)"
+C-0003,Saltmarsh Roofing Co.,Contractor,Procurement,Roofing,saltmarsh-roofing.example,BLOCKED: insurance certificate expired (Onboarding tab)
+C-0004,Brightcurrent Electric Inc.,Contractor,Procurement,Electrical work,brightcurrent-electric.example,BLOCKED: liability coverage below the company minimum (Onboarding tab)
+C-0005,Fernhollow Grounds LLC,Contractor,Procurement,Landscaping,fernhollow-grounds.example,BLOCKED: no W-9 on file (Onboarding tab)
+C-0006,Clearsail Janitorial Services LLC,Contractor,Procurement,Janitorial,clearsail-janitorial.example,BLOCKED: Palmquay not named as additional insured (Onboarding tab)
+C-0007,Bayvane Plumbing Inc.,Contractor,Procurement,Plumbing for Palmquay's buildings,bayvane-plumbing.example,HOLD: license expires within 30 days of 2026-11-05 (Onboarding tab)
+C-0008,Gulfpine Pest Control Inc.,Contractor,Procurement,Pest control,gulfpine-pest.example,BLOCKED: the insurance names a different company than the W-9 (Onboarding tab)
+C-0009,Skyquay Lift & Fire Inc.,Contractor,Procurement,Elevator and fire systems,skyquay-lift-fire.example,"READY: a $120,000 job, so all four approvers sign (Onboarding tab)"
+C-0010,Gulfweave Furnishings,Supplier,Procurement,Furniture supplier for the Unit 4B furnishing project (code GW),gulfweave.example,Invoiced 2026-11-12; its change order CO-CR-001 is on the Documents tab
+C-0011,Mangrove Home Supply,Supplier,Procurement,Furniture supplier for the Unit 4B furnishing project (code MH),mangrovehome.example,Backordered the sofa on 2026-11-07 (new ship date 2026-12-01)
+C-0012,Keystone Coast Furniture,Supplier,Procurement,Furniture supplier for the Unit 4B furnishing project (code KC),keystonecoast.example,Its order acknowledgment is on the Documents tab
+C-0013,Brandt household,Owner,Customer success,"Owns 3906 Gullhaven Ter, Bradenton (fictional), a home with a tenant",,Palmquay manages it from 2026-11-15 (the December month records)
+C-0014,Coralwick Rentals LLC,Owner,Customer success,"An LLC that owns 6032 Driftmark Way, Lakewood Ranch (fictional)",coralwick-rentals.example,Agreement effective 2026-11-15; onboarding still open (New owners tab)
+C-0015,Fontaine household,Owner,Customer success,"Owns 915 Brinemoor Dr, Venice (fictional); the owner lives in Canada",,Agreement effective 2026-11-15; onboarding still open (New owners tab)
+C-0016,Haddad household,Owner,Customer success,"Owns 1340 Lanternfish Cir, Venice (fictional), a home with a tenant, taken over from Tidewell Rentals",,Palmquay manages it from 2026-11-15 (the December month records); owner review on the Customer success tab
+C-0017,Marsh household,Owner,Customer success,"Owns Unit 2B, 410 Seagrape Hollow Way, Bradenton (fictional), a condo",,Agreement effective 2026-11-15; onboarding on hold (New owners tab)
+C-0018,Petrakis household,Owner,Customer success,"Owns 4410 Kestrelwood Ct, Sarasota (fictional); the owner lives in Ohio",,Agreement effective 2026-11-15; onboarding still open (New owners tab)
+C-0019,Varma household,Owner,Customer success,"Owns Unit 304, 120 Heronmark Blvd, Sarasota (fictional), a condo; the owner lives in Illinois",,Agreement effective 2026-11-15; onboarding still open (New owners tab)
+C-0020,Whitlock household,Owner,Customer success,"Owns 2217 Saltwhistle Ln, Sarasota (fictional); the owners live in North Carolina",,Agreement effective 2026-11-15; onboarding still open (New owners tab); the agreement copies are on the Documents tab
+C-0021,Tidewell Rentals,Property manager,Customer success,The Haddad home's last manager; it left on 2026-11-14,tidewell-rentals.example,Moved the tenant's deposit $200 short; the gap is still open (Customer success tab)
+C-0022,Heronwood Isles Owners Association,Association,Customer success,A community association,heronwood-isles.example,"Sent a leasing letter for the Marsh unit, whose association is Seagrape Hollow's, not this one; Palmquay never sent it, so the Property Manager checks it (Documents tab)"
+C-0023,Coastline Air Service,Contractor,Customer success,A/C service for owner homes,coastline-air.example,"Invoice CAS-1207 for the Brandt home, $185: under $500, so no owner approval needed"
+C-0024,Mangrove Plumbing Co.,Contractor,Customer success,Plumbing for owner homes,mangrove-plumbing.example,"Quote MPC-0412 for the Haddad home, $640: over the $500 repair limit, so it waits for the owner's yes"
+C-0025,Achebe household,Lead,Sales,"Owns 1188 Coquina Bay Ct, Lakewood Ranch (fictional), a townhome; lead P04 on the Pipeline tab",,"Referred by an owner, James Brandt"
+C-0026,Okafor household,Lead,Sales,"Owns 3021 Heron Lagoon Way, Sarasota (fictional); lead P05 on the Pipeline tab",,"The CRM holds him twice (P05, and P13 as Dan Okafor, flagged as a duplicate); here he is one person with one ID"
+C-0027,Ortega household,Lead,Sales,"Owns 3340 Sabal Crest Dr, Sarasota (fictional), an inherited home; lead P09 on the Pipeline tab",,An estate attorney referred him
+C-0028,Okonkwo household,Lead,Sales,"Owns 1502 Ninth Ave W, Bradenton (fictional), a 4-unit building; lead P12 on the Pipeline tab",,"Referred by an owner, Coralwick Rentals LLC"
+C-0029,Ruiz household,Lead,Sales,"Owns 2675 Siesta Palms Cir, Sarasota (fictional); lead P14 on the Pipeline tab",,Listed the home for rent herself before calling
+C-0030,Lindgren household,Lead,Sales,"Owns 801 Bayou Point Rd, Osprey (fictional); lead P16 on the Pipeline tab",,Lost: chose to self-manage after comparing fees

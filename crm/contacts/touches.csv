@@ -1,0 +1,80 @@
+touch_id,person_id,company_id,date,channel,kind,result
+T-0001,P-0029,C-0011,2026-10-18,Email,Quote,"Sent quote Q-MH-1, valid until 2026-11-01"
+T-0002,P-0033,C-0013,2026-10-20,Meeting,First conversation,Met at the home; asked how Palmquay would take it over from them
+T-0003,P-0054,C-0030,2026-10-20,Phone,First call,Bought the home in July; asked for the fee schedule
+T-0004,P-0036,C-0014,2026-10-21,Meeting,First conversation,Met at the Lakewood Ranch home
+T-0005,P-0037,C-0015,2026-10-22,Video call,First conversation,Lives in Canada; asked about paying a non-US owner
+T-0006,P-0038,C-0016,2026-10-23,Phone,First conversation,"Her manager, Tidewell Rentals, is leaving; she wants a takeover"
+T-0007,P-0036,C-0014,2026-10-24,Phone,Referral,"Passed along a contact: Linda Okonkwo, who owns a 4-unit building"
+T-0008,P-0040,C-0017,2026-10-26,Meeting,First conversation,Met at the condo; it has a condominium association
+T-0009,P-0041,C-0018,2026-10-27,Video call,First conversation,Lives in Ohio; wants one monthly statement
+T-0010,P-0042,C-0019,2026-10-27,Video call,First conversation,Lives in Illinois; the condo is empty
+T-0011,P-0011,C-0002,2026-10-27,Email,Paperwork request,"Sent the onboarding checklist: W-9, insurance, license, disclosure, work request"
+T-0012,P-0014,C-0003,2026-10-27,Email,Paperwork request,"Sent the onboarding checklist: W-9, insurance, license, disclosure, work request"
+T-0013,P-0016,C-0004,2026-10-27,Email,Paperwork request,"Sent the onboarding checklist: W-9, insurance, license, disclosure, work request"
+T-0014,P-0018,C-0005,2026-10-27,Email,Paperwork request,"Sent the onboarding checklist: W-9, insurance, disclosure, work request"
+T-0015,P-0020,C-0006,2026-10-27,Email,Paperwork request,"Sent the onboarding checklist: W-9, insurance, disclosure, work request"
+T-0016,P-0022,C-0007,2026-10-27,Email,Paperwork request,"Sent the onboarding checklist: W-9, insurance, license, disclosure, work request"
+T-0017,P-0024,C-0008,2026-10-27,Email,Paperwork request,"Sent the onboarding checklist: W-9, insurance, license, disclosure, work request"
+T-0018,P-0026,C-0009,2026-10-27,Email,Paperwork request,"Sent the onboarding checklist: W-9, insurance, license, disclosure, work request"
+T-0019,P-0043,C-0020,2026-10-28,Video call,First conversation,Lives in North Carolina; both owners will sign
+T-0020,P-0025,C-0009,2026-10-29,Meeting,Site walk,Walked the elevator and fire work before the bid
+T-0021,P-0054,C-0030,2026-10-29,Phone,Follow-up,Chose to self-manage after comparing fees
+T-0022,P-0052,C-0028,2026-10-30,Meeting,Walk-through,Walked the 4 units
+T-0023,P-0033,C-0013,2026-11-01,Email,Agreement,Signed the management agreement as owner and sent the owner packet
+T-0024,P-0034,C-0013,2026-11-01,Email,Agreement,Signed the management agreement as owner
+T-0025,P-0036,C-0014,2026-11-01,Email,Agreement,Signed the management agreement as owner for the LLC and sent the owner packet
+T-0026,P-0037,C-0015,2026-11-02,Email,Agreement,Signed the management agreement as owner and sent the owner packet
+T-0027,P-0038,C-0016,2026-11-02,Email,Agreement,Signed the management agreement as owner and sent the owner packet
+T-0028,P-0040,C-0017,2026-11-02,Email,Agreement,Signed the management agreement as owner and sent the owner packet
+T-0029,P-0043,C-0020,2026-11-02,Email,Agreement,Signed the management agreement as owner and sent the owner packet; Ana's line still blank
+T-0030,P-0041,C-0018,2026-11-03,Email,Agreement,Signed the management agreement as owner and sent the owner packet
+T-0031,P-0042,C-0019,2026-11-03,Email,Agreement,Signed the management agreement as owner and sent the owner packet
+T-0032,P-0010,C-0002,2026-11-03,Email,Paperwork,"Sent the W-9, insurance, license, and disclosure; the disclosure names Ray Reyes"
+T-0033,P-0013,C-0003,2026-11-03,Email,Paperwork,"Sent the W-9, insurance, license, and disclosure"
+T-0034,P-0015,C-0004,2026-11-03,Email,Paperwork,"Sent the W-9, insurance, license, and disclosure"
+T-0035,P-0017,C-0005,2026-11-03,Email,Paperwork,Sent the insurance and disclosure; no W-9
+T-0036,P-0019,C-0006,2026-11-03,Email,Paperwork,"Sent the W-9, insurance, and disclosure"
+T-0037,P-0021,C-0007,2026-11-03,Email,Paperwork,"Sent the W-9, insurance, license, and disclosure"
+T-0038,P-0023,C-0008,2026-11-03,Email,Paperwork,"Sent the W-9, insurance, license, and disclosure"
+T-0039,P-0025,C-0009,2026-11-03,Email,Paperwork,"Sent the W-9, insurance, license, and disclosure"
+T-0040,P-0045,C-0021,2026-11-03,Email,Deposit,"Moved the tenant's deposit: $2,200 of the $2,400 the lease says"
+T-0041,P-0053,C-0029,2026-11-03,Phone,First call,Saw her for-rent listing; she agreed to a walk-through
+T-0042,P-0033,C-0013,2026-11-04,Email,Deposit,Moved the tenant's deposit they had held to Palmquay's deposit trust account
+T-0043,P-0052,C-0028,2026-11-04,Email,Proposal,Sent the management proposal
+T-0044,P-0027,C-0010,2026-11-05,Email,Quote,"Sent quote Q-GW-1, valid until 2026-11-30"
+T-0045,P-0031,C-0012,2026-11-05,Email,Quote,"Sent quote Q-KC-1, valid until 2026-11-20"
+T-0046,P-0051,C-0027,2026-11-05,Phone,First call,Referred by an estate attorney; booked a walk-through
+T-0047,P-0027,C-0010,2026-11-06,Email,Order,Order PQ-1042 approved; its Gulfweave lines sent
+T-0048,P-0029,C-0011,2026-11-06,Email,Order,Order PQ-1042 approved; its Mangrove lines sent
+T-0049,P-0031,C-0012,2026-11-06,Email,Order,Order PQ-1042 approved; its Keystone lines sent
+T-0050,P-0050,C-0026,2026-11-06,Phone,First call,His manager leaves 2026-12-31; asked for the takeover checklist
+T-0051,P-0053,C-0029,2026-11-06,Meeting,Walk-through,Walked the home
+T-0052,P-0030,C-0011,2026-11-07,Email,Notice,Sofa MH-SOF-118 backordered; new ship date 2026-12-01
+T-0053,P-0033,C-0013,2026-11-07,Phone,Referral,"Passed along a contact: Grace Achebe, a townhome owner"
+T-0054,P-0052,C-0028,2026-11-07,Phone,Follow-up,Asked about the fee for 4 units; answers due 2026-11-13
+T-0055,P-0049,C-0025,2026-11-08,Phone,First call,Called after James Brandt's referral; she wants to see how it works
+T-0056,P-0053,C-0029,2026-11-10,Email,Agreement,Sent the management agreement; reviewing it together 2026-11-16
+T-0057,P-0027,C-0010,2026-11-12,Email,Invoice,Sent invoice INV-GW-5521
+T-0058,P-0028,C-0010,2026-11-12,Email,Completion notice,"Sent a completion notice; tracking shows lines not delivered, so a reply is drafted for Dana Reyes"
+T-0059,P-0032,C-0012,2026-11-12,Email,Invoice,Sent invoice INV-KC-3307
+T-0060,P-0049,C-0025,2026-11-12,Phone,Follow-up,Booked a walk-through for 2026-11-15
+T-0061,P-0051,C-0027,2026-11-12,Meeting,Walk-through,Walked the home; he wants a proposal
+T-0062,P-0033,C-0013,2026-11-14,Bank transfer,Payment,Funded the $500 owner reserve
+T-0063,P-0038,C-0016,2026-11-14,Bank transfer,Payment,Funded the $500 owner reserve
+T-0064,P-0033,C-0013,2026-11-16,Phone,Payout check,Owen Pratt called the number on file to confirm the payout account
+T-0065,P-0038,C-0016,2026-11-16,Phone,Payout check,Owen Pratt called the number on file to confirm the payout account
+T-0066,P-0043,C-0020,2026-11-16,Email,Signature,Returned agreement PQ-MA-0201 (copy A1); Ana's line still blank
+T-0067,P-0043,C-0020,2026-11-16,Email,Signature,"Sent the same copy again (A2, a duplicate)"
+T-0068,P-0044,C-0020,2026-11-17,Email,Signature,"Signed copy A3, but a commercial field was changed; held for its owner, so her signature doesn't count yet"
+T-0069,P-0046,C-0022,2026-11-18,Email,Letter,"Sent a leasing approval letter for the Marsh unit (A4), though the unit's association is Seagrape Hollow's; Palmquay never sent it, so the Property Manager checks it"
+T-0070,P-0031,C-0012,2026-11-19,Email,Signature,Sent an order acknowledgment with a changed commercial field (A5); held
+T-0071,P-0027,C-0010,2026-11-19,Email,Signature,"Signed change order CO-CR-001 (A6), but he isn't on the signer list"
+T-0072,P-0028,C-0010,2026-11-20,Email,Signature,Signed CO-CR-001 (A7) without initialing the added line
+T-0073,P-0047,C-0023,2026-11-20,Phone,Booking,Booked an A/C tune-up at the Brandt home
+T-0074,P-0028,C-0010,2026-11-21,Email,Signature,Signed and initialed CO-CR-001 (A8); it counts
+T-0075,P-0031,C-0012,2026-11-21,Email,Signature,"Sent the acknowledgment again (A9), matching the version sent; the A5 change is withdrawn"
+T-0076,P-0035,C-0013,2026-12-01,Portal,Payment,"Paid December rent, $2,050"
+T-0077,P-0039,C-0016,2026-12-01,Portal,Payment,"Paid December rent, $2,350"
+T-0078,P-0047,C-0023,2026-12-01,Email,Invoice,"Sent invoice CAS-1207: A/C tune-up at the Brandt home, $185"
+T-0079,P-0048,C-0024,2026-12-01,Email,Quote,Sent quote MPC-0412: $640 to replace the Haddad water heater's drain valve; held for the owner's yes

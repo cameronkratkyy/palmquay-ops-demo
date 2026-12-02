@@ -1,0 +1,55 @@
+person_id,name,title,company_id,kind,email,phone,ring,notes
+P-0001,Dana Reyes,Facilities Manager,C-0001,Staff,dana.reyes@palmquay.example,(555) 010-0301,Inner,First sign-off on every contractor; her brother Ray Reyes owns 10% of Kestrelbay Air & Heat (disclosed 2026-11-03)
+P-0002,Marcus Hale,Procurement Lead,C-0001,Staff,marcus.hale@palmquay.example,(555) 010-0302,Inner,"Signs work over $10,000"
+P-0003,Priya Natarajan,Legal,C-0001,Staff,priya.natarajan@palmquay.example,(555) 010-0303,Inner,"Signs work over $50,000; reviews every conflict a contractor discloses"
+P-0004,Tom Becker,Controller,C-0001,Staff,tom.becker@palmquay.example,(555) 010-0304,Inner,"Last sign-off on work over $50,000"
+P-0005,Talia Brooks,Owner Onboarding Coordinator,C-0001,Staff,talia.brooks@palmquay.example,(555) 010-0305,Inner,Sends every follow-up to owners
+P-0006,Gail Mercer,Broker of Record,C-0001,Staff,gail.mercer@palmquay.example,(555) 010-0306,Inner,Signs each management agreement for Palmquay; her line is still blank on all 8
+P-0007,Owen Pratt,Trust Accountant,C-0001,Staff,owen.pratt@palmquay.example,(555) 010-0307,Inner,"Confirms owner payout accounts by phone. Not the Owen Pratt at Saltmarsh Roofing: same name, two people, two IDs"
+P-0008,Lena Ortiz,Property Manager,C-0001,Staff,lena.ortiz@palmquay.example,(555) 010-0308,Inner,Asked for the Unit 4B furnishing; signs leasing-ready and takeover complete
+P-0009,Rafael Ibarra,Owner Growth Lead,C-0001,Staff,rafael.ibarra@palmquay.example,(555) 010-0309,Inner,Calls owner leads (Pipeline and Calls tabs)
+P-0010,Tomas Ferreira,Managing Member,C-0002,Vendor,tomas@kestrelbay-air-heat.example,(555) 010-0401,Active,Signed the firm's conflict-of-interest disclosure
+P-0011,Joanne Pike,Office Manager,C-0002,Vendor,office@kestrelbay-air-heat.example,(555) 010-0101,Active,Main office line
+P-0012,Ray Reyes,Part owner (10%),C-0002,Vendor,,,Known,"Brother of Dana Reyes, named on the firm's disclosure; no work contact"
+P-0013,Owen Pratt,President,C-0003,Vendor,owen@saltmarsh-roofing.example,(555) 010-0402,Known,"Same name as Palmquay's Trust Accountant; a different person, so a different ID"
+P-0014,Kendra Lowe,Office Manager,C-0003,Vendor,office@saltmarsh-roofing.example,(555) 010-0102,Known,Main office line
+P-0015,Lydia Chen,Owner,C-0004,Vendor,lydia@brightcurrent-electric.example,(555) 010-0403,Known,
+P-0016,Andre Whitfield,Estimator,C-0004,Vendor,office@brightcurrent-electric.example,(555) 010-0103,Known,Main office line
+P-0017,Marco Delgado,Owner,C-0005,Vendor,marco@fernhollow-grounds.example,(555) 010-0404,Known,Not the owner lead Marcus Delgado on the Pipeline tab
+P-0018,Tess Albright,Office Manager,C-0005,Vendor,office@fernhollow-grounds.example,(555) 010-0104,Known,Main office line
+P-0019,Nina Patel,Managing Member,C-0006,Vendor,nina@clearsail-janitorial.example,(555) 010-0405,Known,
+P-0020,Jorge Salas,Operations Manager,C-0006,Vendor,office@clearsail-janitorial.example,(555) 010-0105,Known,Main office line
+P-0021,Grant Holloway,President,C-0007,Vendor,grant@bayvane-plumbing.example,(555) 010-0406,Active,
+P-0022,Sofia Marin,Dispatcher,C-0007,Vendor,office@bayvane-plumbing.example,(555) 010-0106,Active,Main office line
+P-0023,Derek Mills,President,C-0008,Vendor,derek@gulfpine-pest.example,(555) 010-0407,Known,
+P-0024,Wade Kessler,Office Manager,C-0008,Vendor,office@gulfpine-pest.example,(555) 010-0107,Known,Main office line
+P-0025,Alicia Romero,Vice President,C-0009,Vendor,alicia@skyquay-lift-fire.example,(555) 010-0408,Active,
+P-0026,Keisha Morrow,Project Coordinator,C-0009,Vendor,office@skyquay-lift-fire.example,(555) 010-0108,Active,Main office line
+P-0027,Brett Sorensen,Sales Associate,C-0010,Vendor,brett@gulfweave.example,(555) 010-0409,Close,Not on the change order's signer list
+P-0028,Paula Vance,Delivery Manager,C-0010,Vendor,paula@gulfweave.example,(555) 010-0410,Close,Signs Gulfweave's change orders and completion notices
+P-0029,Imani Royce,Account Rep,C-0011,Vendor,orders@mangrovehome.example,(555) 010-0411,Active,
+P-0030,Lucas Brenner,Logistics Coordinator,C-0011,Vendor,lucas@mangrovehome.example,(555) 010-0412,Active,Sent the backorder notice
+P-0031,Rosa Kim,Order Desk Lead,C-0012,Vendor,orders@keystonecoast.example,(555) 010-0413,Active,
+P-0032,Dev Anand,Accounts Receivable,C-0012,Vendor,dev@keystonecoast.example,(555) 010-0414,Active,Sends Keystone's invoices
+P-0033,James Brandt,Owner,C-0013,Owner,brandt.family@owner-mail.example,(555) 010-0207,Close,Referred Grace Achebe
+P-0034,Kelly Brandt,Owner,C-0013,Owner,brandt.family@owner-mail.example,(555) 010-0207,Close,Shares the family email and phone with James
+P-0035,Danielle Foster,Tenant,C-0013,Tenant,danielle.foster@tenant-mail.example,(555) 010-0501,Active,Rents the Brandt home; pays through the tenant portal
+P-0036,Derrick Ostrowski,Manager,C-0014,Owner,derrick@coralwick-rentals.example,(555) 010-0204,Close,Referred Linda Okonkwo
+P-0037,Claire Fontaine,Owner,C-0015,Owner,claire.fontaine@owner-mail.example,(555) 010-0203,Close,
+P-0038,Beverly Haddad,Owner,C-0016,Owner,bev.haddad@owner-mail.example,(555) 010-0205,Close,"The CRM also lists her as lead P15, flagged as already an owner; here she is one person"
+P-0039,Marco Ellison,Tenant,C-0016,Tenant,marco.ellison@tenant-mail.example,(555) 010-0502,Active,Rents the Haddad home; came over with the takeover
+P-0040,Helen Marsh,Owner,C-0017,Owner,helen.marsh@owner-mail.example,(555) 010-0208,Close,
+P-0041,Nadia Petrakis,Owner,C-0018,Owner,nadia.petrakis@owner-mail.example,(555) 010-0202,Close,
+P-0042,Sunita Varma,Owner,C-0019,Owner,sunita.varma@owner-mail.example,(555) 010-0206,Close,
+P-0043,Gregory Whitlock,Owner,C-0020,Owner,g.whitlock@owner-mail.example,(555) 010-0201,Close,
+P-0044,Ana Whitlock,Owner,C-0020,Owner,,(555) 010-0201,Close,No email of her own on file; her signed copy came 2026-11-17
+P-0045,Curtis Wynn,Trust Manager,C-0021,Partner,trust@tidewell-rentals.example,(555) 010-0601,Active,
+P-0046,Rhonda Feld,Community Association Manager,C-0022,Partner,rhonda@heronwood-isles.example,(555) 010-0602,Active,
+P-0047,Pete Alvarado,Service Manager,C-0023,Vendor,service@coastline-air.example,(555) 010-0603,Active,
+P-0048,Lorna Fitch,Office Manager,C-0024,Vendor,office@mangrove-plumbing.example,(555) 010-0604,Active,
+P-0049,Grace Achebe,Homeowner,C-0025,Lead,,(555) 010-0701,Active,No email on file (the CRM has none)
+P-0050,Daniel Okafor,Homeowner,C-0026,Lead,,(555) 010-0702,Active,No email on file (the CRM has none)
+P-0051,Samuel Ortega,Homeowner,C-0027,Lead,,(555) 010-0703,Active,No email on file (the CRM has none)
+P-0052,Linda Okonkwo,Homeowner,C-0028,Lead,,(555) 010-0704,Active,No email on file (the CRM has none)
+P-0053,Carmen Ruiz,Homeowner,C-0029,Lead,,(555) 010-0705,Active,No email on file (the CRM has none)
+P-0054,Victor Lindgren,Homeowner,C-0030,Lead,,(555) 010-0706,Cold,Said no on 2026-10-29

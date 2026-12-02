@@ -16,6 +16,7 @@ import hashlib
 import html
 import io
 import json
+import math
 import os
 import re
 import subprocess
@@ -48,7 +49,7 @@ MEANING = {
     "CLAIM_CONTRADICTED": "A supplier said all delivered; the receipt disagrees",
     "MISSING_DISCLOSURE": "No conflict-of-interest disclosure", "PAID_SOLICITATION": "Someone was paid to help win the work",
     "FORMAL_BID_REQUIRED": "Too large for quotes: needs a formal bid", "FUNDS_SHORT": "The budget line doesn't cover it"}
-TABS = [("overview", "Overview"), ("approve", "Approve and watch it land"), ("byhand", "By hand vs. system"), ("onboarding", "Onboarding"), ("owners", "New owners"), ("buying", "Buying"), ("project", "Project"), ("pipeline", "Pipeline"), ("calls", "Calls"), ("finances", "Finances"), ("success", "Customer success"), ("signoffs", "Sign-offs"), ("documents", "Documents"), ("marketing", "Marketing"), ("checks", "Checks"),
+TABS = [("overview", "Overview"), ("approve", "Approve and watch it land"), ("byhand", "By hand vs. system"), ("onboarding", "Onboarding"), ("owners", "New owners"), ("buying", "Buying"), ("project", "Project"), ("pipeline", "Pipeline"), ("calls", "Calls"), ("contacts", "Contacts"), ("finances", "Finances"), ("success", "Customer success"), ("signoffs", "Sign-offs"), ("documents", "Documents"), ("marketing", "Marketing"), ("checks", "Checks"),
         ("audit", "Audit log"), ("map", "Map")]
 
 K = {}  # every tagged fact on the page: key -> value
@@ -1453,6 +1454,8 @@ def checks():
              "phase4d": ("Phase 4d", "The Finances tab: the owner team's bills, income, runway, break-even doors, and the project budget line, recounted "
                                      "from the inputs and the records against a locked answer key"),
              "phase4e": ("Phase 4e", "The Customer success, Sign-offs, Documents, and Marketing tabs: health colors, every sign-off line, each arriving document's type and changes, and the public one-pager screened for private fields, recounted from the records against a locked answer key"),
+             "phase4f": ("Phase 4f", "The Contacts tab: every person, company, and touch recounted from the three files against a locked answer key, the "
+                                     "filters, touches, own field, and CSV download pressed in a headless browser, and a rebuild from a two-person set"),
              "phase3i": ("Phase 3i", "The Approve and watch it land tab: every value recounted from the raw records, each problem's fingerprint "
                                      "worked out its own way, and the buttons pressed in a headless browser")}
     for f, n in SUITE_AFTER:
@@ -2835,16 +2838,344 @@ def marketing_tab():
     return head + l1 + l2 + l3 + l4
 
 
+# ------------------------------------------------------------- Phase 4f: Contacts (12/1) -------------------------------------------------------------
+# Reads only the three spreadsheet files in crm/contacts/ (people, companies, touches). Each number is a data-ct span; tests/check_phase4f.py N6 compares each.
+# Swap the three files for real ones with the same headers and rebuild: IDs are read as written and never renumbered.
+CONTACTS_DIR = ("crm", "contacts")
+CT_HEADERS = {"people": ["person_id", "name", "title", "company_id", "kind", "email", "phone", "ring", "notes"],
+              "companies": ["company_id", "name", "type", "lane", "what_they_do", "website", "notes"],
+              "touches": ["touch_id", "person_id", "company_id", "date", "channel", "kind", "result"]}
+CT_ID = {"people": r"^P-\d{4}$", "companies": r"^C-\d{4}$", "touches": r"^T-\d{4}$"}
+CT_RINGS = [("Inner", "the organization's own team"), ("Close", "signed business worked on now"),
+            ("Active", "something open and moving with the team: an order, a quote, an invoice, a deal, an approval, a lease, a letter"),
+            ("Known", "on file, nothing moving with the team now"), ("Cold", "gone quiet or said no")]
+CT_TYPE_ORDER = ["Contractor", "Supplier", "Owner", "Property manager", "Association", "Partner", "Lead"]
+CT_COLORS = {"Self": "#23395b", "Contractor": "#1d5a85", "Supplier": "#2a9d8f", "Owner": "#d9822b", "Property manager": "#8a6d3b", "Association": "#6a8d2f",
+             "Partner": "#b0506a", "Lead": "#7b5ea7"}
+CT_MORE = ["#c44e52", "#4c72b0", "#55a868", "#8172b3", "#937860", "#da8bc3", "#8c8c8c"]
+
+
+def ct_load():
+    folder = path(*CONTACTS_DIR)
+    D = {}
+    for k, head in CT_HEADERS.items():
+        f = os.path.join(folder, k + ".csv")
+        if not os.path.exists(f):
+            return None
+        rows = list(csv.reader(io.StringIO(open(f, encoding="utf-8", newline="").read())))
+        got = rows[0] if rows else []
+        D[k] = {"head": got, "rows": [dict(zip(got, r)) for r in rows[1:] if any(c.strip() for c in r)]}
+    P, C, T = D["people"]["rows"], D["companies"]["rows"], D["touches"]["rows"]
+    cos = {c.get("company_id"): c for c in C}
+    pps = {x.get("person_id"): x for x in P}
+    probs = [f"{k}.csv: the headers should be {', '.join(h)}" for k, h in CT_HEADERS.items() if D[k]["head"] != h]
+    for k, rows in (("people", P), ("companies", C), ("touches", T)):
+        ids = [r.get(CT_HEADERS[k][0], "") for r in rows]
+        probs += [f"{k}.csv: {i or '(blank)'} is not a well-formed ID" for i in ids if not re.match(CT_ID[k], i)]
+        probs += [f"{k}.csv: {i} appears {ids.count(i)} times" for i in sorted(set(ids)) if ids.count(i) > 1]
+    probs += [f"{x.get('person_id')}: company {x.get('company_id') or '(blank)'} is not on the list" for x in P if x.get("company_id") not in cos]
+    probs += [f"{t.get('touch_id')}: person {t.get('person_id') or '(blank)'} is not on the list" for t in T if t.get("person_id") not in pps]
+    probs += [f"{t.get('touch_id')}: company {t.get('company_id') or '(blank)'} is not on the list" for t in T if t.get("company_id") not in cos]
+    probs += [f"{t.get('touch_id')}: date {t.get('date') or '(blank)'} is not YYYY-MM-DD" for t in T if not re.match(r"^\d{4}-\d{2}-\d{2}$", t.get("date", ""))]
+    selfs = [c["company_id"] for c in C if c.get("type") == "Self"]
+    if len(selfs) > 1:
+        probs.append(f"companies.csv: {len(selfs)} rows have type Self; one at most")
+    by_p, by_c = {}, {}
+    for t in T:
+        by_p.setdefault(t.get("person_id"), []).append(t)
+        by_c.setdefault(t.get("company_id"), []).append(t)
+    for v in list(by_p.values()) + list(by_c.values()):
+        v.sort(key=lambda t: (t.get("date", ""), t.get("touch_id", "")))
+    return {"P": P, "C": C, "T": T, "cos": cos, "pps": pps, "by_p": by_p, "by_c": by_c, "probs": probs, "center": selfs[0] if len(selfs) == 1 else None}
+
+
+def cv_(key, value):
+    return f'<span class="n" data-ct="{E(key)}">{E(str(value))}</span>'
+
+
+def ct_tally(rows, k):
+    out = {}
+    for r in rows:
+        out[r.get(k, "")] = out.get(r.get(k, ""), 0) + 1
+    return out
+
+
+def ct_colors(types):
+    extra = iter(CT_MORE * 4)
+    return {t: CT_COLORS.get(t) or next(extra) for t in types}
+
+
+def ct_ego(d, colors):
+    """The ego network as an SVG: the center organization in the middle, every other company on one circle grouped by type, each person beside their company."""
+    W = H = 960
+    cx0, cy0, RC, RP, RL = 480, 480, 240, 30, 50
+    center = d["center"]
+    cname = d["cos"][center]["name"] if center else "Your organization"
+    cid = center or "center"
+    ring = [c for c in d["C"] if c["company_id"] != center]
+    tord = {t: i for i, t in enumerate(CT_TYPE_ORDER)}
+    ring.sort(key=lambda c: (tord.get(c.get("type"), len(tord)), c.get("type", ""), c["company_id"]))
+    groups = []
+    for c in ring:
+        if not groups or groups[-1][0] != c.get("type"):
+            groups.append((c.get("type"), []))
+        groups[-1][1].append(c)
+    slots = len(ring) + (len(groups) if len(groups) > 1 else 0)
+    lines, nodes, labels = [], [], []
+    pos, slot = {}, 0
+    for t, cs in groups:
+        for c in cs:
+            a = -math.pi / 2 + 2 * math.pi * slot / max(slots, 1)
+            pos[c["company_id"]] = (a, slot)
+            slot += 1
+        slot += 1 if len(groups) > 1 else 0
+    on_center = [x for x in d["P"] if x.get("company_id") == center or x.get("company_id") not in d["cos"]]
+    for c in ring:
+        a, s = pos[c["company_id"]]
+        x, y = cx0 + RC * math.cos(a), cy0 + RC * math.sin(a)
+        lines.append(f'<line data-edge="{E(cid)}/{E(c["company_id"])}" x1="{cx0}" y1="{cy0}" x2="{x:.2f}" y2="{y:.2f}" class="ct-spoke"/>')
+        ppl = [x_ for x_ in d["P"] if x_.get("company_id") == c["company_id"]]
+        step = min(0.5, 2.0 / max(len(ppl), 1))
+        for j, person in enumerate(ppl):
+            b = a + (j - (len(ppl) - 1) / 2) * step
+            px, py = x + RP * math.cos(b), y + RP * math.sin(b)
+            lines.append(f'<line data-edge="{E(c["company_id"])}/{E(person["person_id"])}" x1="{x:.2f}" y1="{y:.2f}" x2="{px:.2f}" y2="{py:.2f}" class="ct-tie"/>')
+            nodes.append(f'<circle cx="{px:.2f}" cy="{py:.2f}" r="4.5" data-node="{E(person["person_id"])}" data-node-type="person" data-of="{E(c["company_id"])}" '
+                         f'stroke="{colors.get(c.get("type"), "#8c8c8c")}" class="ct-person"><title>{E(person.get("name", ""))}, {E(person.get("title", ""))} ({E(c.get("name", ""))})</title></circle>')
+        r = 7 + 1.5 * min(len(ppl), 6)
+        nodes.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r:.1f}" data-node="{E(c["company_id"])}" data-node-type="company" data-type="{E(c.get("type", ""))}" data-slot="{s}" '
+                     f'fill="{colors.get(c.get("type"), "#8c8c8c")}"><title>{E(c.get("name", ""))} ({E(c.get("type", ""))}): {len(ppl)} people</title></circle>')
+        lx, ly = cx0 + (RC + RL) * math.cos(a), cy0 + (RC + RL) * math.sin(a)
+        deg = math.degrees(a)
+        left = math.cos(a) < 0
+        name = c.get("name", "")
+        short = name if len(name) <= 28 else name[:27].rstrip() + "…"
+        labels.append(f'<text x="{lx:.2f}" y="{ly:.2f}" transform="rotate({deg + 180 if left else deg:.2f} {lx:.2f} {ly:.2f})" text-anchor="{"end" if left else "start"}" '
+                      f'dominant-baseline="middle" class="ct-label">{E(short)}</text>')
+    for j, person in enumerate(on_center):
+        b = -math.pi / 2 + 2 * math.pi * j / max(len(on_center), 1)
+        px, py = cx0 + 64 * math.cos(b), cy0 + 64 * math.sin(b)
+        lines.append(f'<line data-edge="{E(cid)}/{E(person["person_id"])}" x1="{cx0}" y1="{cy0}" x2="{px:.2f}" y2="{py:.2f}" class="ct-tie"/>')
+        nodes.append(f'<circle cx="{px:.2f}" cy="{py:.2f}" r="4.5" data-node="{E(person["person_id"])}" data-node-type="person" data-of="{E(person.get("company_id", ""))}" '
+                     f'stroke="{colors.get("Self", "#23395b")}" class="ct-person"><title>{E(person.get("name", ""))}, {E(person.get("title", ""))} ({E(cname)})</title></circle>')
+    words = cname.split()
+    half = (len(words) + 1) // 2
+    two = [" ".join(words[:half]), " ".join(words[half:])] if len(words) > 1 else [cname]
+    two = [w if len(w) <= 12 else w[:11] + "…" for w in two if w]
+    ctext = "".join(f'<tspan x="{cx0}" dy="{"-0.2em" if i == 0 and len(two) > 1 else ("1.2em" if i else "0.35em")}">{E(w)}</tspan>' for i, w in enumerate(two))
+    nodes.append(f'<circle cx="{cx0}" cy="{cy0}" r="36" data-node="{E(cid)}" data-node-type="{"company" if center else "center"}" data-type="Self" data-center="1" '
+                 f'fill="{colors.get("Self", "#23395b")}"><title>{E(cname)}: {len(on_center)} people of its own</title></circle>'
+                 f'<text x="{cx0}" y="{cy0}" text-anchor="middle" class="ct-center">{ctext}</text>')
+    return (f'<svg id="ct-ego" viewBox="0 0 {W} {H}" role="img" aria-label="Ego network: {E(cname)} in the middle, {len(ring)} companies around it, {len(d["P"])} people">'
+            + "".join(lines) + "".join(nodes) + "".join(labels) + "</svg>")
+
+
+def contacts_tab():
+    d = ct_load()
+    if not d:
+        return ('<h2>Contacts</h2><p class="lead">Not built yet: add <code>crm/contacts/people.csv</code>, <code>companies.csv</code>, and <code>touches.csv</code>, '
+                'then rebuild.</p>')
+    P, C, T = d["P"], d["C"], d["T"]
+    files = {k: "/".join(CONTACTS_DIR) + f"/{k}.csv" for k in CT_HEADERS}
+    center = d["center"]
+    cname = d["cos"][center]["name"] if center else "Your organization"
+    kinds, types, rings = ct_tally(P, "kind"), ct_tally(C, "type"), ct_tally(P, "ring")
+    colors = ct_colors(list(types) + ["Self"])
+    dates = sorted(t.get("date", "") for t in T)
+    first, last = (dates[0], dates[-1]) if dates else ("none", "none")
+    nodes = len(C) + len(P) + (0 if center else 1)
+    head = (f'<h2>Contacts: the people and companies {E(cname)} works with</h2><p class="lead">One list of people and companies, kept in three spreadsheet files: '
+            'people, companies, and touches (each email, call, meeting, or payment with someone outside the team). Every person and company has a permanent ID '
+            '(P-0001, C-0001) that never changes, so a name, title, or company can change and every link still holds. Sample records: every name, email, and phone is made up.</p>')
+    kl = " &middot; ".join(f'{E(k)} {cv_("kinds." + k, v)}' for k, v in kinds.items())
+    now = (f'<p class="pm-now"><b>On the list:</b> {cv_("people", len(P))} people at {cv_("companies", len(C))} companies, {cv_("touches", len(T))} touches '
+           f'from {cv_("first_touch", first)} to {cv_("last_touch", last)}. People by kind: {kl}.</p>')
+    same = {}
+    for x in P:
+        same.setdefault(x.get("name", ""), []).append(x.get("person_id", ""))
+    same = {k: v for k, v in same.items() if len(v) > 1 and k}
+    def ids_(v):
+        return ", ".join('<span class="id">' + E(i) + "</span>" for i in v)
+    same_t = (" Same name, different people: " + "; ".join(f"{E(k)} ({ids_(v)})" for k, v in same.items())
+              + ". Their IDs keep each one's touches apart.") if same else ""
+    plist = ('<ul class="pm-list" data-ct-problems>' + "".join(f"<li>{E(x)}</li>" for x in d["probs"]) + "</ul>") if d["probs"] else ""
+    check = (f'<p class="muted" data-ct-check>Checked when this page was built: every ID unique and well formed (P-, C-, T- and four digits), every person\'s company on the list, '
+             f'and every touch naming a person and a company on the list. Problems found: {cv_("problems", len(d["probs"]))}.{same_t}</p>' + plist)
+    views = ('<div class="ct-views" role="group" aria-label="Contacts view"><button type="button" data-ct-view="people" aria-pressed="true">People</button>'
+             '<button type="button" data-ct-view="companies" aria-pressed="false">Companies</button>'
+             '<button type="button" data-ct-view="ego" aria-pressed="false">Ego network</button></div>')
+    # People
+    kopts = "".join(f'<option value="{E(k)}">{E(k)}</option>' for k in kinds)
+    copts = "".join(f'<option value="{E(c["company_id"])}">{E(c.get("name", ""))}</option>' for c in C)
+    prow = ""
+    for x in P:
+        pid, co = x["person_id"], d["cos"].get(x.get("company_id"), {})
+        tl = d["by_p"].get(pid, [])
+        prow += (f'<tr data-ct-person="{E(pid)}" data-kind="{E(x.get("kind", ""))}" data-company="{E(x.get("company_id", ""))}" data-ring="{E(x.get("ring", ""))}" tabindex="0">'
+                 f'<td><span class="id">{E(pid)}</span></td><td>{E(x.get("name", ""))}</td><td>{E(x.get("title", ""))}</td>'
+                 f'<td>{E(co.get("name", x.get("company_id", "")))}</td><td>{E(x.get("kind", ""))}</td><td>{E(x.get("ring", ""))}</td>'
+                 f'<td class="ct-mail">{E(x.get("email", ""))}</td><td class="nowrap">{E(x.get("phone", ""))}</td>'
+                 f'<td class="num">{cv_("person." + pid + ".touches", len(tl))}</td><td class="nowrap">{cv_("person." + pid + ".last", tl[-1]["date"] if tl else "none")}</td></tr>')
+    rl = "; ".join(f'{E(r)} ({E(m)}): {cv_("rings." + r, rings[r])}' for r, m in CT_RINGS if r in rings)
+    rl += "".join(f'; {E(r)}: {cv_("rings." + r, n)}' for r, n in rings.items() if r not in dict(CT_RINGS))
+    people = ('<div data-ct-pane="people"><div class="ct-filters"><label>Search <input id="ct-search" type="search" placeholder="a name, title, email, or ID"></label>'
+              f'<label>Kind <select id="ct-kind"><option value="">All kinds</option>{kopts}</select></label>'
+              f'<label>Company <select id="ct-company"><option value="">All companies</option>{copts}</select></label>'
+              '<span class="muted" id="ct-shown"></span></div>'
+              f'<p class="muted">Ring: how close the tie is, in circles like Dunbar\'s. {rl}.</p>'
+              '<div class="ct-grid"><div class="ct-scroll"><table id="ct-people"><thead><tr><th>ID</th><th>Name</th><th>Title</th><th>Company</th><th>Kind</th><th>Ring</th>'
+              '<th>Email</th><th>Phone</th><th class="num">Touches</th><th>Last touch</th></tr></thead><tbody>' + prow + '</tbody></table></div>'
+              '<div id="ct-panel" data-ct-for="" class="ct-panel" aria-live="polite"><p class="muted">Click a person to see every touch with them, oldest first.</p></div></div></div>')
+    # Companies
+    crow = ""
+    for c in C:
+        k_ = c["company_id"]
+        tl = d["by_c"].get(k_, [])
+        n_p = sum(1 for x in P if x.get("company_id") == k_)
+        crow += (f'<tr data-ct-company="{E(k_)}" data-type="{E(c.get("type", ""))}" tabindex="0"><td><span class="id">{E(k_)}</span></td><td>{E(c.get("name", ""))}</td>'
+                 f'<td class="nowrap"><span class="dot" style="background:{colors.get(c.get("type"), "#8c8c8c")}"></span>{E(c.get("type", ""))}</td><td>{E(c.get("lane", ""))}</td>'
+                 f'<td>{E(c.get("what_they_do", ""))}</td><td class="num">{cv_("company." + k_ + ".people", n_p)}</td><td class="num">{cv_("company." + k_ + ".touches", len(tl))}</td>'
+                 f'<td class="nowrap">{cv_("company." + k_ + ".last", tl[-1]["date"] if tl else "none")}</td><td class="ct-mail">{E(c.get("website", ""))}</td>'
+                 f'<td data-ct-col="notes">{E(c.get("notes", ""))}</td></tr>')
+    own = ('<div class="pm-box ct-own" data-ct-own><b>Add your own company field.</b> Need a column only you track, like a contract renewal date, a region, or a rating? '
+           'Name it and add it: it shows as a column below, you type into any company\'s row, and it saves as you type. This page has no server, so your fields stay in this '
+           'browser only (when the browser allows saving page data); download the CSV to keep them. '
+           '<label>Field name <input id="ct-field-name" type="text" maxlength="40" placeholder="e.g. Contract renewal"></label> '
+           '<button type="button" id="ct-add-field" class="ap-btn">Add your own company field</button> '
+           '<button type="button" id="ct-download" class="ap-btn">Download as CSV</button> '
+           '<button type="button" id="ct-clear-fields" class="ap-btn ghost">Remove my fields</button> <span id="ct-field-msg" class="muted" role="status"></span></div>')
+    companies = ('<div data-ct-pane="companies">' + own + '<p class="muted">Click a company to see its people.</p><div class="ct-scroll">'
+                 '<table id="ct-companies"><thead><tr><th>ID</th><th>Company</th><th>Type</th><th>Lane</th><th>What they do</th><th class="num">People</th>'
+                 '<th class="num">Touches</th><th>Last touch</th><th>Website</th><th data-ct-col="notes">Notes</th></tr></thead><tbody>' + crow + '</tbody></table></div></div>')
+    # Ego network
+    legend = "".join(f'<span><span class="dot" style="background:{colors[t]}"></span>{E(t)} {cv_("types." + t, n)}</span>' for t, n in types.items())
+    who = f"{E(cname)} sits in the middle" if center else "you sit in the middle"
+    explain = (f'<p class="lead" data-ct-explain>An ego network is a map of one organization\'s own ties (drawn like this, it is called a sociogram): {who}, each company it '
+               'works with sits on the outer circle, grouped by type, and each person sits beside their company.</p>')
+    count = (f'<p class="muted">{cv_("ego.nodes", nodes)} dots: {cv_("companies", len(C))} companies{" (the one in the middle included)" if center else " and one center"} '
+             f'and {cv_("people", len(P))} people. Click a person to see their touches, or a company to see its people.</p>')
+    ego = ('<div data-ct-pane="ego">' + explain + count + f'<div class="ct-legend">{legend}</div><div class="ct-ego">' + ct_ego(d, colors) + '</div></div>')
+    swap = ('<div class="pm-box ct-swap" data-ct-swap><b>Use it with your real people.</b> Replace the three files in <code>crm/contacts/</code> '
+            f'({pm_file(files["people"])}, {pm_file(files["companies"])}, {pm_file(files["touches"])}) with your own, keep the same headers, and rebuild with '
+            '<code>python -I -X utf8 dashboard/build.py</code>. Every ID stays put: the build reads each ID as written and never renumbers, so a person keeps the same ID '
+            'when their name, title, or company changes, and a new person gets the next free number from you. A company row with type Self becomes the middle of the ego network. '
+            'A broken ID or link shows above under Problems found.</div>')
+    limits = ('<p class="muted">What this is and isn\'t: a contact list read from three files. Nothing here emails, calls, or syncs with another system; '
+              'touches are logged by a person in the touches file.</p>')
+    payload = {"center": center, "centerName": cname, "headers": CT_HEADERS["companies"], "companies": [{h: c.get(h, "") for h in CT_HEADERS["companies"]} for c in C],
+               "cnames": {c["company_id"]: c.get("name", "") for c in C},
+               "people": {x["person_id"]: {k: x.get(k, "") for k in ("name", "title", "company_id", "kind", "email", "phone", "ring", "notes")} for x in P},
+               "touches": {pid: [[t.get("touch_id", ""), t.get("date", ""), t.get("channel", ""), t.get("kind", ""), t.get("result", ""), t.get("company_id", "")] for t in ts]
+                           for pid, ts in d["by_p"].items()}}
+    data = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+    return (head + now + check + views + people + companies + ego + swap + limits
+            + f'<script id="contacts-data" type="application/json">{data}</script>')
+
+
+CONTACTS_CSS = """
+.ct-views{display:flex;gap:6px;margin:12px 0 8px}.ct-views button{font:inherit;font-weight:600;padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.ct-views button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-ct-pane]{display:none}section[data-ct-view=people] [data-ct-pane=people],section[data-ct-view=companies] [data-ct-pane=companies],section[data-ct-view=ego] [data-ct-pane=ego]{display:block}
+section[data-tab=contacts]:not([data-ct-view]) [data-ct-pane=people]{display:block}
+.ct-filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:4px 0 8px;font-size:13px}.ct-filters input,.ct-filters select,.ct-own input{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;margin-left:4px}
+.ct-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}.ct-scroll{overflow-x:auto}
+#ct-people tbody tr,#ct-companies tbody tr{cursor:pointer}#ct-people tbody tr:hover,#ct-companies tbody tr:hover,tr.ct-on{background:var(--soft)}
+#ct-people .id,#ct-companies .id{white-space:nowrap}.ct-mail{font-size:12px;color:var(--ink2)}.ct-panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;position:sticky;top:8px;font-size:13px}
+.ct-panel h3{margin:0 0 4px;font-size:15px}.ct-panel table{font-size:12px}.ct-panel th,.ct-panel td{padding:5px 6px}
+.ct-own{margin:8px 0}.ct-own label{margin:0 6px}.ct-swap{margin:14px 0 8px}#ct-companies td input{font:inherit;width:9em;padding:3px 6px;border:1px solid var(--line);border-radius:5px}
+.ct-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;margin:4px 0 6px}.ct-ego{max-width:900px}.ct-ego svg{width:100%;height:auto;display:block}
+.ct-spoke{stroke:#b9c7d4;stroke-width:1.2}.ct-tie{stroke:#cfd8e0;stroke-width:1}.ct-person{fill:#fff;stroke-width:2;cursor:pointer}#ct-ego circle[data-node-type=company]{cursor:pointer;stroke:#fff;stroke-width:1.5}
+#ct-ego circle:hover{stroke:#222}.ct-label{font-size:11.5px;fill:#33475b}.ct-center{font-size:12px;font-weight:600;fill:#fff;pointer-events:none}
+@media (max-width:1000px){.ct-grid{grid-template-columns:1fr}.ct-panel{position:static}}
+"""
+
+
+CONTACTS_JS = r"""
+(function(){
+  var sec=document.querySelector('section[data-tab="contacts"]');if(!sec)return;
+  var el=document.getElementById('contacts-data');if(!el)return;
+  var d=JSON.parse(el.textContent),KEY='palmquay-contacts-fields-v1',mem=null;
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function fresh(){return {fields:[],values:{}};}
+  function load(){try{var t=window.localStorage.getItem(KEY);return t?JSON.parse(t):(mem||fresh());}catch(e){return mem||fresh();}}
+  function save(s){mem=s;try{window.localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
+  function wipe(){mem=null;try{window.localStorage.removeItem(KEY);}catch(e){}}
+  var canSave=(function(){try{window.localStorage.setItem(KEY+'-t','1');window.localStorage.removeItem(KEY+'-t');return true;}catch(e){return false;}})();
+  var st=load();if(!st||!st.fields||!st.values)st=fresh();
+  var rows=[].slice.call(sec.querySelectorAll('tr[data-ct-person]')),kind=document.getElementById('ct-kind'),co=document.getElementById('ct-company'),
+      q=document.getElementById('ct-search'),panel=document.getElementById('ct-panel'),shown=document.getElementById('ct-shown');
+  function setView(v){sec.setAttribute('data-ct-view',v);[].forEach.call(sec.querySelectorAll('button[data-ct-view]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-ct-view')===v?'true':'false');});}
+  function filter(){var k=kind.value,c=co.value,t=(q.value||'').trim().toLowerCase(),n=0;
+    rows.forEach(function(r){var ok=(!k||r.getAttribute('data-kind')===k)&&(!c||r.getAttribute('data-company')===c)&&(!t||r.textContent.toLowerCase().indexOf(t)>=0);r.hidden=!ok;if(ok)n++;});
+    shown.textContent=n+' of '+rows.length+' people shown';}
+  function hash(extra){try{history.replaceState(null,'','#tab=contacts'+(extra||''));}catch(e){}}
+  function person(pid){var x=d.people[pid];if(!x)return;var ts=d.touches[pid]||[];
+    rows.forEach(function(r){r.classList.toggle('ct-on',r.getAttribute('data-ct-person')===pid);});
+    var h='<h3>'+esc(x.name)+' <span class="id">'+esc(pid)+'</span></h3><p class="muted">'+esc(x.title)+' &middot; '+esc(d.cnames[x.company_id]||x.company_id)+' &middot; '+esc(x.kind)+(x.ring?' &middot; ring '+esc(x.ring):'')+'</p>';
+    var reach=[x.email,x.phone].filter(function(v){return v;});if(reach.length)h+='<p>'+reach.map(esc).join(' &middot; ')+'</p>';
+    if(x.notes)h+='<p class="muted">'+esc(x.notes)+'</p>';
+    if(ts.length){h+='<table><thead><tr><th>Date</th><th>How</th><th>What</th><th>Result</th></tr></thead><tbody>'+ts.map(function(t){
+      return '<tr data-ct-touch="'+esc(t[0])+'"><td class="nowrap">'+esc(t[1])+'</td><td>'+esc(t[2])+'</td><td>'+esc(t[3])+'</td><td>'+esc(t[4])+' <span class="id muted">'+esc(t[0])+'</span></td></tr>';}).join('')+'</tbody></table>';}
+    else{h+='<p data-ct-none class="muted">'+(d.center&&x.company_id===d.center?'No touches logged: touches record contact with people outside the team, and this person is on '+esc(d.centerName)+'\'s own team.':'No touches logged yet.')+'</p>';}
+    panel.innerHTML=h;panel.setAttribute('data-ct-for',pid);hash('&person='+pid);}
+  function showCompany(cid){kind.value='';q.value='';co.value=cid;filter();setView('people');hash('&company='+cid);}
+  rows.forEach(function(r){r.addEventListener('click',function(){person(r.getAttribute('data-ct-person'));});
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();person(r.getAttribute('data-ct-person'));}});});
+  [kind,co].forEach(function(s){s.addEventListener('change',filter);});q.addEventListener('input',filter);
+  [].forEach.call(sec.querySelectorAll('button[data-ct-view]'),function(b){b.addEventListener('click',function(){setView(b.getAttribute('data-ct-view'));hash('&view='+b.getAttribute('data-ct-view'));});});
+  var tbl=document.getElementById('ct-companies');
+  [].forEach.call(tbl.querySelectorAll('tbody tr[data-ct-company]'),function(tr){
+    tr.addEventListener('click',function(e){if(e.target&&e.target.tagName==='INPUT')return;showCompany(tr.getAttribute('data-ct-company'));});
+    tr.addEventListener('keydown',function(e){if(e.target===tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showCompany(tr.getAttribute('data-ct-company'));}});});
+  var svg=document.getElementById('ct-ego');
+  if(svg)svg.addEventListener('click',function(e){var n=e.target&&e.target.closest?e.target.closest('[data-node]'):null;if(!n)return;var id=n.getAttribute('data-node');
+    if(n.getAttribute('data-node-type')==='person'){kind.value='';co.value='';q.value='';filter();setView('people');person(id);}
+    else if(n.getAttribute('data-center')!=='1'){showCompany(id);}});
+  var nm=document.getElementById('ct-field-name'),msg=document.getElementById('ct-field-msg'),clr=document.getElementById('ct-clear-fields');
+  function drawFields(){[].forEach.call(tbl.querySelectorAll('[data-ct-custom]'),function(x){x.parentNode.removeChild(x);});
+    var hr=tbl.querySelector('thead tr'),nth=hr.querySelector('th[data-ct-col="notes"]');
+    st.fields.forEach(function(f){var th=document.createElement('th');th.setAttribute('data-ct-custom','');th.textContent=f;hr.insertBefore(th,nth);});
+    [].forEach.call(tbl.querySelectorAll('tbody tr[data-ct-company]'),function(tr){var cid=tr.getAttribute('data-ct-company'),ntd=tr.querySelector('td[data-ct-col="notes"]');
+      st.fields.forEach(function(f){var td=document.createElement('td');td.setAttribute('data-ct-custom','');var i=document.createElement('input');i.type='text';
+        i.setAttribute('data-ct-field',f);i.setAttribute('aria-label',f+', '+(d.cnames[cid]||cid));i.value=((st.values[cid]||{})[f])||'';
+        i.addEventListener('input',function(){st.values[cid]=st.values[cid]||{};st.values[cid][f]=i.value;save(st);});td.appendChild(i);tr.insertBefore(td,ntd);});});
+    clr.disabled=!st.fields.length;}
+  document.getElementById('ct-add-field').addEventListener('click',function(){var f=(nm.value||'').trim();
+    if(!f){msg.textContent='Type a field name first.';return;}
+    if(d.headers.concat(st.fields).some(function(x){return x.toLowerCase()===f.toLowerCase();})){msg.textContent='"'+f+'" is already a column; pick another name.';return;}
+    st.fields.push(f);save(st);nm.value='';msg.textContent='Added "'+f+'". Type into any company’s row; '+(canSave?'it saves in this browser as you type.':'this browser is not saving page data, so your fields last until you reload; download the CSV to keep them.');drawFields();});
+  clr.addEventListener('click',function(){st=fresh();wipe();drawFields();msg.textContent='Your fields are removed from this browser.';});
+  function cell(v){v=v==null?'':String(v);return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+  function csvText(){var lines=[d.headers.concat(st.fields).map(cell).join(',')];
+    d.companies.forEach(function(c){lines.push(d.headers.map(function(h){return cell(c[h]);}).concat(st.fields.map(function(f){return cell((st.values[c.company_id]||{})[f]);})).join(','));});
+    return lines.join('\n')+'\n';}
+  window.palmquayContacts={csv:csvText};
+  document.getElementById('ct-download').addEventListener('click',function(){var b=new Blob([csvText()],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');
+    a.href=u;a.setAttribute('download','companies.csv');document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){try{URL.revokeObjectURL(u);}catch(e){}},1000);
+    msg.textContent='Downloaded companies.csv: '+d.companies.length+' companies'+(st.fields.length?' plus your '+st.fields.length+' field'+(st.fields.length>1?'s':''):'')+'.';});
+  function fromHash(){var h=location.hash.replace('#','');if(!/(?:^|&)tab=contacts\b/.test(h))return;
+    function g(k){var m=new RegExp('(?:^|&)'+k+'=([^&]*)').exec(h);return m?decodeURIComponent(m[1]):'';}
+    var v=g('view'),pid=g('person'),cid=g('company'),k=g('kind'),t=g('q');
+    if(k)kind.value=k;if(cid)co.value=cid;if(t)q.value=t;filter();
+    if(pid&&d.people[pid]){setView('people');person(pid);}else if(v==='companies'||v==='ego'){setView(v);}else{setView('people');}}
+  drawFields();filter();setView('people');fromHash();window.addEventListener('hashchange',fromHash);
+  sec.setAttribute('data-ct-ready','1');
+})();
+"""
+
+
 ROLE_LINKS = [("Project management", [("project", "Project", "charter, schedule, RAID log, gates"), ("signoffs", "Sign-offs", "who signs each step, under which rule"), ("buying", "Buying", "the work itself, step by step"),
                                       ("approve", "Approve and watch it land", "decisions with the proof"), ("checks", "Checks", "how the results are tested"), ("finances", "Finances", "budget against spend, runway"),
                                       ("map", "Map", "how it all fits on one page")]),
-              ("Procurement", [("signoffs", "Sign-offs", "every step, who signs it, which rule, the proof"), ("buying", "Buying", "quotes, approvals, three-way match, close-out"), ("documents", "Documents", "signed copies and edits as they arrive"), ("onboarding", "Onboarding", "contractor vetting and controls"),
+              ("Procurement", [("signoffs", "Sign-offs", "every step, who signs it, which rule, the proof"), ("buying", "Buying", "quotes, approvals, three-way match, close-out"), ("contacts", "Contacts", "each contractor's and supplier's people, and every touch"), ("documents", "Documents", "signed copies and edits as they arrive"), ("onboarding", "Onboarding", "contractor vetting and controls"),
                                ("audit", "Audit log", "every action, in order"), ("finances", "Finances", "bills, invoices held, the project budget line"), ("checks", "Checks", "how the match and controls are tested")]),
               ("Customer success", [("success", "Customer success", "health colors, days to first payout, a 30-60-90 plan"), ("owners", "New owners", "owner onboarding, acceptance review, the month's money"), ("documents", "Documents", "who still has to sign"),
                                     ("onboarding", "Onboarding", "an implementation checklist run on each contractor"),
-                                    ("approve", "Approve and watch it land", "fixes a person approves"), ("byhand", "By hand vs. system", "the time it saves")]),
+                                    ("approve", "Approve and watch it land", "fixes a person approves"), ("byhand", "By hand vs. system", "the time it saves"),
+                                    ("contacts", "Contacts", "every owner and tenant, and each touch with them")]),
               ("Sales", [("pipeline", "Pipeline", "a CRM of owner leads, with a spreadsheet that syncs both ways and a HubSpot-ready export"),
-                         ("calls", "Calls", "every call card, filled for each lead, and a practice call"), ("marketing", "Marketing", "records to an executive page to a public one-pager"),
+                         ("calls", "Calls", "every call card, filled for each lead, and a practice call"),
+                         ("contacts", "Contacts", "people, companies, each touch, and the ego network"), ("marketing", "Marketing", "records to an executive page to a public one-pager"),
                          ("byhand", "By hand vs. system", "demo numbers to sell it with"), ("owners", "New owners", "what the firm earns per door"),
                          ("approve", "Approve and watch it land", "what a buyer would press in a demo")])]
 
@@ -2863,7 +3194,7 @@ def roles_row():
 def page():
     stamp = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
     head_tiles = tiles()
-    secs = {"overview": overview(), "approve": approve_tab(), "byhand": byhand(), "onboarding": onboarding(), "owners": owners_tab(), "buying": buying(), "project": project_tab(), "pipeline": pipeline_tab(), "calls": calls_tab(), "finances": finances_tab(), "success": success_tab(), "signoffs": signoffs_tab(), "documents": documents_tab(), "marketing": marketing_tab(), "checks": checks(), "audit": audit(), "map": diagram()}
+    secs = {"overview": overview(), "approve": approve_tab(), "byhand": byhand(), "onboarding": onboarding(), "owners": owners_tab(), "buying": buying(), "project": project_tab(), "pipeline": pipeline_tab(), "calls": calls_tab(), "contacts": contacts_tab(), "finances": finances_tab(), "success": success_tab(), "signoffs": signoffs_tab(), "documents": documents_tab(), "marketing": marketing_tab(), "checks": checks(), "audit": audit(), "map": diagram()}
     nav = "".join(f'<button type="button" data-for="{t}" data-tab-label="{lab}" aria-selected="false">{lab}</button>' for t, lab in TABS)
     body = "".join(f'<section data-tab="{t}" id="tab-{t}"{" class=on" if t == "overview" else ""}>{secs[t]}</section>' for t, _ in TABS)
     body = body.replace('<div class="replay">', '<div class="replay" id="replay" data-rstep="0">')
@@ -2872,13 +3203,13 @@ def page():
         return f'<script id="{i}" type="application/json">{payload}</script>'
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>Palmquay Properties: AI operations dashboard (fictional)</title>'
-            f"<style>{CSS}</style></head>"
+            f"<style>{CSS}{CONTACTS_CSS}</style></head>"
             '<body data-rendered="0" data-errors="0"><header><div class="top"><h1>Palmquay Properties &middot; AI operations dashboard</h1>'
             f'<div class="stamp">Fictional company with sample records. Built {stamp} from those records; '
             f'a test recounts every number in its tiles and tables. <a href="../video/">Watch the walkthrough</a></div></div>'
             f"{head_tiles}<nav>{nav}</nav></header><main>{body}</main>"
             + data("replay-data", events) + data("replay-vendors", rvendors) + data("replay-acts", racts)
-            + f"<script>{JS}{APPROVE_JS}{CALLS_JS}</script></body></html>")
+            + f"<script>{JS}{APPROVE_JS}{CALLS_JS}{CONTACTS_JS}</script></body></html>")
 
 
 def main():
