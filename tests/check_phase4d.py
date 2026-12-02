@@ -186,7 +186,7 @@ def f8(cx, R, K):
 def f9(cx, R, K):
     if not os.path.exists(p("finance/finance.py")):
         return False, "no finance/finance.py"
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
         r = subprocess.run([sys.executable, "-I", "-X", "utf8", p("finance/finance.py"), "--root", ROOT, "--out", tmp, "--no-log"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
         same = r.returncode == 0 and open(os.path.join(tmp, "finance.json"), "rb").read() == open(p("finance/out/finance.json"), "rb").read()
     logrows = [l for l in (read("audit/finance-log.csv").splitlines()[1:] if os.path.exists(p("audit/finance-log.csv")) else []) if ",finance_round," in l]
@@ -231,7 +231,7 @@ def selftest(cx, R, K):
     real, disk = ROOT, 0
     for desc, idx, rel, add in (("an input edited", 0, "finance/inputs/items.csv", "Extra,1.00,Monthly,2026-11-20,Active,Software,Expense,Operating,Estimate,x,3\n"),
                                 ("a stale finance.json shipped", 8, "finance/out/finance.json", " ")):
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
             for dd in ("finance", "money", "projects", "crm", "tests", "audit", "dashboard", "vendors"):
                 shutil.copytree(os.path.join(real, dd), os.path.join(tmp, dd), ignore=shutil.ignore_patterns("__pycache__", "*.png", "*.mp4"))
             with open(os.path.join(tmp, *rel.split("/")), "a", encoding="utf-8", newline="") as f:

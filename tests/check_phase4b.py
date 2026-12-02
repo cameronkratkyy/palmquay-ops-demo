@@ -326,7 +326,7 @@ def c6(cx, R, KEY):
         probs.append(f"activities db {len(db.get('activities', []))}, recount {R['activities']}, key {k['activities']}")
     same = None
     if os.path.exists(p("crm/crm.py")):
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
             r = subprocess.run([sys.executable, "-I", "-X", "utf8", p("crm/crm.py"), "--root", ROOT, "--out", tmp, "--no-log"],
                                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
             if r.returncode != 0:
@@ -510,7 +510,7 @@ def selftest(cx, R, KEY):
     real, disk = ROOT, 0
     for desc, idx, rel, add in (("one prospect edited in the inputs", 0, "crm/inputs/prospects.csv", "P17,Extra,1 X St,Sarasota,Sarasota,House,1,1000,x,New lead,x,2026-11-11,x,2026-11-13,1\n"),
                                 ("a row slipped into the crm log without its chain link", 9, "audit/crm-log.csv", "2026-12-01T00:00:00,someone,crm,edit,x,y\n")):
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
             for d in ("crm", "owners", "money", "company", "tests", "audit", "dashboard", "vendors"):
                 shutil.copytree(os.path.join(real, d), os.path.join(tmp, d), ignore=shutil.ignore_patterns("__pycache__", "*.png", "*.mp4"))
             with open(os.path.join(tmp, *rel.split("/")), "a", encoding="utf-8", newline="") as f:

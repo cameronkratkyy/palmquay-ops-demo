@@ -301,7 +301,7 @@ def k7(cx, R, KEY):
 def k8(cx, R, KEY):
     if not os.path.exists(p("crm/calls/calls.py")):
         return False, "no crm/calls/calls.py"
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
         r = subprocess.run([sys.executable, "-I", "-X", "utf8", p("crm/calls/calls.py"), "--root", ROOT, "--out", tmp, "--no-log"],
                            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
         if r.returncode != 0:
@@ -366,7 +366,7 @@ def selftest(cx, R, KEY):
     for desc, idx, rel, add in (("the OK'd cards edited", 0, "crm/calls/call-script.md", "\n[X. Extra] An extra line.\n"),
                                 ("a stale calls.json shipped", 7, "crm/calls/out/calls.json", " "),
                                 ("the log row claims a call was made", 8, "audit/crm-log.csv", "2026-12-01T00:00:00,crm-assistant,owner-pipeline,calls_round,x,Called P01 and logged it\n")):
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
             for dd in ("crm", "tests", "audit", "dashboard", "money", "owners", "company", "vendors"):
                 shutil.copytree(os.path.join(real, dd), os.path.join(tmp, dd), ignore=shutil.ignore_patterns("__pycache__", "*.png", "*.mp4"))
             if idx == 8:

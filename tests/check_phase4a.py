@@ -428,7 +428,7 @@ def q9(cx, R, KEY):
     signed = [r for r in rows if len(r) == 6 and re.search(r"\b(signed|approved|sent|paid)\b", r[5], re.I) and not re.search(r"\bnot\b|\bblank\b", r[5], re.I)]
     same = None
     if os.path.exists(p("tools/pm.py")):
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
             r = subprocess.run([sys.executable, "-I", "-X", "utf8", p("tools/pm.py"), "--root", ROOT, "--out", tmp, "--no-log"],
                                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
             if r.returncode != 0:
@@ -573,7 +573,7 @@ def selftest(cx, R, KEY):
     for desc, idx, rel, add in (("one earlier record edited (the request)", 0, PROJ + "/request.md", "\nBedroom wall B: 11 ft\n"),
                                 ("a row slipped into the pm log without its chain link", 8, "audit/pm-log.csv",
                                  "2026-12-01T00:00:00,someone,unit-4b,edit,x,y\n")):
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
             for d in ("projects", "company", "tests", "audit", "tools", "vendors", "dashboard"):
                 shutil.copytree(os.path.join(real, d), os.path.join(tmp, d), ignore=shutil.ignore_patterns("__pycache__", "*.png", "*.mp4"))
             with open(os.path.join(tmp, *rel.split("/")), "a", encoding="utf-8", newline="") as f:

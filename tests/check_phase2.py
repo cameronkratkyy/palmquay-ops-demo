@@ -657,24 +657,22 @@ def selftest():
     ]
     ok_all, caught = True, 0
     for want, name, mutate in breaks:
-        tmp = tempfile.mkdtemp()
-        cp = os.path.join(tmp, "Onboarding-Demo")
-        shutil.copytree(ROOT, cp)
-        try:
-            mutate(cp)
-        except Exception as e:  # noqa: BLE001
-            print(f"FAIL - selftest setup for '{name}': {type(e).__name__}: {e}")
-            ok_all = False
-            shutil.rmtree(tmp, ignore_errors=True)
-            continue
-        r = subprocess.run([sys.executable, "-I", "-X", "utf8", os.path.join(cp, "tests", "check_phase2.py"), "--copy"],
-                           capture_output=True, text=True)
-        failed = [l.split(" - ")[1].split()[0] for l in r.stdout.splitlines() if l.startswith("FAIL - ")]
-        ok = r.returncode != 0 and want in failed
-        ok_all &= ok
-        caught += ok
-        print(f"{'PASS' if ok else 'FAIL'} - selftest: {name} -> {want} must FAIL - flagged {failed}")
-        shutil.rmtree(tmp, ignore_errors=True)
+        with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
+            cp = os.path.join(tmp, "Onboarding-Demo")
+            shutil.copytree(ROOT, cp, ignore=shutil.ignore_patterns(".git", "*.mp4", "__pycache__"))
+            try:
+                mutate(cp)
+            except Exception as e:  # noqa: BLE001
+                print(f"FAIL - selftest setup for '{name}': {type(e).__name__}: {e}")
+                ok_all = False
+                continue
+            r = subprocess.run([sys.executable, "-I", "-X", "utf8", os.path.join(cp, "tests", "check_phase2.py"), "--copy"],
+                               capture_output=True, text=True)
+            failed = [l.split(" - ")[1].split()[0] for l in r.stdout.splitlines() if l.startswith("FAIL - ")]
+            ok = r.returncode != 0 and want in failed
+            ok_all &= ok
+            caught += ok
+            print(f"{'PASS' if ok else 'FAIL'} - selftest: {name} -> {want} must FAIL - flagged {failed}")
     print(f"\nSELF-TEST: {caught} of {len(breaks)} planted breaks caught by the check they target")
     return ok_all
 

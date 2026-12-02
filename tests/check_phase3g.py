@@ -486,20 +486,19 @@ def selftest():
               ("G8", "a dashboard number off by one", edit("dashboard/index.html", 'data-k="o.total">8<', 'data-k="o.total">9<'))]
     caught = 0
     for code, what, (_, f, a, b) in breaks:
-        tmp = tempfile.mkdtemp(prefix="p3g-")
-        dst = os.path.join(tmp, "repo")
-        shutil.copytree(ROOT, dst, ignore=shutil.ignore_patterns(".git", "__pycache__"))
-        fp = os.path.join(dst, *f.split("/"))
-        old = open(fp, encoding="utf-8").read() if os.path.exists(fp) else ""
-        new = old.replace(a, b, 1)
-        if os.path.exists(fp):
-            open(fp, "w", encoding="utf-8", newline="").write(new)
-        planted = new != old
-        r = {n.split()[0]: ok for ok, n, _ in run(dst)}
-        hit = planted and r.get(code) is False
-        caught += hit
-        print(f"self-test: {what} -> {code} {'caught' if hit else 'MISSED'}{'' if planted else ' (not planted: text not found)'}")
-        shutil.rmtree(tmp, ignore_errors=True)
+        with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
+            dst = os.path.join(tmp, "repo")
+            shutil.copytree(ROOT, dst, ignore=shutil.ignore_patterns(".git", "*.mp4", "__pycache__"))
+            fp = os.path.join(dst, *f.split("/"))
+            old = open(fp, encoding="utf-8").read() if os.path.exists(fp) else ""
+            new = old.replace(a, b, 1)
+            if os.path.exists(fp):
+                open(fp, "w", encoding="utf-8", newline="").write(new)
+            planted = new != old
+            r = {n.split()[0]: ok for ok, n, _ in run(dst)}
+            hit = planted and r.get(code) is False
+            caught += hit
+            print(f"self-test: {what} -> {code} {'caught' if hit else 'MISSED'}{'' if planted else ' (not planted: text not found)'}")
     print(f"self-test: {caught} of {len(breaks)} breaks caught")
     return caught == len(breaks)
 

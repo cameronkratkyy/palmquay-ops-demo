@@ -167,25 +167,24 @@ def selftest():
               ]
     caught = 0
     for code, what, (f, a, b) in breaks:
-        tmp = tempfile.mkdtemp(prefix="p3e-")
-        dst = os.path.join(tmp, "repo")
-        shutil.copytree(ROOT, dst, ignore=shutil.ignore_patterns(".git", "__pycache__"))
-        fp = os.path.join(dst, *f.split("/"))
-        # read first, then write (opening for writing first empties the file, and a check would then "catch" an empty file instead)
-        if isinstance(a, bytes):
-            old = open(fp, "rb").read()
-            new = old.replace(a, b, 1)
-            open(fp, "wb").write(new)
-        else:
-            old = open(fp, encoding="utf-8").read()
-            new = old.replace(a, b, 1)
-            open(fp, "w", encoding="utf-8").write(new)
-        planted = new != old and len(new) >= len(old) - 20
-        res = {n.split()[0]: ok for ok, n, _ in run(dst)}
-        hit = planted and res.get(code) is False
-        caught += hit
-        print(f"self-test: {what} -> {code} {'caught' if hit else 'MISSED'}")
-        shutil.rmtree(tmp, ignore_errors=True)
+        with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
+            dst = os.path.join(tmp, "repo")
+            shutil.copytree(ROOT, dst, ignore=shutil.ignore_patterns(".git", "*.mp4", "__pycache__"))
+            fp = os.path.join(dst, *f.split("/"))
+            # read first, then write (opening for writing first empties the file, and a check would then "catch" an empty file instead)
+            if isinstance(a, bytes):
+                old = open(fp, "rb").read()
+                new = old.replace(a, b, 1)
+                open(fp, "wb").write(new)
+            else:
+                old = open(fp, encoding="utf-8").read()
+                new = old.replace(a, b, 1)
+                open(fp, "w", encoding="utf-8").write(new)
+            planted = new != old and len(new) >= len(old) - 20
+            res = {n.split()[0]: ok for ok, n, _ in run(dst)}
+            hit = planted and res.get(code) is False
+            caught += hit
+            print(f"self-test: {what} -> {code} {'caught' if hit else 'MISSED'}")
     print(f"self-test: {caught} of {len(breaks)} breaks caught")
     return caught == len(breaks)
 

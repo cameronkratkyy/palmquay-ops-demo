@@ -433,7 +433,7 @@ def e11(cx, R, K):
 def e12(cx, R, K):
     if not os.path.exists(p("ops/ops.py")):
         return False, "no ops/ops.py"
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
         r = subprocess.run([sys.executable, "-I", "-X", "utf8", p("ops/ops.py"), "--root", ROOT, "--out", tmp, "--no-log"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
         same = r.returncode == 0 and all(open(os.path.join(tmp, f), "rb").read() == open(p(f"ops/out/{f}"), "rb").read() for f in ("ops.json", "owner-one-pager.html"))
     log = read("audit/ops-log.csv").splitlines() if os.path.exists(p("audit/ops-log.csv")) else []
@@ -511,7 +511,7 @@ def selftest(cx, R, K):
                           ("one health input flipped (brandt gets a money issue): the color must change", 2, flip_brandt),
                           ("an owner's name on the public page", 8, private_name),
                           ("a stale ops.json shipped", 11, append("ops/out/ops.json", " "))):
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
             for dd in ("ops", "owners", "money", "projects", "crm", "finance", "company", "tests", "audit", "dashboard", "vendors"):
                 shutil.copytree(os.path.join(real, dd), os.path.join(tmp, dd), ignore=shutil.ignore_patterns("__pycache__", "*.png", "*.mp4"))
             fn(tmp)

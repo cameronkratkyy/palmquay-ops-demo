@@ -293,7 +293,7 @@ def drive(page_html):
     b = browser()
     if not b:
         return {"error": "no Edge or Chrome on this machine"}, None
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
         f = os.path.join(tmp, "page.html")
         open(f, "w", encoding="utf-8").write(page_html.replace("</body>", DRIVER + "</body>", 1))
         prof = os.path.join(tmp, "profile")
@@ -477,20 +477,19 @@ def selftest():
               ("I6", "the tab calls the records fake", page, "working demo with sample records", "working demo with fake records")]
     caught = 0
     for code, what, f, a, b in breaks:
-        tmp = tempfile.mkdtemp(prefix="p3i-")
-        dst = os.path.join(tmp, "repo")
-        for d in ("company", "owners", "vendors", "projects", "tests", "dashboard"):
-            shutil.copytree(os.path.join(ROOT, d), os.path.join(dst, d), ignore=shutil.ignore_patterns("__pycache__", "*.png"))
-        fp = os.path.join(dst, *f.split("/"))
-        old = open(fp, encoding="utf-8").read() if os.path.exists(fp) else ""
-        new = old.replace(a, b, 1)
-        planted = new != old
-        open(fp, "w", encoding="utf-8", newline="").write(new)
-        r = {n.split()[0]: ok for ok, n, _ in run(dst)}
-        hit = planted and r.get(code) is False
-        caught += hit
-        print(f"self-test: {what} -> {code} {'caught' if hit else 'MISSED'}{'' if planted else ' (not planted: text not found)'}")
-        shutil.rmtree(tmp, ignore_errors=True)
+        with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
+            dst = os.path.join(tmp, "repo")
+            for d in ("company", "owners", "vendors", "projects", "tests", "dashboard"):
+                shutil.copytree(os.path.join(ROOT, d), os.path.join(dst, d), ignore=shutil.ignore_patterns("__pycache__", "*.png"))
+            fp = os.path.join(dst, *f.split("/"))
+            old = open(fp, encoding="utf-8").read() if os.path.exists(fp) else ""
+            new = old.replace(a, b, 1)
+            planted = new != old
+            open(fp, "w", encoding="utf-8", newline="").write(new)
+            r = {n.split()[0]: ok for ok, n, _ in run(dst)}
+            hit = planted and r.get(code) is False
+            caught += hit
+            print(f"self-test: {what} -> {code} {'caught' if hit else 'MISSED'}{'' if planted else ' (not planted: text not found)'}")
     print(f"self-test: {caught} of {len(breaks)} breaks caught")
     return caught == len(breaks)
 

@@ -34,7 +34,7 @@ def url(p, frag=""):
 
 
 def headless(args):
-    with tempfile.TemporaryDirectory() as prof:
+    with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as prof:
         subprocess.run([browser(), "--headless=new", "--disable-gpu", "--no-first-run", "--hide-scrollbars", f"--user-data-dir={prof}",
                         "--virtual-time-budget=4000"] + args, capture_output=True, timeout=180)
 
@@ -83,7 +83,7 @@ def dashboard():
         out = os.path.join(ROOT, "dashboard", f"screenshot-{name}.png")
         if os.path.exists(out):
             os.remove(out)
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
             copy = os.path.join(tmp, "index.html")
             open(copy, "w", encoding="utf-8").write(html_text.replace("</body>", AP_CLICKS % extra + "</body>", 1))
             headless([f"--screenshot={out}", "--window-size=1440,1600", "--force-device-scale-factor=1", url(copy, frag)])

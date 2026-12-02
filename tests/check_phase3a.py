@@ -490,10 +490,9 @@ def selftest():
     ]
     ok_all = True
     for check, name, rel, old, new in breaks:
-        tmp = tempfile.mkdtemp()
-        cp = os.path.join(tmp, "Onboarding-Demo")
-        shutil.copytree(ROOT, cp, ignore=shutil.ignore_patterns("__pycache__"))
-        try:
+        with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
+            cp = os.path.join(tmp, "Onboarding-Demo")
+            shutil.copytree(ROOT, cp, ignore=shutil.ignore_patterns(".git", "*.mp4", "__pycache__"))
             if rel is None:  # Q11: flip the planted copy's verdict in the latest review
                 rv = sorted(glob.glob(os.path.join(cp, "reviews", "procurement", "*.md")))[-1]
                 t = open(rv, encoding="utf-8").read()
@@ -509,8 +508,6 @@ def selftest():
                                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
             flagged = [l.split(" - ")[1].split(" ")[0] for l in r.stdout.splitlines() if l.startswith("FAIL - ")]
             ok = planted_ok and check in flagged and r.returncode == 1
-        finally:
-            shutil.rmtree(tmp, ignore_errors=True)
         ok_all &= ok
         print(f"{'PASS' if ok else 'FAIL'} - selftest: {name} makes {check} FAIL - planted {planted_ok}; flagged {flagged}")
     n = len(breaks)

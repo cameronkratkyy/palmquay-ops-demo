@@ -462,9 +462,9 @@ def selftest():
     ]
     caught = 0
     for target, what, plant in breaks:
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
             cp = os.path.join(tmp, "Onboarding-Demo")
-            shutil.copytree(ROOT, cp, ignore=shutil.ignore_patterns("__pycache__"))
+            shutil.copytree(ROOT, cp, ignore=shutil.ignore_patterns(".git", "*.mp4", "__pycache__"))
             try:
                 if target == "R7":
                     revs = sorted(glob.glob(os.path.join(cp, "reviews", "controls", "*.md")))

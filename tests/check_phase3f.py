@@ -597,7 +597,7 @@ def selftest():
     for target, what, plant in breaks:
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             cp = os.path.join(tmp, "Onboarding-Demo")
-            shutil.copytree(ROOT, cp, ignore=shutil.ignore_patterns("__pycache__"))
+            shutil.copytree(ROOT, cp, ignore=shutil.ignore_patterns("*.mp4", "__pycache__"))
             try:
                 plant(cp)
             except SystemExit as e:

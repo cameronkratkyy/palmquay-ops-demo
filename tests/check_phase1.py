@@ -223,20 +223,19 @@ def selftest():
     ]
     ok_all = True
     for name, rel, old, new in breaks:
-        tmp = tempfile.mkdtemp()
-        cp = os.path.join(tmp, "Onboarding-Demo")
-        shutil.copytree(ROOT, cp)
-        p = os.path.join(cp, rel)
-        s = open(p, encoding="utf-8").read()
-        assert old in s, f"selftest setup: '{old}' not in {rel}"
-        open(p, "w", encoding="utf-8").write(s.replace(old, new, 1))
-        r = subprocess.run([sys.executable, "-I", "-X", "utf8", os.path.join(cp, "tests", "check_phase1.py"), "--copy"],
-                           capture_output=True, text=True)
-        failed = r.returncode != 0
-        ok_all &= failed
-        lines = [l for l in r.stdout.splitlines() if l.startswith("FAIL")]
-        print(f"{'PASS' if failed else 'FAIL'} - selftest: {name} makes the check FAIL - flagged {[l.split(' - ')[1] for l in lines]}")
-        shutil.rmtree(tmp, ignore_errors=True)
+        with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
+            cp = os.path.join(tmp, "Onboarding-Demo")
+            shutil.copytree(ROOT, cp, ignore=shutil.ignore_patterns(".git", "*.mp4", "__pycache__"))
+            p = os.path.join(cp, rel)
+            s = open(p, encoding="utf-8").read()
+            assert old in s, f"selftest setup: '{old}' not in {rel}"
+            open(p, "w", encoding="utf-8").write(s.replace(old, new, 1))
+            r = subprocess.run([sys.executable, "-I", "-X", "utf8", os.path.join(cp, "tests", "check_phase1.py"), "--copy"],
+                               capture_output=True, text=True)
+            failed = r.returncode != 0
+            ok_all &= failed
+            lines = [l for l in r.stdout.splitlines() if l.startswith("FAIL")]
+            print(f"{'PASS' if failed else 'FAIL'} - selftest: {name} makes the check FAIL - flagged {[l.split(' - ')[1] for l in lines]}")
     return ok_all
 
 
