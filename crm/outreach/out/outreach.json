@@ -1,0 +1,1214 @@
+{
+ "status_date": "2026-11-12",
+ "rep": "Rafael Ibarra",
+ "leads": [
+  {
+   "id": "P01",
+   "owner": "Marcus Delgado",
+   "stage": "New lead",
+   "signal": "County record: bought 2026-09-18, no homestead exemption",
+   "email_on_file": true
+  },
+  {
+   "id": "P02",
+   "owner": "Priya Raman",
+   "stage": "New lead",
+   "signal": "Listed for rent by owner 34 days, no manager named",
+   "email_on_file": true
+  },
+  {
+   "id": "P03",
+   "owner": "Tomas Lindqvist",
+   "stage": "New lead",
+   "signal": "Out-of-state mailing address on the tax roll (Minnesota)",
+   "email_on_file": false
+  },
+  {
+   "id": "P04",
+   "owner": "Grace Achebe",
+   "stage": "Walk-through booked",
+   "signal": "Referral from an existing owner (James Brandt)",
+   "email_on_file": false
+  },
+  {
+   "id": "P05",
+   "owner": "Daniel Okafor",
+   "stage": "Contacted",
+   "signal": "Current manager leaving 2026-12-31 (takeover)",
+   "email_on_file": false
+  },
+  {
+   "id": "P06",
+   "owner": "Elena Vasquez",
+   "stage": "Contacted",
+   "signal": "County record: bought 2026-08-02, no homestead exemption",
+   "email_on_file": true
+  },
+  {
+   "id": "P07",
+   "owner": "Harold Kim",
+   "stage": "Contacted",
+   "signal": "Condo association approves every lease; the owner asked for help",
+   "email_on_file": true
+  },
+  {
+   "id": "P08",
+   "owner": "Wendy Abernathy",
+   "stage": "Walk-through booked",
+   "signal": "Listed for rent by owner 51 days",
+   "email_on_file": true
+  },
+  {
+   "id": "P09",
+   "owner": "Samuel Ortega",
+   "stage": "Proposal sent",
+   "signal": "Inherited home; an estate attorney referred the owner",
+   "email_on_file": false
+  },
+  {
+   "id": "P10",
+   "owner": "Mei Tanaka",
+   "stage": "Walk-through booked",
+   "signal": "Out-of-state mailing address on the tax roll (New Jersey)",
+   "email_on_file": false
+  },
+  {
+   "id": "P11",
+   "owner": "Robert Ashcombe",
+   "stage": "Proposal sent",
+   "signal": "Current manager leaving (takeover)",
+   "email_on_file": true
+  },
+  {
+   "id": "P12",
+   "owner": "Linda Okonkwo",
+   "stage": "Proposal sent",
+   "signal": "Referral from an existing owner (Coralwick Rentals LLC)",
+   "email_on_file": false
+  },
+  {
+   "id": "P13",
+   "owner": "Dan Okafor",
+   "stage": "New lead",
+   "signal": "Current manager leaving (takeover)",
+   "email_on_file": false
+  },
+  {
+   "id": "P14",
+   "owner": "Carmen Ruiz",
+   "stage": "Agreement out",
+   "signal": "Listed for rent by owner 22 days",
+   "email_on_file": false
+  },
+  {
+   "id": "P15",
+   "owner": "Beverly Haddad",
+   "stage": "New lead",
+   "signal": "Current manager leaving 2026-11-14 (takeover)",
+   "email_on_file": false
+  },
+  {
+   "id": "P16",
+   "owner": "Victor Lindgren",
+   "stage": "Lost",
+   "signal": "County record: bought 2026-07-15, no homestead exemption",
+   "email_on_file": false
+  }
+ ],
+ "attempts": [
+  {
+   "id": "A-001",
+   "date": "2026-10-14",
+   "lead": "P11",
+   "channel": "Call",
+   "outcome": "Booked",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "His manager is leaving; booked a walk-through for 2026-10-17",
+   "heat_after": 55
+  },
+  {
+   "id": "A-002",
+   "date": "2026-10-17",
+   "lead": "P11",
+   "channel": "Meeting",
+   "outcome": "Walk-through held",
+   "step": "",
+   "asked_for": "a proposal",
+   "promised": "",
+   "note": "Walked the home; he asked for a proposal",
+   "heat_after": 80
+  },
+  {
+   "id": "A-003",
+   "date": "2026-10-20",
+   "lead": "P11",
+   "channel": "Email",
+   "outcome": "Sent",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "Sent the management proposal",
+   "heat_after": 80
+  },
+  {
+   "id": "A-004",
+   "date": "2026-10-20",
+   "lead": "P16",
+   "channel": "Call",
+   "outcome": "Call back",
+   "step": "",
+   "asked_for": "the fee schedule",
+   "promised": "",
+   "note": "Bought the home in July; asked for the fee schedule",
+   "heat_after": 40
+  },
+  {
+   "id": "A-005",
+   "date": "2026-10-26",
+   "lead": "P08",
+   "channel": "Email",
+   "outcome": "Sent",
+   "step": "1",
+   "asked_for": "",
+   "promised": "",
+   "note": "Campaign email 1",
+   "heat_after": 20
+  },
+  {
+   "id": "A-006",
+   "date": "2026-10-26",
+   "lead": "P08",
+   "channel": "Call",
+   "outcome": "Voicemail left",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "Attempt 1: voicemail VMc",
+   "heat_after": 18
+  },
+  {
+   "id": "A-007",
+   "date": "2026-10-28",
+   "lead": "P08",
+   "channel": "Email",
+   "outcome": "Sent",
+   "step": "2",
+   "asked_for": "",
+   "promised": "",
+   "note": "Campaign email 2",
+   "heat_after": 18
+  },
+  {
+   "id": "A-008",
+   "date": "2026-10-28",
+   "lead": "P08",
+   "channel": "Call",
+   "outcome": "No answer",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "Attempt 2: no voicemail",
+   "heat_after": 15
+  },
+  {
+   "id": "A-009",
+   "date": "2026-10-29",
+   "lead": "P16",
+   "channel": "Call",
+   "outcome": "Not interested",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "Chose to self-manage after comparing fees",
+   "heat_after": null
+  },
+  {
+   "id": "A-010",
+   "date": "2026-10-30",
+   "lead": "P12",
+   "channel": "Meeting",
+   "outcome": "Walk-through held",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "Walked the 4 units",
+   "heat_after": 40
+  },
+  {
+   "id": "A-011",
+   "date": "2026-11-01",
+   "lead": "P08",
+   "channel": "Email",
+   "outcome": "Sent",
+   "step": "3",
+   "asked_for": "",
+   "promised": "",
+   "note": "Campaign email 3",
+   "heat_after": 15
+  },
+  {
+   "id": "A-012",
+   "date": "2026-11-02",
+   "lead": "P08",
+   "channel": "Call",
+   "outcome": "Voicemail left",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "Attempt 3: voicemail VM",
+   "null": [
+    " the last one"
+   ],
+   "heat_after": 13
+  },
+  {
+   "id": "A-013",
+   "date": "2026-11-03",
+   "lead": "P06",
+   "channel": "Email",
+   "outcome": "Sent",
+   "step": "1",
+   "asked_for": "",
+   "promised": "",
+   "note": "Campaign email 1",
+   "heat_after": 15
+  },
+  {
+   "id": "A-014",
+   "date": "2026-11-03",
+   "lead": "P06",
+   "channel": "Email",
+   "outcome": "Bounced",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "Campaign email 1 bounced: the address doesn't exist",
+   "heat_after": 10
+  },
+  {
+   "id": "A-015",
+   "date": "2026-11-03",
+   "lead": "P06",
+   "channel": "Call",
+   "outcome": "Voicemail left",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "Attempt 1: voicemail VMc",
+   "heat_after": 8
+  },
+  {
+   "id": "A-016",
+   "date": "2026-11-03",
+   "lead": "P14",
+   "channel": "Call",
+   "outcome": "Booked",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "Saw her for-rent listing; she agreed to a walk-through",
+   "heat_after": 45
+  },
+  {
+   "id": "A-017",
+   "date": "2026-11-04",
+   "lead": "P10",
+   "channel": "Call",
+   "outcome": "Voicemail left",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "Attempt 1: voicemail VMc",
+   "heat_after": 8
+  },
+  {
+   "id": "A-018",
+   "date": "2026-11-04",
+   "lead": "P12",
+   "channel": "Email",
+   "outcome": "Sent",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "Sent the management proposal",
+   "heat_after": 40
+  },
+  {
+   "id": "A-019",
+   "date": "2026-11-05",
+   "lead": "P09",
+   "channel": "Call",
+   "outcome": "Booked",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "Referred by an estate attorney; booked a walk-through",
+   "heat_after": 55
+  },
+  {
+   "id": "A-020",
+   "date": "2026-11-06",
+   "lead": "P05",
+   "channel": "Call",
+   "outcome": "Call back",
+   "step": "",
+   "asked_for": "the takeover checklist",
+   "promised": "",
+   "note": "His manager leaves 2026-12-31; asked for the takeover checklist",
+   "heat_after": 50
+  },
+  {
+   "id": "A-021",
+   "date": "2026-11-06",
+   "lead": "P10",
+   "channel": "Call",
+   "outcome": "Front desk or spouse",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "Attempt 2: her husband answered; she was out",
+   "heat_after": 8
+  },
+  {
+   "id": "A-022",
+   "date": "2026-11-06",
+   "lead": "P14",
+   "channel": "Meeting",
+   "outcome": "Walk-through held",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "Walked the home",
+   "heat_after": 60
+  },
+  {
+   "id": "A-023",
+   "date": "2026-11-07",
+   "lead": "P07",
+   "channel": "Call",
+   "outcome": "Call back",
+   "step": "",
+   "asked_for": "the association checklist",
+   "promised": "",
+   "note": "His association approves every lease; asked for the checklist",
+   "heat_after": 50
+  },
+  {
+   "id": "A-024",
+   "date": "2026-11-07",
+   "lead": "P12",
+   "channel": "Call",
+   "outcome": "Call back",
+   "step": "",
+   "asked_for": "answers on the fee for 4 units",
+   "promised": "2026-11-13",
+   "note": "Asked about the fee for 4 units; answers promised by 2026-11-13",
+   "heat_after": 65
+  },
+  {
+   "id": "A-025",
+   "date": "2026-11-08",
+   "lead": "P04",
+   "channel": "Call",
+   "outcome": "Call back",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "Called after James Brandt's referral; she wants to see how it works",
+   "heat_after": 40
+  },
+  {
+   "id": "A-026",
+   "date": "2026-11-08",
+   "lead": "P08",
+   "channel": "Email",
+   "outcome": "Sent",
+   "step": "4",
+   "asked_for": "",
+   "promised": "",
+   "note": "Campaign email 4",
+   "heat_after": 1
+  },
+  {
+   "id": "A-027",
+   "date": "2026-11-09",
+   "lead": "P08",
+   "channel": "Email",
+   "outcome": "Replied",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "Replied to email 4: still looking for help with the rental",
+   "heat_after": 33
+  },
+  {
+   "id": "A-028",
+   "date": "2026-11-09",
+   "lead": "P08",
+   "channel": "Call",
+   "outcome": "Booked",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "Called back after her reply; she wants a walk-through",
+   "heat_after": 63
+  },
+  {
+   "id": "A-029",
+   "date": "2026-11-10",
+   "lead": "P14",
+   "channel": "Email",
+   "outcome": "Sent",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "Sent the management agreement; reviewing it together 2026-11-16",
+   "heat_after": 60
+  },
+  {
+   "id": "A-030",
+   "date": "2026-11-11",
+   "lead": "P10",
+   "channel": "Call",
+   "outcome": "Booked",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "Attempt 3: she picked up; booked a walk-through for 2026-11-14",
+   "heat_after": 38
+  },
+  {
+   "id": "A-031",
+   "date": "2026-11-12",
+   "lead": "P04",
+   "channel": "Call",
+   "outcome": "Booked",
+   "step": "",
+   "asked_for": "",
+   "promised": "",
+   "note": "Booked a walk-through for 2026-11-15",
+   "heat_after": 70
+  },
+  {
+   "id": "A-032",
+   "date": "2026-11-12",
+   "lead": "P09",
+   "channel": "Meeting",
+   "outcome": "Walk-through held",
+   "step": "",
+   "asked_for": "a proposal",
+   "promised": "",
+   "note": "Walked the home; he wants a proposal",
+   "heat_after": 80
+  }
+ ],
+ "heat": {
+  "P01": {
+   "final": 15,
+   "band": "Cold",
+   "history": [],
+   "signal": "Recent buyer, no homestead exemption",
+   "signal_points": 15
+  },
+  "P02": {
+   "final": 20,
+   "band": "Cold",
+   "history": [],
+   "signal": "For-rent listing, 30 days or more",
+   "signal_points": 20
+  },
+  "P03": {
+   "final": 10,
+   "band": "Cold",
+   "history": [],
+   "signal": "Out-of-state owner",
+   "signal_points": 10
+  },
+  "P04": {
+   "final": 70,
+   "band": "Hot",
+   "history": [
+    [
+     "A-025",
+     40
+    ],
+    [
+     "A-031",
+     70
+    ]
+   ],
+   "signal": "Referral (an owner or an attorney)",
+   "signal_points": 25
+  },
+  "P05": {
+   "final": 50,
+   "band": "Warm",
+   "history": [
+    [
+     "A-020",
+     50
+    ]
+   ],
+   "signal": "Current manager leaving (takeover)",
+   "signal_points": 25
+  },
+  "P06": {
+   "final": 4,
+   "band": "Cold",
+   "history": [
+    [
+     "A-013",
+     15
+    ],
+    [
+     "A-014",
+     10
+    ],
+    [
+     "A-015",
+     8
+    ]
+   ],
+   "signal": "Recent buyer, no homestead exemption",
+   "signal_points": 15
+  },
+  "P07": {
+   "final": 50,
+   "band": "Warm",
+   "history": [
+    [
+     "A-023",
+     50
+    ]
+   ],
+   "signal": "The owner asked for help",
+   "signal_points": 25
+  },
+  "P08": {
+   "final": 63,
+   "band": "Hot",
+   "history": [
+    [
+     "A-005",
+     20
+    ],
+    [
+     "A-006",
+     18
+    ],
+    [
+     "A-007",
+     18
+    ],
+    [
+     "A-008",
+     15
+    ],
+    [
+     "A-011",
+     15
+    ],
+    [
+     "A-012",
+     13
+    ],
+    [
+     "A-026",
+     1
+    ],
+    [
+     "A-027",
+     33
+    ],
+    [
+     "A-028",
+     63
+    ]
+   ],
+   "signal": "For-rent listing, 30 days or more",
+   "signal_points": 20
+  },
+  "P09": {
+   "final": 80,
+   "band": "Hot",
+   "history": [
+    [
+     "A-019",
+     55
+    ],
+    [
+     "A-032",
+     80
+    ]
+   ],
+   "signal": "Referral (an owner or an attorney)",
+   "signal_points": 25
+  },
+  "P10": {
+   "final": 38,
+   "band": "Warm",
+   "history": [
+    [
+     "A-017",
+     8
+    ],
+    [
+     "A-021",
+     8
+    ],
+    [
+     "A-030",
+     38
+    ]
+   ],
+   "signal": "Out-of-state owner",
+   "signal_points": 10
+  },
+  "P11": {
+   "final": 42,
+   "band": "Warm",
+   "history": [
+    [
+     "A-001",
+     55
+    ],
+    [
+     "A-002",
+     80
+    ],
+    [
+     "A-003",
+     80
+    ]
+   ],
+   "signal": "Current manager leaving (takeover)",
+   "signal_points": 25
+  },
+  "P12": {
+   "final": 65,
+   "band": "Hot",
+   "history": [
+    [
+     "A-010",
+     40
+    ],
+    [
+     "A-018",
+     40
+    ],
+    [
+     "A-024",
+     65
+    ]
+   ],
+   "signal": "Referral (an owner or an attorney)",
+   "signal_points": 25
+  },
+  "P13": {
+   "final": null,
+   "band": "Merge first",
+   "history": [],
+   "signal": "Current manager leaving (takeover)",
+   "signal_points": 25
+  },
+  "P14": {
+   "final": 60,
+   "band": "Hot",
+   "history": [
+    [
+     "A-016",
+     45
+    ],
+    [
+     "A-022",
+     60
+    ],
+    [
+     "A-029",
+     60
+    ]
+   ],
+   "signal": "For-rent listing, under 30 days",
+   "signal_points": 15
+  },
+  "P15": {
+   "final": null,
+   "band": "Merge first",
+   "history": [],
+   "signal": "Current manager leaving (takeover)",
+   "signal_points": 25
+  },
+  "P16": {
+   "final": null,
+   "band": "Closed",
+   "history": [
+    [
+     "A-004",
+     40
+    ],
+    [
+     "A-009",
+     null
+    ]
+   ],
+   "signal": "Recent buyer, no homestead exemption",
+   "signal_points": 15
+  }
+ },
+ "bands": {
+  "Hot": 5,
+  "Warm": 4,
+  "Cold": 4,
+  "Closed": 1,
+  "Merge first": 2
+ },
+ "next": {
+  "P01": {
+   "rule": "R7",
+   "due": "2026-11-13",
+   "overdue_days": 0,
+   "crm_date_later": false,
+   "action": "First call, and campaign email 1 the same day",
+   "why": "No tries yet; the CRM's date",
+   "crm_step": "First call",
+   "crm_date": "2026-11-13"
+  },
+  "P02": {
+   "rule": "R7",
+   "due": "2026-11-14",
+   "overdue_days": 0,
+   "crm_date_later": false,
+   "action": "First call, and campaign email 1 the same day",
+   "why": "No tries yet; the CRM's date",
+   "crm_step": "Intro email",
+   "crm_date": "2026-11-14"
+  },
+  "P03": {
+   "rule": "R7",
+   "due": "2026-11-13",
+   "overdue_days": 0,
+   "crm_date_later": false,
+   "action": "First call, calls only: no email on file",
+   "why": "No tries yet; the CRM's date",
+   "crm_step": "First call",
+   "crm_date": "2026-11-13"
+  },
+  "P04": {
+   "rule": "R3",
+   "due": "2026-11-14",
+   "overdue_days": 0,
+   "crm_date_later": false,
+   "action": "Confirm the walk-through on 2026-11-15",
+   "why": "Booked on 2026-11-12; confirm the day before",
+   "crm_step": "Walk-through",
+   "crm_date": "2026-11-15"
+  },
+  "P05": {
+   "rule": "R2",
+   "due": "2026-11-09",
+   "overdue_days": 3,
+   "crm_date_later": true,
+   "action": "Send what they asked for: the takeover checklist",
+   "why": "Asked on 2026-11-06; due 1 business day later",
+   "crm_step": "Send the takeover checklist",
+   "crm_date": "2026-11-13"
+  },
+  "P06": {
+   "rule": "R6",
+   "due": "2026-11-05",
+   "overdue_days": 7,
+   "crm_date_later": true,
+   "action": "Call, try 2 (email is off: it bounced)",
+   "why": "Never reached; try 2 is due on day 3 of the touch plan",
+   "crm_step": "Second call",
+   "crm_date": "2026-11-10"
+  },
+  "P07": {
+   "rule": "R2",
+   "due": "2026-11-09",
+   "overdue_days": 3,
+   "crm_date_later": true,
+   "action": "Send what they asked for: the association checklist",
+   "why": "Asked on 2026-11-07; due 1 business day later",
+   "crm_step": "Send the association checklist",
+   "crm_date": "2026-11-13"
+  },
+  "P08": {
+   "rule": "R3",
+   "due": "2026-11-12",
+   "overdue_days": 0,
+   "crm_date_later": false,
+   "action": "Set the walk-through date",
+   "why": "Booked on 2026-11-09 with no date in the CRM",
+   "crm_step": "",
+   "crm_date": ""
+  },
+  "P09": {
+   "rule": "R2",
+   "due": "2026-11-13",
+   "overdue_days": 0,
+   "crm_date_later": true,
+   "action": "Send what they asked for: a proposal",
+   "why": "Asked on 2026-11-12; due 1 business day later",
+   "crm_step": "Send the proposal",
+   "crm_date": "2026-11-14"
+  },
+  "P10": {
+   "rule": "R3",
+   "due": "2026-11-13",
+   "overdue_days": 0,
+   "crm_date_later": false,
+   "action": "Confirm the walk-through on 2026-11-14",
+   "why": "Booked on 2026-11-11; confirm the day before",
+   "crm_step": "Walk-through",
+   "crm_date": "2026-11-14"
+  },
+  "P11": {
+   "rule": "R4",
+   "due": "2026-10-27",
+   "overdue_days": 16,
+   "crm_date_later": true,
+   "action": "Call about the proposal",
+   "why": "Proposal sent 2026-10-20; nothing back since",
+   "crm_step": "Follow up on the proposal",
+   "crm_date": "2026-11-20"
+  },
+  "P12": {
+   "rule": "R2",
+   "due": "2026-11-13",
+   "overdue_days": 0,
+   "crm_date_later": false,
+   "action": "Send what they asked for: answers on the fee for 4 units",
+   "why": "Asked on 2026-11-07; promised to them by 2026-11-13",
+   "crm_step": "Answer the fee questions",
+   "crm_date": "2026-11-13"
+  },
+  "P13": {
+   "rule": "R0",
+   "due": null,
+   "overdue_days": 0,
+   "crm_date_later": false,
+   "action": "A person merges it first",
+   "why": "Flagged on the Pipeline tab as a duplicate",
+   "crm_step": "First call",
+   "crm_date": "2026-11-13"
+  },
+  "P14": {
+   "rule": "R5",
+   "due": "2026-11-16",
+   "overdue_days": 0,
+   "crm_date_later": false,
+   "action": "Review the agreement together",
+   "why": "Set with the owner for 2026-11-16",
+   "crm_step": "Review the agreement together",
+   "crm_date": "2026-11-16"
+  },
+  "P15": {
+   "rule": "R0",
+   "due": null,
+   "overdue_days": 0,
+   "crm_date_later": false,
+   "action": "A person merges it first",
+   "why": "Flagged on the Pipeline tab as an existing client",
+   "crm_step": "First call",
+   "crm_date": "2026-11-12"
+  },
+  "P16": {
+   "rule": "R1",
+   "due": null,
+   "overdue_days": 0,
+   "crm_date_later": false,
+   "action": "No outreach",
+   "why": "Lost: chose to self-manage after comparing fees",
+   "crm_step": "",
+   "crm_date": ""
+  }
+ },
+ "flags": {
+  "overdue": [
+   "P05",
+   "P06",
+   "P07",
+   "P11"
+  ],
+  "due_today": [
+   "P08"
+  ],
+  "crm_date_later": [
+   "P05",
+   "P06",
+   "P07",
+   "P09",
+   "P11"
+  ],
+  "stage_ahead_of_log": [
+   "P09"
+  ]
+ },
+ "campaign": {
+  "enrolled": {
+   "P01": {
+    "status": "Scheduled",
+    "sent": 0,
+    "schedule": [
+     "2026-11-13",
+     "2026-11-15",
+     "2026-11-19",
+     "2026-11-26"
+    ],
+    "stopped": null,
+    "why_stopped": null
+   },
+   "P02": {
+    "status": "Scheduled",
+    "sent": 0,
+    "schedule": [
+     "2026-11-14",
+     "2026-11-16",
+     "2026-11-20",
+     "2026-11-27"
+    ],
+    "stopped": null,
+    "why_stopped": null
+   },
+   "P06": {
+    "status": "Stopped",
+    "sent": 1,
+    "schedule": [
+     "2026-11-03",
+     "2026-11-05",
+     "2026-11-09",
+     "2026-11-16"
+    ],
+    "stopped": [
+     "2026-11-03",
+     "Bounced"
+    ],
+    "why_stopped": "the email bounced (calls go on)"
+   },
+   "P08": {
+    "status": "Stopped",
+    "sent": 4,
+    "schedule": [
+     "2026-10-26",
+     "2026-10-28",
+     "2026-11-01",
+     "2026-11-08"
+    ],
+    "stopped": [
+     "2026-11-09",
+     "Replied"
+    ],
+    "why_stopped": "they replied"
+   }
+  },
+  "not_enrolled": {
+   "P03": "no email",
+   "P04": "talking",
+   "P05": "talking",
+   "P07": "talking",
+   "P09": "talking",
+   "P10": "talking",
+   "P11": "talking",
+   "P12": "talking",
+   "P13": "merge",
+   "P14": "talking",
+   "P15": "merge",
+   "P16": "closed"
+  },
+  "emails_sent": 5,
+  "replied": 1,
+  "bounced": 1,
+  "cards": [
+   {
+    "id": "E1",
+    "day": 1,
+    "subject": "the home on [street]",
+    "body": "Hi [name], I'm writing about the home on [street] because [their signal]. My guess is the hard part of renting it out isn't finding a tenant; it's the repair calls at night. We manage rentals around [area]: we find and screen the tenant, collect the rent, handle repairs, and pay you each month. Is it worth a quick call this week?"
+   },
+   {
+    "id": "E2",
+    "day": 3,
+    "subject": "what it costs",
+    "body": "Hi [name], wanted to follow up on my note about the home on [street]. We charge 9% of the rent we actually collect, so no rent, no fee, and any repair over $500 waits for your OK before we pay it. If it helps, I can show you the three leased homes nearby we'd compare yours to."
+   },
+   {
+    "id": "E3",
+    "day": 7,
+    "subject": "what you'd see each month",
+    "body": "Hi [name], owners usually ask what they'd see from us. On the 10th of each month you'd get a statement and a payout, with every repair bill and what we were paid that month. We manage 14 buildings and homes across Sarasota and Manatee. Would a free walk-through of the home on [street] next week help?"
+   },
+   {
+    "id": "E4",
+    "day": 14,
+    "subject": "right time?",
+    "body": "Hi [name], I haven't heard back, so this is my last note about the home on [street]. If you ever want to know what it would rent for, reply here and I'll walk you through it."
+   }
+  ],
+  "signature": "Rafael Ibarra, Owner Growth Lead, Palmquay Properties. If you'd rather not hear from me, reply \"stop\" and I'll take you off the list.",
+  "drafts": [
+   {
+    "lead": "P01",
+    "step": "E1",
+    "date": "2026-11-13",
+    "to": "m.delgado@owner-mail.example",
+    "subject": "the home on Pelican Shoal Dr",
+    "body": "Hi Marcus, I'm writing about the home on Pelican Shoal Dr because the county record shows you bought it in September. My guess is the hard part of renting it out isn't finding a tenant; it's the repair calls at night. We manage rentals around Sarasota: we find and screen the tenant, collect the rent, handle repairs, and pay you each month. Is it worth a quick call this week?\n\nRafael Ibarra, Owner Growth Lead, Palmquay Properties. If you'd rather not hear from me, reply \"stop\" and I'll take you off the list."
+   },
+   {
+    "lead": "P01",
+    "step": "E2",
+    "date": "2026-11-15",
+    "to": "m.delgado@owner-mail.example",
+    "subject": "what it costs",
+    "body": "Hi Marcus, wanted to follow up on my note about the home on Pelican Shoal Dr. We charge 9% of the rent we actually collect, so no rent, no fee, and any repair over $500 waits for your OK before we pay it. If it helps, I can show you the three leased homes nearby we'd compare yours to.\n\nRafael Ibarra, Owner Growth Lead, Palmquay Properties. If you'd rather not hear from me, reply \"stop\" and I'll take you off the list."
+   },
+   {
+    "lead": "P01",
+    "step": "E3",
+    "date": "2026-11-19",
+    "to": "m.delgado@owner-mail.example",
+    "subject": "what you'd see each month",
+    "body": "Hi Marcus, owners usually ask what they'd see from us. On the 10th of each month you'd get a statement and a payout, with every repair bill and what we were paid that month. We manage 14 buildings and homes across Sarasota and Manatee. Would a free walk-through of the home on Pelican Shoal Dr next week help?\n\nRafael Ibarra, Owner Growth Lead, Palmquay Properties. If you'd rather not hear from me, reply \"stop\" and I'll take you off the list."
+   },
+   {
+    "lead": "P01",
+    "step": "E4",
+    "date": "2026-11-26",
+    "to": "m.delgado@owner-mail.example",
+    "subject": "right time?",
+    "body": "Hi Marcus, I haven't heard back, so this is my last note about the home on Pelican Shoal Dr. If you ever want to know what it would rent for, reply here and I'll walk you through it.\n\nRafael Ibarra, Owner Growth Lead, Palmquay Properties. If you'd rather not hear from me, reply \"stop\" and I'll take you off the list."
+   },
+   {
+    "lead": "P02",
+    "step": "E1",
+    "date": "2026-11-14",
+    "to": "priya.raman@owner-mail.example",
+    "subject": "the home on Sandpiper Row",
+    "body": "Hi Priya, I'm writing about the home on Sandpiper Row because I saw your for-rent listing. My guess is the hard part of renting it out isn't finding a tenant; it's the repair calls at night. We manage rentals around Venice: we find and screen the tenant, collect the rent, handle repairs, and pay you each month. Is it worth a quick call this week?\n\nRafael Ibarra, Owner Growth Lead, Palmquay Properties. If you'd rather not hear from me, reply \"stop\" and I'll take you off the list."
+   },
+   {
+    "lead": "P02",
+    "step": "E2",
+    "date": "2026-11-16",
+    "to": "priya.raman@owner-mail.example",
+    "subject": "what it costs",
+    "body": "Hi Priya, wanted to follow up on my note about the home on Sandpiper Row. We charge 9% of the rent we actually collect, so no rent, no fee, and any repair over $500 waits for your OK before we pay it. If it helps, I can show you the three leased homes nearby we'd compare yours to.\n\nRafael Ibarra, Owner Growth Lead, Palmquay Properties. If you'd rather not hear from me, reply \"stop\" and I'll take you off the list."
+   },
+   {
+    "lead": "P02",
+    "step": "E3",
+    "date": "2026-11-20",
+    "to": "priya.raman@owner-mail.example",
+    "subject": "what you'd see each month",
+    "body": "Hi Priya, owners usually ask what they'd see from us. On the 10th of each month you'd get a statement and a payout, with every repair bill and what we were paid that month. We manage 14 buildings and homes across Sarasota and Manatee. Would a free walk-through of the home on Sandpiper Row next week help?\n\nRafael Ibarra, Owner Growth Lead, Palmquay Properties. If you'd rather not hear from me, reply \"stop\" and I'll take you off the list."
+   },
+   {
+    "lead": "P02",
+    "step": "E4",
+    "date": "2026-11-27",
+    "to": "priya.raman@owner-mail.example",
+    "subject": "right time?",
+    "body": "Hi Priya, I haven't heard back, so this is my last note about the home on Sandpiper Row. If you ever want to know what it would rent for, reply here and I'll walk you through it.\n\nRafael Ibarra, Owner Growth Lead, Palmquay Properties. If you'd rather not hear from me, reply \"stop\" and I'll take you off the list."
+   }
+  ]
+ },
+ "funnel": {
+  "dials": 18,
+  "outcomes": {
+   "No answer": 1,
+   "Voicemail left": 4,
+   "Front desk or spouse": 1,
+   "Call back": 5,
+   "Booked": 6,
+   "Not interested": 1
+  },
+  "owner_reached": 12,
+  "reach_pct": 67,
+  "voicemail_pct": 22,
+  "booked_per_reached_pct": 50,
+  "campaign_sent": 5,
+  "reply_pct": 20,
+  "bounce_pct": 20,
+  "rep_emails": 3,
+  "walkthroughs_held": 4,
+  "stages": [
+   [
+    "Counted leads",
+    14,
+    null
+   ],
+   [
+    "Tried at least once",
+    11,
+    79
+   ],
+   [
+    "Walk-through booked or later",
+    7,
+    64
+   ],
+   [
+    "Proposal sent or later",
+    4,
+    57
+   ],
+   [
+    "Agreement out or later",
+    1,
+    25
+   ],
+   [
+    "Won",
+    0,
+    0
+   ]
+  ],
+  "by_signal": [
+   [
+    "Current manager leaving (takeover)",
+    2,
+    2,
+    1
+   ],
+   [
+    "Referral (an owner or an attorney)",
+    3,
+    3,
+    3
+   ],
+   [
+    "The owner asked for help",
+    1,
+    1,
+    0
+   ],
+   [
+    "For-rent listing, 30 days or more",
+    2,
+    1,
+    1
+   ],
+   [
+    "For-rent listing, under 30 days",
+    1,
+    1,
+    1
+   ],
+   [
+    "Recent buyer, no homestead exemption",
+    3,
+    1,
+    0
+   ],
+   [
+    "Out-of-state owner",
+    2,
+    1,
+    1
+   ]
+  ]
+ }
+}

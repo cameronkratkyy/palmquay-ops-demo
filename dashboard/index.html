@@ -92,6 +92,7 @@ table.sw-fields{border:0;border-radius:0;margin:0}.sw-fields td{font-size:13px;p
 .tl-base{width:10px;margin-left:-5px;border:2px solid var(--ink2);border-radius:6px;background:var(--card);box-sizing:border-box}
 .tl-dot{width:10px;margin-left:-5px;border-radius:6px;background:var(--accent)}
 .pm-path{font-size:11px;color:var(--ink2)}.calls-pick label{margin-right:14px}.calls-filled{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;max-height:520px;overflow:auto}.callcard,.callfill{padding:6px 0;border-top:1px solid var(--line)}.callsub{padding-left:14px;color:var(--ink2)}.calltitle{color:var(--ink2)}.callgroup{margin:14px 0 4px;font-size:14px}.turn-rep td:last-child{font-weight:500}mark{background:#fff2b3}.flagc .n{color:var(--crit);font-weight:600}.pm-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px;align-items:start}
+.heat{font-weight:700;white-space:nowrap}.heat-Hot{color:#b4441f}.heat-Warm{color:#9a6a00}.heat-Cold{color:#2f5f8a}.heat-Closed,.heat-Merge{color:#6b6a65}.out-two{display:flex;gap:18px;flex-wrap:wrap}.out-two table{flex:1 1 320px}
 .pm-box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px}.pm-list{margin:6px 0 0;padding-left:18px}
 @media (max-width:1000px){.pm-grid{grid-template-columns:1fr}}
 @media (max-width:760px){html,body{max-width:100%;overflow-x:hidden}header{padding:12px 12px 0}main{padding:6px 12px 40px}nav{flex-wrap:wrap}nav button{padding:7px 9px}table{display:block;max-width:100%;overflow-x:auto}.calls-pick label{display:block;margin:4px 0}.calls-pick select,.calls-pick input{max-width:100%}.top{display:block}.stamp{margin-top:4px}section[data-tab="map"]{overflow-x:auto}}
@@ -110,7 +111,7 @@ section[data-tab=contacts]:not([data-ct-view]) [data-ct-pane=people]{display:blo
 .ct-spoke{stroke:#b9c7d4;stroke-width:1.2}.ct-tie{stroke:#cfd8e0;stroke-width:1}.ct-person{fill:#fff;stroke-width:2;cursor:pointer}#ct-ego circle[data-node-type=company]{cursor:pointer;stroke:#fff;stroke-width:1.5}
 #ct-ego circle:hover{stroke:#222}.ct-label{font-size:11.5px;fill:#33475b}.ct-center{font-size:12px;font-weight:600;fill:#fff;pointer-events:none}
 @media (max-width:1000px){.ct-grid{grid-template-columns:1fr}.ct-panel{position:static}}
-</style></head><body data-rendered="0" data-errors="0"><header><div class="top"><h1>Palmquay Properties &middot; AI operations dashboard</h1><div class="stamp">Fictional company with sample records. Built 2026-12-01 23:48 from those records; a test recounts every number in its tiles and tables. <a href="../video/">Watch the walkthrough</a></div>
+</style></head><body data-rendered="0" data-errors="0"><header><div class="top"><h1>Palmquay Properties &middot; AI operations dashboard</h1><div class="stamp">Fictional company with sample records. Built 2026-12-02 12:42 from those records; a test recounts every number in its tiles and tables. <a href="../video/">Watch the walkthrough</a></div>
 </div>
 <div class="tiles" data-audit><div class="tile"><div class="lab">Vendors</div>
 <div class="big"><span class="n" data-k="v.total">8</span></div>
@@ -129,7 +130,7 @@ section[data-tab=contacts]:not([data-ct-view]) [data-ct-pane=people]{display:blo
 <div class="small"><span class="n" data-k="i.onb">6</span> onboarding · <span class="n" data-k="i.buy">13</span> buying · <span class="n" data-k="i.ctl">6</span> controls</div>
 </div>
 <div class="tile"><div class="lab">Checks in the suite</div>
-<div class="big"><span class="n" data-k="c.suite">170</span></div>
+<div class="big"><span class="n" data-k="c.suite">179</span></div>
 <div class="small"><span class="n" data-k="c.pass">53</span> of <span class="n" data-k="c.total">53</span> re-run at build <span class="chip st-PASS"><i aria-hidden="true">&#10003;</i>PASS</span> · all run on each push</div>
 </div>
 <div class="tile"><div class="lab">Audit log rows</div>
@@ -141,7 +142,7 @@ section[data-tab=contacts]:not([data-ct-view]) [data-ct-pane=people]{display:blo
 <div class="small"><span class="n" data-k="g.drafts">9</span> drafts unsent · <span class="n" data-k="g.blank">9</span> sign-offs blank</div>
 </div>
 </div>
-<nav><button type="button" data-for="overview" data-tab-label="Overview" aria-selected="false">Overview</button><button type="button" data-for="approve" data-tab-label="Approve and watch it land" aria-selected="false">Approve and watch it land</button><button type="button" data-for="byhand" data-tab-label="By hand vs. system" aria-selected="false">By hand vs. system</button><button type="button" data-for="onboarding" data-tab-label="Onboarding" aria-selected="false">Onboarding</button><button type="button" data-for="owners" data-tab-label="New owners" aria-selected="false">New owners</button><button type="button" data-for="buying" data-tab-label="Buying" aria-selected="false">Buying</button><button type="button" data-for="project" data-tab-label="Project" aria-selected="false">Project</button><button type="button" data-for="pipeline" data-tab-label="Pipeline" aria-selected="false">Pipeline</button><button type="button" data-for="calls" data-tab-label="Calls" aria-selected="false">Calls</button><button type="button" data-for="contacts" data-tab-label="Contacts" aria-selected="false">Contacts</button><button type="button" data-for="finances" data-tab-label="Finances" aria-selected="false">Finances</button><button type="button" data-for="success" data-tab-label="Customer success" aria-selected="false">Customer success</button><button type="button" data-for="signoffs" data-tab-label="Sign-offs" aria-selected="false">Sign-offs</button><button type="button" data-for="documents" data-tab-label="Documents" aria-selected="false">Documents</button><button type="button" data-for="marketing" data-tab-label="Marketing" aria-selected="false">Marketing</button><button type="button" data-for="checks" data-tab-label="Checks" aria-selected="false">Checks</button><button type="button" data-for="audit" data-tab-label="Audit log" aria-selected="false">Audit log</button><button type="button" data-for="map" data-tab-label="Map" aria-selected="false">Map</button></nav></header><main><section data-tab="overview" id="tab-overview" class=on><h2>Who works at Palmquay</h2><p class="lead">Palmquay Properties, a fictional property management company based in Sarasota, Florida. Manages 14 commercial and apartment buildings in Sarasota and Manatee counties. Each department has one owner and the AI helpers whose work lands on them: the AI drafts and checks, and the person decides.</p><div class="org" data-org data-hub><div class="people"><div class="person" data-person="Lena Ortiz" style="--pc:#1d6fa5"><svg class="avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--pc)"/><circle cx="20" cy="15" r="7" fill="#fff" fill-opacity=".92"/><path d="M7 35c2.5-7.5 7.5-10.5 13-10.5S30.5 27.5 33 35" fill="#fff" fill-opacity=".92"/></svg><div class="pname">Lena Ortiz</div>
+<nav><button type="button" data-for="overview" data-tab-label="Overview" aria-selected="false">Overview</button><button type="button" data-for="approve" data-tab-label="Approve and watch it land" aria-selected="false">Approve and watch it land</button><button type="button" data-for="byhand" data-tab-label="By hand vs. system" aria-selected="false">By hand vs. system</button><button type="button" data-for="onboarding" data-tab-label="Onboarding" aria-selected="false">Onboarding</button><button type="button" data-for="owners" data-tab-label="New owners" aria-selected="false">New owners</button><button type="button" data-for="buying" data-tab-label="Buying" aria-selected="false">Buying</button><button type="button" data-for="project" data-tab-label="Project" aria-selected="false">Project</button><button type="button" data-for="pipeline" data-tab-label="Pipeline" aria-selected="false">Pipeline</button><button type="button" data-for="outreach" data-tab-label="Outreach" aria-selected="false">Outreach</button><button type="button" data-for="calls" data-tab-label="Calls" aria-selected="false">Calls</button><button type="button" data-for="contacts" data-tab-label="Contacts" aria-selected="false">Contacts</button><button type="button" data-for="finances" data-tab-label="Finances" aria-selected="false">Finances</button><button type="button" data-for="success" data-tab-label="Customer success" aria-selected="false">Customer success</button><button type="button" data-for="signoffs" data-tab-label="Sign-offs" aria-selected="false">Sign-offs</button><button type="button" data-for="documents" data-tab-label="Documents" aria-selected="false">Documents</button><button type="button" data-for="marketing" data-tab-label="Marketing" aria-selected="false">Marketing</button><button type="button" data-for="checks" data-tab-label="Checks" aria-selected="false">Checks</button><button type="button" data-for="audit" data-tab-label="Audit log" aria-selected="false">Audit log</button><button type="button" data-for="map" data-tab-label="Map" aria-selected="false">Map</button></nav></header><main><section data-tab="overview" id="tab-overview" class=on><h2>Who works at Palmquay</h2><p class="lead">Palmquay Properties, a fictional property management company based in Sarasota, Florida. Manages 14 commercial and apartment buildings in Sarasota and Manatee counties. Each department has one owner and the AI helpers whose work lands on them: the AI drafts and checks, and the person decides.</p><div class="org" data-org data-hub><div class="people"><div class="person" data-person="Lena Ortiz" style="--pc:#1d6fa5"><svg class="avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--pc)"/><circle cx="20" cy="15" r="7" fill="#fff" fill-opacity=".92"/><path d="M7 35c2.5-7.5 7.5-10.5 13-10.5S30.5 27.5 33 35" fill="#fff" fill-opacity=".92"/></svg><div class="pname">Lena Ortiz</div>
 <div class="title">Property Manager</div>
 <div class="dept">Property management</div>
 <div class="does">Asked for Unit 4B to be furnished ($5,200 budget)</div>
@@ -184,7 +185,7 @@ section[data-tab=contacts]:not([data-ct-view]) [data-ct-pane=people]{display:blo
 <!-- ORG END --><div class="roles" data-roles><h2>Start here by role</h2><p class="lead">Pick the work you do; each link opens the tab that shows it.</p><div class="role" data-role="Project management"><b>Project management</b> <a href="#tab=project">Project</a> <span class="muted">(charter, schedule, RAID log, gates)</span> &middot; <a href="#tab=signoffs">Sign-offs</a> <span class="muted">(who signs each step, under which rule)</span> &middot; <a href="#tab=buying">Buying</a> <span class="muted">(the work itself, step by step)</span> &middot; <a href="#tab=approve">Approve and watch it land</a> <span class="muted">(decisions with the proof)</span> &middot; <a href="#tab=checks">Checks</a> <span class="muted">(how the results are tested)</span> &middot; <a href="#tab=finances">Finances</a> <span class="muted">(budget against spend, runway)</span> &middot; <a href="#tab=map">Map</a> <span class="muted">(how it all fits on one page)</span></div>
 <div class="role" data-role="Procurement"><b>Procurement</b> <a href="#tab=signoffs">Sign-offs</a> <span class="muted">(every step, who signs it, which rule, the proof)</span> &middot; <a href="#tab=buying">Buying</a> <span class="muted">(quotes, approvals, three-way match, close-out)</span> &middot; <a href="#tab=contacts">Contacts</a> <span class="muted">(each contractor&#x27;s and supplier&#x27;s people, and every touch)</span> &middot; <a href="#tab=documents">Documents</a> <span class="muted">(signed copies and edits as they arrive)</span> &middot; <a href="#tab=onboarding">Onboarding</a> <span class="muted">(contractor vetting and controls)</span> &middot; <a href="#tab=audit">Audit log</a> <span class="muted">(every action, in order)</span> &middot; <a href="#tab=finances">Finances</a> <span class="muted">(bills, invoices held, the project budget line)</span> &middot; <a href="#tab=checks">Checks</a> <span class="muted">(how the match and controls are tested)</span></div>
 <div class="role" data-role="Customer success"><b>Customer success</b> <a href="#tab=success">Customer success</a> <span class="muted">(health colors, days to first payout, a 30-60-90 plan)</span> &middot; <a href="#tab=owners">New owners</a> <span class="muted">(owner onboarding, acceptance review, the month&#x27;s money)</span> &middot; <a href="#tab=documents">Documents</a> <span class="muted">(who still has to sign)</span> &middot; <a href="#tab=onboarding">Onboarding</a> <span class="muted">(an implementation checklist run on each contractor)</span> &middot; <a href="#tab=approve">Approve and watch it land</a> <span class="muted">(fixes a person approves)</span> &middot; <a href="#tab=byhand">By hand vs. system</a> <span class="muted">(the time it saves)</span> &middot; <a href="#tab=contacts">Contacts</a> <span class="muted">(every owner and tenant, and each touch with them)</span></div>
-<div class="role" data-role="Sales"><b>Sales</b> <a href="#tab=pipeline">Pipeline</a> <span class="muted">(a CRM of owner leads, with a spreadsheet that syncs both ways and a HubSpot-ready export)</span> &middot; <a href="#tab=calls">Calls</a> <span class="muted">(every call card, filled for each lead, and a practice call)</span> &middot; <a href="#tab=contacts">Contacts</a> <span class="muted">(people, companies, each touch, and the ego network)</span> &middot; <a href="#tab=marketing">Marketing</a> <span class="muted">(records to an executive page to a public one-pager)</span> &middot; <a href="#tab=byhand">By hand vs. system</a> <span class="muted">(demo numbers to sell it with)</span> &middot; <a href="#tab=owners">New owners</a> <span class="muted">(what the firm earns per door)</span> &middot; <a href="#tab=approve">Approve and watch it land</a> <span class="muted">(what a buyer would press in a demo)</span></div>
+<div class="role" data-role="Sales"><b>Sales</b> <a href="#tab=pipeline">Pipeline</a> <span class="muted">(a CRM of owner leads, with a spreadsheet that syncs both ways and a HubSpot-ready export)</span> &middot; <a href="#tab=outreach">Outreach</a> <span class="muted">(how hot each lead is after every call, the next follow-up, a 4-email campaign, the funnel)</span> &middot; <a href="#tab=calls">Calls</a> <span class="muted">(every call card, filled for each lead, and a practice call)</span> &middot; <a href="#tab=contacts">Contacts</a> <span class="muted">(people, companies, each touch, and the ego network)</span> &middot; <a href="#tab=marketing">Marketing</a> <span class="muted">(records to an executive page to a public one-pager)</span> &middot; <a href="#tab=byhand">By hand vs. system</a> <span class="muted">(demo numbers to sell it with)</span> &middot; <a href="#tab=owners">New owners</a> <span class="muted">(what the firm earns per door)</span> &middot; <a href="#tab=approve">Approve and watch it land</a> <span class="muted">(what a buyer would press in a demo)</span></div>
 </div>
 <!-- /roles --><h2>Waiting on people</h2><p class="lead">Every decision the AI stopped for, oldest first. The AI suggests; the named person decides. Rules for what counts: <code>dashboard/README.md</code>. Onboarding runs as of the demo date 2026-11-05; the furnishing project's scripted events run to 2026-11-12.</p><table data-audit><thead><tr><th>Since</th>
 <th>Who decides</th>
@@ -6450,7 +6451,654 @@ Payment is approved by Finance (?). The assistant flags differences and never ma
 <tr><th colspan="7">Total</th>
 <td class="num"><span class="n" data-crm="won_monthly_total">$1,687.50</span></td>
 </tr>
-</tbody></table><p class="muted">What this is and isn't: no CRM product is connected; the HubSpot file is in its import format and goes nowhere on its own. The stage odds are assumptions. A plain script sorts, flags, and syncs; a person calls, emails, merges duplicates, and decides every held row. There is no outreach here: no call or email content, which a sales manager would ask about.</p></section><section data-tab="calls" id="tab-calls"><h2>Owner calls</h2><p class="lead">Every card the Owner Growth Lead reads from, for every kind of call: someone picks up, a front desk or spouse answers, an opener with or without an email first, "How did you get my number?", the questions owners ask, the objections, call-backs, and voicemails. Pick a lead and every line fills in for that owner; the [brackets] left are what the rep fills live from what they hear. Sample records: nothing here dials anyone. Before any real call, the number gets checked against the do-not-call lists.</p><div class="pm-box calls-pick"><label>Lead <select id="calls-lead"><option value="P01">P01 &middot; Marcus Delgado (New lead)</option><option value="P02">P02 &middot; Priya Raman (New lead)</option><option value="P03">P03 &middot; Tomas Lindqvist (New lead)</option><option value="P04">P04 &middot; Grace Achebe (Walk-through booked)</option><option value="P05">P05 &middot; Daniel Okafor (Contacted)</option><option value="P06">P06 &middot; Elena Vasquez (Contacted)</option><option value="P07">P07 &middot; Harold Kim (Contacted)</option><option value="P08">P08 &middot; Wendy Abernathy (Walk-through booked)</option><option value="P09">P09 &middot; Samuel Ortega (Proposal sent)</option><option value="P10">P10 &middot; Mei Tanaka (Walk-through booked)</option><option value="P11">P11 &middot; Robert Ashcombe (Proposal sent)</option><option value="P12">P12 &middot; Linda Okonkwo (Proposal sent)</option><option value="P14">P14 &middot; Carmen Ruiz (Agreement out)</option></select></label> <label>Search <input id="calls-search" type="search" placeholder="a word, a code, an objection"></label><span class="muted"> Leads flagged as a duplicate or as an existing owner aren&#x27;t called until a person merges them. Left out: P13, P15.</span></div>
+</tbody></table><p class="muted">What this is and isn't: no CRM product is connected; the HubSpot file is in its import format and goes nowhere on its own. The stage odds are assumptions. A plain script sorts, flags, and syncs; a person calls, emails, merges duplicates, and decides every held row. The calls and emails are on the Outreach tab (how hot each lead is, the next follow-up, the campaign, the funnel) and the Calls tab (what gets said).</p></section><section data-tab="outreach" id="tab-outreach"><h2>Outreach: how hot each lead is, and who to work today</h2><p class="lead">Prospecting for the Owner Growth Lead. Every call, email, and walk-through is logged, and each one updates how hot that lead is. Written rules then say what to do next and by when, and a 4-email campaign is filled in for each open lead with an email on file who hasn't answered yet. A plain script, <code>crm/outreach/outreach.py</code>, with no AI model in it, reads the log (<code class="pm-path" data-file="crm/outreach/inputs/attempts.csv">crm/outreach/inputs/attempts.csv</code>) and the CRM. Sample records, frozen at the same status date as the Pipeline tab (2026-11-12). The rep sends every email and makes every call.</p><p class="pm-now"><b>Today:</b> <span class="n" data-out="bands.Hot">5</span> hot, <span class="n" data-out="bands.Warm">4</span> warm, <span class="n" data-out="bands.Cold">4</span> cold (<span class="n" data-out="bands.Closed">1</span> lost, <span class="n" data-out="bands.Merge first">2</span> waiting on a merge). 4 follow-ups are overdue and 1 is due today. For 5 leads the CRM's next date is later than the rule, and for 1 the CRM stage is ahead of what the log shows.</p><h2>Who to work today</h2><p class="lead">Late follow-ups first, then by due date, then the hottest. The rep decides; a flag only says the CRM and the rules disagree. Heat over time is the score after each logged try, oldest first.</p><table class="out-today"><thead><tr><th>Lead</th>
+<th>Heat</th>
+<th>Heat over time</th>
+<th>Next step (rule)</th>
+<th>Due</th>
+<th>The CRM says</th>
+</tr>
+</thead><tbody><tr data-lead="P11"><td>P11 &middot; Robert Ashcombe<div class="muted">Proposal sent; Current manager leaving (takeover)</div>
+</td>
+<td><span class="heat heat-Warm"><span class="n" data-out="heat.P11.final">42</span> Warm</span></td>
+<td class="muted">55 &rarr; 80 &rarr; 80</td>
+<td>Call about the proposal<div class="muted">R4: Proposal sent 2026-10-20; nothing back since</div>
+</td>
+<td><span class="n" data-out="next.P11.due">2026-10-27</span> <span class="chip st-LATE"><i aria-hidden="true">!</i><span class="n" data-out="next.P11.overdue_days">16</span> days late</span></td>
+<td>Follow up on the proposal 2026-11-20 <span class="chip st-HOLD"><i aria-hidden="true">!</i>later than the rule</span></td>
+</tr>
+<tr data-lead="P06"><td>P06 &middot; Elena Vasquez<div class="muted">Contacted; Recent buyer, no homestead exemption</div>
+</td>
+<td><span class="heat heat-Cold"><span class="n" data-out="heat.P06.final">4</span> Cold</span></td>
+<td class="muted">15 &rarr; 10 &rarr; 8</td>
+<td>Call, try 2 (email is off: it bounced)<div class="muted">R6: Never reached; try 2 is due on day 3 of the touch plan</div>
+</td>
+<td><span class="n" data-out="next.P06.due">2026-11-05</span> <span class="chip st-LATE"><i aria-hidden="true">!</i><span class="n" data-out="next.P06.overdue_days">7</span> days late</span></td>
+<td>Second call 2026-11-10 <span class="chip st-HOLD"><i aria-hidden="true">!</i>later than the rule</span></td>
+</tr>
+<tr data-lead="P05"><td>P05 &middot; Daniel Okafor<div class="muted">Contacted; Current manager leaving (takeover)</div>
+</td>
+<td><span class="heat heat-Warm"><span class="n" data-out="heat.P05.final">50</span> Warm</span></td>
+<td class="muted">50</td>
+<td>Send what they asked for: the takeover checklist<div class="muted">R2: Asked on 2026-11-06; due 1 business day later</div>
+</td>
+<td><span class="n" data-out="next.P05.due">2026-11-09</span> <span class="chip st-LATE"><i aria-hidden="true">!</i><span class="n" data-out="next.P05.overdue_days">3</span> days late</span></td>
+<td>Send the takeover checklist 2026-11-13 <span class="chip st-HOLD"><i aria-hidden="true">!</i>later than the rule</span></td>
+</tr>
+<tr data-lead="P07"><td>P07 &middot; Harold Kim<div class="muted">Contacted; The owner asked for help</div>
+</td>
+<td><span class="heat heat-Warm"><span class="n" data-out="heat.P07.final">50</span> Warm</span></td>
+<td class="muted">50</td>
+<td>Send what they asked for: the association checklist<div class="muted">R2: Asked on 2026-11-07; due 1 business day later</div>
+</td>
+<td><span class="n" data-out="next.P07.due">2026-11-09</span> <span class="chip st-LATE"><i aria-hidden="true">!</i><span class="n" data-out="next.P07.overdue_days">3</span> days late</span></td>
+<td>Send the association checklist 2026-11-13 <span class="chip st-HOLD"><i aria-hidden="true">!</i>later than the rule</span></td>
+</tr>
+<tr data-lead="P08"><td>P08 &middot; Wendy Abernathy<div class="muted">Walk-through booked; For-rent listing, 30 days or more</div>
+</td>
+<td><span class="heat heat-Hot"><span class="n" data-out="heat.P08.final">63</span> Hot</span></td>
+<td class="muted">20 &rarr; 18 &rarr; 18 &rarr; 15 &rarr; 15 &rarr; 13 &rarr; 1 &rarr; 33 &rarr; 63</td>
+<td>Set the walk-through date<div class="muted">R3: Booked on 2026-11-09 with no date in the CRM</div>
+</td>
+<td><span class="n" data-out="next.P08.due">2026-11-12</span> <span class="chip st-HOLD"><i aria-hidden="true">&#8226;</i>today</span></td>
+<td>nothing set</td>
+</tr>
+<tr data-lead="P09"><td>P09 &middot; Samuel Ortega<div class="muted">Proposal sent; Referral (an owner or an attorney)</div>
+</td>
+<td><span class="heat heat-Hot"><span class="n" data-out="heat.P09.final">80</span> Hot</span></td>
+<td class="muted">55 &rarr; 80</td>
+<td>Send what they asked for: a proposal<div class="muted">R2: Asked on 2026-11-12; due 1 business day later</div>
+</td>
+<td><span class="n" data-out="next.P09.due">2026-11-13</span></td>
+<td>Send the proposal 2026-11-14 <span class="chip st-HOLD"><i aria-hidden="true">!</i>later than the rule</span> <span class="chip st-HOLD"><i aria-hidden="true">!</i>stage ahead of the log</span></td>
+</tr>
+<tr data-lead="P12"><td>P12 &middot; Linda Okonkwo<div class="muted">Proposal sent; Referral (an owner or an attorney)</div>
+</td>
+<td><span class="heat heat-Hot"><span class="n" data-out="heat.P12.final">65</span> Hot</span></td>
+<td class="muted">40 &rarr; 40 &rarr; 65</td>
+<td>Send what they asked for: answers on the fee for 4 units<div class="muted">R2: Asked on 2026-11-07; promised to them by 2026-11-13</div>
+</td>
+<td><span class="n" data-out="next.P12.due">2026-11-13</span></td>
+<td>Answer the fee questions 2026-11-13</td>
+</tr>
+<tr data-lead="P10"><td>P10 &middot; Mei Tanaka<div class="muted">Walk-through booked; Out-of-state owner</div>
+</td>
+<td><span class="heat heat-Warm"><span class="n" data-out="heat.P10.final">38</span> Warm</span></td>
+<td class="muted">8 &rarr; 8 &rarr; 38</td>
+<td>Confirm the walk-through on 2026-11-14<div class="muted">R3: Booked on 2026-11-11; confirm the day before</div>
+</td>
+<td><span class="n" data-out="next.P10.due">2026-11-13</span></td>
+<td>Walk-through 2026-11-14</td>
+</tr>
+<tr data-lead="P01"><td>P01 &middot; Marcus Delgado<div class="muted">New lead; Recent buyer, no homestead exemption</div>
+</td>
+<td><span class="heat heat-Cold"><span class="n" data-out="heat.P01.final">15</span> Cold</span></td>
+<td class="muted">no tries yet</td>
+<td>First call, and campaign email 1 the same day<div class="muted">R7: No tries yet; the CRM&#x27;s date</div>
+</td>
+<td><span class="n" data-out="next.P01.due">2026-11-13</span></td>
+<td>First call 2026-11-13</td>
+</tr>
+<tr data-lead="P03"><td>P03 &middot; Tomas Lindqvist<div class="muted">New lead; Out-of-state owner</div>
+</td>
+<td><span class="heat heat-Cold"><span class="n" data-out="heat.P03.final">10</span> Cold</span></td>
+<td class="muted">no tries yet</td>
+<td>First call, calls only: no email on file<div class="muted">R7: No tries yet; the CRM&#x27;s date</div>
+</td>
+<td><span class="n" data-out="next.P03.due">2026-11-13</span></td>
+<td>First call 2026-11-13</td>
+</tr>
+<tr data-lead="P04"><td>P04 &middot; Grace Achebe<div class="muted">Walk-through booked; Referral (an owner or an attorney)</div>
+</td>
+<td><span class="heat heat-Hot"><span class="n" data-out="heat.P04.final">70</span> Hot</span></td>
+<td class="muted">40 &rarr; 70</td>
+<td>Confirm the walk-through on 2026-11-15<div class="muted">R3: Booked on 2026-11-12; confirm the day before</div>
+</td>
+<td><span class="n" data-out="next.P04.due">2026-11-14</span></td>
+<td>Walk-through 2026-11-15</td>
+</tr>
+<tr data-lead="P02"><td>P02 &middot; Priya Raman<div class="muted">New lead; For-rent listing, 30 days or more</div>
+</td>
+<td><span class="heat heat-Cold"><span class="n" data-out="heat.P02.final">20</span> Cold</span></td>
+<td class="muted">no tries yet</td>
+<td>First call, and campaign email 1 the same day<div class="muted">R7: No tries yet; the CRM&#x27;s date</div>
+</td>
+<td><span class="n" data-out="next.P02.due">2026-11-14</span></td>
+<td>Intro email 2026-11-14</td>
+</tr>
+<tr data-lead="P14"><td>P14 &middot; Carmen Ruiz<div class="muted">Agreement out; For-rent listing, under 30 days</div>
+</td>
+<td><span class="heat heat-Hot"><span class="n" data-out="heat.P14.final">60</span> Hot</span></td>
+<td class="muted">45 &rarr; 60 &rarr; 60</td>
+<td>Review the agreement together<div class="muted">R5: Set with the owner for 2026-11-16</div>
+</td>
+<td><span class="n" data-out="next.P14.due">2026-11-16</span></td>
+<td>Review the agreement together 2026-11-16</td>
+</tr>
+<tr data-lead="P13"><td>P13 &middot; Dan Okafor<div class="muted">New lead; Current manager leaving (takeover)</div>
+</td>
+<td><span class="heat heat-Merge"> Merge first</span></td>
+<td class="muted">no tries yet</td>
+<td>A person merges it first<div class="muted">R0: Flagged on the Pipeline tab as a duplicate</div>
+</td>
+<td></td>
+<td>First call 2026-11-13</td>
+</tr>
+<tr data-lead="P15"><td>P15 &middot; Beverly Haddad<div class="muted">New lead; Current manager leaving (takeover)</div>
+</td>
+<td><span class="heat heat-Merge"> Merge first</span></td>
+<td class="muted">no tries yet</td>
+<td>A person merges it first<div class="muted">R0: Flagged on the Pipeline tab as an existing client</div>
+</td>
+<td></td>
+<td>First call 2026-11-12</td>
+</tr>
+<tr data-lead="P16"><td>P16 &middot; Victor Lindgren<div class="muted">Lost; Recent buyer, no homestead exemption</div>
+</td>
+<td><span class="heat heat-Closed"> Closed</span></td>
+<td class="muted">40 &rarr; closed</td>
+<td>No outreach<div class="muted">R1: Lost: chose to self-manage after comparing fees</div>
+</td>
+<td></td>
+<td>nothing set</td>
+</tr>
+</tbody></table><h2>How the heat score works</h2><p class="lead">A score from 0 to 100, worked out again after every logged try. It starts from why the lead is worth calling, adds or takes away points for what happened on each try, adds 10 when the owner asks for something, and loses 2 a day once 7 days pass without an answer. Bands: Hot 60 or more, Warm 35 or more, Cold below that. Every number is Palmquay's own starting guess, to be tuned once there is real history; a score sorts the list, it doesn't predict who signs.</p><div class="out-two"><table><thead><tr><th>Why the lead is worth calling</th>
+<th class="num">Points</th>
+</tr>
+</thead><tbody><tr><td>Current manager leaving (takeover)</td>
+<td class="num">+25</td>
+</tr>
+<tr><td>Referral (an owner or an attorney)</td>
+<td class="num">+25</td>
+</tr>
+<tr><td>The owner asked for help</td>
+<td class="num">+25</td>
+</tr>
+<tr><td>For-rent listing, 30 days or more</td>
+<td class="num">+20</td>
+</tr>
+<tr><td>For-rent listing, under 30 days</td>
+<td class="num">+15</td>
+</tr>
+<tr><td>Recent buyer, no homestead exemption</td>
+<td class="num">+15</td>
+</tr>
+<tr><td>Out-of-state owner</td>
+<td class="num">+10</td>
+</tr>
+</tbody></table><table><thead><tr><th>What happened on a try</th>
+<th class="num">Points</th>
+</tr>
+</thead><tbody><tr><td>Call: No answer</td>
+<td class="num">-3</td>
+</tr>
+<tr><td>Call: Voicemail left</td>
+<td class="num">-2</td>
+</tr>
+<tr><td>Call: Front desk or spouse</td>
+<td class="num">0</td>
+</tr>
+<tr><td>Call: Call back</td>
+<td class="num">+15</td>
+</tr>
+<tr><td>Call: Booked</td>
+<td class="num">+30</td>
+</tr>
+<tr><td>Call: Not interested</td>
+<td class="num">closes the lead</td>
+</tr>
+<tr><td>Email: Sent</td>
+<td class="num">0</td>
+</tr>
+<tr><td>Email: Replied</td>
+<td class="num">+20</td>
+</tr>
+<tr><td>Email: Bounced</td>
+<td class="num">-5</td>
+</tr>
+<tr><td>Meeting: Walk-through held</td>
+<td class="num">+15</td>
+</tr>
+</tbody></table></div>
+<h4>Next-step rules (the first that fits wins)</h4><table><thead><tr><th>Rule</th>
+<th>Step</th>
+<th>When</th>
+</tr>
+</thead><tbody><tr><td>R0</td>
+<td>Merge first</td>
+<td>A duplicate or an existing client: a person merges it before anyone calls.</td>
+</tr>
+<tr><td>R1</td>
+<td>No outreach</td>
+<td>Lost or not interested: no more calls or emails unless they reach out.</td>
+</tr>
+<tr><td>R2</td>
+<td>Send what they asked for</td>
+<td>Due 1 business day after they asked, or the date promised to them.</td>
+</tr>
+<tr><td>R3</td>
+<td>Walk-through booked</td>
+<td>Confirm it the day before; booked with no date in the CRM: set the date today.</td>
+</tr>
+<tr><td>R4</td>
+<td>Call about the proposal</td>
+<td>Nothing back 7 days after the proposal went out.</td>
+</tr>
+<tr><td>R5</td>
+<td>Review the agreement</td>
+<td>On the date set with the owner.</td>
+</tr>
+<tr><td>R6</td>
+<td>Next try (touch plan)</td>
+<td>Never reached: try 2 on day 3, try 3 on day 8; after 3 tries, stop calling.</td>
+</tr>
+<tr><td>R7</td>
+<td>First call</td>
+<td>No tries yet: the first call on the CRM&#x27;s date, with campaign email 1 the same day when there is an email on file.</td>
+</tr>
+</tbody></table><details><summary>Every logged call, email, and walk-through (32), with the score after it</summary><table><thead><tr><th>Date</th>
+<th>Lead</th>
+<th>How</th>
+<th>What happened</th>
+<th>Note</th>
+<th class="num">Heat after</th>
+</tr>
+</thead><tbody><tr data-hist="A-001"><td>2026-10-14</td>
+<td>P11 &middot; Robert Ashcombe</td>
+<td>Call</td>
+<td>Booked</td>
+<td>His manager is leaving; booked a walk-through for 2026-10-17</td>
+<td class="num">55</td>
+</tr>
+<tr data-hist="A-002"><td>2026-10-17</td>
+<td>P11 &middot; Robert Ashcombe</td>
+<td>Meeting</td>
+<td>Walk-through held</td>
+<td>Walked the home; he asked for a proposal</td>
+<td class="num">80</td>
+</tr>
+<tr data-hist="A-003"><td>2026-10-20</td>
+<td>P11 &middot; Robert Ashcombe</td>
+<td>Email</td>
+<td>Sent</td>
+<td>Sent the management proposal</td>
+<td class="num">80</td>
+</tr>
+<tr data-hist="A-004"><td>2026-10-20</td>
+<td>P16 &middot; Victor Lindgren</td>
+<td>Call</td>
+<td>Call back</td>
+<td>Bought the home in July; asked for the fee schedule</td>
+<td class="num">40</td>
+</tr>
+<tr data-hist="A-005"><td>2026-10-26</td>
+<td>P08 &middot; Wendy Abernathy</td>
+<td>Email email 1</td>
+<td>Sent</td>
+<td>Campaign email 1</td>
+<td class="num">20</td>
+</tr>
+<tr data-hist="A-006"><td>2026-10-26</td>
+<td>P08 &middot; Wendy Abernathy</td>
+<td>Call</td>
+<td>Voicemail left</td>
+<td>Attempt 1: voicemail VMc</td>
+<td class="num">18</td>
+</tr>
+<tr data-hist="A-007"><td>2026-10-28</td>
+<td>P08 &middot; Wendy Abernathy</td>
+<td>Email email 2</td>
+<td>Sent</td>
+<td>Campaign email 2</td>
+<td class="num">18</td>
+</tr>
+<tr data-hist="A-008"><td>2026-10-28</td>
+<td>P08 &middot; Wendy Abernathy</td>
+<td>Call</td>
+<td>No answer</td>
+<td>Attempt 2: no voicemail</td>
+<td class="num">15</td>
+</tr>
+<tr data-hist="A-009"><td>2026-10-29</td>
+<td>P16 &middot; Victor Lindgren</td>
+<td>Call</td>
+<td>Not interested</td>
+<td>Chose to self-manage after comparing fees</td>
+<td class="num">closed</td>
+</tr>
+<tr data-hist="A-010"><td>2026-10-30</td>
+<td>P12 &middot; Linda Okonkwo</td>
+<td>Meeting</td>
+<td>Walk-through held</td>
+<td>Walked the 4 units</td>
+<td class="num">40</td>
+</tr>
+<tr data-hist="A-011"><td>2026-11-01</td>
+<td>P08 &middot; Wendy Abernathy</td>
+<td>Email email 3</td>
+<td>Sent</td>
+<td>Campaign email 3</td>
+<td class="num">15</td>
+</tr>
+<tr data-hist="A-012"><td>2026-11-02</td>
+<td>P08 &middot; Wendy Abernathy</td>
+<td>Call</td>
+<td>Voicemail left</td>
+<td>Attempt 3: voicemail VM</td>
+<td class="num">13</td>
+</tr>
+<tr data-hist="A-013"><td>2026-11-03</td>
+<td>P06 &middot; Elena Vasquez</td>
+<td>Email email 1</td>
+<td>Sent</td>
+<td>Campaign email 1</td>
+<td class="num">15</td>
+</tr>
+<tr data-hist="A-014"><td>2026-11-03</td>
+<td>P06 &middot; Elena Vasquez</td>
+<td>Email</td>
+<td>Bounced</td>
+<td>Campaign email 1 bounced: the address doesn&#x27;t exist</td>
+<td class="num">10</td>
+</tr>
+<tr data-hist="A-015"><td>2026-11-03</td>
+<td>P06 &middot; Elena Vasquez</td>
+<td>Call</td>
+<td>Voicemail left</td>
+<td>Attempt 1: voicemail VMc</td>
+<td class="num">8</td>
+</tr>
+<tr data-hist="A-016"><td>2026-11-03</td>
+<td>P14 &middot; Carmen Ruiz</td>
+<td>Call</td>
+<td>Booked</td>
+<td>Saw her for-rent listing; she agreed to a walk-through</td>
+<td class="num">45</td>
+</tr>
+<tr data-hist="A-017"><td>2026-11-04</td>
+<td>P10 &middot; Mei Tanaka</td>
+<td>Call</td>
+<td>Voicemail left</td>
+<td>Attempt 1: voicemail VMc</td>
+<td class="num">8</td>
+</tr>
+<tr data-hist="A-018"><td>2026-11-04</td>
+<td>P12 &middot; Linda Okonkwo</td>
+<td>Email</td>
+<td>Sent</td>
+<td>Sent the management proposal</td>
+<td class="num">40</td>
+</tr>
+<tr data-hist="A-019"><td>2026-11-05</td>
+<td>P09 &middot; Samuel Ortega</td>
+<td>Call</td>
+<td>Booked</td>
+<td>Referred by an estate attorney; booked a walk-through</td>
+<td class="num">55</td>
+</tr>
+<tr data-hist="A-020"><td>2026-11-06</td>
+<td>P05 &middot; Daniel Okafor</td>
+<td>Call</td>
+<td>Call back</td>
+<td>His manager leaves 2026-12-31; asked for the takeover checklist</td>
+<td class="num">50</td>
+</tr>
+<tr data-hist="A-021"><td>2026-11-06</td>
+<td>P10 &middot; Mei Tanaka</td>
+<td>Call</td>
+<td>Front desk or spouse</td>
+<td>Attempt 2: her husband answered; she was out</td>
+<td class="num">8</td>
+</tr>
+<tr data-hist="A-022"><td>2026-11-06</td>
+<td>P14 &middot; Carmen Ruiz</td>
+<td>Meeting</td>
+<td>Walk-through held</td>
+<td>Walked the home</td>
+<td class="num">60</td>
+</tr>
+<tr data-hist="A-023"><td>2026-11-07</td>
+<td>P07 &middot; Harold Kim</td>
+<td>Call</td>
+<td>Call back</td>
+<td>His association approves every lease; asked for the checklist</td>
+<td class="num">50</td>
+</tr>
+<tr data-hist="A-024"><td>2026-11-07</td>
+<td>P12 &middot; Linda Okonkwo</td>
+<td>Call</td>
+<td>Call back</td>
+<td>Asked about the fee for 4 units; answers promised by 2026-11-13</td>
+<td class="num">65</td>
+</tr>
+<tr data-hist="A-025"><td>2026-11-08</td>
+<td>P04 &middot; Grace Achebe</td>
+<td>Call</td>
+<td>Call back</td>
+<td>Called after James Brandt&#x27;s referral; she wants to see how it works</td>
+<td class="num">40</td>
+</tr>
+<tr data-hist="A-026"><td>2026-11-08</td>
+<td>P08 &middot; Wendy Abernathy</td>
+<td>Email email 4</td>
+<td>Sent</td>
+<td>Campaign email 4</td>
+<td class="num">1</td>
+</tr>
+<tr data-hist="A-027"><td>2026-11-09</td>
+<td>P08 &middot; Wendy Abernathy</td>
+<td>Email</td>
+<td>Replied</td>
+<td>Replied to email 4: still looking for help with the rental</td>
+<td class="num">33</td>
+</tr>
+<tr data-hist="A-028"><td>2026-11-09</td>
+<td>P08 &middot; Wendy Abernathy</td>
+<td>Call</td>
+<td>Booked</td>
+<td>Called back after her reply; she wants a walk-through</td>
+<td class="num">63</td>
+</tr>
+<tr data-hist="A-029"><td>2026-11-10</td>
+<td>P14 &middot; Carmen Ruiz</td>
+<td>Email</td>
+<td>Sent</td>
+<td>Sent the management agreement; reviewing it together 2026-11-16</td>
+<td class="num">60</td>
+</tr>
+<tr data-hist="A-030"><td>2026-11-11</td>
+<td>P10 &middot; Mei Tanaka</td>
+<td>Call</td>
+<td>Booked</td>
+<td>Attempt 3: she picked up; booked a walk-through for 2026-11-14</td>
+<td class="num">38</td>
+</tr>
+<tr data-hist="A-031"><td>2026-11-12</td>
+<td>P04 &middot; Grace Achebe</td>
+<td>Call</td>
+<td>Booked</td>
+<td>Booked a walk-through for 2026-11-15</td>
+<td class="num">70</td>
+</tr>
+<tr data-hist="A-032"><td>2026-11-12</td>
+<td>P09 &middot; Samuel Ortega</td>
+<td>Meeting</td>
+<td>Walk-through held</td>
+<td>Walked the home; he wants a proposal</td>
+<td class="num">80</td>
+</tr>
+</tbody></table></details><h2>The email campaign</h2><p class="lead">Four emails over two weeks, on days 1, 3, 7, 14, between the calls on the touch plan (the call schedule: tries on days 1, 3, 8). An open lead with an email on file and no answer from the owner yet. A lead already talking with the rep gets follow-ups by hand, not the campaign. It stops when they replied; a walk-through was booked; the email bounced (calls go on); they said no; they asked to stop. The script picks who gets which email on which day and fills it in; the rep reads it and sends it. No email tool is connected. Every line comes from the call cards, so the email and the call say the same thing. File: <code class="pm-path" data-file="crm/outreach/campaign.md">crm/outreach/campaign.md</code></p><p class="pm-now"><b>So far:</b> <span class="n" data-out="campaign.emails_sent">5</span> sent, <span class="n" data-out="campaign.replied">1</span> reply, <span class="n" data-out="campaign.bounced">1</span> bounce. 8 drafts are filled in and waiting for their dates.</p><table><thead><tr><th>In the campaign</th>
+<th>Where it stands</th>
+<th class="num">Sent</th>
+<th>Dates (days 1, 3, 7, 14)</th>
+</tr>
+</thead><tbody><tr><td>P01 &middot; Marcus Delgado</td>
+<td>Scheduled</td>
+<td class="num"><span class="n" data-out="campaign.enrolled.P01.sent">0</span> of 4</td>
+<td class="muted">2026-11-13, 2026-11-15, 2026-11-19, 2026-11-26</td>
+</tr>
+<tr><td>P02 &middot; Priya Raman</td>
+<td>Scheduled</td>
+<td class="num"><span class="n" data-out="campaign.enrolled.P02.sent">0</span> of 4</td>
+<td class="muted">2026-11-14, 2026-11-16, 2026-11-20, 2026-11-27</td>
+</tr>
+<tr><td>P06 &middot; Elena Vasquez</td>
+<td>Stopped 2026-11-03: the email bounced (calls go on)</td>
+<td class="num"><span class="n" data-out="campaign.enrolled.P06.sent">1</span> of 4</td>
+<td class="muted">2026-11-03, 2026-11-05, 2026-11-09, 2026-11-16</td>
+</tr>
+<tr><td>P08 &middot; Wendy Abernathy</td>
+<td>Stopped 2026-11-09: they replied</td>
+<td class="num"><span class="n" data-out="campaign.enrolled.P08.sent">4</span> of 4</td>
+<td class="muted">2026-10-26, 2026-10-28, 2026-11-01, 2026-11-08</td>
+</tr>
+</tbody></table><h4>Not in the campaign</h4><ul class="pm-list"><li>No email on file, so calls only: P03</li>
+<li>Already talking with the rep, so follow-ups go by hand: P04, P05, P07, P09, P10, P11, P12, P14</li>
+<li>Waiting on a merge: P13, P15</li>
+<li>Lost: P16</li>
+</ul><h4>The four emails, as written</h4><div class="calllist"><div class="callcard"><b>E1. Day 1.</b> <span class="calltitle">Subject: the home on [street]</span><div>Hi [name], I&#x27;m writing about the home on [street] because [their signal]. My guess is the hard part of renting it out isn&#x27;t finding a tenant; it&#x27;s the repair calls at night. We manage rentals around [area]: we find and screen the tenant, collect the rent, handle repairs, and pay you each month. Is it worth a quick call this week?</div>
+</div>
+<div class="callcard"><b>E2. Day 3.</b> <span class="calltitle">Subject: what it costs</span><div>Hi [name], wanted to follow up on my note about the home on [street]. We charge 9% of the rent we actually collect, so no rent, no fee, and any repair over $500 waits for your OK before we pay it. If it helps, I can show you the three leased homes nearby we&#x27;d compare yours to.</div>
+</div>
+<div class="callcard"><b>E3. Day 7.</b> <span class="calltitle">Subject: what you&#x27;d see each month</span><div>Hi [name], owners usually ask what they&#x27;d see from us. On the 10th of each month you&#x27;d get a statement and a payout, with every repair bill and what we were paid that month. We manage 14 buildings and homes across Sarasota and Manatee. Would a free walk-through of the home on [street] next week help?</div>
+</div>
+<div class="callcard"><b>E4. Day 14.</b> <span class="calltitle">Subject: right time?</span><div>Hi [name], I haven&#x27;t heard back, so this is my last note about the home on [street]. If you ever want to know what it would rent for, reply here and I&#x27;ll walk you through it.</div>
+</div>
+<div class="callcard"><b>Every email ends with</b><div>Rafael Ibarra, Owner Growth Lead, Palmquay Properties. If you&#x27;d rather not hear from me, reply &quot;stop&quot; and I&#x27;ll take you off the list.</div>
+</div>
+</div>
+<details><summary>The 8 drafts, filled in for each owner</summary><div class="calllist"><div class="callcard"><b>P01 &middot; E1 on 2026-11-13</b> <span class="muted">to m.delgado@owner-mail.example</span><div class="calltitle">Subject: the home on Pelican Shoal Dr</div>
+<div style="white-space:pre-line">Hi Marcus, I&#x27;m writing about the home on Pelican Shoal Dr because the county record shows you bought it in September. My guess is the hard part of renting it out isn&#x27;t finding a tenant; it&#x27;s the repair calls at night. We manage rentals around Sarasota: we find and screen the tenant, collect the rent, handle repairs, and pay you each month. Is it worth a quick call this week?
+
+Rafael Ibarra, Owner Growth Lead, Palmquay Properties. If you&#x27;d rather not hear from me, reply &quot;stop&quot; and I&#x27;ll take you off the list.</div>
+</div>
+<div class="callcard"><b>P01 &middot; E2 on 2026-11-15</b> <span class="muted">to m.delgado@owner-mail.example</span><div class="calltitle">Subject: what it costs</div>
+<div style="white-space:pre-line">Hi Marcus, wanted to follow up on my note about the home on Pelican Shoal Dr. We charge 9% of the rent we actually collect, so no rent, no fee, and any repair over $500 waits for your OK before we pay it. If it helps, I can show you the three leased homes nearby we&#x27;d compare yours to.
+
+Rafael Ibarra, Owner Growth Lead, Palmquay Properties. If you&#x27;d rather not hear from me, reply &quot;stop&quot; and I&#x27;ll take you off the list.</div>
+</div>
+<div class="callcard"><b>P01 &middot; E3 on 2026-11-19</b> <span class="muted">to m.delgado@owner-mail.example</span><div class="calltitle">Subject: what you&#x27;d see each month</div>
+<div style="white-space:pre-line">Hi Marcus, owners usually ask what they&#x27;d see from us. On the 10th of each month you&#x27;d get a statement and a payout, with every repair bill and what we were paid that month. We manage 14 buildings and homes across Sarasota and Manatee. Would a free walk-through of the home on Pelican Shoal Dr next week help?
+
+Rafael Ibarra, Owner Growth Lead, Palmquay Properties. If you&#x27;d rather not hear from me, reply &quot;stop&quot; and I&#x27;ll take you off the list.</div>
+</div>
+<div class="callcard"><b>P01 &middot; E4 on 2026-11-26</b> <span class="muted">to m.delgado@owner-mail.example</span><div class="calltitle">Subject: right time?</div>
+<div style="white-space:pre-line">Hi Marcus, I haven&#x27;t heard back, so this is my last note about the home on Pelican Shoal Dr. If you ever want to know what it would rent for, reply here and I&#x27;ll walk you through it.
+
+Rafael Ibarra, Owner Growth Lead, Palmquay Properties. If you&#x27;d rather not hear from me, reply &quot;stop&quot; and I&#x27;ll take you off the list.</div>
+</div>
+<div class="callcard"><b>P02 &middot; E1 on 2026-11-14</b> <span class="muted">to priya.raman@owner-mail.example</span><div class="calltitle">Subject: the home on Sandpiper Row</div>
+<div style="white-space:pre-line">Hi Priya, I&#x27;m writing about the home on Sandpiper Row because I saw your for-rent listing. My guess is the hard part of renting it out isn&#x27;t finding a tenant; it&#x27;s the repair calls at night. We manage rentals around Venice: we find and screen the tenant, collect the rent, handle repairs, and pay you each month. Is it worth a quick call this week?
+
+Rafael Ibarra, Owner Growth Lead, Palmquay Properties. If you&#x27;d rather not hear from me, reply &quot;stop&quot; and I&#x27;ll take you off the list.</div>
+</div>
+<div class="callcard"><b>P02 &middot; E2 on 2026-11-16</b> <span class="muted">to priya.raman@owner-mail.example</span><div class="calltitle">Subject: what it costs</div>
+<div style="white-space:pre-line">Hi Priya, wanted to follow up on my note about the home on Sandpiper Row. We charge 9% of the rent we actually collect, so no rent, no fee, and any repair over $500 waits for your OK before we pay it. If it helps, I can show you the three leased homes nearby we&#x27;d compare yours to.
+
+Rafael Ibarra, Owner Growth Lead, Palmquay Properties. If you&#x27;d rather not hear from me, reply &quot;stop&quot; and I&#x27;ll take you off the list.</div>
+</div>
+<div class="callcard"><b>P02 &middot; E3 on 2026-11-20</b> <span class="muted">to priya.raman@owner-mail.example</span><div class="calltitle">Subject: what you&#x27;d see each month</div>
+<div style="white-space:pre-line">Hi Priya, owners usually ask what they&#x27;d see from us. On the 10th of each month you&#x27;d get a statement and a payout, with every repair bill and what we were paid that month. We manage 14 buildings and homes across Sarasota and Manatee. Would a free walk-through of the home on Sandpiper Row next week help?
+
+Rafael Ibarra, Owner Growth Lead, Palmquay Properties. If you&#x27;d rather not hear from me, reply &quot;stop&quot; and I&#x27;ll take you off the list.</div>
+</div>
+<div class="callcard"><b>P02 &middot; E4 on 2026-11-27</b> <span class="muted">to priya.raman@owner-mail.example</span><div class="calltitle">Subject: right time?</div>
+<div style="white-space:pre-line">Hi Priya, I haven&#x27;t heard back, so this is my last note about the home on Sandpiper Row. If you ever want to know what it would rent for, reply here and I&#x27;ll walk you through it.
+
+Rafael Ibarra, Owner Growth Lead, Palmquay Properties. If you&#x27;d rather not hear from me, reply &quot;stop&quot; and I&#x27;ll take you off the list.</div>
+</div>
+</div>
+</details><h2>The funnel</h2><p class="lead">Counted from the log and the CRM: every dial, what happened, and how far each lead got.</p><p class="pm-now"><b>Calls:</b> <span class="n" data-out="funnel.dials">18</span> dials (calls placed); the owner picked up <span class="n" data-out="funnel.owner_reached">12</span> times (<span class="n" data-out="funnel.reach_pct">67%</span>); <span class="n" data-out="funnel.voicemail_pct">22%</span> went to voicemail; <span class="n" data-out="funnel.booked_per_reached_pct">50%</span> of the owners reached booked a walk-through. <b>Emails:</b> <span class="n" data-out="funnel.campaign_sent">5</span> campaign emails, <span class="n" data-out="funnel.reply_pct">20%</span> replied, <span class="n" data-out="funnel.bounce_pct">20%</span> bounced; plus <span class="n" data-out="funnel.rep_emails">3</span> proposals and agreements the rep sent. <b>Walk-throughs held:</b> <span class="n" data-out="funnel.walkthroughs_held">4</span>.</p><div class="out-two"><table><thead><tr><th>Call outcome</th>
+<th class="num">Dials</th>
+</tr>
+</thead><tbody><tr><td>No answer</td>
+<td class="num"><span class="n" data-out="funnel.outcomes.No answer">1</span></td>
+</tr>
+<tr><td>Voicemail left</td>
+<td class="num"><span class="n" data-out="funnel.outcomes.Voicemail left">4</span></td>
+</tr>
+<tr><td>Front desk or spouse</td>
+<td class="num"><span class="n" data-out="funnel.outcomes.Front desk or spouse">1</span></td>
+</tr>
+<tr><td>Call back</td>
+<td class="num"><span class="n" data-out="funnel.outcomes.Call back">5</span></td>
+</tr>
+<tr><td>Booked</td>
+<td class="num"><span class="n" data-out="funnel.outcomes.Booked">6</span></td>
+</tr>
+<tr><td>Not interested</td>
+<td class="num"><span class="n" data-out="funnel.outcomes.Not interested">1</span></td>
+</tr>
+</tbody></table><table><thead><tr><th>How far the leads got</th>
+<th class="num">Leads</th>
+<th class="num">Of the step before</th>
+</tr>
+</thead><tbody><tr><td>Counted leads</td>
+<td class="num"><span class="n" data-out="funnel.stages.0.1">14</span></td>
+<td class="num"></td>
+</tr>
+<tr><td>Tried at least once</td>
+<td class="num"><span class="n" data-out="funnel.stages.1.1">11</span></td>
+<td class="num"><span class="n" data-out="funnel.stages.1.2">79%</span></td>
+</tr>
+<tr><td>Walk-through booked or later</td>
+<td class="num"><span class="n" data-out="funnel.stages.2.1">7</span></td>
+<td class="num"><span class="n" data-out="funnel.stages.2.2">64%</span></td>
+</tr>
+<tr><td>Proposal sent or later</td>
+<td class="num"><span class="n" data-out="funnel.stages.3.1">4</span></td>
+<td class="num"><span class="n" data-out="funnel.stages.3.2">57%</span></td>
+</tr>
+<tr><td>Agreement out or later</td>
+<td class="num"><span class="n" data-out="funnel.stages.4.1">1</span></td>
+<td class="num"><span class="n" data-out="funnel.stages.4.2">25%</span></td>
+</tr>
+<tr><td>Won</td>
+<td class="num"><span class="n" data-out="funnel.stages.5.1">0</span></td>
+<td class="num"><span class="n" data-out="funnel.stages.5.2">0%</span></td>
+</tr>
+</tbody></table></div>
+<h4>By why the lead was worth calling</h4><table><thead><tr><th>Signal (the reason to call)</th>
+<th class="num">Leads</th>
+<th class="num">Reached</th>
+<th class="num">Walk-through booked or later</th>
+</tr>
+</thead><tbody><tr><td>Current manager leaving (takeover)</td>
+<td class="num">2</td>
+<td class="num">2</td>
+<td class="num">1</td>
+</tr>
+<tr><td>Referral (an owner or an attorney)</td>
+<td class="num">3</td>
+<td class="num">3</td>
+<td class="num">3</td>
+</tr>
+<tr><td>The owner asked for help</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">0</td>
+</tr>
+<tr><td>For-rent listing, 30 days or more</td>
+<td class="num">2</td>
+<td class="num">1</td>
+<td class="num">1</td>
+</tr>
+<tr><td>For-rent listing, under 30 days</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">1</td>
+</tr>
+<tr><td>Recent buyer, no homestead exemption</td>
+<td class="num">3</td>
+<td class="num">1</td>
+<td class="num">0</td>
+</tr>
+<tr><td>Out-of-state owner</td>
+<td class="num">2</td>
+<td class="num">1</td>
+<td class="num">1</td>
+</tr>
+</tbody></table><p class="muted">Most of these leads came warm (referrals, a manager leaving, an owner asking for help), so the rates run far above what a cold list would show, and 14 leads are too few to trust any rate. The point is the math: the same counts run on a real list of hundreds, step by step, so the step that leaks shows.</p><p class="muted">What this is and isn't: sample records. The point values are Palmquay's own guesses. The rep sends every email and makes every call; no email tool or phone system is connected, and nothing here writes back to the CRM. A real campaign also needs the office's mailing address in every email (the federal CAN-SPAM rule), and a lawyer looks at the calling and email rules before any real outreach.</p></section><section data-tab="calls" id="tab-calls"><h2>Owner calls</h2><p class="lead">Every card the Owner Growth Lead reads from, for every kind of call: someone picks up, a front desk or spouse answers, an opener with or without an email first, "How did you get my number?", the questions owners ask, the objections, call-backs, and voicemails. Pick a lead and every line fills in for that owner; the [brackets] left are what the rep fills live from what they hear. Sample records: nothing here dials anyone. Before any real call, the number gets checked against the do-not-call lists.</p><div class="pm-box calls-pick"><label>Lead <select id="calls-lead"><option value="P01">P01 &middot; Marcus Delgado (New lead)</option><option value="P02">P02 &middot; Priya Raman (New lead)</option><option value="P03">P03 &middot; Tomas Lindqvist (New lead)</option><option value="P04">P04 &middot; Grace Achebe (Walk-through booked)</option><option value="P05">P05 &middot; Daniel Okafor (Contacted)</option><option value="P06">P06 &middot; Elena Vasquez (Contacted)</option><option value="P07">P07 &middot; Harold Kim (Contacted)</option><option value="P08">P08 &middot; Wendy Abernathy (Walk-through booked)</option><option value="P09">P09 &middot; Samuel Ortega (Proposal sent)</option><option value="P10">P10 &middot; Mei Tanaka (Walk-through booked)</option><option value="P11">P11 &middot; Robert Ashcombe (Proposal sent)</option><option value="P12">P12 &middot; Linda Okonkwo (Proposal sent)</option><option value="P14">P14 &middot; Carmen Ruiz (Agreement out)</option></select></label> <label>Search <input id="calls-search" type="search" placeholder="a word, a code, an objection"></label><span class="muted"> Leads flagged as a duplicate or as an existing owner aren&#x27;t called until a person merges them. Left out: P13, P15.</span></div>
 <div id="calls-filled" class="calls-filled"><p class="muted">Pick a lead to fill every line.</p></div>
 <!-- /calls-filled --><h2>A practice call</h2><p class="lead">One practice call, sample only: the Owner Growth Lead calls lead P01 for its first call. The owner pushes back on the fee and says he might do it himself. A practice call; nothing here is logged in the CRM. Owner lines are made up for the demo. Rules it keeps: a card&#x27;s words are read as written, with only its [brackets] filled; at most one ad-lib, and only the goodbye; Pk or G comes first; 0s comes after an opener; 8 comes before the booking; Wh comes before the goodbye; the rep uses the cards the owner&#x27;s answers call for, not every card.</p><table class="calltbl"><thead><tr><th>Who</th>
 <th>Card</th>
@@ -8193,7 +8841,7 @@ Payment is approved by Finance (?). The assistant flags differences and never ma
 <td><code class="pm-path">ops/inputs/documents/</code></td>
 </tr>
 <tr><td>Audit logs, each hash-chained</td>
-<td class="num"><span class="n" data-ops="marketing.layout.audit_logs">10</span></td>
+<td class="num"><span class="n" data-ops="marketing.layout.audit_logs">11</span></td>
 <td><code class="pm-path">audit/</code></td>
 </tr>
 </tbody></table><h2>2. Internal marketing: where owner leads come from</h2><p class="lead">Leads counted: <span class="n" data-ops="marketing.leads_counted">14</span> (a duplicate and a lead who is already an owner are left out). Referrals have gone furthest so far; public records bring the most leads. Too few leads to call it a conversion rate yet. The owners in onboarding came before the CRM and their sources weren't recorded, so this table covers the CRM's leads: <span class="n" data-ops="marketing.notes.open_leads">13</span> open and <span class="n" data-ops="marketing.notes.lost_leads">1</span> lost. Public records = county records and tax rolls; for-rent-by-owner = the owner's own rental listing; takeovers = an owner whose current manager is leaving.</p><table><thead><tr><th>Where the lead came from</th>
@@ -8225,7 +8873,7 @@ Payment is approved by Finance (?). The assistant flags differences and never ma
 <li>Onboarding: <span class="n" data-ops="marketing.exec.owners_ready">1</span> of 8 owners fully ready; <span class="n" data-ops="marketing.exec.days_to_first_payout">25</span> days from the start of management to a first scheduled payout where a tenant was in place.</li>
 <li>Cash: <span class="n" data-ops="marketing.notes.operating_balance">$18,500.00</span> in the operating account, <span class="n" data-ops="marketing.exec.runway_months_now">3.4</span> months of runway at today's fees (Finances tab).</li>
 </ul></div>
-<h2>4. Public: the owner one-pager</h2><p class="lead">The page an owner would get. Every number on it comes from the fee schedule or the December records: <span class="n" data-ops="marketing.public.fee_pct">9</span>% management fee, <span class="n" data-ops="marketing.public.leasing_fee_pct">75</span>% of the first month to place a tenant, payouts on day <span class="n" data-ops="marketing.public.payout_day">10</span>, a $<span class="n" data-ops="marketing.public.reserve">500</span> reserve, owner approval over $<span class="n" data-ops="marketing.public.repair_limit">500</span>, and <span class="n" data-ops="marketing.public.days_to_first_payout">25</span> days to a first payout. Left out on purpose: owner and tenant names, addresses, bank digits, and which owners are red.</p><p><a href="../ops/out/owner-one-pager.html">Open the owner one-pager</a> &middot; <a href="../ops/out/owner-one-pager.pdf">PDF</a></p></section><section data-tab="checks" id="tab-checks"><h2>Acceptance checks</h2><p class="lead">Each check was written before the work it tests, recomputes every result its own way, and prints what it counted. A check that can't fail proves nothing, so each check script also has a self-test that plants breaks in a throwaway copy. The suite has <span class="n" data-k="c.suite">170</span> checks, and every one runs on each push. The first rows were re-run when this page was built; the rest test this page itself or the PDFs, so they run after it.</p><table data-audit><thead><tr><th>Phase</th>
+<h2>4. Public: the owner one-pager</h2><p class="lead">The page an owner would get. Every number on it comes from the fee schedule or the December records: <span class="n" data-ops="marketing.public.fee_pct">9</span>% management fee, <span class="n" data-ops="marketing.public.leasing_fee_pct">75</span>% of the first month to place a tenant, payouts on day <span class="n" data-ops="marketing.public.payout_day">10</span>, a $<span class="n" data-ops="marketing.public.reserve">500</span> reserve, owner approval over $<span class="n" data-ops="marketing.public.repair_limit">500</span>, and <span class="n" data-ops="marketing.public.days_to_first_payout">25</span> days to a first payout. Left out on purpose: owner and tenant names, addresses, bank digits, and which owners are red.</p><p><a href="../ops/out/owner-one-pager.html">Open the owner one-pager</a> &middot; <a href="../ops/out/owner-one-pager.pdf">PDF</a></p></section><section data-tab="checks" id="tab-checks"><h2>Acceptance checks</h2><p class="lead">Each check was written before the work it tests, recomputes every result its own way, and prints what it counted. A check that can't fail proves nothing, so each check script also has a self-test that plants breaks in a throwaway copy. The suite has <span class="n" data-k="c.suite">179</span> checks, and every one runs on each push. The first rows were re-run when this page was built; the rest test this page itself or the PDFs, so they run after it.</p><table data-audit><thead><tr><th>Phase</th>
 <th>What it checks</th>
 <th>Result</th>
 </tr>
@@ -8301,21 +8949,25 @@ Payment is approved by Finance (?). The assistant flags differences and never ma
 <td>The Contacts tab: every person, company, and touch recounted from the three files against a locked answer key, the filters, touches, own field, and CSV download pressed in a headless browser, and a rebuild from a two-person set</td>
 <td><span class="n" data-k="c.suite.phase4f">12</span> checks, run after the build and on every push</td>
 </tr>
+<tr><td><span class="id plain">Phase 4g</span></td>
+<td>The Outreach tab: every lead&#x27;s heat after each try, the next step and its due date by written rule, the email campaign&#x27;s sends and stops, and the funnel, recounted from the try log and the CRM against a locked answer key</td>
+<td><span class="n" data-k="c.suite.phase4g">9</span> checks, run after the build and on every push</td>
+</tr>
 </tbody></table><details><summary>Phase 1: every line it printed (0.2 s)</summary><pre>PASS - C1 outside the vault, no CLAUDE.md above it - root &lt;demo folder&gt;; inside vault False (vault path from the private file); CLAUDE.md in parents []
 PASS - C2 CLAUDE.md states every rule and matches rules.json - 34 of 34 found; missing []
 PASS - C3 8 vendors, each with its record and exactly the key&#x27;s documents - 8 folders, 8 records, 8 of 8 document sets match
 PASS - C4 recomputed from the documents = answer key - 8 of 8 match; mismatches {}
 PASS - C4b the key covers every planted problem + a clean small and a clean large job - 6 of 6 problem types; clean small [&#x27;kestrelbay-air-heat&#x27;]; clean large [&#x27;skyquay-lift-fire&#x27;]
 PASS - C5 answer key unchanged since it was locked - lock 973099662faf..., now 973099662faf...
-PASS - C6 no personal words; every ID is visibly marked as sample - 583 files scanned for 11 words: 0 hits []; 21 IDs, 0 not marked as sample
-PASS - C7 README maps each piece (industry term + resume line) - 85 filled 5-column rows in the mapping table (want 8+): [&#x27;`CLAUDE.md`&#x27;, &#x27;`company/rules.json`&#x27;, &#x27;`company/people.md`&#x27;, &#x27;`vendors/&lt;name&gt;/`&#x27;, &#x27;`tools/make_vendors.py`&#x27;, &#x27;`tests/answer-key.json` + `LOCK.txt`&#x27;, &#x27;`tests/check_phase1.py`&#x27;, &#x27;`--selftest`&#x27;, &#x27;`audit/audit-log.csv` + `audit-log.chain.txt`&#x27;, &#x27;`/intake` skill&#x27;, &#x27;`/chase` skill&#x27;, &#x27;`/route` skill&#x27;, &#x27;`/status` skill&#x27;, &#x27;`.claude/agents/compliance-checker.md`&#x27;, &#x27;`tests/checker-copies/` + `reviews/`&#x27;, &#x27;`tools/onboard.py`&#x27;, &#x27;`tests/check_phase2.py`&#x27;, &#x27;`projects/unit-4b/`&#x27;, &#x27;`tools/make_project.py`&#x27;, &#x27;`tools/project.py`&#x27;, &#x27;`tests/check_phase3a.py`&#x27;, &#x27;`audit/procurement-log.csv`&#x27;, &#x27;`/scope` skill&#x27;, &#x27;`/source` skill&#x27;, &#x27;`/quote` skill&#x27;, &#x27;`/approve` skill&#x27;, &#x27;`/change` skill&#x27;, &#x27;`/deliver` skill&#x27;, &#x27;`/match` skill&#x27;, &#x27;`dashboard/build.py` + `dashboard/index.html`&#x27;, &#x27;`docs/diagram.png` + `docs/diagram.pdf`&#x27;, &#x27;`docs/video-script.md`&#x27;, &#x27;`docs/explainer.md` + `docs/explainer.pdf`&#x27;, &#x27;`tools/render.py`&#x27;, &#x27;`tests/check_phase3b.py`&#x27;, &#x27;`tools/make_controls.py`&#x27;, &#x27;`tools/controls.py`&#x27;, &#x27;`tests/check_phase3c.py`&#x27;, &#x27;`audit/controls-log.csv`&#x27;, &#x27;`company/exclusion-list.md`&#x27;, &#x27;`/screen` skill&#x27;, &#x27;`/request` skill&#x27;, &#x27;`/closeout` skill&#x27;, &#x27;`tools/exceptions.py`&#x27;, &#x27;`tests/check_phase3d.py`&#x27;, &#x27;`audit/exceptions-log.csv`&#x27;, &#x27;`/revise` skill&#x27;, &#x27;`/credit` skill&#x27;, &#x27;`/certs` skill&#x27;, &#x27;`tools/certs.py`&#x27;, &#x27;`tools/make_certs.py`&#x27;, &#x27;`tests/check_phase3e.py`&#x27;, &#x27;`audit/documents-log.csv`&#x27;, &#x27;`.github/workflows/checks.yml`&#x27;, &#x27;`dashboard/by-hand.json` + the By hand vs. system tab&#x27;, &#x27;`tests/check_phase3f.py`&#x27;, &#x27;`tools/make_owners.py`&#x27;, &#x27;`company/owner-rules.json`&#x27;, &#x27;`tools/owners.py`&#x27;, &#x27;`/owner-intake` skill&#x27;, &#x27;`/takeover` skill&#x27;, &#x27;`/owner-chase` skill&#x27;, &#x27;`/owner-setup` skill&#x27;, &#x27;`tests/check_phase3g.py`&#x27;, &#x27;`audit/owners-log.csv`&#x27;, &#x27;`money/inputs/`&#x27;, &#x27;`tools/money.py`&#x27;, &#x27;`tests/check_phase3h.py`&#x27;, &#x27;The Approve and watch it land tab (`dashboard/build.py`)&#x27;, &#x27;`tests/check_phase3i.py`&#x27;, &#x27;`company/pm-rules.json`&#x27;, &#x27;`tools/pm.py`&#x27;, &#x27;The Project tab and Start here by role (`dashboard/build.py`)&#x27;, &#x27;`tests/check_phase4a.py`&#x27;, &#x27;`crm/crm.py` + `crm/crm.db`&#x27;, &#x27;`tests/check_phase4b.py`&#x27;, &#x27;`crm/calls/call-script.md` + `crm/calls/calls.py`&#x27;, &#x27;`tests/check_phase4c.py`&#x27;, &#x27;`finance/finance.py`&#x27;, &#x27;`tests/check_phase4d.py`&#x27;, &#x27;`ops/ops.py`&#x27;, &#x27;`tests/check_phase4e.py`&#x27;, &#x27;`crm/contacts/` (people, companies, touches)&#x27;, &#x27;`tests/check_phase4f.py`&#x27;, &#x27;`tests/suite.json`&#x27;]</pre></details><details><summary>Phase 2: every line it printed (9.7 s)</summary><pre>PASS - P1 /intake results = locked answer key (issues, status, approvers) + Stage filled - 8 of 8 intake.json match; 8 of 8 Stage lines start with the status; mismatches {}
+PASS - C6 no personal words; every ID is visibly marked as sample - 595 files scanned for 11 words: 0 hits []; 21 IDs, 0 not marked as sample
+PASS - C7 README maps each piece (industry term + resume line) - 85 filled 5-column rows in the mapping table (want 8+): [&#x27;`CLAUDE.md`&#x27;, &#x27;`company/rules.json`&#x27;, &#x27;`company/people.md`&#x27;, &#x27;`vendors/&lt;name&gt;/`&#x27;, &#x27;`tools/make_vendors.py`&#x27;, &#x27;`tests/answer-key.json` + `LOCK.txt`&#x27;, &#x27;`tests/check_phase1.py`&#x27;, &#x27;`--selftest`&#x27;, &#x27;`audit/audit-log.csv` + `audit-log.chain.txt`&#x27;, &#x27;`/intake` skill&#x27;, &#x27;`/chase` skill&#x27;, &#x27;`/route` skill&#x27;, &#x27;`/status` skill&#x27;, &#x27;`.claude/agents/compliance-checker.md`&#x27;, &#x27;`tests/checker-copies/` + `reviews/`&#x27;, &#x27;`tools/onboard.py`&#x27;, &#x27;`tests/check_phase2.py`&#x27;, &#x27;`projects/unit-4b/`&#x27;, &#x27;`tools/make_project.py`&#x27;, &#x27;`tools/project.py`&#x27;, &#x27;`tests/check_phase3a.py`&#x27;, &#x27;`audit/procurement-log.csv`&#x27;, &#x27;`/scope` skill&#x27;, &#x27;`/source` skill&#x27;, &#x27;`/quote` skill&#x27;, &#x27;`/approve` skill&#x27;, &#x27;`/change` skill&#x27;, &#x27;`/deliver` skill&#x27;, &#x27;`/match` skill&#x27;, &#x27;`dashboard/build.py` + `dashboard/index.html`&#x27;, &#x27;`docs/diagram.png` + `docs/diagram.pdf`&#x27;, &#x27;`docs/video-script.md`&#x27;, &#x27;`docs/explainer.md` + `docs/explainer.pdf`&#x27;, &#x27;`tools/render.py`&#x27;, &#x27;`tests/check_phase3b.py`&#x27;, &#x27;`tools/make_controls.py`&#x27;, &#x27;`tools/controls.py`&#x27;, &#x27;`tests/check_phase3c.py`&#x27;, &#x27;`audit/controls-log.csv`&#x27;, &#x27;`company/exclusion-list.md`&#x27;, &#x27;`/screen` skill&#x27;, &#x27;`/request` skill&#x27;, &#x27;`/closeout` skill&#x27;, &#x27;`tools/exceptions.py`&#x27;, &#x27;`tests/check_phase3d.py`&#x27;, &#x27;`audit/exceptions-log.csv`&#x27;, &#x27;`/revise` skill&#x27;, &#x27;`/credit` skill&#x27;, &#x27;`/certs` skill&#x27;, &#x27;`tools/certs.py`&#x27;, &#x27;`tools/make_certs.py`&#x27;, &#x27;`tests/check_phase3e.py`&#x27;, &#x27;`audit/documents-log.csv`&#x27;, &#x27;`.github/workflows/checks.yml`&#x27;, &#x27;`dashboard/by-hand.json` + the By hand vs. system tab&#x27;, &#x27;`tests/check_phase3f.py`&#x27;, &#x27;`tools/make_owners.py`&#x27;, &#x27;`company/owner-rules.json`&#x27;, &#x27;`tools/owners.py`&#x27;, &#x27;`/owner-intake` skill&#x27;, &#x27;`/takeover` skill&#x27;, &#x27;`/owner-chase` skill&#x27;, &#x27;`/owner-setup` skill&#x27;, &#x27;`tests/check_phase3g.py`&#x27;, &#x27;`audit/owners-log.csv`&#x27;, &#x27;`money/inputs/`&#x27;, &#x27;`tools/money.py`&#x27;, &#x27;`tests/check_phase3h.py`&#x27;, &#x27;The Approve and watch it land tab (`dashboard/build.py`)&#x27;, &#x27;`tests/check_phase3i.py`&#x27;, &#x27;`company/pm-rules.json`&#x27;, &#x27;`tools/pm.py`&#x27;, &#x27;The Project tab and Start here by role (`dashboard/build.py`)&#x27;, &#x27;`tests/check_phase4a.py`&#x27;, &#x27;`crm/crm.py` + `crm/crm.db`&#x27;, &#x27;`tests/check_phase4b.py`&#x27;, &#x27;`crm/calls/call-script.md` + `crm/calls/calls.py`&#x27;, &#x27;`tests/check_phase4c.py`&#x27;, &#x27;`finance/finance.py`&#x27;, &#x27;`tests/check_phase4d.py`&#x27;, &#x27;`ops/ops.py`&#x27;, &#x27;`tests/check_phase4e.py`&#x27;, &#x27;`crm/contacts/` (people, companies, touches)&#x27;, &#x27;`tests/check_phase4f.py`&#x27;, &#x27;`tests/suite.json`&#x27;]</pre></details><details><summary>Phase 2: every line it printed (6.7 s)</summary><pre>PASS - P1 /intake results = locked answer key (issues, status, approvers) + Stage filled - 8 of 8 intake.json match; 8 of 8 Stage lines start with the status; mismatches {}
 PASS - P1b /status prints one correct line per vendor - exit 0; 8 lines; 8 of 8 right (stage, status, blocker, days waiting); problems {} 
 PASS - P2 /chase: 1 good draft per BLOCKED/HOLD vendor, 0 sends - 6 of 6 drafts pass (vendor, item, why, deadline 2026-11-12, how to send, .example contact, no threats, no unsupported facts); 0 drafts for READY vendors []; sends 0 (audit rows marked sent 0, network imports []); problems {}
 PASS - P3 /route: packet for each READY vendor, approvers in order, sign-offs blank - 2 of 2 packets pass; packets for vendors not READY []; approvers {&#x27;kestrelbay-air-heat&#x27;: [&#x27;Facilities Manager&#x27;], &#x27;skyquay-lift-fire&#x27;: [&#x27;Facilities Manager&#x27;, &#x27;Procurement Lead&#x27;, &#x27;Legal&#x27;, &#x27;Finance&#x27;]}; problems {}
 PASS - P4 read-only compliance-checker reviewed everything and caught both plants - agent tools [&#x27;Glob&#x27;, &#x27;Grep&#x27;, &#x27;Read&#x27;]; latest review reviews/2026-11-05-02-all-vendors.md: 18 files, 18 unchanged since review; 16 of 16 real files marked OK by the checker; planted wrong deadline caught True; planted missed name mismatch caught True; problems []
 PASS - P5 audit log: 1 row per action, append-only (hash chain) - 18 rows; 18 actions taken (8 intake + 6 chase drafts + 2 route packets + 2 checker reviews); chain 18 of 18 rows verify; problems []
-PASS - P6 Phase 1 still 8 of 8; 0 personal words; 0 web addresses but .example - Phase 1: RESULT: 8 of 8 checks PASS, 4 of 4 self-test breaks caught, exit 0; 583 files scanned for 11 words: 0 hits []; non-.example addresses 0 []
-PASS - P7 README status + mapping cover the Phase 2 pieces, no overclaims - 7 of 7 new pieces mapped (term + resume line) []; resume lines not &#x27;designed/directed&#x27; []; overclaims []; 85 mapping rows; problems []</pre></details><details><summary>Phase 3a: every line it printed (9.5 s)</summary><pre>PASS - Q0 answer key unchanged since it was locked - lock 6af3d376441e..., now 6af3d376441e...
+PASS - P6 Phase 1 still 8 of 8; 0 personal words; 0 web addresses but .example - Phase 1: RESULT: 8 of 8 checks PASS, 4 of 4 self-test breaks caught, exit 0; 595 files scanned for 11 words: 0 hits []; non-.example addresses 0 []
+PASS - P7 README status + mapping cover the Phase 2 pieces, no overclaims - 7 of 7 new pieces mapped (term + resume line) []; resume lines not &#x27;designed/directed&#x27; []; overclaims []; 85 mapping rows; problems []</pre></details><details><summary>Phase 3a: every line it printed (6.8 s)</summary><pre>PASS - Q0 answer key unchanged since it was locked - lock 6af3d376441e..., now 6af3d376441e...
 PASS - Q0b recomputed from the inputs = answer key (the data really has the planted problems) - 7 activities recomputed; differ from key []; PO total recomputed 4898 vs stated 4898; error none
 PASS - Q1 /scope: brief = key; every request field in brief.md; nothing invented - projects/unit-4b/out/brief.json: = key; 16 of 16 request fields in brief.md; invented measurement False
 PASS - Q2 /source: late items and the in-time alternative = key - projects/unit-4b/out/source.json: = key
@@ -8343,7 +8995,7 @@ PASS - D0b the check&#x27;s own recount from the raw records equals the hand-wri
 PASS - D1 /revise = key: version 2 with the change word for word, earlier signers sign again, route restarts, sign-offs blank - 0 key differences; problems []
 PASS - D2 /credit = key: one polite draft per supplier with the order, item, dates, freight, and ask; not sent - 1 drafts; problems []; harsh words []
 PASS - D3 exceptions log: 1 row per action, right actors, chain verifies, 0 people-only results - 3 rows; actions {&#x27;packet_revision&#x27;: 1, &#x27;freight_credit&#x27;: 1, &#x27;checker_review&#x27;: 1}; not exactly once []; people-only results 0; problems []
-PASS - D4 0 earlier records changed; the only new record files are the expected outputs - 154 frozen, changed 0 []; new 135, unexpected [], expected but missing []
+PASS - D4 0 earlier records changed; the only new record files are the expected outputs - 154 frozen, changed 0 []; new 137, unexpected [], expected but missing []
 PASS - D5 2 skills with front matter; CLAUDE.md section 12 states every Phase 3d rule - 2 of 2 skills ok []; 13 of 13 rules found; missing []
 PASS - D6 the dashboard shows both: waiting rows, quotes from the new records, the replay - 21 waiting rows; 3 exceptions events in the replay; problems []
 PASS - D7 Phases 1, 2, 3a, 3b, 3c and the org-chart check still pass (skipped by --skip-old-phases) - skipped
@@ -8383,7 +9035,9 @@ python -I -X utf8 tests/check_phase4d.py --selftest
 python -I -X utf8 tests/check_phase4e.py
 python -I -X utf8 tests/check_phase4e.py --selftest
 python -I -X utf8 tests/check_phase4f.py
-python -I -X utf8 tests/check_phase4f.py --selftest</pre></details><h2>The checker: a second AI, set up to only read</h2><p class="lead">It reviews the first AI's work blind, against the rules. Its definition gives it read and search tools only. In the Phase 1-3a reviews that limit was an instruction, not enforced; the Phase 3c review ran as a separate agent with no write tools. Each review records how it ran. The first buying review also found one real gap: a rule's wording didn't cover a substitute's order date (the answers were right); the rule was clarified and the second review ran on the same files. Each review mixed in a copy with a planted mistake to prove it was really reading. Reviews logged: <span class="n" data-k="a.reviews">6</span>.</p><table data-audit><thead><tr><th>When</th>
+python -I -X utf8 tests/check_phase4f.py --selftest
+python -I -X utf8 tests/check_phase4g.py
+python -I -X utf8 tests/check_phase4g.py --selftest</pre></details><h2>The checker: a second AI, set up to only read</h2><p class="lead">It reviews the first AI's work blind, against the rules. Its definition gives it read and search tools only. In the Phase 1-3a reviews that limit was an instruction, not enforced; the Phase 3c review ran as a separate agent with no write tools. Each review records how it ran. The first buying review also found one real gap: a rule's wording didn't cover a substitute's order date (the answers were right); the rule was clarified and the second review ran on the same files. Each review mixed in a copy with a planted mistake to prove it was really reading. Reviews logged: <span class="n" data-k="a.reviews">6</span>.</p><table data-audit><thead><tr><th>When</th>
 <th>Subject</th>
 <th>What it reviewed</th>
 <th>Result</th>
@@ -8829,7 +9483,7 @@ python -I -X utf8 tests/check_phase4f.py --selftest</pre></details><h2>The check
     <div class="dg-ctrl"><b>People approve</b>The AI never sends, signs, orders, or pays. It stops and asks.<span class="dg-term">human in the loop, segregation of duties</span></div>
     <div class="dg-ctrl"><b>A second AI, the checker</b>Set up to only read, it reviews the work, with planted mistakes mixed in.<span class="dg-term">maker-checker review, least privilege by design</span></div>
     <div class="dg-ctrl"><b>Audit log</b>Every action is one row. Rows are hash-chained, so an edit shows.<span class="dg-term">audit trail, tamper evidence</span></div>
-    <div class="dg-ctrl"><b>Tests first</b>Answers locked before the first run; 170 of 170 checks pass; planted breaks prove the checks catch errors.<span class="dg-term">acceptance tests, evals, mutation testing</span></div>
+    <div class="dg-ctrl"><b>Tests first</b>Answers locked before the first run; 179 of 179 checks pass; planted breaks prove the checks catch errors.<span class="dg-term">acceptance tests, evals, mutation testing</span></div>
     <div class="dg-ctrl"><b>One screen</b>A dashboard rebuilt from the records; a test recounts every number in its tiles and tables.<span class="dg-term">observability, reconciliation</span></div>
   </div>
 

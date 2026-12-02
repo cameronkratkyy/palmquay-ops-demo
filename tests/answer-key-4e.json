@@ -1,5 +1,5 @@
 {
-  "_note": "Phase 4e answer key, written by hand on 2026-12-01 from the records before ops/ops.py existed. Money in cents.",
+  "_note": "Phase 4e answer key, written by hand on 2026-12-01 from the records before ops/ops.py existed. Money in cents. v3 (2026-12-02, by hand): marketing.layout.audit_logs 10 to 11, because Phase 4g added audit/outreach-log.csv; nothing else changed.",
   "owners": 8,
   "fit": {"ACCEPT": ["brandt", "coralwick", "fontaine", "haddad", "petrakis", "varma"], "CONDITIONAL": ["marsh", "whitlock"]},
   "health": {"Red": ["coralwick", "fontaine", "haddad", "varma"], "Yellow": ["marsh", "petrakis", "whitlock"], "Green": ["brandt"]},
@@ -23,7 +23,7 @@
                 "CO-CR-001": {"status": "PARTLY SIGNED", "signed": 1, "required": 2},
                 "HOA-MARSH": {"status": "RECEIVED", "signed": 0, "required": 0}},
   "marketing": {
-    "layout": {"owners": 8, "vendors": 8, "unit_4b_files": 47, "crm_rows": 16, "call_cards": 35, "finance_items": 9, "arrivals": 9, "audit_logs": 10},
+    "layout": {"owners": 8, "vendors": 8, "unit_4b_files": 47, "crm_rows": 16, "call_cards": 35, "finance_items": 9, "arrivals": 9, "audit_logs": 11},
     "sources": {"Public records": [5, 1], "For-rent-by-owner listings": [3, 2], "Referrals": [3, 3], "Takeovers": [2, 1], "Other": [1, 0]},
     "leads_counted": 14,
     "exec": {"doors_now": 8, "doors_with_pipeline": 25, "revenue_per_door": 21094, "december_fees": 39600, "fees_all_rented": 168750, "owners_ready": 1, "days_to_first_payout": 25, "runway_months_now": "3.4"},

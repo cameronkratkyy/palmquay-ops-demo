@@ -49,7 +49,7 @@ MEANING = {
     "CLAIM_CONTRADICTED": "A supplier said all delivered; the receipt disagrees",
     "MISSING_DISCLOSURE": "No conflict-of-interest disclosure", "PAID_SOLICITATION": "Someone was paid to help win the work",
     "FORMAL_BID_REQUIRED": "Too large for quotes: needs a formal bid", "FUNDS_SHORT": "The budget line doesn't cover it"}
-TABS = [("overview", "Overview"), ("approve", "Approve and watch it land"), ("byhand", "By hand vs. system"), ("onboarding", "Onboarding"), ("owners", "New owners"), ("buying", "Buying"), ("project", "Project"), ("pipeline", "Pipeline"), ("calls", "Calls"), ("contacts", "Contacts"), ("finances", "Finances"), ("success", "Customer success"), ("signoffs", "Sign-offs"), ("documents", "Documents"), ("marketing", "Marketing"), ("checks", "Checks"),
+TABS = [("overview", "Overview"), ("approve", "Approve and watch it land"), ("byhand", "By hand vs. system"), ("onboarding", "Onboarding"), ("owners", "New owners"), ("buying", "Buying"), ("project", "Project"), ("pipeline", "Pipeline"), ("outreach", "Outreach"), ("calls", "Calls"), ("contacts", "Contacts"), ("finances", "Finances"), ("success", "Customer success"), ("signoffs", "Sign-offs"), ("documents", "Documents"), ("marketing", "Marketing"), ("checks", "Checks"),
         ("audit", "Audit log"), ("map", "Map")]
 
 K = {}  # every tagged fact on the page: key -> value
@@ -1456,6 +1456,8 @@ def checks():
              "phase4e": ("Phase 4e", "The Customer success, Sign-offs, Documents, and Marketing tabs: health colors, every sign-off line, each arriving document's type and changes, and the public one-pager screened for private fields, recounted from the records against a locked answer key"),
              "phase4f": ("Phase 4f", "The Contacts tab: every person, company, and touch recounted from the three files against a locked answer key, the "
                                      "filters, touches, own field, and CSV download pressed in a headless browser, and a rebuild from a two-person set"),
+             "phase4g": ("Phase 4g", "The Outreach tab: every lead's heat after each try, the next step and its due date by written rule, the email "
+                                     "campaign's sends and stops, and the funnel, recounted from the try log and the CRM against a locked answer key"),
              "phase3i": ("Phase 3i", "The Approve and watch it land tab: every value recounted from the raw records, each problem's fingerprint "
                                      "worked out its own way, and the buttons pressed in a headless browser")}
     for f, n in SUITE_AFTER:
@@ -2067,6 +2069,7 @@ table.sw-fields{border:0;border-radius:0;margin:0}.sw-fields td{font-size:13px;p
 .tl-base{width:10px;margin-left:-5px;border:2px solid var(--ink2);border-radius:6px;background:var(--card);box-sizing:border-box}
 .tl-dot{width:10px;margin-left:-5px;border-radius:6px;background:var(--accent)}
 .pm-path{font-size:11px;color:var(--ink2)}.calls-pick label{margin-right:14px}.calls-filled{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;max-height:520px;overflow:auto}.callcard,.callfill{padding:6px 0;border-top:1px solid var(--line)}.callsub{padding-left:14px;color:var(--ink2)}.calltitle{color:var(--ink2)}.callgroup{margin:14px 0 4px;font-size:14px}.turn-rep td:last-child{font-weight:500}mark{background:#fff2b3}.flagc .n{color:var(--crit);font-weight:600}.pm-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px;align-items:start}
+.heat{font-weight:700;white-space:nowrap}.heat-Hot{color:#b4441f}.heat-Warm{color:#9a6a00}.heat-Cold{color:#2f5f8a}.heat-Closed,.heat-Merge{color:#6b6a65}.out-two{display:flex;gap:18px;flex-wrap:wrap}.out-two table{flex:1 1 320px}
 .pm-box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px}.pm-list{margin:6px 0 0;padding-left:18px}
 @media (max-width:1000px){.pm-grid{grid-template-columns:1fr}}
 @media (max-width:760px){html,body{max-width:100%;overflow-x:hidden}header{padding:12px 12px 0}main{padding:6px 12px 40px}nav{flex-wrap:wrap}nav button{padding:7px 9px}table{display:block;max-width:100%;overflow-x:auto}.calls-pick label{display:block;margin:4px 0}.calls-pick select,.calls-pick input{max-width:100%}.top{display:block}.stamp{margin-top:4px}section[data-tab="map"]{overflow-x:auto}}
@@ -2495,14 +2498,127 @@ def pipeline_tab():
            '<th class="num">Monthly fee</th></tr></thead><tbody>' + wrows
            + f'<tr><th colspan="7">Total</th><td class="num">{cv("won_monthly_total", j["won_monthly_total"], True)}</td></tr></tbody></table>')
     limits = ('<p class="muted">What this is and isn\'t: no CRM product is connected; the HubSpot file is in its import format and goes nowhere on its own. The stage odds are '
-              'assumptions. A plain script sorts, flags, and syncs; a person calls, emails, merges duplicates, and decides every held row. There is no outreach here: '
-              'no call or email content, which a sales manager would ask about.</p>')
+              'assumptions. A plain script sorts, flags, and syncs; a person calls, emails, merges duplicates, and decides every held row. The calls and emails are on the '
+              'Outreach tab (how hot each lead is, the next follow-up, the campaign, the funnel) and the Calls tab (what gets said).</p>')
     return head + funnel + deals + sync + won + limits
 
 
 # ------------------------------------------------------------- Phase 4c: the Calls tab (12/1) -------------------------------------------------------------
 # Reads only crm/calls/out/calls.json (written by crm/calls/calls.py). Every card's words are data-src spans quoted from
 # crm/calls/call-script.md; tests/check_phase4c.py K6 checks the cards, the practice call, the touch plan, and the live fill.
+
+def oo(path_, value):
+    shown = f"{value}%" if path_.endswith("_pct") or (path_.startswith("funnel.stages.") and path_.endswith(".2")) else str(value)
+    return f'<span class="n" data-out="{E(path_)}">{E(shown)}</span>'
+
+
+def heat_chip(band, score_html=""):
+    return f'<span class="heat heat-{E(band.split()[0])}">{score_html} {E(band)}</span>'
+
+
+def outreach_tab():
+    f = path("crm", "outreach", "out", "outreach.json")
+    if not os.path.exists(f):
+        return "<h2>Outreach</h2><p class=\"lead\">Not built yet: run <code>python -I -X utf8 crm/outreach/outreach.py</code>.</p>"
+    j = jread("crm", "outreach", "out", "outreach.json")
+    R = jread("crm", "outreach", "rules.json")
+    b, fl, fu, cp = j["bands"], j["flags"], j["funnel"], j["campaign"]
+    lead = {x["id"]: x for x in j["leads"]}
+    head = ('<h2>Outreach: how hot each lead is, and who to work today</h2><p class="lead">Prospecting for the Owner Growth Lead. Every call, email, and walk-through '
+            'is logged, and each one updates how hot that lead is. Written rules then say what to do next and by when, and a 4-email campaign is filled in for each open lead '
+            f'with an email on file who hasn\'t answered yet. A plain script, <code>crm/outreach/outreach.py</code>, with no AI model in it, reads the log ({pm_file("crm/outreach/inputs/attempts.csv")}) '
+            f'and the CRM. Sample records, frozen at the same status date as the Pipeline tab ({E(j["status_date"])}). The rep sends every email and makes every call.</p>'
+            f'<p class="pm-now"><b>Today:</b> {oo("bands.Hot", b["Hot"])} hot, {oo("bands.Warm", b["Warm"])} warm, {oo("bands.Cold", b["Cold"])} cold '
+            f'({oo("bands.Closed", b["Closed"])} lost, {oo("bands.Merge first", b["Merge first"])} waiting on a merge). '
+            f'{len(fl["overdue"])} follow-ups are overdue and {len(fl["due_today"])} is due today. For {len(fl["crm_date_later"])} leads the CRM\'s next date is later than the rule, '
+            f'and for {len(fl["stage_ahead_of_log"])} the CRM stage is ahead of what the log shows.</p>')
+
+    def sort_key(lid):
+        n = j["next"][lid]
+        return (0 if n["overdue_days"] else 1, -n["overdue_days"], n["due"] or "9999", -(j["heat"][lid]["final"] or -1))
+    rows = []
+    for lid in sorted(j["next"], key=sort_key):
+        n, h = j["next"][lid], j["heat"][lid]
+        trend = " &rarr; ".join(str(s) if s is not None else "closed" for _, s in h["history"]) or "no tries yet"
+        score = oo(f"heat.{lid}.final", h["final"]) if h["final"] is not None else ""
+        due = (oo(f"next.{lid}.due", n["due"]) if n["due"] else "") + (f' <span class="chip st-LATE"><i aria-hidden="true">!</i>{oo(f"next.{lid}.overdue_days", n["overdue_days"])} days late</span>' if n["overdue_days"] else "")
+        due += ' <span class="chip st-HOLD"><i aria-hidden="true">&#8226;</i>today</span>' if lid in fl["due_today"] else ""
+        crm = E(" ".join(x for x in (n.get("crm_step") or "", n.get("crm_date") or "") if x) or "nothing set")
+        crm += ' <span class="chip st-HOLD"><i aria-hidden="true">!</i>later than the rule</span>' if n["crm_date_later"] else ""
+        crm += ' <span class="chip st-HOLD"><i aria-hidden="true">!</i>stage ahead of the log</span>' if lid in fl["stage_ahead_of_log"] else ""
+        rows.append(f'<tr data-lead="{E(lid)}"><td>{E(lid)} &middot; {E(lead[lid]["owner"])}<div class="muted">{E(lead[lid]["stage"])}; {E(h["signal"])}</div></td>'
+                    f'<td>{heat_chip(h["band"], score)}</td><td class="muted">{trend}</td><td>{E(n["action"])}<div class="muted">{E(n["rule"])}: {E(n["why"])}</div></td>'
+                    f'<td>{due}</td><td>{crm}</td></tr>')
+    today = ('<h2>Who to work today</h2><p class="lead">Late follow-ups first, then by due date, then the hottest. The rep decides; a flag only says the CRM and the rules disagree. '
+             'Heat over time is the score after each logged try, oldest first.</p><table class="out-today"><thead><tr><th>Lead</th><th>Heat</th><th>Heat over time</th>'
+             '<th>Next step (rule)</th><th>Due</th><th>The CRM says</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table>')
+
+    sig = "".join(f'<tr><td>{E(r[1])}</td><td class="num">+{r[2]}</td></tr>' for r in R["signal_points"])
+    tp = "".join(f'<tr><td>{E(ch)}: {E(o)}</td><td class="num">{"closes the lead" if v is None else (f"+{v}" if v > 0 else str(v))}</td></tr>'
+                 for ch, m in R["touch_points"].items() for o, v in m.items())
+    bands = ", ".join(f"{E(n)} {fl_} or more" for n, fl_ in R["bands"][:-1]) + f", {E(R['bands'][-1][0])} below that"
+    how = ('<h2>How the heat score works</h2><p class="lead">A score from 0 to 100, worked out again after every logged try. It starts from why the lead is worth calling, '
+           f'adds or takes away points for what happened on each try, adds {R["asked_for_points"]} when the owner asks for something, and loses '
+           f'{abs(R["silence"]["points_per_day"])} a day once {R["silence"]["grace_days"]} days pass without an answer. Bands: {bands}. Every number is Palmquay\'s own '
+           'starting guess, to be tuned once there is real history; a score sorts the list, it doesn\'t predict who signs.</p>'
+           '<div class="out-two"><table><thead><tr><th>Why the lead is worth calling</th><th class="num">Points</th></tr></thead><tbody>' + sig + '</tbody></table>'
+           '<table><thead><tr><th>What happened on a try</th><th class="num">Points</th></tr></thead><tbody>' + tp + '</tbody></table></div>'
+           '<h4>Next-step rules (the first that fits wins)</h4><table><thead><tr><th>Rule</th><th>Step</th><th>When</th></tr></thead><tbody>'
+           + "".join(f'<tr><td>{E(a)}</td><td>{E(c)}</td><td>{E(d)}</td></tr>' for a, c, d in R["next_step_rules"]) + '</tbody></table>')
+
+    hrows = "".join(f'<tr data-hist="{E(a["id"])}"><td>{E(a["date"])}</td><td>{E(a["lead"])} &middot; {E(lead[a["lead"]]["owner"])}</td><td>{E(a["channel"])}'
+                    f'{" email " + E(a["step"]) if a["step"] else ""}</td><td>{E(a["outcome"])}</td><td>{E(a["note"])}</td>'
+                    f'<td class="num">{"closed" if a["heat_after"] is None else a["heat_after"]}</td></tr>' for a in j["attempts"])
+    log = details(f'Every logged call, email, and walk-through ({len(j["attempts"])}), with the score after it',
+                  '<table><thead><tr><th>Date</th><th>Lead</th><th>How</th><th>What happened</th><th>Note</th><th class="num">Heat after</th></tr></thead><tbody>' + hrows + '</tbody></table>')
+
+    cards = "".join(f'<div class="callcard"><b>{E(c["id"])}. Day {c["day"]}.</b> <span class="calltitle">Subject: {E(c["subject"])}</span><div>{E(c["body"])}</div></div>' for c in cp["cards"])
+    enr = []
+    for lid, e in cp["enrolled"].items():
+        state = (f'Stopped {E(e["stopped"][0])}: {E(e["why_stopped"])}' if e["stopped"] else "Scheduled")
+        enr.append(f'<tr><td>{E(lid)} &middot; {E(lead[lid]["owner"])}</td><td>{state}</td><td class="num">{oo(f"campaign.enrolled.{lid}.sent", e["sent"])} of 4</td>'
+                   f'<td class="muted">{E(", ".join(e["schedule"]))}</td></tr>')
+    why_not = {"talking": "already talking with the rep, so follow-ups go by hand", "no email": "no email on file, so calls only", "merge": "waiting on a merge", "closed": "lost"}
+    groups = {}
+    for lid, r in cp["not_enrolled"].items():
+        groups.setdefault(r, []).append(lid)
+    nots = "".join(f'<li>{E(why_not[r].capitalize())}: {E(", ".join(sorted(ls)))}</li>' for r, ls in groups.items())
+    drafts = "".join(f'<div class="callcard"><b>{E(d["lead"])} &middot; {E(d["step"])} on {E(d["date"])}</b> <span class="muted">to {E(d["to"])}</span>'
+                     f'<div class="calltitle">Subject: {E(d["subject"])}</div><div style="white-space:pre-line">{E(d["body"])}</div></div>' for d in cp["drafts"])
+    stops = "; ".join(E(w) for _, w in R["campaign"]["stop"])
+    camp = ('<h2>The email campaign</h2><p class="lead">Four emails over two weeks, on days ' + ", ".join(str(d) for d in R["campaign"]["days"])
+            + f', between the calls on the touch plan (the call schedule: tries on days {", ".join(str(d) for d in R["touch_plan_days"])}). {E(R["campaign"]["enroll"])} It stops when {stops}. '
+            f'{E(R["campaign"]["send_note"])} Every line comes from the call cards, so the email and the call say the same thing. File: {pm_file("crm/outreach/campaign.md")}</p>'
+            f'<p class="pm-now"><b>So far:</b> {oo("campaign.emails_sent", cp["emails_sent"])} sent, {oo("campaign.replied", cp["replied"])} reply, '
+            f'{oo("campaign.bounced", cp["bounced"])} bounce. {len(cp["drafts"])} drafts are filled in and waiting for their dates.</p>'
+            '<table><thead><tr><th>In the campaign</th><th>Where it stands</th><th class="num">Sent</th><th>Dates (days 1, 3, 7, 14)</th></tr></thead><tbody>' + "".join(enr) + '</tbody></table>'
+            '<h4>Not in the campaign</h4><ul class="pm-list">' + nots + '</ul>'
+            '<h4>The four emails, as written</h4><div class="calllist">' + cards + f'<div class="callcard"><b>Every email ends with</b><div>{E(cp["signature"])}</div></div></div>'
+            + details(f'The {len(cp["drafts"])} drafts, filled in for each owner', '<div class="calllist">' + drafts + '</div>'))
+
+    oc = "".join(f'<tr><td>{E(k)}</td><td class="num">{oo("funnel.outcomes." + k, v)}</td></tr>' for k, v in fu["outcomes"].items())
+    st = "".join(f'<tr><td>{E(n)}</td><td class="num">{oo(f"funnel.stages.{i}.1", c)}</td><td class="num">{oo(f"funnel.stages.{i}.2", p_) if p_ is not None else ""}</td></tr>'
+                 for i, (n, c, p_) in enumerate(fu["stages"]))
+    bs = "".join(f'<tr><td>{E(n)}</td><td class="num">{a}</td><td class="num">{c}</td><td class="num">{d}</td></tr>' for n, a, c, d in fu["by_signal"])
+    funnel = ('<h2>The funnel</h2><p class="lead">Counted from the log and the CRM: every dial, what happened, and how far each lead got.</p>'
+              f'<p class="pm-now"><b>Calls:</b> {oo("funnel.dials", fu["dials"])} dials (calls placed); the owner picked up {oo("funnel.owner_reached", fu["owner_reached"])} times '
+              f'({oo("funnel.reach_pct", fu["reach_pct"])}); {oo("funnel.voicemail_pct", fu["voicemail_pct"])} went to voicemail; '
+              f'{oo("funnel.booked_per_reached_pct", fu["booked_per_reached_pct"])} of the owners reached booked a walk-through. '
+              f'<b>Emails:</b> {oo("funnel.campaign_sent", fu["campaign_sent"])} campaign emails, {oo("funnel.reply_pct", fu["reply_pct"])} replied, '
+              f'{oo("funnel.bounce_pct", fu["bounce_pct"])} bounced; plus {oo("funnel.rep_emails", fu["rep_emails"])} proposals and agreements the rep sent. '
+              f'<b>Walk-throughs held:</b> {oo("funnel.walkthroughs_held", fu["walkthroughs_held"])}.</p>'
+              '<div class="out-two"><table><thead><tr><th>Call outcome</th><th class="num">Dials</th></tr></thead><tbody>' + oc + '</tbody></table>'
+              '<table><thead><tr><th>How far the leads got</th><th class="num">Leads</th><th class="num">Of the step before</th></tr></thead><tbody>' + st + '</tbody></table></div>'
+              '<h4>By why the lead was worth calling</h4><table><thead><tr><th>Signal (the reason to call)</th><th class="num">Leads</th><th class="num">Reached</th><th class="num">Walk-through booked or later</th></tr></thead><tbody>'
+              + bs + '</tbody></table>'
+              '<p class="muted">Most of these leads came warm (referrals, a manager leaving, an owner asking for help), so the rates run far above what a cold list would show, '
+              'and 14 leads are too few to trust any rate. The point is the math: the same counts run on a real list of hundreds, step by step, so the step that leaks shows.</p>')
+    limits = ('<p class="muted">What this is and isn\'t: sample records. The point values are Palmquay\'s own guesses. The rep sends every email and makes every call; '
+              'no email tool or phone system is connected, and nothing here writes back to the CRM. A real campaign also needs the office\'s mailing address in every email '
+              '(the federal CAN-SPAM rule), and a lawyer looks at the calling and email rules before any real outreach.</p>')
+    return head + today + how + log + camp + funnel + limits
+
+
 def calls_tab():
     f = path("crm", "calls", "out", "calls.json")
     if not os.path.exists(f):
@@ -3174,6 +3290,7 @@ ROLE_LINKS = [("Project management", [("project", "Project", "charter, schedule,
                                     ("approve", "Approve and watch it land", "fixes a person approves"), ("byhand", "By hand vs. system", "the time it saves"),
                                     ("contacts", "Contacts", "every owner and tenant, and each touch with them")]),
               ("Sales", [("pipeline", "Pipeline", "a CRM of owner leads, with a spreadsheet that syncs both ways and a HubSpot-ready export"),
+                         ("outreach", "Outreach", "how hot each lead is after every call, the next follow-up, a 4-email campaign, the funnel"),
                          ("calls", "Calls", "every call card, filled for each lead, and a practice call"),
                          ("contacts", "Contacts", "people, companies, each touch, and the ego network"), ("marketing", "Marketing", "records to an executive page to a public one-pager"),
                          ("byhand", "By hand vs. system", "demo numbers to sell it with"), ("owners", "New owners", "what the firm earns per door"),
@@ -3194,7 +3311,7 @@ def roles_row():
 def page():
     stamp = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
     head_tiles = tiles()
-    secs = {"overview": overview(), "approve": approve_tab(), "byhand": byhand(), "onboarding": onboarding(), "owners": owners_tab(), "buying": buying(), "project": project_tab(), "pipeline": pipeline_tab(), "calls": calls_tab(), "contacts": contacts_tab(), "finances": finances_tab(), "success": success_tab(), "signoffs": signoffs_tab(), "documents": documents_tab(), "marketing": marketing_tab(), "checks": checks(), "audit": audit(), "map": diagram()}
+    secs = {"overview": overview(), "approve": approve_tab(), "byhand": byhand(), "onboarding": onboarding(), "owners": owners_tab(), "buying": buying(), "project": project_tab(), "pipeline": pipeline_tab(), "outreach": outreach_tab(), "calls": calls_tab(), "contacts": contacts_tab(), "finances": finances_tab(), "success": success_tab(), "signoffs": signoffs_tab(), "documents": documents_tab(), "marketing": marketing_tab(), "checks": checks(), "audit": audit(), "map": diagram()}
     nav = "".join(f'<button type="button" data-for="{t}" data-tab-label="{lab}" aria-selected="false">{lab}</button>' for t, lab in TABS)
     body = "".join(f'<section data-tab="{t}" id="tab-{t}"{" class=on" if t == "overview" else ""}>{secs[t]}</section>' for t, _ in TABS)
     body = body.replace('<div class="replay">', '<div class="replay" id="replay" data-rstep="0">')

@@ -36,7 +36,7 @@ ROOT = sys.argv[sys.argv.index("--root") + 1] if "--root" in sys.argv else os.pa
 EXPIRY_WINDOW = 60  # the dashboard lists insurance and licenses that ended, or end within this many days of the demo date
 SKILLS = ["intake", "chase", "route", "status", "scope", "source", "quote", "approve", "change", "deliver", "match",
           "screen", "request", "closeout"]  # Phase 3c added the last three (11/6)
-TABS = ["overview", "approve", "byhand", "onboarding", "owners", "buying", "project", "pipeline", "calls", "contacts", "finances", "success", "signoffs", "documents", "marketing", "checks", "audit", "map"]  # 11/9: "byhand" added (Phase 3f); 11/10: "owners" (Phase 3g); 11/20: "approve" (Phase 3i); 12/1: "project" (Phase 4a), "pipeline" (Phase 4b), "calls" (Phase 4c), "finances" (Phase 4d), "success", "signoffs", "documents", "marketing" (Phase 4e); 12/1: "contacts" (Phase 4f)
+TABS = ["overview", "approve", "byhand", "onboarding", "owners", "buying", "project", "pipeline", "outreach", "calls", "contacts", "finances", "success", "signoffs", "documents", "marketing", "checks", "audit", "map"]  # 11/9: "byhand" added (Phase 3f); 11/10: "owners" (Phase 3g); 11/20: "approve" (Phase 3i); 12/1: "project" (Phase 4a), "pipeline" (Phase 4b), "calls" (Phase 4c), "finances" (Phase 4d), "success", "signoffs", "documents", "marketing" (Phase 4e); 12/1: "contacts" (Phase 4f); 12/2: "outreach" (Phase 4g)
 ACT_OUT = {"scope_brief": "brief.json", "source_check": "source.json", "quote_compare": "quotes.json",
            "product_approval": "approval.json", "change_request": "change-request-CR-001.json",
            "delivery_exceptions": "deliveries.json", "invoice_match": "match.json"}
@@ -767,7 +767,7 @@ def b3(E, page):
     shipped = open(page, encoding="utf-8").read() if os.path.exists(page) else ""
     ext = URL.findall(shipped)
     before = tree_hashes()
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
         cmd = [sys.executable, "-I", "-X", "utf8", p("dashboard", "build.py"), "--out", tmp] + (["--copy"] if COPY else [])
         r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT, timeout=900) \
             if os.path.exists(p("dashboard", "build.py")) else None
@@ -995,9 +995,9 @@ def selftest():
     ]
     caught = 0
     for target, what, plant in breaks:
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(prefix="pq-check-", ignore_cleanup_errors=True) as tmp:
             cp = os.path.join(tmp, "Onboarding-Demo")
-            shutil.copytree(ROOT, cp, ignore=shutil.ignore_patterns("__pycache__"))
+            shutil.copytree(ROOT, cp, ignore=shutil.ignore_patterns(".git", "*.mp4", "__pycache__"))
             try:
                 plant(cp)
             except SystemExit as e:

@@ -76,6 +76,9 @@ jobs:
       - name: Phase 4f (contacts - people, companies, touches, the ego network)
         if: success() || failure()
         run: python -I -X utf8 tests/check_phase4f.py --copy
+      - name: Phase 4g (outreach - lead heat, next follow-ups, the email campaign, the funnel)
+        if: success() || failure()
+        run: python -I -X utf8 tests/check_phase4g.py --copy
       - name: Phase 3f (by hand vs. system, one check count everywhere)
         if: success() || failure()
         run: python -I -X utf8 tests/check_phase3f.py --copy

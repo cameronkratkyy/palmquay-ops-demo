@@ -1,0 +1,33 @@
+id,date,lead,channel,outcome,step,asked_for,promised,note
+A-001,2026-10-14,P11,Call,Booked,,,,His manager is leaving; booked a walk-through for 2026-10-17
+A-002,2026-10-17,P11,Meeting,Walk-through held,,a proposal,,Walked the home; he asked for a proposal
+A-003,2026-10-20,P11,Email,Sent,,,,Sent the management proposal
+A-004,2026-10-20,P16,Call,Call back,,the fee schedule,,Bought the home in July; asked for the fee schedule
+A-005,2026-10-26,P08,Email,Sent,1,,,Campaign email 1
+A-006,2026-10-26,P08,Call,Voicemail left,,,,Attempt 1: voicemail VMc
+A-007,2026-10-28,P08,Email,Sent,2,,,Campaign email 2
+A-008,2026-10-28,P08,Call,No answer,,,,Attempt 2: no voicemail
+A-009,2026-10-29,P16,Call,Not interested,,,,Chose to self-manage after comparing fees
+A-010,2026-10-30,P12,Meeting,Walk-through held,,,,Walked the 4 units
+A-011,2026-11-01,P08,Email,Sent,3,,,Campaign email 3
+A-012,2026-11-02,P08,Call,Voicemail left,,,,Attempt 3: voicemail VM, the last one
+A-013,2026-11-03,P06,Email,Sent,1,,,Campaign email 1
+A-014,2026-11-03,P06,Email,Bounced,,,,Campaign email 1 bounced: the address doesn't exist
+A-015,2026-11-03,P06,Call,Voicemail left,,,,Attempt 1: voicemail VMc
+A-016,2026-11-03,P14,Call,Booked,,,,Saw her for-rent listing; she agreed to a walk-through
+A-017,2026-11-04,P10,Call,Voicemail left,,,,Attempt 1: voicemail VMc
+A-018,2026-11-04,P12,Email,Sent,,,,Sent the management proposal
+A-019,2026-11-05,P09,Call,Booked,,,,Referred by an estate attorney; booked a walk-through
+A-020,2026-11-06,P05,Call,Call back,,the takeover checklist,,His manager leaves 2026-12-31; asked for the takeover checklist
+A-021,2026-11-06,P10,Call,Front desk or spouse,,,,Attempt 2: her husband answered; she was out
+A-022,2026-11-06,P14,Meeting,Walk-through held,,,,Walked the home
+A-023,2026-11-07,P07,Call,Call back,,the association checklist,,His association approves every lease; asked for the checklist
+A-024,2026-11-07,P12,Call,Call back,,answers on the fee for 4 units,2026-11-13,Asked about the fee for 4 units; answers promised by 2026-11-13
+A-025,2026-11-08,P04,Call,Call back,,,,Called after James Brandt's referral; she wants to see how it works
+A-026,2026-11-08,P08,Email,Sent,4,,,Campaign email 4
+A-027,2026-11-09,P08,Email,Replied,,,,Replied to email 4: still looking for help with the rental
+A-028,2026-11-09,P08,Call,Booked,,,,Called back after her reply; she wants a walk-through
+A-029,2026-11-10,P14,Email,Sent,,,,Sent the management agreement; reviewing it together 2026-11-16
+A-030,2026-11-11,P10,Call,Booked,,,,Attempt 3: she picked up; booked a walk-through for 2026-11-14
+A-031,2026-11-12,P04,Call,Booked,,,,Booked a walk-through for 2026-11-15
+A-032,2026-11-12,P09,Meeting,Walk-through held,,a proposal,,Walked the home; he wants a proposal

@@ -1,0 +1,50 @@
+{
+ "_note": "Palmquay's outreach rules (sample policy for a fictional company): how hot each owner lead is, what to do next, and the 4-email campaign. crm/outreach/outreach.py reads these, crm/outreach/inputs/, the CRM (crm/out/crm.json, crm/out/pipeline-current.csv), and the Calls tab's fills (crm/calls/out/calls.json), and nothing else. Added 12/2/2026; locked in tests/LOCK.txt before outreach.py existed. Every point value is Palmquay's own starting guess, to be tuned once there is real history; none is a measured win rate.",
+ "status_date": "2026-11-12",
+ "status_date_note": "The same frozen date as the Pipeline and Calls tabs. Nothing after it happens.",
+ "rep": "Rafael Ibarra",
+ "signal_points": [
+  ["manager is leaving|manager leaving", "Current manager leaving (takeover)", 25],
+  ["[Rr]eferral|referred", "Referral (an owner or an attorney)", 25],
+  ["asked for help", "The owner asked for help", 25],
+  ["Listed for rent by owner", "For-rent listing, 30 days or more", 20, 30],
+  ["Listed for rent by owner", "For-rent listing, under 30 days", 15],
+  ["County record: bought", "Recent buyer, no homestead exemption", 15],
+  ["Out-of-state", "Out-of-state owner", 10]
+ ],
+ "signal_note": "The first pattern that matches the lead's signal in the CRM wins. A listing's days come from the signal's own words.",
+ "touch_points": {
+  "Call": {"No answer": -3, "Voicemail left": -2, "Front desk or spouse": 0, "Call back": 15, "Booked": 30, "Not interested": null},
+  "Email": {"Sent": 0, "Replied": 20, "Bounced": -5},
+  "Meeting": {"Walk-through held": 15}
+ },
+ "asked_for_points": 10,
+ "asked_for_note": "An owner who asks for something (a checklist, the fee schedule, a proposal) gets 10 more points on that touch.",
+ "two_way": ["Call back", "Booked", "Not interested", "Replied", "Walk-through held"],
+ "silence": {"grace_days": 7, "points_per_day": -2, "note": "Each day past 7 since the owner last answered costs 2 points; for an owner who never answered, the days count from the first try. A lead with no tries yet loses nothing."},
+ "clamp": [0, 100],
+ "bands": [["Hot", 60], ["Warm", 35], ["Cold", 0]],
+ "closed_outcomes": ["Not interested"],
+ "skip_flags": ["DUPLICATE", "ALREADY_CLIENT"],
+ "next_step_rules": [
+  ["R0", "Merge first", "A duplicate or an existing client: a person merges it before anyone calls."],
+  ["R1", "No outreach", "Lost or not interested: no more calls or emails unless they reach out."],
+  ["R2", "Send what they asked for", "Due 1 business day after they asked, or the date promised to them."],
+  ["R3", "Walk-through booked", "Confirm it the day before; booked with no date in the CRM: set the date today."],
+  ["R4", "Call about the proposal", "Nothing back 7 days after the proposal went out."],
+  ["R5", "Review the agreement", "On the date set with the owner."],
+  ["R6", "Next try (touch plan)", "Never reached: try 2 on day 3, try 3 on day 8; after 3 tries, stop calling."],
+  ["R7", "First call", "No tries yet: the first call on the CRM's date, with campaign email 1 the same day when there is an email on file."]
+ ],
+ "next_step_note": "The first rule that fits wins. A date earlier than the CRM's next-step date is flagged for the rep, who decides.",
+ "touch_plan_days": [1, 3, 8],
+ "ask_due_business_days": 1,
+ "proposal_quiet_days": 7,
+ "campaign": {
+  "days": [1, 3, 7, 14],
+  "file": "crm/outreach/campaign.md",
+  "enroll": "An open lead with an email on file and no answer from the owner yet. A lead already talking with the rep gets follow-ups by hand, not the campaign.",
+  "stop": [["Replied", "they replied"], ["Booked", "a walk-through was booked"], ["Bounced", "the email bounced (calls go on)"], ["Not interested", "they said no"], ["Stop", "they asked to stop"]],
+  "send_note": "The script picks who gets which email on which day and fills it in; the rep reads it and sends it. No email tool is connected."
+ }
+}

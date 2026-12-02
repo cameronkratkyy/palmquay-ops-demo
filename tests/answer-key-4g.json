@@ -1,0 +1,62 @@
+{
+ "_note": "Phase 4g answer key: the Outreach tab (lead heat, next steps, the email campaign, the funnel). Written by hand on 12/2/2026 from crm/outreach/inputs/, crm/outreach/rules.json, and the CRM, before crm/outreach/outreach.py existed, and locked in tests/LOCK.txt. Heat = signal points + touch points so far - silence points at that date, clamped 0 to 100.",
+ "status_date": "2026-11-12",
+ "attempts": 32,
+ "leads": 16,
+ "heat": {
+  "P01": {"final": 15, "band": "Cold", "history": []},
+  "P02": {"final": 20, "band": "Cold", "history": []},
+  "P03": {"final": 10, "band": "Cold", "history": []},
+  "P04": {"final": 70, "band": "Hot", "history": [["A-025", 40], ["A-031", 70]]},
+  "P05": {"final": 50, "band": "Warm", "history": [["A-020", 50]]},
+  "P06": {"final": 4, "band": "Cold", "history": [["A-013", 15], ["A-014", 10], ["A-015", 8]]},
+  "P07": {"final": 50, "band": "Warm", "history": [["A-023", 50]]},
+  "P08": {"final": 63, "band": "Hot", "history": [["A-005", 20], ["A-006", 18], ["A-007", 18], ["A-008", 15], ["A-011", 15], ["A-012", 13], ["A-026", 1], ["A-027", 33], ["A-028", 63]]},
+  "P09": {"final": 80, "band": "Hot", "history": [["A-019", 55], ["A-032", 80]]},
+  "P10": {"final": 38, "band": "Warm", "history": [["A-017", 8], ["A-021", 8], ["A-030", 38]]},
+  "P11": {"final": 42, "band": "Warm", "history": [["A-001", 55], ["A-002", 80], ["A-003", 80]]},
+  "P12": {"final": 65, "band": "Hot", "history": [["A-010", 40], ["A-018", 40], ["A-024", 65]]},
+  "P13": {"final": null, "band": "Merge first", "history": []},
+  "P14": {"final": 60, "band": "Hot", "history": [["A-016", 45], ["A-022", 60], ["A-029", 60]]},
+  "P15": {"final": null, "band": "Merge first", "history": []},
+  "P16": {"final": null, "band": "Closed", "history": [["A-004", 40], ["A-009", null]]}
+ },
+ "bands": {"Hot": 5, "Warm": 4, "Cold": 4, "Closed": 1, "Merge first": 2},
+ "next": {
+  "P01": ["R7", "2026-11-13", 0, false],
+  "P02": ["R7", "2026-11-14", 0, false],
+  "P03": ["R7", "2026-11-13", 0, false],
+  "P04": ["R3", "2026-11-14", 0, false],
+  "P05": ["R2", "2026-11-09", 3, true],
+  "P06": ["R6", "2026-11-05", 7, true],
+  "P07": ["R2", "2026-11-09", 3, true],
+  "P08": ["R3", "2026-11-12", 0, false],
+  "P09": ["R2", "2026-11-13", 0, true],
+  "P10": ["R3", "2026-11-13", 0, false],
+  "P11": ["R4", "2026-10-27", 16, true],
+  "P12": ["R2", "2026-11-13", 0, false],
+  "P13": ["R0", null, 0, false],
+  "P14": ["R5", "2026-11-16", 0, false],
+  "P15": ["R0", null, 0, false],
+  "P16": ["R1", null, 0, false]
+ },
+ "flags": {"overdue": ["P05", "P06", "P07", "P11"], "due_today": ["P08"], "crm_date_later": ["P05", "P06", "P07", "P09", "P11"], "stage_ahead_of_log": ["P09"]},
+ "campaign": {
+  "enrolled": {
+   "P01": {"status": "Scheduled", "sent": 0, "schedule": ["2026-11-13", "2026-11-15", "2026-11-19", "2026-11-26"], "stopped": null},
+   "P02": {"status": "Scheduled", "sent": 0, "schedule": ["2026-11-14", "2026-11-16", "2026-11-20", "2026-11-27"], "stopped": null},
+   "P06": {"status": "Stopped", "sent": 1, "schedule": ["2026-11-03", "2026-11-05", "2026-11-09", "2026-11-16"], "stopped": ["2026-11-03", "Bounced"]},
+   "P08": {"status": "Stopped", "sent": 4, "schedule": ["2026-10-26", "2026-10-28", "2026-11-01", "2026-11-08"], "stopped": ["2026-11-09", "Replied"]}
+  },
+  "not_enrolled": {"P03": "no email", "P04": "talking", "P05": "talking", "P07": "talking", "P09": "talking", "P10": "talking", "P11": "talking", "P12": "talking", "P14": "talking", "P13": "merge", "P15": "merge", "P16": "closed"},
+  "emails_sent": 5, "replied": 1, "bounced": 1
+ },
+ "funnel": {
+  "dials": 18,
+  "outcomes": {"No answer": 1, "Voicemail left": 4, "Front desk or spouse": 1, "Call back": 5, "Booked": 6, "Not interested": 1},
+  "owner_reached": 12, "reach_pct": 67, "voicemail_pct": 22, "booked_per_reached_pct": 50,
+  "campaign_sent": 5, "reply_pct": 20, "bounce_pct": 20, "rep_emails": 3, "walkthroughs_held": 4,
+  "stages": [["Counted leads", 14, null], ["Tried at least once", 11, 79], ["Walk-through booked or later", 7, 64], ["Proposal sent or later", 4, 57], ["Agreement out or later", 1, 25], ["Won", 0, 0]],
+  "by_signal": [["Current manager leaving (takeover)", 2, 2, 1], ["Referral (an owner or an attorney)", 3, 3, 3], ["The owner asked for help", 1, 1, 0], ["For-rent listing, 30 days or more", 2, 1, 1], ["For-rent listing, under 30 days", 1, 1, 1], ["Recent buyer, no homestead exemption", 3, 1, 0], ["Out-of-state owner", 2, 1, 1]]
+ }
+}

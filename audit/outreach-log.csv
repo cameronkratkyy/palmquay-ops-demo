@@ -1,0 +1,2 @@
+timestamp,actor,project,action,detail,result
+2026-12-02T01:50:32,outreach-assistant,owner-pipeline,outreach_round,"crm/outreach/out/outreach.json; 32 logged tries; Hot 5, Warm 4, Cold 4; 4 follow-ups overdue; 8 campaign drafts for the rep; 18 dials, 12 owners reached","DRAFTED for the rep; nothing sent, called, or logged in the CRM"

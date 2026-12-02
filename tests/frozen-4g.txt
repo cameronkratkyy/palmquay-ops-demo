@@ -1,0 +1,9 @@
+# Phase 4g (the Outreach tab) may not change these records; it may only add crm/outreach/out/ and audit/outreach-log.*
+14af057d75c239644f6d1df9ed32d3a99977e721d1cf202714e3b49f967dfd4f  crm/outreach/inputs/attempts.csv
+13cf53e28455a7b95c76ede0a42074ae7788eb2e5dbe18b3a50b77bffa67fc8c  crm/outreach/inputs/lead-research.csv
+7dd54f96d00330c63a920bf41efb5b96cf76f1fa4a8cdbb8128e7a8525ce3f51  crm/outreach/rules.json
+30a53e75250143be5f818ae86fb98d85a6a4a01b6425d3f3b23b8e3219fa34ef  crm/outreach/campaign.md
+bb264d3a45ee3e7ae24eeebb8cdef2e8d4549f0dbb35052c53e6068226cba516  crm/out/crm.json
+80b15a42679a49ac59a10943b2ea560ff57bc2ad94fe0619f8271966ab7a4785  crm/out/pipeline-current.csv
+8dad153c519a09b92b28b28d7c8fbaddabf1320d2daf9e8e60b3c97c368b8911  crm/calls/out/calls.json
+aead6385d4d84d4f1f2136aa4c4f6f8e9aa183fa4c3974d6f0e90dcb0dc4a58b  crm/contacts/touches.csv
