@@ -57,3 +57,6 @@ eaa5d82cf416f0780442be7d8a8c350cad7afec13e4236112435787380561df0  tests/frozen-4
 8d642647e003d20c09af31a9d571be5863af43d78b58588793552966fdf19cf7  answer-key-4d.json  re-locked 2026-12-01 14:47: v3 after blind review 29 (payroll-tax line removed: the record says $25 an hour already includes pay, taxes, and benefits)
 fd725577dbac8e0aff9a1cc4ecdd35bf67756f3ae64da3f0f004302f40b47d0e  tests/frozen-4d.txt  re-locked 2026-12-01 14:47: items v3
 9d9778e0f2ffee4d399d2fe7ea3d9983f18282addfe291c6afbd4a2e73647727  tests/frozen-4d.txt  re-locked 2026-12-01 14:47: the coordinator item quoted (its name has commas; the check caught the misread)
+aebd2e169b3a7086911b3661b62ccaaa0b94ed40a6c65111af6fb6cc3f6fdeaf  answer-key-4e.json  locked 2026-12-01 21:03 before ops/ops.py existed (Phase 4e: Customer success, Sign-offs, Documents, Marketing)
+18ed645263501f665164226f1c4396b267737cde42a4c042844a888f12025167  tests/frozen-4e.txt  locked 2026-12-01 21:03: hashes of the 55 inputs Phase 4e reads
+72a432e52b08efd8a7fb09f631ae257721698d2782bc73d72c262a3c5d4147b5  answer-key-4e.json  re-locked 2026-12-01 21:15: v2 after the outside review: the owner review adds the statement's opening reserve ($500.00) so the payout adds up; no other value changed

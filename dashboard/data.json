@@ -1,5 +1,5 @@
 {
- "built": "2026-12-01T14:47:56",
+ "built": "2026-12-01T21:26:41",
  "facts": {
   "v.kestrelbay-air-heat.amount": 8500,
   "v.kestrelbay-air-heat.approvers": 1,
@@ -34,7 +34,7 @@
   "i.onb": 6,
   "i.buy": 13,
   "i.ctl": 6,
-  "c.suite": 146,
+  "c.suite": 158,
   "c.pass": 53,
   "c.total": 53,
   "a.rows": 34,
@@ -391,6 +391,7 @@
   "c.suite.phase4b": 10,
   "c.suite.phase4c": 9,
   "c.suite.phase4d": 9,
+  "c.suite.phase4e": 12,
   "a.reviews": 6,
   "g.blank_lines": 2,
   "a.onb_links": 18,

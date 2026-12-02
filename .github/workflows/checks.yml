@@ -70,6 +70,9 @@ jobs:
       - name: Phase 4d (the Finances tab - bills, runway, break-even doors, the project budget line)
         if: success() || failure()
         run: python -I -X utf8 tests/check_phase4d.py --copy
+      - name: Phase 4e (customer success, sign-offs, documents, marketing)
+        if: success() || failure()
+        run: python -I -X utf8 tests/check_phase4e.py --copy
       - name: Phase 3f (by hand vs. system, one check count everywhere)
         if: success() || failure()
         run: python -I -X utf8 tests/check_phase3f.py --copy

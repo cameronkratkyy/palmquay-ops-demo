@@ -1,0 +1,76 @@
+{
+  "_note": "Phase 4e rules: customer success, sign-offs, documents, marketing (fictional company, sample records). Written 2026-12-01 before ops/ops.py existed. Every color, status, and route the tabs show comes from a rule here and a record it names.",
+  "version": "1.0",
+  "status_date": "2026-12-01",
+  "people": {
+    "_source": "company/owner-team.md and company/people.md: each name sits on the same line as its role",
+    "Broker of Record": "Gail Mercer",
+    "Trust Accountant": "Owen Pratt",
+    "Property Manager": "Lena Ortiz",
+    "Owner Onboarding Coordinator": "Talia Brooks",
+    "Facilities Manager": "Dana Reyes",
+    "Procurement Lead": "Marcus Hale"
+  },
+  "success": {
+    "fit_source": "money/out/acceptance.json (Phase 3h's suggestion per owner; the Broker of Record decides)",
+    "health": [
+      {"color": "Red", "meaning": "the owner's money is stuck: an open onboarding item on the money gate, or owner funds held this month for the owner's approval", "test": "any open issue whose gates include money, or a held amount above 0 on this month's statement"},
+      {"color": "Yellow", "meaning": "onboarding items are open, but none stops the owner's money", "test": "any open issue, or a fit decision with conditions"},
+      {"color": "Green", "meaning": "nothing open", "test": "no open issue, no hold, fit accepted"}
+    ],
+    "health_order": "the first color whose test is true; Red is tested first",
+    "time_to_value": "days from the agreement's effective date to the first payout date (day payout_day of the statement month, money/inputs/fee-schedule.json); the payout is a draft until the Trust Accountant pays it",
+    "plan_owner": "haddad",
+    "plan_days": [30, 60, 90],
+    "plan_start": "the agreement's effective date"
+  },
+  "signoffs": {
+    "project": "unit-4b",
+    "line_pattern": "^(Requested by|Approved by|Signed by|Budget owner|Signature):",
+    "signed_rule": "SIGNED when the line names a person (a first and last name before a comma); ROLE ONLY when it names a team or role and no person; BLANK when it is underscores",
+    "ai_words": ["assistant", "AI"],
+    "steps": [
+      {"step": "Request", "file": "projects/unit-4b/request.md", "who": "Property Manager", "rule": "a named requester and a date"},
+      {"step": "Funding", "file": "projects/unit-4b/funding.md", "who": "Finance (budget owner)", "rule": "an approved amount before anything is bought"},
+      {"step": "Quotes", "file": "projects/unit-4b/out/quotes.json", "who": "Procurement (by the purchasing rules)", "rule": "procurement type by order total; lines over the line minimum need prices from the minimum number of suppliers"},
+      {"step": "Purchase request", "file": "projects/unit-4b/out/purchase-request-draft.md", "who": "Facilities Manager", "rule": "approver tier by order total"},
+      {"step": "Purchase order approved", "file": "projects/unit-4b/approved/po-PQ-1042.md", "who": "Facilities Manager", "rule": "approver tier by order total"},
+      {"step": "Approval checklist", "file": "projects/unit-4b/controls/approval-request.md", "who": "Facilities Manager", "rule": "certifies the record; writes a justification for each single-source line"},
+      {"step": "Change request CR-001", "file": "projects/unit-4b/out/change-request-CR-001.md", "who": "Facilities Manager", "rule": "a change after approval restarts at the first approver; approver tier by the new total"},
+      {"step": "Receipt", "file": "projects/unit-4b/received/receipt-2026-11-12.md", "who": "Building staff", "rule": "a named person checks what arrived"},
+      {"step": "Supplier completion", "file": "projects/unit-4b/closeout/2026-11-12-gulfweave-completion.md", "who": "Supplier", "rule": "the supplier states its items were delivered"},
+      {"step": "Invoice match", "file": "projects/unit-4b/out/match.md", "who": "Accounts payable", "rule": "order, receipt, and invoice agree before payment"},
+      {"step": "Freight credit", "file": "projects/unit-4b/exceptions/credit-request-gulfweave-2026-11-12.md", "who": "Procurement", "rule": "a short delivery gets a credit request"},
+      {"step": "Completion certificate", "file": "projects/unit-4b/controls/completion-certificate.md", "who": "Supplier, then Facilities Manager", "rule": "two signatures, only after every item is received and checked"}
+    ],
+    "purchases": [
+      {"id": "PQ-1042", "file": "projects/unit-4b/approved/po-PQ-1042.md"},
+      {"id": "CR-001", "file": "projects/unit-4b/out/change-request-CR-001.md"}
+    ]
+  },
+  "documents": {
+    "limit": "A folder stands in for an inbox, and no e-signature product is connected. A person checks each arrival before any owner or project record changes.",
+    "arrivals": "ops/inputs/documents/arrivals.csv",
+    "type_order": "DUPLICATE when the file's SHA-256 equals an earlier arrival's; NEW when the document was never sent; EDIT when any field differs from the version sent; otherwise SIGNATURE",
+    "commercial": [["(?i)fee|reserve|term", "Broker of Record"], ["(?i)quantity|price|freight|total|line", "Facilities Manager"]],
+    "commercial_rule": "an edit to a commercial field is held for that field's owner; a signature on an edited copy does not count until the change is accepted or the signer signs the version sent",
+    "status_rule": "RECEIVED for a new document; CHANGE HELD while an edit is open; FULLY SIGNED when every required signer has a counted signature; PARTLY SIGNED when some have; OUT FOR SIGNATURE when none have",
+    "list": [
+      {"id": "PQ-MA-0201", "title": "Whitlock management agreement", "prior": "owners/whitlock/documents/agreement.md", "owner": "Owner Onboarding Coordinator",
+       "signers": [{"name": "Gregory Whitlock", "capacity": "Owner"}, {"name": "Ana Whitlock", "capacity": "Owner"}, {"name": "Gail Mercer", "capacity": "Broker of Record"}], "initials_on": []},
+      {"id": "KC-ACK-PQ-1042", "title": "Keystone order acknowledgment", "prior": "ops/inputs/documents/sent/KC-ACK-PQ-1042.md", "owner": "Facilities Manager",
+       "signers": [{"name": "Rosa Kim", "capacity": "Order Desk Lead"}], "initials_on": []},
+      {"id": "CO-CR-001", "title": "Gulfweave change order for CR-001", "prior": "ops/inputs/documents/sent/CO-CR-001.md", "owner": "Facilities Manager",
+       "signers": [{"name": "Paula Vance", "capacity": "Delivery Manager"}, {"name": "Dana Reyes", "capacity": "Facilities Manager"}], "initials_on": ["Line added"]},
+      {"id": "HOA-MARSH", "title": "Marsh association approval", "prior": null, "owner": "Property Manager", "open_item": "owners/marsh/intake.json ASSOCIATION_APPROVAL",
+       "signers": [], "initials_on": []}
+    ]
+  },
+  "marketing": {
+    "layers": ["How the records are laid out", "Internal marketing: where owner leads come from", "Executive one-pager", "Public: the owner one-pager"],
+    "lead_sources": [["(?i)county record|tax roll", "Public records"], ["(?i)listed for rent", "For-rent-by-owner listings"], ["(?i)referr", "Referrals"], ["(?i)manager leaving", "Takeovers"], [".", "Other"]],
+    "lead_skip_flags": ["DUPLICATE", "ALREADY_CLIENT"],
+    "reached": ["Walk-through booked", "Proposal sent", "Agreement out"],
+    "public_private": ["(?i)\\b\\d{3}-\\d{2}-\\d{4}\\b", "(?i)\\b\\d{2}-\\d{7}\\b", "(?i)X{3,}\\d{4}", "(?i)routing", "(?i)\\b\\d{2,5} [A-Z][a-z]+ (?:Ln|Dr|Ct|Cir|Ter|Way|St|Ave|Blvd)\\b", "@"]
+  }
+}

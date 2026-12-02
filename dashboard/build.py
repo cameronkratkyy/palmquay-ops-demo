@@ -48,7 +48,7 @@ MEANING = {
     "CLAIM_CONTRADICTED": "A supplier said all delivered; the receipt disagrees",
     "MISSING_DISCLOSURE": "No conflict-of-interest disclosure", "PAID_SOLICITATION": "Someone was paid to help win the work",
     "FORMAL_BID_REQUIRED": "Too large for quotes: needs a formal bid", "FUNDS_SHORT": "The budget line doesn't cover it"}
-TABS = [("overview", "Overview"), ("approve", "Approve and watch it land"), ("byhand", "By hand vs. system"), ("onboarding", "Onboarding"), ("owners", "New owners"), ("buying", "Buying"), ("project", "Project"), ("pipeline", "Pipeline"), ("calls", "Calls"), ("finances", "Finances"), ("checks", "Checks"),
+TABS = [("overview", "Overview"), ("approve", "Approve and watch it land"), ("byhand", "By hand vs. system"), ("onboarding", "Onboarding"), ("owners", "New owners"), ("buying", "Buying"), ("project", "Project"), ("pipeline", "Pipeline"), ("calls", "Calls"), ("finances", "Finances"), ("success", "Customer success"), ("signoffs", "Sign-offs"), ("documents", "Documents"), ("marketing", "Marketing"), ("checks", "Checks"),
         ("audit", "Audit log"), ("map", "Map")]
 
 K = {}  # every tagged fact on the page: key -> value
@@ -1452,6 +1452,7 @@ def checks():
                                      "rendered from the cards, and the live fill pressed in a headless browser"),
              "phase4d": ("Phase 4d", "The Finances tab: the owner team's bills, income, runway, break-even doors, and the project budget line, recounted "
                                      "from the inputs and the records against a locked answer key"),
+             "phase4e": ("Phase 4e", "The Customer success, Sign-offs, Documents, and Marketing tabs: health colors, every sign-off line, each arriving document's type and changes, and the public one-pager screened for private fields, recounted from the records against a locked answer key"),
              "phase3i": ("Phase 3i", "The Approve and watch it land tab: every value recounted from the raw records, each problem's fingerprint "
                                      "worked out its own way, and the buttons pressed in a headless browser")}
     for f, n in SUITE_AFTER:
@@ -2624,16 +2625,226 @@ def finances_tab():
     return head + now + lists + items + proj + limits
 
 
-ROLE_LINKS = [("Project management", [("project", "Project", "charter, schedule, RAID log, gates"), ("buying", "Buying", "the work itself, step by step"),
+# ------------------------------------------------------------- Phase 4e: Customer success, Sign-offs, Documents, Marketing (12/1) -------------------------------------------------------------
+# Reads only ops/out/ops.json (written by ops/ops.py). Each value is a data-ops span with its path; tests/check_phase4e.py E10 compares each.
+OPS_CLS = {"Red": "FAIL", "Yellow": "HOLD", "Green": "PASS", "SIGNED": "PASS", "ROLE ONLY": "HOLD", "BLANK": "WAITING", "FULLY SIGNED": "PASS",
+           "PARTLY SIGNED": "WAITING", "CHANGE HELD": "HOLD", "RECEIVED": "SUBMITTED", "OUT FOR SIGNATURE": "WAITING", "ACCEPT": "PASS", "CONDITIONAL": "HOLD",
+           "DUPLICATE": "SUBMITTED", "CHANGE_HELD": "HOLD", "WRONG_SIGNER": "FAIL", "MISSING_INITIAL": "FAIL"}
+
+
+def ov(path_, value, money=False):
+    if money:
+        shown = ("-" if value < 0 else "") + f"${abs(value) // 100:,}.{abs(value) % 100:02d}"
+    elif isinstance(value, int):
+        shown = f"{value:,}"
+    else:
+        shown = str(value)
+    return f'<span class="n" data-ops="{E(path_)}">{E(shown)}</span>'
+
+
+def ochip(path_, state):
+    cls = OPS_CLS.get(state, "SUBMITTED")
+    return f'<span class="chip st-{cls}"><i aria-hidden="true">{PM_ICON.get(cls, "&#8226;")}</i>{ov(path_, state)}</span>'
+
+
+def ops_load():
+    f = path("ops", "out", "ops.json")
+    return jread("ops", "out", "ops.json") if os.path.exists(f) else None
+
+
+def ops_missing(title):
+    return f"<h2>{title}</h2><p class=\"lead\">Not built yet: run <code>python -I -X utf8 ops/ops.py</code>.</p>"
+
+
+def success_tab():
+    j = ops_load()
+    if not j:
+        return ops_missing("Customer success")
+    s = j["success"]
+    pp = s["people"]
+    head = ('<h2>Customer success: owners in onboarding</h2><p class="lead">The owners are Palmquay\'s customers. This tab checks fit before signing '
+            '(the acceptance review on the New owners tab), the days from the start of management to the first scheduled payout, a status color that says who gets a call this week, '
+            f'and a 30-60-90 day plan with a one-page owner review for one owner. Sample records, frozen at {E(j["status_date"])}; every color cites the record that set it.</p>')
+    c = s["counts"]
+    now = (f'<p class="pm-now"><b>This week:</b> {ov("success.counts.Red", c["Red"])} owners red, {ov("success.counts.Yellow", c["Yellow"])} yellow, '
+           f'{ov("success.counts.Green", c["Green"])} green. Red owners get a call from the {E("Owner Onboarding Coordinator")} ({E(pp["Owner Onboarding Coordinator"])}) first, '
+           'because their money is stuck, which is what an owner notices.</p>')
+    rules = "".join(f'<li><b>{E(r["color"])}:</b> {E(r["meaning"])}. Test: {E(r["test"])}.</li>' for r in s["health_rules"])
+    rows = ""
+    for o in s["owners"]:
+        why = "; ".join(f'{E(r["text"])} <code class="pm-path">{E(r["code"])}</code>' for r in o["reasons"]) or "nothing open"
+        src = ", ".join(sorted({r["file"] for r in o["reasons"]})) or "the owner's intake record"
+        ttv = (f'{ov("success.owners." + o["id"] + ".ttv_days", o["ttv_days"])} days, payout set for {ov("success.owners." + o["id"] + ".first_payout", o["first_payout"])} (draft)'
+               if o["ttv_days"] is not None else (('not yet: no rent yet; ' if not o["rented"] else 'not yet; ') + ov("success.owners." + o["id"] + ".days_since_start", o["days_since_start"]) + ' days since management started'))
+        rows += (f'<tr><td>{E(o["name"])}<div class="muted">{E(o["home"])}</div></td><td>{ochip("success.owners." + o["id"] + ".fit", o["fit"])}</td>'
+                 f'<td>{ochip("success.owners." + o["id"] + ".health", o["health"])}</td><td>{why}<div class="pm-path">{E(src)}</div></td><td>{ttv}</td></tr>')
+    honest = ('<p class="muted">What this color is and isn\'t: a status read from onboarding and money records, not a validated health score. With 8 owners and no history '
+              'of owners leaving, there is nothing to test a score against yet. A real score would add vacancy days, statements sent on time, approvals waiting, and how fast the owner replies. '
+              'Palmquay\'s own countersignature is missing on every agreement (the Broker of Record line is blank); that is Palmquay\'s step, so it does not change an owner\'s color.</p>')
+    table = ('<h2>Every owner, sorted</h2><ul class="pm-terms">' + rules + '</ul>' + honest + '<table><thead><tr><th>Owner</th><th>Fit (before signing)</th><th>Status</th>'
+             '<th>Why, from the records</th><th>Start to first payout (scheduled)</th></tr></thead><tbody>' + rows + '</tbody></table>')
+    r, pl, qt = s["review"], s["plan"], s["quote"]
+    me = next(o for o in s["owners"] if o["id"] == pl["owner"])
+    review = (f'<h2>Owner review: {E(me["name"])}</h2><p class="lead">A one-page review the {E("Owner Onboarding Coordinator")} would walk the owner through. '
+              'Amounts from the December statement, the lease, and the deposit transfer; the bank account shows its last 4 digits only.</p>'
+              '<table><tbody>'
+              f'<tr><th>Owner funds at the start of the month (the reserve)</th><td class="num">{ov("success.review.opening", r["opening"], True)}</td></tr>'
+              f'<tr><th>Rent received in December (paid 2026-12-01; the December month-end records show it cleared 2026-12-03)</th><td class="num">{ov("success.review.rent", r["rent"], True)}</td></tr>'
+              f'<tr><th>Management fee (9% of rent collected)</th><td class="num">{ov("success.review.fee", r["fee"], True)}</td></tr>'
+              f'<tr><th>Held for the owner\'s approval: {E(qt["vendor"])} quote {E(qt["ref"])}, over the repair limit of {ov("success.review.repair_limit", r["repair_limit"], True)}; held, not spent, until the owner answers</th><td class="num">{ov("success.review.held", r["held"], True)}</td></tr>'
+              f'<tr><th>Reserve kept for repairs</th><td class="num">{ov("success.review.reserve", r["reserve"], True)}</td></tr>'
+              f'<tr><th>Proposed payout on the 10th: start + rent &minus; fee &minus; held &minus; reserve kept (a draft until the Trust Accountant, {E(pp["Trust Accountant"])}, pays it)</th><td class="num">{ov("success.review.payout", r["payout"], True)}</td></tr>'
+              f'<tr><th>Payout account</th><td>ending {ov("success.review.bank_last4", r["bank_last4"])}</td></tr>'
+              f'<tr><th>Security deposit: lease says / came over from the last manager / short</th><td class="num">{ov("success.review.deposit_lease", r["deposit_lease"], True)} / '
+              f'{ov("success.review.deposit_moved", r["deposit_moved"], True)} / {ov("success.review.deposit_gap", r["deposit_gap"], True)}</td></tr>'
+              f'<tr><th>Lease ends</th><td>{ov("success.review.lease_end", r["lease_end"])} ({ov("success.review.days_to_lease_end", r["days_to_lease_end"])} days after the status date)</td></tr>'
+              '</tbody></table>')
+    plan = ('<h2>30-60-90 day plan</h2><p class="lead">Day 0 is the day management started, '
+            f'{ov("success.plan.start", pl["start"])}. Each step names who does it and the record it rests on.</p><table><thead><tr><th>By</th><th>What gets done</th><th>Who</th></tr></thead><tbody>'
+            f'<tr><td class="nowrap">Day 30, {ov("success.plan.day30", pl["day30"])}</td><td>Close the {ov("success.review.deposit_gap", r["deposit_gap"], True)} deposit gap with the last manager; '
+            f'get the owner\'s yes or no on the {ov("success.review.quote", r["quote"], True)} water heater quote; ask for a landlord policy in place of the homeowner policy.</td>'
+            f'<td>{E(pp["Owner Onboarding Coordinator"])}, {E(pp["Property Manager"])}</td></tr>'
+            f'<tr><td class="nowrap">Day 60, {ov("success.plan.day60", pl["day60"])}</td><td>Second payout on {ov("success.review.next_payout", r["next_payout"])}; walk the owner through the review above.</td>'
+            f'<td>{E(pp["Trust Accountant"])}, {E(pp["Owner Onboarding Coordinator"])}</td></tr>'
+            f'<tr><td class="nowrap">Day 90, {ov("success.plan.day90", pl["day90"])}</td><td>Tenant lease renewal: the lease ends {ov("success.review.lease_end", r["lease_end"])}; renewal rent is checked against three leased homes nearby, the same rule as before signing. '
+            f'The owner\'s own agreement is separate: {E(me["term"])}, from {E(me["effective"])}.</td>'
+            f'<td>{E(pp["Property Manager"])}</td></tr></tbody></table>')
+    limits = '<p class="muted">What this is and isn\'t: no customer-success software is connected; colors come from written rules and records, and a person makes every call.</p>'
+    return head + now + table + review + plan + limits
+
+
+def signoffs_tab():
+    j = ops_load()
+    if not j:
+        return ops_missing("Sign-offs")
+    s = j["signoffs"]
+    pu = s["purchases"]
+    a, b = pu["PQ-1042"], pu["CR-001"]
+    c = s["counts"]
+    head = ('<h2>Sign-offs: the Unit 4B purchase, step by step</h2><p class="lead">The checklist an auditor asks for: each step of the purchase in order, '
+            'who signs it, under which rule, and what the record shows. A line shows signed only when its record names a person. The assistant prepares '
+            'records and never signs. A typed name on a record counts as its sign-off here; no wet-ink or e-signature is checked. Sample records.</p>')
+    now = (f'<p class="pm-now"><b>Where it stands:</b> {ov("signoffs.lines", s["lines"])} sign-off lines across the records: {ov("signoffs.counts.SIGNED", c["SIGNED"])} signed by a named person, '
+           f'{ov("signoffs.counts.ROLE ONLY", c["ROLE ONLY"])} that name only a team or role, {ov("signoffs.counts.BLANK", c["BLANK"])} still blank. '
+           f'Signed in the assistant\'s name: {ov("signoffs.ai_signed", s["ai_signed"])}.</p>')
+    rules = ('<div class="pm-grid"><div class="pm-box"><b>Order PQ-1042, by the purchasing rules</b><ul class="pm-list">'
+             f'<li>Total {ov("signoffs.purchases.PQ-1042.total", a["total"])} with freight: a {ov("signoffs.purchases.PQ-1042.type", a["type"])}.</li>'
+             f'<li>Rule: {E(s["competition"])}. Lines over that: {E(", ".join(a["lines_over_min"]))}; each needs prices from {ov("signoffs.purchases.PQ-1042.min_suppliers", a["min_suppliers"])} suppliers.</li>'
+             f'<li>Approver for this amount: {E(", ".join(a["approvers"]))}.</li></ul></div>'
+             '<div class="pm-box"><b>Change request CR-001</b><ul class="pm-list">'
+             f'<li>New total {ov("signoffs.purchases.CR-001.total", b["total"])}: still a {ov("signoffs.purchases.CR-001.type", b["type"])}; approver {E(", ".join(b["approvers"]))}.</li>'
+             f'<li>It runs {ov("signoffs.purchases.CR-001.over_budget", b["over_budget"])} over the budget line, so it restarts at the first approver and needs funding before anyone signs.</li></ul></div></div>')
+    rows = ""
+    for st in s["steps"]:
+        first = (f'<td class="num">{{LABEL}}</td><td>{ov("signoffs.steps." + st["id"] + ".step", st["step"])}</td><td>{E(st["who"])}</td><td>{E(st["rule"])}</td>')
+        if not st["lines"]:
+            rows += f'<tr>{first.replace("{LABEL}", st["id"])}<td class="muted">no sign-off line; the record itself is the proof</td><td></td><td>{pm_file(st["file"])}</td></tr>'
+        for l in st["lines"]:
+            rows += (f'<tr data-signoff="{E(l["file"])}#{l["n"]}" data-status="{E(l["status"])}">{first.replace("{LABEL}", l["label"])}<td><code>{E(l["text"])}</code></td>'
+                     f'<td><span class="chip st-{OPS_CLS[l["status"]]}"><i aria-hidden="true">{PM_ICON.get(OPS_CLS[l["status"]], "&#8226;")}</i>{E(l["status"])}</span></td><td>{pm_file(l["file"])}</td></tr>')
+    table = ('<h2>Every step and its sign-off line</h2><table><thead><tr><th class="num">#</th><th>Step</th><th>Who signs</th><th>Rule</th><th>Line in the record</th>'
+             '<th>Status</th><th>Evidence</th></tr></thead><tbody>' + rows + '</tbody></table>')
+    def money_cap(x):
+        return "and up" if x is None else f"up to ${x:,}"
+    tiers = ('<h2>The dollar rules</h2><div class="pm-grid"><table><thead><tr><th>Purchase type</th><th>Order total</th><th>Competition</th></tr></thead><tbody>'
+             + "".join(f'<tr><td>{E(x["name"])}</td><td>{money_cap(x["max"])}</td><td>{E(x["competition"])}</td></tr>' for x in s["types"])
+             + '</tbody></table><table><thead><tr><th>Order total</th><th>Who approves, in order</th></tr></thead><tbody>'
+             + "".join(f'<tr><td>{money_cap(x["max"])}</td><td>{E(", ".join(x["approvers"]))}</td></tr>' for x in s["tiers"]) + '</tbody></table></div>')
+    seq = ('<h2>Approval order: what the records show</h2><ul class="pm-terms">'
+           + "".join(f'<li>{E(f["what"])}: <span class="src" data-src="{E(f["record"])}">{E(f["quote"])}</span> {pm_file(f["record"])}</li>' for f in s["sequence_flags"])
+           + f'<li>One role, the Facilities Manager, approves the order, signs the approval checklist and the change request, and verifies completion: {E(", ".join(s["one_approver_steps"]))}. '
+           'The rules allow a single approver at this dollar size. My read: a second person at close-out would separate approving from accepting.</li>'
+           '<li>CR-001 is Palmquay\'s own change request; CO-CR-001 on the Documents tab is the supplier\'s change order that carries it.</li></ul>')
+    notes = ('<p class="muted">The header tile\'s blank sign-off count covers the contractor approval packets on the Onboarding tab; this tab counts the Unit 4B purchase.</p>'
+             '<p class="lead">What an auditor would ask next: who on the building staff checked the delivery (the receipt names no person), '
+             'and who at Finance approved the budget (the funding record names the team only). Both are ROLE ONLY above.</p>'
+             '<p class="muted">What this is and isn\'t: a checklist read from the records; no e-signature or purchasing software is connected, and nothing here signs, approves, or pays.</p>')
+    return head + now + rules + seq + tiers + table + notes
+
+
+def documents_tab():
+    j = ops_load()
+    if not j:
+        return ops_missing("Documents")
+    d = j["documents"]
+    c = d["counts"]
+    head = ('<h2>Documents: signatures and edits as they come in</h2><p class="lead">Nine sample copies of four documents arrive in any order. Each one is sorted '
+            '(a signature, an edit, a duplicate, or a document Palmquay never sent), compared field by field with the version sent, and routed. '
+            f'A change to money or terms is held for its owner. {E(d["limit"])} This is a filing system, not legal advice: the Broker of Record or Legal decides whether a copy binds anyone.</p>')
+    now = (f'<p class="pm-now"><b>This batch:</b> {ov("documents.counts.SIGNATURE", c["SIGNATURE"])} signature copies, {ov("documents.counts.EDIT", c["EDIT"])} edits held, '
+           f'{ov("documents.counts.DUPLICATE", c["DUPLICATE"])} duplicate, {ov("documents.counts.NEW", c["NEW"])} new document.</p>')
+    drows = ""
+    for k, v in d["docs"].items():
+        drows += (f'<tr><td>{E(v["title"])}<div class="pm-path">{E(k)}</div></td><td>{ochip("documents.docs." + k + ".status", v["status"])}</td>'
+                  f'<td class="num">{ov("documents.docs." + k + ".signed", v["signed"])} of {ov("documents.docs." + k + ".required", v["required"])}</td>'
+                  f'<td>{E("; ".join(v["signed_by"])) or "none"}</td><td>{E("; ".join(v["waiting"])) or "nobody"}</td>'
+                  f'<td class="num">{ov("documents.docs." + k + ".days_waiting", v["days_waiting"]) if "days_waiting" in v else ""}</td>'
+                  f'<td class="nowrap">{ov("documents.docs." + k + ".chase_by", v["chase_by"]) if "chase_by" in v else ""}{" <b>overdue</b>" if v.get("overdue") else ""}</td><td>{E(v["owner"])}</td></tr>')
+    docs = (f'<h2>Who still has to sign</h2><p class="lead">Days waiting run from the last copy received to the status date; the chase date is {d["chase_days"]} days after it, the company\'s chase rule.</p>'
+            '<table><thead><tr><th>Document</th><th>Status</th><th class="num">Signed</th><th>Counted signatures</th><th>Waiting on</th><th class="num">Days waiting</th><th>Chase by</th><th>Owner</th></tr></thead><tbody>'
+            + drows + '</tbody></table>')
+    wd = {a["id"]: a.get("withdrawn_by") for a in d["arrivals"]}
+    crow = "".join(f'<tr><td>{E(x["arrival"])}</td><td>{E(x["field"])}</td><td>&ldquo;{E(x["before"])}&rdquo;</td><td>&ldquo;{E(x["after"])}&rdquo;</td>'
+                   f'<td>{E(x["to"])} ({E(j["success"]["people"].get(x["to"], ""))})</td><td>{("held" if x["held"] else "routed") + (", withdrawn by " + wd[x["arrival"]] if wd.get(x["arrival"]) else "")}</td></tr>' for x in d["changes"])
+    changes = ('<h2>What changed: each copy compared with the version sent</h2>' f'<p class="lead">Compared: {E(d["compared"])}.</p><table><thead><tr><th>Arrival</th><th>Field</th><th>Version sent</th><th>Copy that came back</th><th>Goes to</th><th></th></tr></thead><tbody>'
+               + crow + '</tbody></table>')
+    arows = ""
+    for a in d["arrivals"]:
+        flag = ochip("documents.arrivals." + a["id"] + ".flag", a["flag"]) if a.get("flag") else ""
+        note = a.get("note", "") + (f'; withdrawn by {a["withdrawn_by"]}' if a.get("withdrawn_by") else "")
+        arows += (f'<tr><td>{E(a["id"])}</td><td class="nowrap">{E(a["arrived"])}</td><td>{E(a["document"])}</td><td>{E(a["from"])}</td>'
+                  f'<td>{ov("documents.arrivals." + a["id"] + ".type", a["type"])}</td><td>{flag}</td><td>{E(note)}</td></tr>')
+    arr = ('<h2>Every arrival, in order</h2><table><thead><tr><th>#</th><th>Arrived</th><th>Document</th><th>From</th><th>Type</th><th>Flag</th><th>What happens</th></tr></thead><tbody>'
+           + arows + '</tbody></table>')
+    return head + now + docs + changes + arr
+
+
+def marketing_tab():
+    j = ops_load()
+    if not j:
+        return ops_missing("Marketing")
+    m = j["marketing"]
+    L, lay, ex, pb = m["layers"], m["layout"], m["exec"], m["public"]
+    head = ('<h2>Marketing: from records to the public</h2><p class="lead">One set of records feeds every audience. Each layer up shows less detail and stays true: '
+            'every number below is read from the records, and the public page leaves out every name, address, and account. Sample records.</p>')
+    names = [("owners", "Owners under agreement", "owners/"), ("vendors", "Contractors onboarded", "vendors/"), ("unit_4b_files", "Records in the Unit 4B purchase", "projects/unit-4b/"),
+             ("crm_rows", "Owner leads in the CRM", "crm/out/crm.json"), ("call_cards", "Call cards", "crm/calls/"), ("finance_items", "Bill and income lines", "finance/inputs/items.csv"),
+             ("arrivals", "Document arrivals", "ops/inputs/documents/"), ("audit_logs", "Audit logs, each hash-chained", "audit/")]
+    l1 = (f'<h2>1. {E(L[0])}</h2><table><thead><tr><th>Record type</th><th class="num">Count</th><th>Where</th></tr></thead><tbody>'
+          + "".join(f'<tr><td>{E(n)}</td><td class="num">{ov("marketing.layout." + k, lay[k])}</td><td><code class="pm-path">{E(w)}</code></td></tr>' for k, n, w in names) + '</tbody></table>')
+    srows = "".join(f'<tr><td>{E(k)}</td><td class="num">{ov("marketing.sources." + k + ".0", v[0])}</td><td class="num">{ov("marketing.sources." + k + ".1", v[1])}</td></tr>'
+                    for k, v in m["sources"].items())
+    l2 = (f'<h2>2. {E(L[1])}</h2><p class="lead">Leads counted: {ov("marketing.leads_counted", m["leads_counted"])} (a duplicate and a lead who is already an owner are left out). '
+          'Referrals have gone furthest so far; public records bring the most leads. Too few leads to call it a conversion rate yet. The owners in onboarding came before the CRM and '
+          'their sources weren\'t recorded, so this table covers the CRM\'s leads: ' + ov("marketing.notes.open_leads", m["notes"]["open_leads"]) + ' open and ' + ov("marketing.notes.lost_leads", m["notes"]["lost_leads"]) + ' lost. Public records = county records and tax rolls; for-rent-by-owner = the owner\'s own rental listing; '
+          'takeovers = an owner whose current manager is leaving.</p>'
+          '<table><thead><tr><th>Where the lead came from</th><th class="num">Leads</th><th class="num">Reached a walk-through or later</th></tr></thead><tbody>' + srows + '</tbody></table>')
+    l3 = (f'<h2>3. {E(L[2])}</h2><div class="pm-box"><ul class="pm-list">'
+          f'<li>Owners in onboarding: {ov("marketing.exec.doors_now", ex["doors_now"])}. Palmquay\'s Broker of Record has countersigned {ov("marketing.notes.broker_countersigned", m["notes"]["broker_countersigned"])} of their agreements so far, and Whitlock still lacks an owner\'s signature. '
+          f'If every counted open lead signed: {ov("marketing.exec.doors_with_pipeline", ex["doors_with_pipeline"])}, the {ov("marketing.notes.pipeline_doors", m["notes"]["pipeline_doors"])} doors in open leads added (pipeline as of {ov("marketing.notes.pipeline_date", m["notes"]["pipeline_date"])}); the best case.</li>'
+          f'<li>Management fees (recurring): {ov("marketing.exec.december_fees", ex["december_fees"], True)} in December (2 homes rented); {ov("marketing.exec.fees_all_rented", ex["fees_all_rented"], True)} a month once all are rented; '
+          f'{ov("marketing.exec.revenue_per_door", ex["revenue_per_door"], True)} a door a month at full rent.</li>'
+          f'<li>Onboarding: {ov("marketing.exec.owners_ready", ex["owners_ready"])} of 8 owners fully ready; {ov("marketing.exec.days_to_first_payout", ex["days_to_first_payout"])} days from the start of management to a first scheduled payout where a tenant was in place.</li>'
+          f'<li>Cash: {ov("marketing.notes.operating_balance", m["notes"]["operating_balance"], True)} in the operating account, {ov("marketing.exec.runway_months_now", ex["runway_months_now"])} months of runway at today\'s fees (Finances tab).</li></ul></div>')
+    l4 = (f'<h2>4. {E(L[3])}</h2><p class="lead">The page an owner would get. Every number on it comes from the fee schedule or the December records: '
+          f'{ov("marketing.public.fee_pct", pb["fee_pct"])}% management fee, {ov("marketing.public.leasing_fee_pct", pb["leasing_fee_pct"])}% of the first month to place a tenant, '
+          f'payouts on day {ov("marketing.public.payout_day", pb["payout_day"])}, a ${ov("marketing.public.reserve", pb["reserve"])} reserve, '
+          f'owner approval over ${ov("marketing.public.repair_limit", pb["repair_limit"])}, and {ov("marketing.public.days_to_first_payout", pb["days_to_first_payout"])} days to a first payout. '
+          'Left out on purpose: owner and tenant names, addresses, bank digits, and which owners are red.</p>'
+          '<p><a href="../ops/out/owner-one-pager.html">Open the owner one-pager</a> &middot; <a href="../ops/out/owner-one-pager.pdf">PDF</a></p>')
+    return head + l1 + l2 + l3 + l4
+
+
+ROLE_LINKS = [("Project management", [("project", "Project", "charter, schedule, RAID log, gates"), ("signoffs", "Sign-offs", "who signs each step, under which rule"), ("buying", "Buying", "the work itself, step by step"),
                                       ("approve", "Approve and watch it land", "decisions with the proof"), ("checks", "Checks", "how the results are tested"), ("finances", "Finances", "budget against spend, runway"),
                                       ("map", "Map", "how it all fits on one page")]),
-              ("Procurement", [("buying", "Buying", "quotes, approvals, three-way match, close-out"), ("onboarding", "Onboarding", "contractor vetting and controls"),
+              ("Procurement", [("signoffs", "Sign-offs", "every step, who signs it, which rule, the proof"), ("buying", "Buying", "quotes, approvals, three-way match, close-out"), ("documents", "Documents", "signed copies and edits as they arrive"), ("onboarding", "Onboarding", "contractor vetting and controls"),
                                ("audit", "Audit log", "every action, in order"), ("finances", "Finances", "bills, invoices held, the project budget line"), ("checks", "Checks", "how the match and controls are tested")]),
-              ("Customer success", [("owners", "New owners", "owner onboarding, acceptance review, the month's money"),
+              ("Customer success", [("success", "Customer success", "health colors, days to first payout, a 30-60-90 plan"), ("owners", "New owners", "owner onboarding, acceptance review, the month's money"), ("documents", "Documents", "who still has to sign"),
                                     ("onboarding", "Onboarding", "an implementation checklist run on each contractor"),
                                     ("approve", "Approve and watch it land", "fixes a person approves"), ("byhand", "By hand vs. system", "the time it saves")]),
               ("Sales", [("pipeline", "Pipeline", "a CRM of owner leads, with a spreadsheet that syncs both ways and a HubSpot-ready export"),
-                         ("calls", "Calls", "every call card, filled for each lead, and a practice call"),
+                         ("calls", "Calls", "every call card, filled for each lead, and a practice call"), ("marketing", "Marketing", "records to an executive page to a public one-pager"),
                          ("byhand", "By hand vs. system", "demo numbers to sell it with"), ("owners", "New owners", "what the firm earns per door"),
                          ("approve", "Approve and watch it land", "what a buyer would press in a demo")])]
 
@@ -2652,7 +2863,7 @@ def roles_row():
 def page():
     stamp = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
     head_tiles = tiles()
-    secs = {"overview": overview(), "approve": approve_tab(), "byhand": byhand(), "onboarding": onboarding(), "owners": owners_tab(), "buying": buying(), "project": project_tab(), "pipeline": pipeline_tab(), "calls": calls_tab(), "finances": finances_tab(), "checks": checks(), "audit": audit(), "map": diagram()}
+    secs = {"overview": overview(), "approve": approve_tab(), "byhand": byhand(), "onboarding": onboarding(), "owners": owners_tab(), "buying": buying(), "project": project_tab(), "pipeline": pipeline_tab(), "calls": calls_tab(), "finances": finances_tab(), "success": success_tab(), "signoffs": signoffs_tab(), "documents": documents_tab(), "marketing": marketing_tab(), "checks": checks(), "audit": audit(), "map": diagram()}
     nav = "".join(f'<button type="button" data-for="{t}" data-tab-label="{lab}" aria-selected="false">{lab}</button>' for t, lab in TABS)
     body = "".join(f'<section data-tab="{t}" id="tab-{t}"{" class=on" if t == "overview" else ""}>{secs[t]}</section>' for t, _ in TABS)
     body = body.replace('<div class="replay">', '<div class="replay" id="replay" data-rstep="0">')

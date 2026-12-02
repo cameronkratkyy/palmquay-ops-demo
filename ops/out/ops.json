@@ -1,0 +1,830 @@
+{
+ "status_date": "2026-12-01",
+ "rules_version": "1.0",
+ "success": {
+  "owners": [
+   {
+    "id": "brandt",
+    "name": "James Brandt; Kelly Brandt",
+    "days_since_start": 16,
+    "term": "12 months, renews monthly after that",
+    "home": "3-bed house, Gullhaven Ter, Bradenton",
+    "fit": "ACCEPT",
+    "fit_flags": [],
+    "health": "Green",
+    "reasons": [],
+    "effective": "2026-11-15",
+    "first_payout": "2026-12-10",
+    "ttv_days": 25,
+    "status": "READY",
+    "rented": true
+   },
+   {
+    "id": "coralwick",
+    "name": "Coralwick Rentals LLC",
+    "days_since_start": 16,
+    "term": "12 months, renews monthly after that",
+    "home": "3-bed townhome, Driftmark Way, Lakewood Ranch",
+    "fit": "ACCEPT",
+    "fit_flags": [],
+    "health": "Red",
+    "reasons": [
+     {
+      "code": "ACH_NAME_MISMATCH",
+      "file": "owners/coralwick/intake.json",
+      "text": "The bank account isn't in the owner's name",
+      "gates": [
+       "money"
+      ]
+     }
+    ],
+    "effective": "2026-11-15",
+    "first_payout": null,
+    "ttv_days": null,
+    "status": "BLOCKED",
+    "rented": false
+   },
+   {
+    "id": "fontaine",
+    "name": "Claire Fontaine",
+    "days_since_start": 16,
+    "term": "12 months, renews monthly after that",
+    "home": "2-bed house, Brinemoor Dr, Venice",
+    "fit": "ACCEPT",
+    "fit_flags": [],
+    "health": "Red",
+    "reasons": [
+     {
+      "code": "FOREIGN_TAX_REVIEW",
+      "file": "owners/fontaine/intake.json",
+      "text": "Foreign owner, no tax form: the Controller and the owner's tax adviser decide",
+      "gates": [
+       "money"
+      ]
+     }
+    ],
+    "effective": "2026-11-15",
+    "first_payout": null,
+    "ttv_days": null,
+    "status": "BLOCKED",
+    "rented": false
+   },
+   {
+    "id": "haddad",
+    "name": "Beverly Haddad",
+    "days_since_start": 16,
+    "term": "12 months, renews monthly after that",
+    "home": "3-bed house, Lanternfish Cir, Venice",
+    "fit": "ACCEPT",
+    "fit_flags": [],
+    "health": "Red",
+    "reasons": [
+     {
+      "code": "DEPOSIT_SHORT",
+      "file": "owners/haddad/intake.json",
+      "text": "Less deposit came over than the lease says",
+      "gates": [
+       "money",
+       "leasing"
+      ]
+     },
+     {
+      "code": "INSURANCE_NOT_LANDLORD",
+      "file": "owners/haddad/intake.json",
+      "text": "A homeowner policy: the agent must confirm it covers a rental",
+      "gates": [
+       "accepted"
+      ]
+     },
+     {
+      "code": "held",
+      "file": "money/out/statements.json",
+      "text": "$640.00 held this month for the owner's approval",
+      "gates": [
+       "money"
+      ]
+     }
+    ],
+    "effective": "2026-11-15",
+    "first_payout": "2026-12-10",
+    "ttv_days": 25,
+    "status": "BLOCKED",
+    "rented": true
+   },
+   {
+    "id": "marsh",
+    "name": "Helen Marsh",
+    "days_since_start": 16,
+    "term": "12 months, renews monthly after that",
+    "home": "2-bed condo, Seagrape Hollow Way, Bradenton",
+    "fit": "CONDITIONAL",
+    "fit_flags": [
+     "RENT_ABOVE_EVIDENCE"
+    ],
+    "health": "Yellow",
+    "reasons": [
+     {
+      "code": "ASSOCIATION_APPROVAL",
+      "file": "owners/marsh/intake.json",
+      "text": "The association approves every lease before move-in",
+      "gates": [
+       "leasing"
+      ]
+     },
+     {
+      "code": "CONDITIONAL",
+      "file": "money/out/acceptance.json",
+      "text": "fit review accepted with conditions: RENT_ABOVE_EVIDENCE",
+      "gates": []
+     }
+    ],
+    "effective": "2026-11-15",
+    "first_payout": null,
+    "ttv_days": null,
+    "status": "HOLD",
+    "rented": false
+   },
+   {
+    "id": "petrakis",
+    "name": "Nadia Petrakis",
+    "days_since_start": 16,
+    "term": "12 months, renews monthly after that",
+    "home": "4-bed house, Kestrelwood Ct, Sarasota",
+    "fit": "ACCEPT",
+    "fit_flags": [],
+    "health": "Yellow",
+    "reasons": [
+     {
+      "code": "OWNER_NOT_ON_COUNTY_RECORD",
+      "file": "owners/petrakis/intake.json",
+      "text": "The county record shows a different owner than the agreement",
+      "gates": [
+       "accepted"
+      ]
+     }
+    ],
+    "effective": "2026-11-15",
+    "first_payout": null,
+    "ttv_days": null,
+    "status": "BLOCKED",
+    "rented": false
+   },
+   {
+    "id": "varma",
+    "name": "Sunita Varma",
+    "days_since_start": 16,
+    "term": "12 months, renews monthly after that",
+    "home": "2-bed condo, Heronmark Blvd, Sarasota",
+    "fit": "ACCEPT",
+    "fit_flags": [],
+    "health": "Red",
+    "reasons": [
+     {
+      "code": "MANAGER_NOT_ADDITIONAL_INSURED",
+      "file": "owners/varma/intake.json",
+      "text": "Palmquay isn't named as additional insured",
+      "gates": [
+       "accepted"
+      ]
+     },
+     {
+      "code": "MISSING_W9",
+      "file": "owners/varma/intake.json",
+      "text": "No W-9 from a US owner",
+      "gates": [
+       "money"
+      ]
+     }
+    ],
+    "effective": "2026-11-15",
+    "first_payout": null,
+    "ttv_days": null,
+    "status": "BLOCKED",
+    "rented": false
+   },
+   {
+    "id": "whitlock",
+    "name": "Gregory Whitlock; Ana Whitlock",
+    "days_since_start": 16,
+    "term": "12 months, renews monthly after that",
+    "home": "3-bed house, Saltwhistle Ln, Sarasota",
+    "fit": "CONDITIONAL",
+    "fit_flags": [
+     "RENT_ABOVE_EVIDENCE",
+     "REPAIRS_NEED_FUNDING"
+    ],
+    "health": "Yellow",
+    "reasons": [
+     {
+      "code": "AGREEMENT_UNSIGNED_OWNER",
+      "file": "owners/whitlock/intake.json",
+      "text": "An owner on the county record hasn't signed the agreement",
+      "gates": [
+       "accepted"
+      ]
+     },
+     {
+      "code": "LEAD_DISCLOSURE_MISSING",
+      "file": "owners/whitlock/intake.json",
+      "text": "Built before 1978, no lead-paint disclosure",
+      "gates": [
+       "leasing"
+      ]
+     },
+     {
+      "code": "CONDITIONAL",
+      "file": "money/out/acceptance.json",
+      "text": "fit review accepted with conditions: RENT_ABOVE_EVIDENCE, REPAIRS_NEED_FUNDING",
+      "gates": []
+     }
+    ],
+    "effective": "2026-11-15",
+    "first_payout": null,
+    "ttv_days": null,
+    "status": "BLOCKED",
+    "rented": false
+   }
+  ],
+  "counts": {
+   "Red": 4,
+   "Yellow": 3,
+   "Green": 1
+  },
+  "review": {
+   "opening": 50000,
+   "rent": 235000,
+   "fee": 21150,
+   "held": 64000,
+   "reserve": 50000,
+   "payout": 149850,
+   "deposit_lease": 240000,
+   "deposit_moved": 220000,
+   "deposit_gap": 20000,
+   "repair_limit": 50000,
+   "quote": 64000,
+   "bank_last4": "5208",
+   "lease_end": "2027-02-28",
+   "days_to_lease_end": 89,
+   "next_payout": "2027-01-10"
+  },
+  "plan": {
+   "owner": "haddad",
+   "start": "2026-11-15",
+   "day30": "2026-12-15",
+   "day60": "2027-01-14",
+   "day90": "2027-02-13"
+  },
+  "quote": {
+   "vendor": "Mangrove Plumbing Co. (fictional)",
+   "ref": "MPC-0412",
+   "what": "Quote: replace the water heater's dripping drain valve (hot water still works; not urgent)"
+  },
+  "tenant_from": "Tidewell Rentals (fictional), the outgoing manager",
+  "hold_rule": "The management agreement lets Palmquay hold back owner funds for a repair quote or bill awaiting the owner's approval, on that owner's ledger only, until the owner answers.",
+  "people": {
+   "_source": "company/owner-team.md and company/people.md: each name sits on the same line as its role",
+   "Broker of Record": "Gail Mercer",
+   "Trust Accountant": "Owen Pratt",
+   "Property Manager": "Lena Ortiz",
+   "Owner Onboarding Coordinator": "Talia Brooks",
+   "Facilities Manager": "Dana Reyes",
+   "Procurement Lead": "Marcus Hale"
+  },
+  "health_rules": [
+   {
+    "color": "Red",
+    "meaning": "the owner's money is stuck: an open onboarding item on the money gate, or owner funds held this month for the owner's approval",
+    "test": "any open issue whose gates include money, or a held amount above 0 on this month's statement"
+   },
+   {
+    "color": "Yellow",
+    "meaning": "onboarding items are open, but none stops the owner's money",
+    "test": "any open issue, or a fit decision with conditions"
+   },
+   {
+    "color": "Green",
+    "meaning": "nothing open",
+    "test": "no open issue, no hold, fit accepted"
+   }
+  ]
+ },
+ "signoffs": {
+  "steps": [
+   {
+    "id": "1",
+    "step": "Request",
+    "file": "projects/unit-4b/request.md",
+    "who": "Property Manager",
+    "rule": "a named requester and a date",
+    "lines": [
+     {
+      "file": "projects/unit-4b/request.md",
+      "text": "Requested by: Lena Ortiz, Property Manager (fictional)",
+      "status": "SIGNED",
+      "n": 0,
+      "label": "1"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "step": "Funding",
+    "file": "projects/unit-4b/funding.md",
+    "who": "Finance (budget owner)",
+    "rule": "an approved amount before anything is bought",
+    "lines": [
+     {
+      "file": "projects/unit-4b/funding.md",
+      "text": "Budget owner: Finance",
+      "status": "ROLE ONLY",
+      "n": 1,
+      "label": "2"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "step": "Quotes",
+    "file": "projects/unit-4b/out/quotes.json",
+    "who": "Procurement (by the purchasing rules)",
+    "rule": "procurement type by order total; lines over the line minimum need prices from the minimum number of suppliers",
+    "lines": []
+   },
+   {
+    "id": "4",
+    "step": "Purchase request",
+    "file": "projects/unit-4b/out/purchase-request-draft.md",
+    "who": "Facilities Manager",
+    "rule": "approver tier by order total",
+    "lines": [
+     {
+      "file": "projects/unit-4b/out/purchase-request-draft.md",
+      "text": "Approved by: ____________________   Date: __________",
+      "status": "BLANK",
+      "n": 2,
+      "label": "4"
+     }
+    ]
+   },
+   {
+    "id": "5",
+    "step": "Purchase order approved",
+    "file": "projects/unit-4b/approved/po-PQ-1042.md",
+    "who": "Facilities Manager",
+    "rule": "approver tier by order total",
+    "lines": [
+     {
+      "file": "projects/unit-4b/approved/po-PQ-1042.md",
+      "text": "Approved by: Dana Reyes, Facilities Manager (fictional)",
+      "status": "SIGNED",
+      "n": 3,
+      "label": "5"
+     }
+    ]
+   },
+   {
+    "id": "6",
+    "step": "Approval checklist",
+    "file": "projects/unit-4b/controls/approval-request.md",
+    "who": "Facilities Manager",
+    "rule": "certifies the record; writes a justification for each single-source line",
+    "lines": [
+     {
+      "file": "projects/unit-4b/controls/approval-request.md",
+      "text": "Approved by: ____________________   Date: __________",
+      "status": "BLANK",
+      "n": 4,
+      "label": "6"
+     }
+    ]
+   },
+   {
+    "id": "7",
+    "step": "Change request CR-001",
+    "file": "projects/unit-4b/out/change-request-CR-001.md",
+    "who": "Facilities Manager",
+    "rule": "a change after approval restarts at the first approver; approver tier by the new total",
+    "lines": [
+     {
+      "file": "projects/unit-4b/out/change-request-CR-001.md",
+      "text": "Approved by: ____________________   Date: __________",
+      "status": "BLANK",
+      "n": 5,
+      "label": "7"
+     }
+    ]
+   },
+   {
+    "id": "8",
+    "step": "Receipt",
+    "file": "projects/unit-4b/received/receipt-2026-11-12.md",
+    "who": "Building staff",
+    "rule": "a named person checks what arrived",
+    "lines": [
+     {
+      "file": "projects/unit-4b/received/receipt-2026-11-12.md",
+      "text": "Signed by: building staff (fictional)",
+      "status": "ROLE ONLY",
+      "n": 6,
+      "label": "8"
+     }
+    ]
+   },
+   {
+    "id": "9",
+    "step": "Supplier completion",
+    "file": "projects/unit-4b/closeout/2026-11-12-gulfweave-completion.md",
+    "who": "Supplier",
+    "rule": "the supplier states its items were delivered",
+    "lines": [
+     {
+      "file": "projects/unit-4b/closeout/2026-11-12-gulfweave-completion.md",
+      "text": "Signed by: Paula Vance, Delivery Manager (fictional)",
+      "status": "SIGNED",
+      "n": 7,
+      "label": "9"
+     }
+    ]
+   },
+   {
+    "id": "10",
+    "step": "Invoice match",
+    "file": "projects/unit-4b/out/match.md",
+    "who": "Accounts payable",
+    "rule": "order, receipt, and invoice agree before payment",
+    "lines": []
+   },
+   {
+    "id": "11",
+    "step": "Freight credit",
+    "file": "projects/unit-4b/exceptions/credit-request-gulfweave-2026-11-12.md",
+    "who": "Procurement",
+    "rule": "a short delivery gets a credit request",
+    "lines": []
+   },
+   {
+    "id": "12",
+    "step": "Completion certificate",
+    "file": "projects/unit-4b/controls/completion-certificate.md",
+    "who": "Supplier, then Facilities Manager",
+    "rule": "two signatures, only after every item is received and checked",
+    "lines": [
+     {
+      "file": "projects/unit-4b/controls/completion-certificate.md",
+      "text": "Signature: ____________________   Name: ____________________   Date: __________",
+      "status": "BLANK",
+      "n": 8,
+      "label": "12a"
+     },
+     {
+      "file": "projects/unit-4b/controls/completion-certificate.md",
+      "text": "Signature: ____________________   Name: ____________________   Date: __________",
+      "status": "BLANK",
+      "n": 9,
+      "label": "12b"
+     }
+    ]
+   }
+  ],
+  "lines": 10,
+  "counts": {
+   "SIGNED": 3,
+   "ROLE ONLY": 2,
+   "BLANK": 5
+  },
+  "ai_signed": 0,
+  "purchases": {
+   "PQ-1042": {
+    "total": 4898,
+    "type": "Standard purchase",
+    "lines_over_min": [
+     "GW-BED-Q",
+     "MH-DR-60",
+     "MH-SOF-118"
+    ],
+    "min_suppliers": 2,
+    "approvers": [
+     "Facilities Manager"
+    ]
+   },
+   "CR-001": {
+    "total": 5308,
+    "type": "Standard purchase",
+    "approvers": [
+     "Facilities Manager"
+    ],
+    "over_budget": 108
+   }
+  },
+  "sequence_flags": [
+   {
+    "what": "the purchase order was approved before the approval checklist was added, and the purchase request's own line is still blank",
+    "record": "projects/unit-4b/controls/approval-request.md",
+    "quote": "Order PQ-1042 was approved on 2026-11-06, before this checklist was added. This form records what the checklist finds, for the file."
+   },
+   {
+    "what": "single-source lines still need a person's written justification",
+    "record": "projects/unit-4b/controls/approval-request.md",
+    "quote": "Still needs a person's written justification: GW-BED-Q, MH-DR-60."
+   }
+  ],
+  "types": [
+   {
+    "name": "Small purchase",
+    "max": 2500,
+    "competition": "one written quote or catalog price"
+   },
+   {
+    "name": "Standard purchase",
+    "max": 25000,
+    "competition": "every order line over $500 needs in-spec prices from at least 2 approved suppliers (written quotes or catalog prices)"
+   },
+   {
+    "name": "Formal bid",
+    "max": null,
+    "competition": "an advertised request for proposals with written scoring; the Procurement Lead approves the method"
+   }
+  ],
+  "tiers": [
+   {
+    "max": 10000,
+    "approvers": [
+     "Facilities Manager"
+    ]
+   },
+   {
+    "max": 50000,
+    "approvers": [
+     "Facilities Manager",
+     "Procurement Lead"
+    ]
+   },
+   {
+    "max": null,
+    "approvers": [
+     "Facilities Manager",
+     "Procurement Lead",
+     "Legal",
+     "Finance"
+    ]
+   }
+  ],
+  "one_approver_steps": [
+   "Approval checklist",
+   "Change request CR-001",
+   "Completion certificate",
+   "Purchase order approved",
+   "Purchase request"
+  ],
+  "competition": "every order line over $500 needs in-spec prices from at least 2 approved suppliers (written quotes or catalog prices)",
+  "line_min": 500
+ },
+ "documents": {
+  "chase_days": 7,
+  "compared": "every row of each document's field table; the signature table is read separately",
+  "arrivals": [
+   {
+    "id": "A1",
+    "arrived": "2026-11-16 09:12",
+    "document": "PQ-MA-0201",
+    "from": "Gregory Whitlock",
+    "file": "ops/inputs/documents/incoming/A1-whitlock-returned.md",
+    "sha": "8d3dd2f56d77",
+    "type": "SIGNATURE"
+   },
+   {
+    "id": "A2",
+    "arrived": "2026-11-16 15:40",
+    "document": "PQ-MA-0201",
+    "from": "Gregory Whitlock",
+    "file": "ops/inputs/documents/incoming/A2-whitlock-resend.md",
+    "sha": "8d3dd2f56d77",
+    "type": "DUPLICATE",
+    "flag": "DUPLICATE",
+    "note": "same file as A1; nothing to do"
+   },
+   {
+    "id": "A3",
+    "arrived": "2026-11-17 11:05",
+    "document": "PQ-MA-0201",
+    "from": "Ana Whitlock",
+    "file": "ops/inputs/documents/incoming/A3-whitlock-ana.md",
+    "sha": "b00ecd2dbbf6",
+    "type": "EDIT",
+    "flag": "CHANGE_HELD",
+    "note": "a commercial field changed; held for its owner, and a signature on this copy does not count"
+   },
+   {
+    "id": "A4",
+    "arrived": "2026-11-18 10:20",
+    "document": "HOA-MARSH",
+    "from": "Heronwood Isles Owners Association",
+    "file": "ops/inputs/documents/incoming/A4-marsh-association.md",
+    "sha": "7ef8b00d0462",
+    "type": "NEW",
+    "note": "not sent by Palmquay; routed to the Property Manager to check against owners/marsh/intake.json ASSOCIATION_APPROVAL"
+   },
+   {
+    "id": "A5",
+    "arrived": "2026-11-19 08:47",
+    "document": "KC-ACK-PQ-1042",
+    "from": "Keystone Coast Furniture",
+    "file": "ops/inputs/documents/incoming/A5-keystone-ack.md",
+    "sha": "6b728334651d",
+    "type": "EDIT",
+    "flag": "CHANGE_HELD",
+    "note": "a commercial field changed; held for its owner, and a signature on this copy does not count",
+    "withdrawn_by": "A9"
+   },
+   {
+    "id": "A6",
+    "arrived": "2026-11-19 14:02",
+    "document": "CO-CR-001",
+    "from": "Gulfweave Furnishings",
+    "file": "ops/inputs/documents/incoming/A6-gulfweave-co.md",
+    "sha": "f8a5ebd503e7",
+    "type": "SIGNATURE",
+    "flag": "WRONG_SIGNER",
+    "note": "Brett Sorensen (Sales Associate) is not on the signer list; the signature does not count"
+   },
+   {
+    "id": "A7",
+    "arrived": "2026-11-20 09:30",
+    "document": "CO-CR-001",
+    "from": "Gulfweave Furnishings",
+    "file": "ops/inputs/documents/incoming/A7-gulfweave-co.md",
+    "sha": "040fe814452f",
+    "type": "SIGNATURE",
+    "flag": "MISSING_INITIAL",
+    "note": "Paula Vance signed but did not initial: Line added; the signature does not count"
+   },
+   {
+    "id": "A8",
+    "arrived": "2026-11-21 13:15",
+    "document": "CO-CR-001",
+    "from": "Gulfweave Furnishings",
+    "file": "ops/inputs/documents/incoming/A8-gulfweave-co.md",
+    "sha": "78425045cdaa",
+    "type": "SIGNATURE"
+   },
+   {
+    "id": "A9",
+    "arrived": "2026-11-21 16:44",
+    "document": "KC-ACK-PQ-1042",
+    "from": "Keystone Coast Furniture",
+    "file": "ops/inputs/documents/incoming/A9-keystone-ack.md",
+    "sha": "eec1a117a81e",
+    "type": "SIGNATURE",
+    "note": "matches the version sent, so the held change in A5 is withdrawn"
+   }
+  ],
+  "changes": [
+   {
+    "arrival": "A3",
+    "field": "Management fee",
+    "before": "9% of rent collected",
+    "after": "8% of rent collected",
+    "to": "Broker of Record",
+    "held": true
+   },
+   {
+    "arrival": "A5",
+    "field": "KC-LMP-14N quantity",
+    "before": "2",
+    "after": "1",
+    "to": "Facilities Manager",
+    "held": true
+   }
+  ],
+  "docs": {
+   "PQ-MA-0201": {
+    "status": "CHANGE HELD",
+    "signed": 1,
+    "required": 3,
+    "title": "Whitlock management agreement",
+    "owner": "Owner Onboarding Coordinator",
+    "signed_by": [
+     "Gregory Whitlock (2026-11-02, A1)"
+    ],
+    "waiting": [
+     "Ana Whitlock (Owner)",
+     "Gail Mercer (Broker of Record)"
+    ],
+    "days_waiting": 14,
+    "chase_by": "2026-11-24",
+    "overdue": true
+   },
+   "KC-ACK-PQ-1042": {
+    "status": "FULLY SIGNED",
+    "signed": 1,
+    "required": 1,
+    "title": "Keystone order acknowledgment",
+    "owner": "Facilities Manager",
+    "signed_by": [
+     "Rosa Kim (2026-11-21, A9)"
+    ],
+    "waiting": []
+   },
+   "CO-CR-001": {
+    "status": "PARTLY SIGNED",
+    "signed": 1,
+    "required": 2,
+    "title": "Gulfweave change order for CR-001",
+    "owner": "Facilities Manager",
+    "signed_by": [
+     "Paula Vance (2026-11-21, A8)"
+    ],
+    "waiting": [
+     "Dana Reyes (Facilities Manager)"
+    ],
+    "days_waiting": 10,
+    "chase_by": "2026-11-28",
+    "overdue": true
+   },
+   "HOA-MARSH": {
+    "status": "RECEIVED",
+    "signed": 0,
+    "required": 0,
+    "title": "Marsh association approval",
+    "owner": "Property Manager",
+    "signed_by": [],
+    "waiting": []
+   }
+  },
+  "counts": {
+   "SIGNATURE": 5,
+   "EDIT": 2,
+   "DUPLICATE": 1,
+   "NEW": 1
+  },
+  "limit": "A folder stands in for an inbox, and no e-signature product is connected. A person checks each arrival before any owner or project record changes."
+ },
+ "marketing": {
+  "layout": {
+   "owners": 8,
+   "vendors": 8,
+   "unit_4b_files": 47,
+   "crm_rows": 16,
+   "call_cards": 35,
+   "finance_items": 9,
+   "arrivals": 9,
+   "audit_logs": 10
+  },
+  "sources": {
+   "Public records": [
+    5,
+    1
+   ],
+   "For-rent-by-owner listings": [
+    3,
+    2
+   ],
+   "Referrals": [
+    3,
+    3
+   ],
+   "Takeovers": [
+    2,
+    1
+   ],
+   "Other": [
+    1,
+    0
+   ]
+  },
+  "leads_counted": 14,
+  "exec": {
+   "doors_now": 8,
+   "doors_with_pipeline": 25,
+   "revenue_per_door": 21094,
+   "december_fees": 39600,
+   "fees_all_rented": 168750,
+   "owners_ready": 1,
+   "days_to_first_payout": 25,
+   "runway_months_now": "3.4"
+  },
+  "public": {
+   "fee_pct": 9,
+   "repair_limit": 500,
+   "payout_day": 10,
+   "reserve": 500,
+   "leasing_fee_pct": 75,
+   "days_to_first_payout": 25
+  },
+  "layers": [
+   "How the records are laid out",
+   "Internal marketing: where owner leads come from",
+   "Executive one-pager",
+   "Public: the owner one-pager"
+  ],
+  "notes": {
+   "operating_balance": 1850000,
+   "pipeline_doors": 17,
+   "pipeline_date": "2026-11-12",
+   "broker_countersigned": 0,
+   "open_leads": 13,
+   "lost_leads": 1,
+   "won_have_source": false
+  }
+ }
+}
