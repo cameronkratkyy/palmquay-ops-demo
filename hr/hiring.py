@@ -21,6 +21,14 @@ import sys
 ARGS = sys.argv[1:]
 
 
+def shown_dir(path):
+    """The folder as a path from the repo when it is on the same drive; the full path when it isn't (Windows can't relate two drives)."""
+    try:
+        return os.path.relpath(path, ROOT)
+    except ValueError:
+        return path
+
+
 def opt(name, default=None):
     return ARGS[ARGS.index(name) + 1] if name in ARGS else default
 
@@ -842,4 +850,4 @@ if __name__ == "__main__":
         for s in ([which] if which else list(STEPS)):
             log(STEPS[s], DETAIL[s])
     print(f"hiring: {len(EVENTS)} events, {len(CANDS)} candidates, {len(REQS)} requisitions; overdue {len(queue['overdue'])}, due today {len(queue['due_today'])}; "
-          f"{len(files)} drafts in {os.path.relpath(OUT, ROOT)}; nothing sent, scheduled, decided, or signed")
+          f"{len(files)} drafts in {shown_dir(OUT)}; nothing sent, scheduled, decided, or signed")
