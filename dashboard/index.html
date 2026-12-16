@@ -17,7 +17,7 @@ code,.code{background:var(--soft);padding:1px 4px;border-radius:4px}.id.plain{fo
 .src{border-bottom:1px dotted #8a8983}.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;white-space:nowrap}
 .chip i{font-style:normal;display:inline-grid;place-items:center;min-width:16px;height:16px;border-radius:8px;color:#fff;font-size:9px;padding:0 3px}
 .st-READY i,.st-OK i,.st-PASS i,.st-DONE i{background:var(--good)}.st-HOLD i,.st-WAITING i{background:var(--warn);color:#0b0b0b}
-.st-BLOCKED i,.st-FAIL i{background:var(--crit)}.st-PERSON i{background:var(--serious)}.st-SUBMITTED i{background:#8f8e88}
+.st-BLOCKED i,.st-FAIL i,.st-LATE i{background:var(--crit)}.st-PERSON i{background:var(--serious)}.st-SUBMITTED i{background:#8f8e88}
 details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:6px 10px}summary{cursor:pointer;padding:2px 0}
 pre{white-space:pre-wrap;font:12px/1.45 Consolas,"Cascadia Mono",monospace;background:#fbfbf9;border:1px solid var(--line);padding:10px;border-radius:6px;max-height:460px;overflow:auto}
 .stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:4px 0 10px}.stage{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:10px 11px;font-size:12.5px}.sname{font-weight:600;font-size:14px}.snum{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;margin-right:4px}.slab{font-size:11px;color:var(--ink2);margin-top:7px}.qbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 10px}.qbar>div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:18px;font-weight:600}.qbar .lab{display:block;font-size:12px;font-weight:400;color:var(--ink2)}.money{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-weight:600}.money .lab{display:block;font-size:12px;font-weight:400;color:var(--ink2)}.money .arr{color:var(--ink2)}td.nw{white-space:nowrap}tr.stagerow th{background:var(--soft);font-size:12px;letter-spacing:.02em}@media (max-width:760px){.stages,.qbar{grid-template-columns:1fr}}.stages.four{grid-template-columns:repeat(4,minmax(0,1fr))}.qbar.six{grid-template-columns:repeat(6,minmax(0,1fr))}.scroll{overflow-x:auto}@media (max-width:760px){.stages.four,.qbar.six{grid-template-columns:1fr}nav{flex-wrap:wrap}main{padding:6px 14px 48px}header{padding:14px 14px 0}}.budget{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0}.bnums{display:flex;gap:28px;flex-wrap:wrap;font-size:15px;font-weight:600}
@@ -111,7 +111,7 @@ section[data-tab=contacts]:not([data-ct-view]) [data-ct-pane=people]{display:blo
 .ct-spoke{stroke:#b9c7d4;stroke-width:1.2}.ct-tie{stroke:#cfd8e0;stroke-width:1}.ct-person{fill:#fff;stroke-width:2;cursor:pointer}#ct-ego circle[data-node-type=company]{cursor:pointer;stroke:#fff;stroke-width:1.5}
 #ct-ego circle:hover{stroke:#222}.ct-label{font-size:11.5px;fill:#33475b}.ct-center{font-size:12px;font-weight:600;fill:#fff;pointer-events:none}
 @media (max-width:1000px){.ct-grid{grid-template-columns:1fr}.ct-panel{position:static}}
-</style></head><body data-rendered="0" data-errors="0"><header><div class="top"><h1>Palmquay Properties &middot; AI operations dashboard</h1><div class="stamp">Fictional company with sample records. Built 2026-12-02 12:42 from those records; a test recounts every number in its tiles and tables. <a href="../video/">Watch the walkthrough</a></div>
+</style></head><body data-rendered="0" data-errors="0"><header><div class="top"><h1>Palmquay Properties &middot; AI operations dashboard</h1><div class="stamp">Fictional company with sample records. Built 2026-12-16 00:00 from those records; a test recounts every number in its tiles and tables. <a href="../video/">Watch the walkthrough</a></div>
 </div>
 <div class="tiles" data-audit><div class="tile"><div class="lab">Vendors</div>
 <div class="big"><span class="n" data-k="v.total">8</span></div>
@@ -130,7 +130,7 @@ section[data-tab=contacts]:not([data-ct-view]) [data-ct-pane=people]{display:blo
 <div class="small"><span class="n" data-k="i.onb">6</span> onboarding · <span class="n" data-k="i.buy">13</span> buying · <span class="n" data-k="i.ctl">6</span> controls</div>
 </div>
 <div class="tile"><div class="lab">Checks in the suite</div>
-<div class="big"><span class="n" data-k="c.suite">179</span></div>
+<div class="big"><span class="n" data-k="c.suite">191</span></div>
 <div class="small"><span class="n" data-k="c.pass">53</span> of <span class="n" data-k="c.total">53</span> re-run at build <span class="chip st-PASS"><i aria-hidden="true">&#10003;</i>PASS</span> · all run on each push</div>
 </div>
 <div class="tile"><div class="lab">Audit log rows</div>
@@ -142,7 +142,7 @@ section[data-tab=contacts]:not([data-ct-view]) [data-ct-pane=people]{display:blo
 <div class="small"><span class="n" data-k="g.drafts">9</span> drafts unsent · <span class="n" data-k="g.blank">9</span> sign-offs blank</div>
 </div>
 </div>
-<nav><button type="button" data-for="overview" data-tab-label="Overview" aria-selected="false">Overview</button><button type="button" data-for="approve" data-tab-label="Approve and watch it land" aria-selected="false">Approve and watch it land</button><button type="button" data-for="byhand" data-tab-label="By hand vs. system" aria-selected="false">By hand vs. system</button><button type="button" data-for="onboarding" data-tab-label="Onboarding" aria-selected="false">Onboarding</button><button type="button" data-for="owners" data-tab-label="New owners" aria-selected="false">New owners</button><button type="button" data-for="buying" data-tab-label="Buying" aria-selected="false">Buying</button><button type="button" data-for="project" data-tab-label="Project" aria-selected="false">Project</button><button type="button" data-for="pipeline" data-tab-label="Pipeline" aria-selected="false">Pipeline</button><button type="button" data-for="outreach" data-tab-label="Outreach" aria-selected="false">Outreach</button><button type="button" data-for="calls" data-tab-label="Calls" aria-selected="false">Calls</button><button type="button" data-for="contacts" data-tab-label="Contacts" aria-selected="false">Contacts</button><button type="button" data-for="finances" data-tab-label="Finances" aria-selected="false">Finances</button><button type="button" data-for="success" data-tab-label="Customer success" aria-selected="false">Customer success</button><button type="button" data-for="signoffs" data-tab-label="Sign-offs" aria-selected="false">Sign-offs</button><button type="button" data-for="documents" data-tab-label="Documents" aria-selected="false">Documents</button><button type="button" data-for="marketing" data-tab-label="Marketing" aria-selected="false">Marketing</button><button type="button" data-for="checks" data-tab-label="Checks" aria-selected="false">Checks</button><button type="button" data-for="audit" data-tab-label="Audit log" aria-selected="false">Audit log</button><button type="button" data-for="map" data-tab-label="Map" aria-selected="false">Map</button></nav></header><main><section data-tab="overview" id="tab-overview" class=on><h2>Who works at Palmquay</h2><p class="lead">Palmquay Properties, a fictional property management company based in Sarasota, Florida. Manages 14 commercial and apartment buildings in Sarasota and Manatee counties. Each department has one owner and the AI helpers whose work lands on them: the AI drafts and checks, and the person decides.</p><div class="org" data-org data-hub><div class="people"><div class="person" data-person="Lena Ortiz" style="--pc:#1d6fa5"><svg class="avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--pc)"/><circle cx="20" cy="15" r="7" fill="#fff" fill-opacity=".92"/><path d="M7 35c2.5-7.5 7.5-10.5 13-10.5S30.5 27.5 33 35" fill="#fff" fill-opacity=".92"/></svg><div class="pname">Lena Ortiz</div>
+<nav><button type="button" data-for="overview" data-tab-label="Overview" aria-selected="false">Overview</button><button type="button" data-for="approve" data-tab-label="Approve and watch it land" aria-selected="false">Approve and watch it land</button><button type="button" data-for="byhand" data-tab-label="By hand vs. system" aria-selected="false">By hand vs. system</button><button type="button" data-for="onboarding" data-tab-label="Onboarding" aria-selected="false">Onboarding</button><button type="button" data-for="owners" data-tab-label="New owners" aria-selected="false">New owners</button><button type="button" data-for="hiring" data-tab-label="Hiring" aria-selected="false">Hiring</button><button type="button" data-for="buying" data-tab-label="Buying" aria-selected="false">Buying</button><button type="button" data-for="project" data-tab-label="Project" aria-selected="false">Project</button><button type="button" data-for="pipeline" data-tab-label="Pipeline" aria-selected="false">Pipeline</button><button type="button" data-for="outreach" data-tab-label="Outreach" aria-selected="false">Outreach</button><button type="button" data-for="calls" data-tab-label="Calls" aria-selected="false">Calls</button><button type="button" data-for="contacts" data-tab-label="Contacts" aria-selected="false">Contacts</button><button type="button" data-for="finances" data-tab-label="Finances" aria-selected="false">Finances</button><button type="button" data-for="success" data-tab-label="Customer success" aria-selected="false">Customer success</button><button type="button" data-for="signoffs" data-tab-label="Sign-offs" aria-selected="false">Sign-offs</button><button type="button" data-for="documents" data-tab-label="Documents" aria-selected="false">Documents</button><button type="button" data-for="marketing" data-tab-label="Marketing" aria-selected="false">Marketing</button><button type="button" data-for="checks" data-tab-label="Checks" aria-selected="false">Checks</button><button type="button" data-for="audit" data-tab-label="Audit log" aria-selected="false">Audit log</button><button type="button" data-for="map" data-tab-label="Map" aria-selected="false">Map</button></nav></header><main><section data-tab="overview" id="tab-overview" class=on><h2>Who works at Palmquay</h2><p class="lead">Palmquay Properties, a fictional property management company based in Sarasota, Florida. Manages 14 commercial and apartment buildings in Sarasota and Manatee counties. Each department has one owner and the AI helpers whose work lands on them: the AI drafts and checks, and the person decides.</p><div class="org" data-org data-hub><div class="people"><div class="person" data-person="Lena Ortiz" style="--pc:#1d6fa5"><svg class="avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--pc)"/><circle cx="20" cy="15" r="7" fill="#fff" fill-opacity=".92"/><path d="M7 35c2.5-7.5 7.5-10.5 13-10.5S30.5 27.5 33 35" fill="#fff" fill-opacity=".92"/></svg><div class="pname">Lena Ortiz</div>
 <div class="title">Property Manager</div>
 <div class="dept">Property management</div>
 <div class="does">Asked for Unit 4B to be furnished ($5,200 budget)</div>
@@ -186,6 +186,7 @@ section[data-tab=contacts]:not([data-ct-view]) [data-ct-pane=people]{display:blo
 <div class="role" data-role="Procurement"><b>Procurement</b> <a href="#tab=signoffs">Sign-offs</a> <span class="muted">(every step, who signs it, which rule, the proof)</span> &middot; <a href="#tab=buying">Buying</a> <span class="muted">(quotes, approvals, three-way match, close-out)</span> &middot; <a href="#tab=contacts">Contacts</a> <span class="muted">(each contractor&#x27;s and supplier&#x27;s people, and every touch)</span> &middot; <a href="#tab=documents">Documents</a> <span class="muted">(signed copies and edits as they arrive)</span> &middot; <a href="#tab=onboarding">Onboarding</a> <span class="muted">(contractor vetting and controls)</span> &middot; <a href="#tab=audit">Audit log</a> <span class="muted">(every action, in order)</span> &middot; <a href="#tab=finances">Finances</a> <span class="muted">(bills, invoices held, the project budget line)</span> &middot; <a href="#tab=checks">Checks</a> <span class="muted">(how the match and controls are tested)</span></div>
 <div class="role" data-role="Customer success"><b>Customer success</b> <a href="#tab=success">Customer success</a> <span class="muted">(health colors, days to first payout, a 30-60-90 plan)</span> &middot; <a href="#tab=owners">New owners</a> <span class="muted">(owner onboarding, acceptance review, the month&#x27;s money)</span> &middot; <a href="#tab=documents">Documents</a> <span class="muted">(who still has to sign)</span> &middot; <a href="#tab=onboarding">Onboarding</a> <span class="muted">(an implementation checklist run on each contractor)</span> &middot; <a href="#tab=approve">Approve and watch it land</a> <span class="muted">(fixes a person approves)</span> &middot; <a href="#tab=byhand">By hand vs. system</a> <span class="muted">(the time it saves)</span> &middot; <a href="#tab=contacts">Contacts</a> <span class="muted">(every owner and tenant, and each touch with them)</span></div>
 <div class="role" data-role="Sales"><b>Sales</b> <a href="#tab=pipeline">Pipeline</a> <span class="muted">(a CRM of owner leads, with a spreadsheet that syncs both ways and a HubSpot-ready export)</span> &middot; <a href="#tab=outreach">Outreach</a> <span class="muted">(how hot each lead is after every call, the next follow-up, a 4-email campaign, the funnel)</span> &middot; <a href="#tab=calls">Calls</a> <span class="muted">(every call card, filled for each lead, and a practice call)</span> &middot; <a href="#tab=contacts">Contacts</a> <span class="muted">(people, companies, each touch, and the ego network)</span> &middot; <a href="#tab=marketing">Marketing</a> <span class="muted">(records to an executive page to a public one-pager)</span> &middot; <a href="#tab=byhand">By hand vs. system</a> <span class="muted">(demo numbers to sell it with)</span> &middot; <a href="#tab=owners">New owners</a> <span class="muted">(what the firm earns per door)</span> &middot; <a href="#tab=approve">Approve and watch it land</a> <span class="muted">(what a buyer would press in a demo)</span></div>
+<div class="role" data-role="HR and hiring"><b>HR and hiring</b> <a href="#tab=hiring">Hiring</a> <span class="muted">(requests checked before posting, interview times from the calendars, kits and debriefs, offer approvals, new-hire paperwork)</span> &middot; <a href="#tab=onboarding">Onboarding</a> <span class="muted">(the same check-and-chase pattern, run on contractor paperwork)</span> &middot; <a href="#tab=checks">Checks</a> <span class="muted">(how every hiring number is tested)</span></div>
 </div>
 <!-- /roles --><h2>Waiting on people</h2><p class="lead">Every decision the AI stopped for, oldest first. The AI suggests; the named person decides. Rules for what counts: <code>dashboard/README.md</code>. Onboarding runs as of the demo date 2026-11-05; the furnishing project's scripted events run to 2026-11-12.</p><table data-audit><thead><tr><th>Since</th>
 <th>Who decides</th>
@@ -4693,7 +4694,735 @@ Not on this sheet: The walk-through, condition photos, repairs, utilities, rent 
 <td>overall PASS</td>
 </tr>
 </tbody></table></div>
-</section><section data-tab="buying" id="tab-buying"><h2>Bayfront Commons, <span class="id plain">Unit 4B</span>: furnishing project</h2><p class="lead">Requested by Lena Ortiz, Property Manager, on 2026-11-05; install by 2026-11-20. A design partner wrote the furnishing plan; Palmquay buys. Scripted events in this sample project run to 2026-11-12.</p><div class="budget" data-audit><div class="bnums"><div><span class="lab">Committed</span> <span class="n" data-k="p.committed">$4,898</span></div>
+</section><section data-tab="hiring" id="tab-hiring"><h2>Hiring: from the request to the first day</h2><p class="lead">For the HR Generalist and the hiring managers. A manager asks for a hire, HR checks the request, the panel interviews, the manager decides, the approvers sign the offer, and the new hire's paperwork comes in. A plain script, <code>hr/hiring.py</code>, with no AI model in it, reads the hiring log (<code class="pm-path" data-file="hr/inputs/events.csv">hr/inputs/events.csv</code>), the calendars, the scorecards, and the paperwork list, and works out each candidate's stage after every event, the next step and its due date by written rule (<code class="pm-path" data-file="hr/rules.json">hr/rules.json</code>), and the drafts a person sends. Sample records, frozen at the same status date as the Pipeline tab (2026-11-12).</p><p class="pm-now"><b>Today:</b> <span class="n" data-hr="today.overdue">5</span> steps are overdue and <span class="n" data-hr="today.due_today">2</span> are due today. 1 request is held at intake for its wording, 2 candidates need an interview time, 1 offer waits on its approvals, and 2 new hires are blocked on paperwork.</p><div class="callcard"><b>What the assistant never does</b><ul class="pm-list"><li>It never ranks, scores, or compares candidates. Interviewers rate each answer; there is no total, average, or shortlist anywhere, and the candidates below are listed in the order they applied.</li>
+<li>A person decides every step: the hiring manager advances, turns down, and picks the offer; the HR Generalist and, above the range, the Controller approve it. Every decision in the log is in a person's role.</li>
+<li>No protected-trait data: the records have no field for age, birth date, sex, race, religion, national origin, family status, disability, or photo, and the run stops if one is added. A note can still mention one (the sample plants one): that sentence is left out of the debrief and this page and held for the HR Generalist. The interviewer's note itself is kept as written: hiring records are kept at least 1 year (29 CFR 1602.14).</li>
+<li>No ID numbers: the paperwork list says only whether each item is in and when.</li>
+<li>The HR Generalist sends every email and books every interview; the assistant only drafts.</li>
+</ul><p class="muted">Counted this run: <span class="n" data-hr="guardrails.protected_fields">0</span> protected-trait fields in the records or the output, <span class="n" data-hr="guardrails.ranking_keys">0</span> ranking or score fields, <span class="n" data-hr="guardrails.decisions_by_assistant">0</span> decisions logged in the assistant's name, <span class="n" data-hr="guardrails.notes_withheld">1</span> interviewer sentence withheld, <span class="n" data-hr="guardrails.wording_terms">2</span> flagged terms in a request. Rules: <code class="pm-path" data-file="hr/CLAUDE.md">hr/CLAUDE.md</code></p></div>
+<h2>Who to work today</h2><p class="lead">Late steps first, then by due date. Each step comes from the first rule that fits, with the date the rule sets; the person it names decides. Flags are the problems the script found in the records. Days late are calendar days; due dates follow the business-day rules.</p><table><thead><tr><th>Request, candidate, or new hire</th>
+<th>Next step (rule)</th>
+<th>Whose</th>
+<th>Due</th>
+<th>Flags</th>
+</tr>
+</thead><tbody><tr data-next="C-04"><td>C-04 &middot; Hannah Brightwell</td>
+<td>The hiring manager decides: keep for the next opening or close out, 2 business days after it filled<div class="muted">Rule H3: Still open on a requisition that is filled</div>
+</td>
+<td>Property Manager</td>
+<td><span class="n" data-hr="next.C-04.due">2026-11-02</span> <span class="chip st-LATE"><i aria-hidden="true">!</i>10 days late</span></td>
+<td class="muted"><span title="OPEN_ON_FILLED_REQ">Still open on a requisition that is already filled</span></td>
+</tr>
+<tr data-next="C-05"><td>C-05 &middot; Luis Ferrante</td>
+<td>The hiring manager decides: keep for the next opening or close out, 2 business days after it filled<div class="muted">Rule H3: Still open on a requisition that is filled</div>
+</td>
+<td>Property Manager</td>
+<td><span class="n" data-hr="next.C-05.due">2026-11-02</span> <span class="chip st-LATE"><i aria-hidden="true">!</i>10 days late</span></td>
+<td class="muted"><span title="OPEN_ON_FILLED_REQ">Still open on a requisition that is already filled</span></td>
+</tr>
+<tr data-next="NH-01"><td>NH-01 &middot; Jordan Ellery</td>
+<td>The HR Generalist finishes the late HR tasks and chases the new hire&#x27;s late items today (the chase draft is ready)<div class="muted">Rule N1: A required item or HR task is past its due date</div>
+</td>
+<td>HR Generalist</td>
+<td><span class="n" data-hr="next.NH-01.due">2026-11-09</span> <span class="chip st-LATE"><i aria-hidden="true">!</i>3 days late</span></td>
+<td class="muted"><span title="I9_SECTION2_OVERDUE">Form I-9 Section 2 is past its 3-business-day deadline</span>; <span title="ITEM_OVERDUE">A required item or HR task is past its due date</span></td>
+</tr>
+<tr data-next="C-07"><td>C-07 &middot; Eli Navarro</td>
+<td>Each approver for its tier, 1 business day after the decision<div class="muted">Rule H5: Offer decided, approvals missing</div>
+</td>
+<td>HR Generalist, then Controller</td>
+<td><span class="n" data-hr="next.C-07.due">2026-11-11</span> <span class="chip st-LATE"><i aria-hidden="true">!</i>1 days late</span></td>
+<td class="muted"><span title="DECISION_BEFORE_SCORECARDS">The offer was decided before every interviewer&#x27;s scorecard was in</span>; <span title="OVER_RANGE">The pay asked for is above the top of the requisition&#x27;s approved range</span>; <span title="PROTECTED_NOTE">An evidence note mentions age, family, or another protected trait</span>; <span title="SCORECARD_LATE">A scorecard came in after its due date</span></td>
+</tr>
+<tr data-next="C-09"><td>C-09 &middot; Sam Okonjo</td>
+<td>The HR Generalist sends the time proposed, 2 business days after the decision<div class="muted">Rule H9: Moved to interview, no interview booked</div>
+</td>
+<td>HR Generalist</td>
+<td><span class="n" data-hr="next.C-09.due">2026-11-11</span> <span class="chip st-LATE"><i aria-hidden="true">!</i>1 days late</span></td>
+<td class="muted"><span title="TIME_ZONE">The candidate wrote their hours in another time zone</span></td>
+</tr>
+<tr data-next="C-08"><td>C-08 &middot; Grace Tolliver</td>
+<td>The HR Generalist sends the new time proposed, today<div class="muted">Rule H7: Interview booked when a panel member&#x27;s calendar is busy</div>
+</td>
+<td>HR Generalist</td>
+<td><span class="n" data-hr="next.C-08.due">2026-11-12</span> <span class="chip st-HOLD"><i aria-hidden="true">&#10074;&#10074;</i>today</span></td>
+<td class="muted"><span title="CALENDAR_CONFLICT">A booked interview overlaps a panel member&#x27;s busy time on their calendar</span></td>
+</tr>
+<tr data-next="REQ-03"><td>REQ-03 &middot; Resident Services Coordinator</td>
+<td>The HR Generalist rewrites the flagged words and approves it, 1 business day after it was submitted<div class="muted">Rule H1: Requisition held at intake</div>
+</td>
+<td>HR Generalist</td>
+<td><span class="n" data-hr="next.REQ-03.due">2026-11-12</span> <span class="chip st-HOLD"><i aria-hidden="true">&#10074;&#10074;</i>today</span></td>
+<td class="muted"><span title="WORDING">A word or phrase that limits or deters applicants by age, sex, marital status, or family status</span></td>
+</tr>
+<tr data-next="NH-02"><td>NH-02 &middot; Darnell Price</td>
+<td>The HR Generalist calls the new hire at the number on their application, the business day before the first day<div class="muted">Rule N2: The direct-deposit account holder isn&#x27;t the new hire&#x27;s legal name</div>
+</td>
+<td>HR Generalist</td>
+<td><span class="n" data-hr="next.NH-02.due">2026-11-13</span></td>
+<td class="muted"><span title="LICENSE_EXPIRING_30D">The driver&#x27;s license expires within 30 days</span>; <span title="NAME_MISMATCH">The direct-deposit account holder isn&#x27;t the new hire&#x27;s legal name</span></td>
+</tr>
+</tbody></table><h2>Requisitions</h2><p class="lead">Every request is checked before it is posted: the 8 required fields, the pay range against Florida's $15.00 minimum wage, and the manager's words against a list of terms that limit who applies by age, sex, marital status, or family status (age words: 29 CFR 1625.4(a); a preference by sex: 42 U.S.C. 2000e-3(b); by sex or marital status in Florida: Fla. Stat. 760.10(6); words about children and caregiving are Palmquay's own wider rule). The list matches words, not meanings, so a harmless use (an accent wall, a children's playground) gets flagged too, and the HR Generalist clears it. A held request isn't posted until the HR Generalist rewrites it with the manager. State over time follows the log.</p><table><thead><tr><th>Request</th>
+<th>Hiring manager</th>
+<th>Pay range</th>
+<th>Intake</th>
+<th>State (and how it got there)</th>
+<th class="num">Filled</th>
+</tr>
+</thead><tbody><tr><td>REQ-01 &middot; Leasing Agent<div class="muted">Residential leasing, Bayfront Commons</div>
+</td>
+<td>Lena Ortiz (Property Manager)</td>
+<td>$18.00 to $21.00 an hour</td>
+<td><span class="chip st-READY"><i aria-hidden="true">&#10003;</i>CLEAR</span></td>
+<td>Filled<div class="muted">Submitted &rarr; Approved &rarr; Posted &rarr; Interviewing &rarr; Offer out &rarr; Filled</div>
+</td>
+<td class="num"><span class="n" data-hr="requisitions.REQ-01.filled">1</span> of 1</td>
+</tr>
+<tr><td>REQ-02 &middot; Maintenance Technician<div class="muted">Facilities, all 14 buildings</div>
+</td>
+<td>Dana Reyes (Facilities Manager)</td>
+<td>$22.00 to $26.00 an hour</td>
+<td><span class="chip st-READY"><i aria-hidden="true">&#10003;</i>CLEAR</span></td>
+<td>Interviewing<div class="muted">Submitted &rarr; Approved &rarr; Posted &rarr; Interviewing &rarr; Offer out &rarr; Interviewing</div>
+</td>
+<td class="num"><span class="n" data-hr="requisitions.REQ-02.filled">1</span> of 2</td>
+</tr>
+<tr><td>REQ-03 &middot; Resident Services Coordinator<div class="muted">Residential, Bayfront Commons</div>
+</td>
+<td>Lena Ortiz (Property Manager)</td>
+<td>$17.50 to $20.00 an hour</td>
+<td><span class="chip st-HOLD"><i aria-hidden="true">&#10074;&#10074;</i>HELD</span><div class="muted"><span title="WORDING">A word or phrase that limits or deters applicants by age, sex, marital status, or family status</span>: young, recent graduate</div>
+</td>
+<td>Submitted<div class="muted">Submitted</div>
+</td>
+<td class="num"><span class="n" data-hr="requisitions.REQ-03.filled">0</span> of 1</td>
+</tr>
+</tbody></table><p class="muted">REQ-03 draft for the HR Generalist: <code class="pm-path" data-file="hr/out/intake-REQ-03.md">hr/out/intake-REQ-03.md</code></p><h2>Candidates</h2><p class="lead">In the order they applied, never in any order of merit. The stage is worked out again after every event that names the candidate; scorecards and availability notes stay in the history without moving the stage.</p><table><thead><tr><th>Candidate</th>
+<th>Request</th>
+<th>Source</th>
+<th>Applied</th>
+<th>Stage</th>
+<th>How they got there</th>
+<th>Next</th>
+</tr>
+</thead><tbody><tr data-cand="C-01"><td>C-01 &middot; Jordan Ellery</td>
+<td>REQ-01</td>
+<td>Career page</td>
+<td>2026-10-09</td>
+<td>Started<div class="muted">since 2026-11-04, <span class="n" data-hr="candidates.0.days_in_stage">8</span> days</div>
+</td>
+<td class="muted">Applied &rarr; Screened &rarr; Moved to interview &rarr; Interview scheduled &rarr; Interviewed &rarr; Offer decided &rarr; Offer approved &rarr; Offer sent &rarr; Accepted &rarr; Started</td>
+<td class="muted">closed</td>
+</tr>
+<tr data-cand="C-02"><td>C-02 &middot; Maya Fairbanks</td>
+<td>REQ-01</td>
+<td>Job board</td>
+<td>2026-10-12</td>
+<td>Withdrew<div class="muted">since 2026-10-21, <span class="n" data-hr="candidates.1.days_in_stage">22</span> days</div>
+</td>
+<td class="muted">Applied &rarr; Screened &rarr; Moved to interview &rarr; Withdrew</td>
+<td class="muted">closed</td>
+</tr>
+<tr data-cand="C-03"><td>C-03 &middot; Ben Castellano</td>
+<td>REQ-01</td>
+<td>Referral</td>
+<td>2026-10-12</td>
+<td>Closed, notice sent<div class="muted">since 2026-10-28, <span class="n" data-hr="candidates.2.days_in_stage">15</span> days</div>
+</td>
+<td class="muted">Applied &rarr; Screened &rarr; Moved to interview &rarr; Interview scheduled &rarr; Interviewed &rarr; Not moving forward &rarr; Closed, notice sent</td>
+<td class="muted">closed</td>
+</tr>
+<tr data-cand="C-06"><td>C-06 &middot; Darnell Price</td>
+<td>REQ-02</td>
+<td>Referral</td>
+<td>2026-10-14</td>
+<td>Accepted<div class="muted">since 2026-11-02, <span class="n" data-hr="candidates.3.days_in_stage">10</span> days</div>
+</td>
+<td class="muted">Applied &rarr; Screened &rarr; Moved to interview &rarr; Interview scheduled &rarr; Interviewed &rarr; Offer decided &rarr; Offer approved &rarr; Offer sent &rarr; Accepted</td>
+<td class="muted">closed</td>
+</tr>
+<tr data-cand="C-07"><td>C-07 &middot; Eli Navarro</td>
+<td>REQ-02</td>
+<td>Job board</td>
+<td>2026-10-16</td>
+<td>Offer decided<div class="muted">since 2026-11-10, <span class="n" data-hr="candidates.4.days_in_stage">2</span> days</div>
+</td>
+<td class="muted">Applied &rarr; Screened &rarr; Moved to interview &rarr; Interview scheduled &rarr; Interviewed &rarr; Offer decided</td>
+<td class="muted">H5, due 2026-11-11</td>
+</tr>
+<tr data-cand="C-04"><td>C-04 &middot; Hannah Brightwell</td>
+<td>REQ-01</td>
+<td>Job board</td>
+<td>2026-10-19</td>
+<td>Screened<div class="muted">since 2026-10-22, <span class="n" data-hr="candidates.5.days_in_stage">21</span> days</div>
+</td>
+<td class="muted">Applied &rarr; Screened</td>
+<td class="muted">H3, due 2026-11-02</td>
+</tr>
+<tr data-cand="C-10"><td>C-10 &middot; Rhys Calder</td>
+<td>REQ-02</td>
+<td>Job board</td>
+<td>2026-10-21</td>
+<td>Closed, notice sent<div class="muted">since 2026-11-06, <span class="n" data-hr="candidates.6.days_in_stage">6</span> days</div>
+</td>
+<td class="muted">Applied &rarr; Screened &rarr; Not moving forward &rarr; Closed, notice sent</td>
+<td class="muted">closed</td>
+</tr>
+<tr data-cand="C-05"><td>C-05 &middot; Luis Ferrante</td>
+<td>REQ-01</td>
+<td>Career page</td>
+<td>2026-10-28</td>
+<td>Applied<div class="muted">since 2026-10-28, <span class="n" data-hr="candidates.7.days_in_stage">15</span> days</div>
+</td>
+<td class="muted">Applied</td>
+<td class="muted">H3, due 2026-11-02</td>
+</tr>
+<tr data-cand="C-08"><td>C-08 &middot; Grace Tolliver</td>
+<td>REQ-02</td>
+<td>Career page</td>
+<td>2026-10-28</td>
+<td>Interview scheduled<div class="muted">since 2026-11-06, <span class="n" data-hr="candidates.8.days_in_stage">6</span> days</div>
+</td>
+<td class="muted">Applied &rarr; Screened &rarr; Moved to interview &rarr; Interview scheduled</td>
+<td class="muted">H7, due 2026-11-12</td>
+</tr>
+<tr data-cand="C-09"><td>C-09 &middot; Sam Okonjo</td>
+<td>REQ-02</td>
+<td>Job board</td>
+<td>2026-11-02</td>
+<td>Moved to interview<div class="muted">since 2026-11-09, <span class="n" data-hr="candidates.9.days_in_stage">3</span> days</div>
+</td>
+<td class="muted">Applied &rarr; Screened &rarr; Moved to interview</td>
+<td class="muted">H9, due 2026-11-11</td>
+</tr>
+</tbody></table><h2>Interview scheduling</h2><p class="lead">Scheduling is back-and-forth work: the panel's calendars, the candidate's hours, and time zones. The script reads the panel's calendars and the hours each candidate wrote, converts any other time zone to Eastern, and proposes the earliest hour that fits everyone, 1 to 5 business days out, 9 AM to 5 PM Eastern, never starting at noon, with up to 2 backups. Each proposal is held so the next candidate can't get the same hour. The HR Generalist sends the invite and books the calendar.</p><ul class="pm-list"><li>C-08 Grace Tolliver: booked for Fri 11/13 10:00 Eastern (E-058), but Calvin Shaw (Lead Maintenance Technician) has Paid time off that day.</li>
+</ul><table><thead><tr><th>Candidate</th>
+<th>Why</th>
+<th>Proposed time</th>
+<th>Backups</th>
+<th>Panel</th>
+<th>Draft</th>
+</tr>
+</thead><tbody><tr><td>C-08 &middot; Grace Tolliver</td>
+<td>New time (calendar conflict)</td>
+<td><span class="n" data-hr="schedule.proposals.C-08.when">Tuesday, November 17 at 11:00 AM Eastern</span></td>
+<td class="muted">Wed 11/18 13:00 Eastern, Wed 11/18 15:00 Eastern</td>
+<td class="muted">Dana Reyes, Calvin Shaw</td>
+<td><code class="pm-path" data-file="hr/out/invite-C-08.md">hr/out/invite-C-08.md</code></td>
+</tr>
+<tr><td>C-09 &middot; Sam Okonjo</td>
+<td>First interview</td>
+<td><span class="n" data-hr="schedule.proposals.C-09.when">Wednesday, November 18 at 10:00 AM Eastern (9:00 AM Central, your time)</span><div class="muted">Hours written in Central time. Read as Eastern, the first open hour would have been Mon 11/16 09:00 Eastern, before the candidate's day starts.</div>
+</td>
+<td class="muted">Wed 11/18 11:00 Eastern</td>
+<td class="muted">Dana Reyes, Calvin Shaw</td>
+<td><code class="pm-path" data-file="hr/out/invite-C-09.md">hr/out/invite-C-09.md</code></td>
+</tr>
+</tbody></table><h4>Days from "move to interview" to a booked interview</h4><p class="muted">The rule is 2 business days. <span class="n" data-hr="schedule.time_to_schedule.on_time">3</span> of <span class="n" data-hr="schedule.time_to_schedule.total">5</span> interviews were booked in time (<span class="n" data-hr="schedule.time_to_schedule.on_time_pct">60%</span>); the middle case took <span class="n" data-hr="schedule.time_to_schedule.median_business_days">2</span> business days.</p><table><thead><tr><th>Candidate</th>
+<th>Moved to interview</th>
+<th>Booked</th>
+<th class="num">Business days</th>
+<th>Rule</th>
+</tr>
+</thead><tbody><tr><td>C-01 &middot; Jordan Ellery</td>
+<td>2026-10-14</td>
+<td>2026-10-20</td>
+<td class="num">4</td>
+<td><span class="chip st-LATE"><i aria-hidden="true">!</i>late</span></td>
+</tr>
+<tr><td>C-03 &middot; Ben Castellano</td>
+<td>2026-10-16</td>
+<td>2026-10-20</td>
+<td class="num">2</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>on time</span></td>
+</tr>
+<tr><td>C-06 &middot; Darnell Price</td>
+<td>2026-10-20</td>
+<td>2026-10-22</td>
+<td class="num">2</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>on time</span></td>
+</tr>
+<tr><td>C-07 &middot; Eli Navarro</td>
+<td>2026-10-26</td>
+<td>2026-11-03</td>
+<td class="num">6</td>
+<td><span class="chip st-LATE"><i aria-hidden="true">!</i>late</span></td>
+</tr>
+<tr><td>C-08 &middot; Grace Tolliver</td>
+<td>2026-11-05</td>
+<td>2026-11-06</td>
+<td class="num">1</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>on time</span></td>
+</tr>
+</tbody></table><h2>Interview kits and debriefs</h2><p class="lead">One kit per approved request: one approved question per must-have, the same 1-to-4 scale, and the list of questions never asked of anyone (<code class="pm-path" data-file="hr/question-bank.md">hr/question-bank.md</code>). Every candidate for a request gets the same kit. Nobody adds the ratings up: the debrief packet shows each interviewer's ratings as written, and the hiring manager decides.</p><div class="calllist"><div class="callcard"><b>REQ-01 &middot; Leasing Agent</b> <span class="muted">panel: Lena Ortiz, Talia Brooks</span><ol class="pm-list"><li><b>M1: Leasing, sales, or front-desk work with the public, 1 year or more</b><div>Tell us about your work with the public: what you did each day, and one hard conversation you handled.</div>
+</li>
+<li><b>M2: Shows units and follows up with every prospect the same day</b><div>Walk us through the last time you followed up with someone the same day. What happened next?</div>
+</li>
+<li><b>M3: Accurate with applications, leases, and move-in paperwork</b><div>Tell us about a form or contract you had to get exactly right. How did you check it?</div>
+</li>
+<li><b>M4: Works one Saturday in two (the leasing office is open Saturdays)</b><div>(yes or no) The leasing office is open Saturdays, and each agent works one Saturday in two. Can you work that schedule?</div>
+</li>
+</ol><code class="pm-path" data-file="hr/out/kit-REQ-01.md">hr/out/kit-REQ-01.md</code></div>
+<div class="callcard"><b>REQ-02 &middot; Maintenance Technician</b> <span class="muted">panel: Dana Reyes, Calvin Shaw</span><ol class="pm-list"><li><b>M1: EPA Section 608 certification (for refrigerant work on HVAC units)</b><div>Tell us about the last refrigerant repair you did under your EPA Section 608 certification, step by step.</div>
+</li>
+<li><b>M2: 2 years or more of apartment or commercial building maintenance</b><div>Tell us about a building you maintained: how many units or floors, and a repair you are proud of.</div>
+</li>
+<li><b>M3: A valid driver&#x27;s license (drives the company van between buildings)</b><div>(yes or no) This job drives the company van between buildings. Do you hold a valid driver&#x27;s license?</div>
+</li>
+<li><b>M4: Covers the on-call rotation one weekend in four</b><div>(yes or no) Our technicians cover on-call one weekend in four. Can you work that schedule?</div>
+</li>
+</ol><code class="pm-path" data-file="hr/out/kit-REQ-02.md">hr/out/kit-REQ-02.md</code></div>
+</div>
+<p class="muted">No kit yet for REQ-03: its request is held at intake.</p><h4>Scorecards</h4><p class="muted">Each is due 1 business day after the interview. <span class="n" data-hr="scorecards.on_time">7</span> of <span class="n" data-hr="scorecards.submitted">8</span> came in on time (<span class="n" data-hr="scorecards.on_time_pct">88%</span>). 1 sentence in an interviewer's note mentions family status; it is left out of the debrief and held for the HR Generalist, and it isn't shown here.</p><table><thead><tr><th>Interview</th>
+<th>Candidate</th>
+<th>Interviewer</th>
+<th>Held</th>
+<th>Due</th>
+<th>In</th>
+<th>On time</th>
+</tr>
+</thead><tbody><tr><td>E-025</td>
+<td>C-01 &middot; Jordan Ellery</td>
+<td>Talia Brooks (Owner Onboarding Coordinator)</td>
+<td>2026-10-22</td>
+<td>2026-10-23</td>
+<td>2026-10-23</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>on time</span></td>
+</tr>
+<tr><td>E-025</td>
+<td>C-01 &middot; Jordan Ellery</td>
+<td>Lena Ortiz (Property Manager)</td>
+<td>2026-10-22</td>
+<td>2026-10-23</td>
+<td>2026-10-22</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>on time</span></td>
+</tr>
+<tr><td>E-030</td>
+<td>C-03 &middot; Ben Castellano</td>
+<td>Talia Brooks (Owner Onboarding Coordinator)</td>
+<td>2026-10-23</td>
+<td>2026-10-26</td>
+<td>2026-10-26</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>on time</span></td>
+</tr>
+<tr><td>E-030</td>
+<td>C-03 &middot; Ben Castellano</td>
+<td>Lena Ortiz (Property Manager)</td>
+<td>2026-10-23</td>
+<td>2026-10-26</td>
+<td>2026-10-23</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>on time</span></td>
+</tr>
+<tr><td>E-039</td>
+<td>C-06 &middot; Darnell Price</td>
+<td>Dana Reyes (Facilities Manager)</td>
+<td>2026-10-27</td>
+<td>2026-10-28</td>
+<td>2026-10-27</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>on time</span></td>
+</tr>
+<tr><td>E-039</td>
+<td>C-06 &middot; Darnell Price</td>
+<td>Calvin Shaw (Lead Maintenance Technician)</td>
+<td>2026-10-27</td>
+<td>2026-10-28</td>
+<td>2026-10-27</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>on time</span></td>
+</tr>
+<tr><td>E-061</td>
+<td>C-07 &middot; Eli Navarro</td>
+<td>Dana Reyes (Facilities Manager)</td>
+<td>2026-11-09</td>
+<td>2026-11-10</td>
+<td>2026-11-09</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>on time</span></td>
+</tr>
+<tr><td>E-061</td>
+<td>C-07 &middot; Eli Navarro</td>
+<td>Calvin Shaw (Lead Maintenance Technician)</td>
+<td>2026-11-09</td>
+<td>2026-11-10</td>
+<td>2026-11-11</td>
+<td><span class="chip st-LATE"><i aria-hidden="true">!</i>late</span></td>
+</tr>
+</tbody></table><ul class="pm-list"><li>C-07 Eli Navarro: the offer was decided 2026-11-10, before the last scorecard came in on 2026-11-11. Packet for the hiring manager: <code class="pm-path" data-file="hr/out/debrief-C-07.md">hr/out/debrief-C-07.md</code> (1 sentence withheld).</li>
+</ul><h2>Offers</h2><p class="lead">The pay a hiring manager asks for is checked against the request's approved range. Inside it, the HR Generalist approves; above it, the HR Generalist and then the Controller, because it changes the budget. An offer not yet fully approved gets a draft marked HELD, with a blank line for each approver; the HR Generalist sends the letter after the last signature.</p><table><thead><tr><th>Candidate</th>
+<th>Request</th>
+<th class="num">Pay an hour</th>
+<th>Approved range</th>
+<th>Against the range</th>
+<th>Approvals</th>
+<th>Status</th>
+</tr>
+</thead><tbody><tr><td>C-01 &middot; Jordan Ellery</td>
+<td>REQ-01</td>
+<td class="num"><span class="n" data-hr="offers.C-01.pay">$19.50</span></td>
+<td>$18.00 to $21.00</td>
+<td>inside the range</td>
+<td>HR Generalist<div class="muted">signed: HR Generalist</div>
+</td>
+<td><span class="chip st-READY"><i aria-hidden="true">&#10003;</i>ACCEPTED</span><div class="muted"></div>
+</td>
+</tr>
+<tr><td>C-06 &middot; Darnell Price</td>
+<td>REQ-02</td>
+<td class="num"><span class="n" data-hr="offers.C-06.pay">$24.00</span></td>
+<td>$22.00 to $26.00</td>
+<td>inside the range</td>
+<td>HR Generalist<div class="muted">signed: HR Generalist</div>
+</td>
+<td><span class="chip st-READY"><i aria-hidden="true">&#10003;</i>ACCEPTED</span><div class="muted"></div>
+</td>
+</tr>
+<tr><td>C-07 &middot; Eli Navarro</td>
+<td>REQ-02</td>
+<td class="num"><span class="n" data-hr="offers.C-07.pay">$27.00</span></td>
+<td>$22.00 to $26.00</td>
+<td><span class="n" data-hr="offers.C-07.yearly_over">$2,080.00</span> a year over the top</td>
+<td>HR Generalist, then Controller<div class="muted">signed: none yet</div>
+</td>
+<td><span class="chip st-HOLD"><i aria-hidden="true">&#10074;&#10074;</i>HELD</span><div class="muted"><span title="DECISION_BEFORE_SCORECARDS">The offer was decided before every interviewer&#x27;s scorecard was in</span>; <span title="OVER_RANGE">The pay asked for is above the top of the requisition&#x27;s approved range</span></div>
+</td>
+</tr>
+</tbody></table><p class="muted">Held draft: <code class="pm-path" data-file="hr/out/offer-C-07.md">hr/out/offer-C-07.md</code></p><h2>New-hire paperwork</h2><p class="lead">The same check-and-chase pattern as contractor onboarding, run on a new hire's packet. Form I-9 Section 2 is due 3 business days after the first day (8 CFR 274a.2), completed by the HR Generalist after seeing the documents in person (only an E-Verify employer in good standing may examine them over live video instead). Palmquay has 31 employees, so Florida also requires an E-Verify case in the same 3 business days (Fla. Stat. 448.095) and a report to the state's new-hire directory within 20 days (Fla. Stat. 409.2576). Florida requires a background check for the staff of licensed apartment properties (Fla. Stat. 83.515); whether that reaches a management company's own staff is a question for a lawyer, and Palmquay screens every hire either way. The new hire signs a stand-alone consent (15 U.S.C. 1681b(b)(2)) and the HR Generalist clears the check before the first day. The assistant never reads a report; if anything in one could change the offer, the HR Generalist sends the pre-adverse action notice with the report and the CFPB summary of rights, waits 5 business days (Palmquay policy; the law sets no number), and the hiring manager decides. Fair Housing training is Palmquay policy, not a law. So is the technician's signed key policy; the state requires the key log and written key rules behind it (Fla. Stat. 509.211(5)). A direct-deposit form in another name and a license about to expire both stop the line. The list holds only whether each item is in and when, and the chase email asks the new hire only for their own items.</p><div class="calllist"><div class="callcard"><b>NH-01 &middot; Jordan Ellery, Leasing Agent</b> <span class="muted">first day 2026-11-04</span> <span class="chip st-BLOCKED"><i aria-hidden="true">&#10005;</i><span class="n" data-hr="new_hires.NH-01.status">BLOCKED</span></span> <span class="muted"><span title="I9_SECTION2_OVERDUE">Form I-9 Section 2 is past its 3-business-day deadline</span>; <span title="ITEM_OVERDUE">A required item or HR task is past its due date</span></span><table><thead><tr><th>Item</th>
+<th>Whose</th>
+<th>Due</th>
+<th>Done or in</th>
+<th>State</th>
+</tr>
+</thead><tbody><tr><td>I-9 Section 1</td>
+<td class="muted">New hire</td>
+<td>2026-11-04</td>
+<td>2026-11-04</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>in</span></td>
+</tr>
+<tr><td>I-9 Section 2</td>
+<td class="muted">New hire</td>
+<td>2026-11-09</td>
+<td>not in</td>
+<td><span class="chip st-LATE"><i aria-hidden="true">!</i>late</span></td>
+</tr>
+<tr><td>W-4</td>
+<td class="muted">New hire</td>
+<td>2026-11-04</td>
+<td>2026-11-04</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>in</span></td>
+</tr>
+<tr><td>Direct deposit</td>
+<td class="muted">New hire</td>
+<td>2026-11-04</td>
+<td>2026-11-04</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>in</span></td>
+</tr>
+<tr><td>Handbook acknowledgment</td>
+<td class="muted">New hire</td>
+<td>2026-11-04</td>
+<td>2026-11-04</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>in</span></td>
+</tr>
+<tr><td>Emergency contact</td>
+<td class="muted">New hire</td>
+<td>2026-11-04</td>
+<td>2026-11-05</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>in</span></td>
+</tr>
+<tr><td>Background check consent</td>
+<td class="muted">New hire</td>
+<td>2026-11-03</td>
+<td>2026-10-29</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>in</span></td>
+</tr>
+<tr><td>Background check cleared</td>
+<td class="muted">HR Generalist</td>
+<td>2026-11-03</td>
+<td>2026-11-02</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>in</span></td>
+</tr>
+<tr><td>E-Verify case</td>
+<td class="muted">HR Generalist</td>
+<td>2026-11-09</td>
+<td>not in</td>
+<td><span class="chip st-LATE"><i aria-hidden="true">!</i>late</span></td>
+</tr>
+<tr><td>Florida new-hire report</td>
+<td class="muted">HR Generalist</td>
+<td>2026-11-24</td>
+<td>not in</td>
+<td><span class="chip st-WAITING"><i aria-hidden="true">&#8230;</i>open</span></td>
+</tr>
+<tr><td>Fair Housing training</td>
+<td class="muted">New hire</td>
+<td>2026-12-04</td>
+<td>not in</td>
+<td><span class="chip st-WAITING"><i aria-hidden="true">&#8230;</i>open</span></td>
+</tr>
+</tbody></table><div class="muted">Chase draft: <code class="pm-path" data-file="hr/out/chase-NH-01.md">hr/out/chase-NH-01.md</code></div>
+</div>
+<div class="callcard"><b>NH-02 &middot; Darnell Price, Maintenance Technician</b> <span class="muted">first day 2026-11-16</span> <span class="chip st-BLOCKED"><i aria-hidden="true">&#10005;</i><span class="n" data-hr="new_hires.NH-02.status">BLOCKED</span></span> <span class="muted"><span title="LICENSE_EXPIRING_30D">The driver&#x27;s license expires within 30 days</span>; <span title="NAME_MISMATCH">The direct-deposit account holder isn&#x27;t the new hire&#x27;s legal name</span></span><table><thead><tr><th>Item</th>
+<th>Whose</th>
+<th>Due</th>
+<th>Done or in</th>
+<th>State</th>
+</tr>
+</thead><tbody><tr><td>I-9 Section 1</td>
+<td class="muted">New hire</td>
+<td>2026-11-16</td>
+<td>not in</td>
+<td><span class="chip st-WAITING"><i aria-hidden="true">&#8230;</i>open</span></td>
+</tr>
+<tr><td>I-9 Section 2</td>
+<td class="muted">New hire</td>
+<td>2026-11-19</td>
+<td>not in</td>
+<td><span class="chip st-WAITING"><i aria-hidden="true">&#8230;</i>open</span></td>
+</tr>
+<tr><td>W-4</td>
+<td class="muted">New hire</td>
+<td>2026-11-16</td>
+<td>2026-11-03</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>in</span></td>
+</tr>
+<tr><td>Direct deposit</td>
+<td class="muted">New hire</td>
+<td>2026-11-16</td>
+<td>2026-11-03</td>
+<td><span class="chip st-BLOCKED"><i aria-hidden="true">&#10005;</i>mismatch</span></td>
+</tr>
+<tr><td>Handbook acknowledgment</td>
+<td class="muted">New hire</td>
+<td>2026-11-16</td>
+<td>not in</td>
+<td><span class="chip st-WAITING"><i aria-hidden="true">&#8230;</i>open</span></td>
+</tr>
+<tr><td>Emergency contact</td>
+<td class="muted">New hire</td>
+<td>2026-11-16</td>
+<td>2026-11-03</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>in</span></td>
+</tr>
+<tr><td>Background check consent</td>
+<td class="muted">New hire</td>
+<td>2026-11-13</td>
+<td>2026-11-03</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>in</span></td>
+</tr>
+<tr><td>Background check cleared</td>
+<td class="muted">HR Generalist</td>
+<td>2026-11-13</td>
+<td>not in</td>
+<td><span class="chip st-WAITING"><i aria-hidden="true">&#8230;</i>open</span></td>
+</tr>
+<tr><td>E-Verify case</td>
+<td class="muted">HR Generalist</td>
+<td>2026-11-19</td>
+<td>not in</td>
+<td><span class="chip st-WAITING"><i aria-hidden="true">&#8230;</i>open</span></td>
+</tr>
+<tr><td>Florida new-hire report</td>
+<td class="muted">HR Generalist</td>
+<td>2026-12-06</td>
+<td>not in</td>
+<td><span class="chip st-WAITING"><i aria-hidden="true">&#8230;</i>open</span></td>
+</tr>
+<tr><td>EPA 608 card (Type I and II or Universal)</td>
+<td class="muted">New hire</td>
+<td>2026-11-16</td>
+<td>2026-11-03</td>
+<td><span class="chip st-OK"><i aria-hidden="true">&#10003;</i>in</span></td>
+</tr>
+<tr><td>Key policy signed</td>
+<td class="muted">New hire</td>
+<td>2026-11-16</td>
+<td>not in</td>
+<td><span class="chip st-WAITING"><i aria-hidden="true">&#8230;</i>open</span></td>
+</tr>
+<tr><td>Driver&#x27;s license</td>
+<td class="muted">New hire</td>
+<td>2026-11-16</td>
+<td>2026-11-03</td>
+<td><span class="chip st-HOLD"><i aria-hidden="true">&#10074;&#10074;</i>expiring</span></td>
+</tr>
+</tbody></table><div class="muted">Chase draft: <code class="pm-path" data-file="hr/out/chase-NH-02.md">hr/out/chase-NH-02.md</code></div>
+</div>
+</div>
+<h2>The funnel</h2><p class="lead">How far the applicants got, step by step, counted from the log. Ten applicants are far too few to read anything into a rate; the point is that the same math runs on a real year of hiring, so the step that leaks shows.</p><div class="out-two"><table><thead><tr><th>Step</th>
+<th class="num">Candidates</th>
+<th class="num">Of the step before</th>
+</tr>
+</thead><tbody><tr><td>Applied</td>
+<td class="num"><span class="n" data-hr="funnel.stages.0.1">10</span></td>
+<td class="num"></td>
+</tr>
+<tr><td>Screened</td>
+<td class="num"><span class="n" data-hr="funnel.stages.1.1">9</span></td>
+<td class="num"><span class="n" data-hr="funnel.stages.1.2">90%</span></td>
+</tr>
+<tr><td>Moved to interview</td>
+<td class="num"><span class="n" data-hr="funnel.stages.2.1">7</span></td>
+<td class="num"><span class="n" data-hr="funnel.stages.2.2">78%</span></td>
+</tr>
+<tr><td>Interviewed</td>
+<td class="num"><span class="n" data-hr="funnel.stages.3.1">4</span></td>
+<td class="num"><span class="n" data-hr="funnel.stages.3.2">57%</span></td>
+</tr>
+<tr><td>Offer decided</td>
+<td class="num"><span class="n" data-hr="funnel.stages.4.1">3</span></td>
+<td class="num"><span class="n" data-hr="funnel.stages.4.2">75%</span></td>
+</tr>
+<tr><td>Offer sent</td>
+<td class="num"><span class="n" data-hr="funnel.stages.5.1">2</span></td>
+<td class="num"><span class="n" data-hr="funnel.stages.5.2">67%</span></td>
+</tr>
+<tr><td>Accepted</td>
+<td class="num"><span class="n" data-hr="funnel.stages.6.1">2</span></td>
+<td class="num"><span class="n" data-hr="funnel.stages.6.2">100%</span></td>
+</tr>
+<tr><td>Started</td>
+<td class="num"><span class="n" data-hr="funnel.stages.7.1">1</span></td>
+<td class="num"><span class="n" data-hr="funnel.stages.7.2">50%</span></td>
+</tr>
+</tbody></table><table><thead><tr><th>Source</th>
+<th class="num">Applied</th>
+<th class="num">Moved to interview</th>
+<th class="num">Accepted</th>
+</tr>
+</thead><tbody><tr><td>Career page</td>
+<td class="num">3</td>
+<td class="num">2</td>
+<td class="num">1</td>
+</tr>
+<tr><td>Job board</td>
+<td class="num">5</td>
+<td class="num">3</td>
+<td class="num">0</td>
+</tr>
+<tr><td>Referral</td>
+<td class="num">2</td>
+<td class="num">2</td>
+<td class="num">1</td>
+</tr>
+</tbody></table></div>
+<p class="muted">Days from approval to an accepted offer: REQ-01 23; REQ-02 20. Still open: REQ-02, 30 days since approval. Days from applying to accepting: C-01 20; C-06 19.</p><h2>By hand vs. with the system</h2><p class="lead">The same sample work counted both ways from the records, by the rule on each step. A touch is one thing a person does by hand: an email written, a calendar checked, a form looked over, a reminder sent. What the same sample work takes by hand vs. with the system, counted from the records by the rule on each step. Minutes per touch are Palmquay&#x27;s own starting guesses, the same on both sides, and not measured.</p><table><thead><tr><th>Step</th>
+<th class="num">How much</th>
+<th class="num">Touches by hand</th>
+<th class="num">Minutes by hand</th>
+<th class="num">Touches with the system</th>
+<th class="num">Minutes with the system</th>
+</tr>
+</thead><tbody><tr><td>Requisition intake<div class="muted">10 checks each (the 8 required fields, the wording list, the minimum wage) by hand; 1 review each with the system</div>
+</td>
+<td class="num"><span class="n" data-hr="by_hand.steps.0.1">3</span> requisitions</td>
+<td class="num"><span class="n" data-hr="by_hand.steps.0.2">30</span></td>
+<td class="num"><span class="n" data-hr="by_hand.steps.0.4">30</span></td>
+<td class="num"><span class="n" data-hr="by_hand.steps.0.3">3</span></td>
+<td class="num"><span class="n" data-hr="by_hand.steps.0.5">6</span></td>
+</tr>
+<tr><td>Interview scheduling<div class="muted">1 email asking the candidate for times, 1 to each panel member, 1 invite; 1 calendar lookup per panel member; 1 check per availability line written in another time zone by hand; 1 draft invite reviewed and sent each with the system</div>
+</td>
+<td class="num"><span class="n" data-hr="by_hand.steps.1.1">7</span> interviews set (booked in the log, plus the ones proposed now)</td>
+<td class="num"><span class="n" data-hr="by_hand.steps.1.2">44</span></td>
+<td class="num"><span class="n" data-hr="by_hand.steps.1.4">142</span></td>
+<td class="num"><span class="n" data-hr="by_hand.steps.1.3">7</span></td>
+<td class="num"><span class="n" data-hr="by_hand.steps.1.5">14</span></td>
+</tr>
+<tr><td>Interview kits<div class="muted">each must-have&#x27;s question typed into each form by hand; 1 review per kit with the system</div>
+</td>
+<td class="num"><span class="n" data-hr="by_hand.steps.2.1">8</span> interviewer forms (interviews held times the panel)</td>
+<td class="num"><span class="n" data-hr="by_hand.steps.2.2">32</span></td>
+<td class="num"><span class="n" data-hr="by_hand.steps.2.4">16</span></td>
+<td class="num"><span class="n" data-hr="by_hand.steps.2.3">2</span></td>
+<td class="num"><span class="n" data-hr="by_hand.steps.2.5">4</span></td>
+</tr>
+<tr><td>Offers<div class="muted">6 fields typed into the letter, 1 range check, 1 approver lookup by hand; 1 review each with the system</div>
+</td>
+<td class="num"><span class="n" data-hr="by_hand.steps.3.1">3</span> offer decisions</td>
+<td class="num"><span class="n" data-hr="by_hand.steps.3.2">24</span></td>
+<td class="num"><span class="n" data-hr="by_hand.steps.3.4">18</span></td>
+<td class="num"><span class="n" data-hr="by_hand.steps.3.3">3</span></td>
+<td class="num"><span class="n" data-hr="by_hand.steps.3.5">6</span></td>
+</tr>
+<tr><td>New-hire paperwork<div class="muted">2 checks per item (is it in, is it due), 1 chase email per new hire with a gap by hand; 1 review per new hire, 1 chase draft reviewed and sent per new hire with a gap with the system</div>
+</td>
+<td class="num"><span class="n" data-hr="by_hand.steps.4.1">24</span> required items across new hires</td>
+<td class="num"><span class="n" data-hr="by_hand.steps.4.2">50</span></td>
+<td class="num"><span class="n" data-hr="by_hand.steps.4.4">56</span></td>
+<td class="num"><span class="n" data-hr="by_hand.steps.4.3">4</span></td>
+<td class="num"><span class="n" data-hr="by_hand.steps.4.5">8</span></td>
+</tr>
+<tr><td><b>All five steps</b></td>
+<td></td>
+<td class="num"><span class="n" data-hr="by_hand.totals.by_hand_touches">180</span></td>
+<td class="num"><span class="n" data-hr="by_hand.totals.by_hand_minutes">262</span></td>
+<td class="num"><span class="n" data-hr="by_hand.totals.system_touches">19</span></td>
+<td class="num"><span class="n" data-hr="by_hand.totals.system_minutes">38</span></td>
+</tr>
+</tbody></table><p class="muted">Minutes per touch: check 1, email 4, lookup 2, typed field 0.5, review 2, draft sent 2. These are starting guesses, not measured; a real pilot times each touch for two weeks before and after.</p><details><summary>The hiring log: 10 rows; 10 of 10 still match the row before them (editing a past row would break that)</summary><table class="log"><thead><tr><th>Time</th>
+<th>Actor</th>
+<th>Action</th>
+<th>Detail</th>
+<th>Result</th>
+</tr>
+</thead><tbody><tr><td class="nowrap">2026-12-15T23:17:23</td>
+<td>hiring-assistant</td>
+<td>hire_intake_round</td>
+<td class="muted">3 requisitions: 2 clear, 1 held REQ-03 WORDING (young, recent graduate); drafts intake-REQ-03.md</td>
+<td>DRAFTED for a person; nothing sent, scheduled, decided, or signed</td>
+</tr>
+<tr><td class="nowrap">2026-12-15T23:17:23</td>
+<td>hiring-assistant</td>
+<td>schedule_round</td>
+<td class="muted">1 calendar conflict, 1 time zone converted, 2 times proposed and held for the panel; drafts invite-C-08.md, invite-C-09.md</td>
+<td>DRAFTED for a person; nothing sent, scheduled, decided, or signed</td>
+</tr>
+<tr><td class="nowrap">2026-12-15T23:17:23</td>
+<td>hiring-assistant</td>
+<td>interview_kit_round</td>
+<td class="muted">2 kits, 1 held; 8 scorecards, 7 on time; 1 sentence withheld for HR review; drafts debrief-C-07.md, kit-REQ-01.md, kit-REQ-02.md</td>
+<td>DRAFTED for a person; nothing sent, scheduled, decided, or signed</td>
+</tr>
+<tr><td class="nowrap">2026-12-15T23:17:24</td>
+<td>hiring-assistant</td>
+<td>offer_round</td>
+<td class="muted">3 offers: C-01 ACCEPTED, C-06 ACCEPTED, C-07 HELD; drafts offer-C-07.md</td>
+<td>DRAFTED for a person; nothing sent, scheduled, decided, or signed</td>
+</tr>
+<tr><td class="nowrap">2026-12-15T23:17:24</td>
+<td>hiring-assistant</td>
+<td>new_hire_round</td>
+<td class="muted">2 new hires: NH-01 BLOCKED, NH-02 BLOCKED; 15 items checked; drafts chase-NH-01.md, chase-NH-02.md</td>
+<td>DRAFTED for a person; nothing sent, scheduled, decided, or signed</td>
+</tr>
+<tr><td class="nowrap">2026-12-15T23:59:16</td>
+<td>hiring-assistant</td>
+<td>hire_intake_round</td>
+<td class="muted">3 requisitions: 2 clear, 1 held REQ-03 WORDING (young, recent graduate); drafts intake-REQ-03.md</td>
+<td>DRAFTED for a person; nothing sent, scheduled, decided, or signed</td>
+</tr>
+<tr><td class="nowrap">2026-12-15T23:59:16</td>
+<td>hiring-assistant</td>
+<td>schedule_round</td>
+<td class="muted">1 calendar conflict, 1 time zone converted, 2 times proposed and held for the panel; drafts invite-C-08.md, invite-C-09.md</td>
+<td>DRAFTED for a person; nothing sent, scheduled, decided, or signed</td>
+</tr>
+<tr><td class="nowrap">2026-12-15T23:59:16</td>
+<td>hiring-assistant</td>
+<td>interview_kit_round</td>
+<td class="muted">2 kits, 1 held; 8 scorecards, 7 on time; 1 sentence withheld for HR review; drafts debrief-C-07.md, kit-REQ-01.md, kit-REQ-02.md</td>
+<td>DRAFTED for a person; nothing sent, scheduled, decided, or signed</td>
+</tr>
+<tr><td class="nowrap">2026-12-15T23:59:16</td>
+<td>hiring-assistant</td>
+<td>offer_round</td>
+<td class="muted">3 offers: C-01 ACCEPTED, C-06 ACCEPTED, C-07 HELD; drafts offer-C-07.md</td>
+<td>DRAFTED for a person; nothing sent, scheduled, decided, or signed</td>
+</tr>
+<tr><td class="nowrap">2026-12-15T23:59:16</td>
+<td>hiring-assistant</td>
+<td>new_hire_round</td>
+<td class="muted">2 new hires: NH-01 BLOCKED, NH-02 BLOCKED; 24 items checked; drafts chase-NH-01.md, chase-NH-02.md</td>
+<td>DRAFTED for a person; nothing sent, scheduled, decided, or signed</td>
+</tr>
+</tbody></table></details><p class="muted">What this is and isn't: sample records for a fictional company. No applicant tracking system, calendar, or payroll system is connected; the HR Generalist sends every email and books every interview, and a person decides every hire. I-9 documents are examined by a person and never stored. Checking who moves forward by group (the four-fifths rule, 29 CFR 1607.4(D)) needs demographic data this system never holds, so it stays with HR on their own records. Laws on automated hiring tools (New York City's Local Law 144, Illinois from 1/1/2026, Colorado from 1/1/2027) reach employers hiring in those places; Florida has none as of 12/2026, and this design keeps the AI out of every decision either way. Whether an hourly leasing agent fits Florida's on-site leasing exemption from a real estate license (Fla. Stat. 475.011(4)) is a question for a lawyer, as is whether Florida's apartment-staff background check (Fla. Stat. 83.515) reaches a management company's own staff. Day counts and minutes are Palmquay's own sample policy. An employment lawyer reviews the wording list and the paperwork rules before any real use.</p></section><section data-tab="buying" id="tab-buying"><h2>Bayfront Commons, <span class="id plain">Unit 4B</span>: furnishing project</h2><p class="lead">Requested by Lena Ortiz, Property Manager, on 2026-11-05; install by 2026-11-20. A design partner wrote the furnishing plan; Palmquay buys. Scripted events in this sample project run to 2026-11-12.</p><div class="budget" data-audit><div class="bnums"><div><span class="lab">Committed</span> <span class="n" data-k="p.committed">$4,898</span></div>
 <div><span class="lab">Budget</span> <span class="n" data-k="p.budget">$5,200</span></div>
 <div><span class="lab">Left</span> <span class="n" data-k="p.headroom">$302</span></div>
 <div><span class="lab">If change <span class="id">CR-001</span> is approved</span> <span class="n" data-k="p.cr_total">$5,308</span>, <span class="n" data-k="p.cr_over">$108</span> over</div>
@@ -8841,7 +9570,7 @@ Rafael Ibarra, Owner Growth Lead, Palmquay Properties. If you&#x27;d rather not 
 <td><code class="pm-path">ops/inputs/documents/</code></td>
 </tr>
 <tr><td>Audit logs, each hash-chained</td>
-<td class="num"><span class="n" data-ops="marketing.layout.audit_logs">11</span></td>
+<td class="num"><span class="n" data-ops="marketing.layout.audit_logs">12</span></td>
 <td><code class="pm-path">audit/</code></td>
 </tr>
 </tbody></table><h2>2. Internal marketing: where owner leads come from</h2><p class="lead">Leads counted: <span class="n" data-ops="marketing.leads_counted">14</span> (a duplicate and a lead who is already an owner are left out). Referrals have gone furthest so far; public records bring the most leads. Too few leads to call it a conversion rate yet. The owners in onboarding came before the CRM and their sources weren't recorded, so this table covers the CRM's leads: <span class="n" data-ops="marketing.notes.open_leads">13</span> open and <span class="n" data-ops="marketing.notes.lost_leads">1</span> lost. Public records = county records and tax rolls; for-rent-by-owner = the owner's own rental listing; takeovers = an owner whose current manager is leaving.</p><table><thead><tr><th>Where the lead came from</th>
@@ -8873,7 +9602,7 @@ Rafael Ibarra, Owner Growth Lead, Palmquay Properties. If you&#x27;d rather not 
 <li>Onboarding: <span class="n" data-ops="marketing.exec.owners_ready">1</span> of 8 owners fully ready; <span class="n" data-ops="marketing.exec.days_to_first_payout">25</span> days from the start of management to a first scheduled payout where a tenant was in place.</li>
 <li>Cash: <span class="n" data-ops="marketing.notes.operating_balance">$18,500.00</span> in the operating account, <span class="n" data-ops="marketing.exec.runway_months_now">3.4</span> months of runway at today's fees (Finances tab).</li>
 </ul></div>
-<h2>4. Public: the owner one-pager</h2><p class="lead">The page an owner would get. Every number on it comes from the fee schedule or the December records: <span class="n" data-ops="marketing.public.fee_pct">9</span>% management fee, <span class="n" data-ops="marketing.public.leasing_fee_pct">75</span>% of the first month to place a tenant, payouts on day <span class="n" data-ops="marketing.public.payout_day">10</span>, a $<span class="n" data-ops="marketing.public.reserve">500</span> reserve, owner approval over $<span class="n" data-ops="marketing.public.repair_limit">500</span>, and <span class="n" data-ops="marketing.public.days_to_first_payout">25</span> days to a first payout. Left out on purpose: owner and tenant names, addresses, bank digits, and which owners are red.</p><p><a href="../ops/out/owner-one-pager.html">Open the owner one-pager</a> &middot; <a href="../ops/out/owner-one-pager.pdf">PDF</a></p></section><section data-tab="checks" id="tab-checks"><h2>Acceptance checks</h2><p class="lead">Each check was written before the work it tests, recomputes every result its own way, and prints what it counted. A check that can't fail proves nothing, so each check script also has a self-test that plants breaks in a throwaway copy. The suite has <span class="n" data-k="c.suite">179</span> checks, and every one runs on each push. The first rows were re-run when this page was built; the rest test this page itself or the PDFs, so they run after it.</p><table data-audit><thead><tr><th>Phase</th>
+<h2>4. Public: the owner one-pager</h2><p class="lead">The page an owner would get. Every number on it comes from the fee schedule or the December records: <span class="n" data-ops="marketing.public.fee_pct">9</span>% management fee, <span class="n" data-ops="marketing.public.leasing_fee_pct">75</span>% of the first month to place a tenant, payouts on day <span class="n" data-ops="marketing.public.payout_day">10</span>, a $<span class="n" data-ops="marketing.public.reserve">500</span> reserve, owner approval over $<span class="n" data-ops="marketing.public.repair_limit">500</span>, and <span class="n" data-ops="marketing.public.days_to_first_payout">25</span> days to a first payout. Left out on purpose: owner and tenant names, addresses, bank digits, and which owners are red.</p><p><a href="../ops/out/owner-one-pager.html">Open the owner one-pager</a> &middot; <a href="../ops/out/owner-one-pager.pdf">PDF</a></p></section><section data-tab="checks" id="tab-checks"><h2>Acceptance checks</h2><p class="lead">Each check was written before the work it tests, recomputes every result its own way, and prints what it counted. A check that can't fail proves nothing, so each check script also has a self-test that plants breaks in a throwaway copy. The suite has <span class="n" data-k="c.suite">191</span> checks, and every one runs on each push. The first rows were re-run when this page was built; the rest test this page itself or the PDFs, so they run after it.</p><table data-audit><thead><tr><th>Phase</th>
 <th>What it checks</th>
 <th>Result</th>
 </tr>
@@ -8953,21 +9682,25 @@ Rafael Ibarra, Owner Growth Lead, Palmquay Properties. If you&#x27;d rather not 
 <td>The Outreach tab: every lead&#x27;s heat after each try, the next step and its due date by written rule, the email campaign&#x27;s sends and stops, and the funnel, recounted from the try log and the CRM against a locked answer key</td>
 <td><span class="n" data-k="c.suite.phase4g">9</span> checks, run after the build and on every push</td>
 </tr>
+<tr><td><span class="id plain">Phase 4h</span></td>
+<td>The Hiring tab: requisition intake, interview times from the calendars, kits and debriefs, offers and their approvals, and new-hire paperwork, recounted from the hiring log against a locked answer key, with nothing ranked, scored, or decided by the assistant</td>
+<td><span class="n" data-k="c.suite.phase4h">12</span> checks, run after the build and on every push</td>
+</tr>
 </tbody></table><details><summary>Phase 1: every line it printed (0.2 s)</summary><pre>PASS - C1 outside the vault, no CLAUDE.md above it - root &lt;demo folder&gt;; inside vault False (vault path from the private file); CLAUDE.md in parents []
 PASS - C2 CLAUDE.md states every rule and matches rules.json - 34 of 34 found; missing []
 PASS - C3 8 vendors, each with its record and exactly the key&#x27;s documents - 8 folders, 8 records, 8 of 8 document sets match
 PASS - C4 recomputed from the documents = answer key - 8 of 8 match; mismatches {}
 PASS - C4b the key covers every planted problem + a clean small and a clean large job - 6 of 6 problem types; clean small [&#x27;kestrelbay-air-heat&#x27;]; clean large [&#x27;skyquay-lift-fire&#x27;]
 PASS - C5 answer key unchanged since it was locked - lock 973099662faf..., now 973099662faf...
-PASS - C6 no personal words; every ID is visibly marked as sample - 595 files scanned for 11 words: 0 hits []; 21 IDs, 0 not marked as sample
-PASS - C7 README maps each piece (industry term + resume line) - 85 filled 5-column rows in the mapping table (want 8+): [&#x27;`CLAUDE.md`&#x27;, &#x27;`company/rules.json`&#x27;, &#x27;`company/people.md`&#x27;, &#x27;`vendors/&lt;name&gt;/`&#x27;, &#x27;`tools/make_vendors.py`&#x27;, &#x27;`tests/answer-key.json` + `LOCK.txt`&#x27;, &#x27;`tests/check_phase1.py`&#x27;, &#x27;`--selftest`&#x27;, &#x27;`audit/audit-log.csv` + `audit-log.chain.txt`&#x27;, &#x27;`/intake` skill&#x27;, &#x27;`/chase` skill&#x27;, &#x27;`/route` skill&#x27;, &#x27;`/status` skill&#x27;, &#x27;`.claude/agents/compliance-checker.md`&#x27;, &#x27;`tests/checker-copies/` + `reviews/`&#x27;, &#x27;`tools/onboard.py`&#x27;, &#x27;`tests/check_phase2.py`&#x27;, &#x27;`projects/unit-4b/`&#x27;, &#x27;`tools/make_project.py`&#x27;, &#x27;`tools/project.py`&#x27;, &#x27;`tests/check_phase3a.py`&#x27;, &#x27;`audit/procurement-log.csv`&#x27;, &#x27;`/scope` skill&#x27;, &#x27;`/source` skill&#x27;, &#x27;`/quote` skill&#x27;, &#x27;`/approve` skill&#x27;, &#x27;`/change` skill&#x27;, &#x27;`/deliver` skill&#x27;, &#x27;`/match` skill&#x27;, &#x27;`dashboard/build.py` + `dashboard/index.html`&#x27;, &#x27;`docs/diagram.png` + `docs/diagram.pdf`&#x27;, &#x27;`docs/video-script.md`&#x27;, &#x27;`docs/explainer.md` + `docs/explainer.pdf`&#x27;, &#x27;`tools/render.py`&#x27;, &#x27;`tests/check_phase3b.py`&#x27;, &#x27;`tools/make_controls.py`&#x27;, &#x27;`tools/controls.py`&#x27;, &#x27;`tests/check_phase3c.py`&#x27;, &#x27;`audit/controls-log.csv`&#x27;, &#x27;`company/exclusion-list.md`&#x27;, &#x27;`/screen` skill&#x27;, &#x27;`/request` skill&#x27;, &#x27;`/closeout` skill&#x27;, &#x27;`tools/exceptions.py`&#x27;, &#x27;`tests/check_phase3d.py`&#x27;, &#x27;`audit/exceptions-log.csv`&#x27;, &#x27;`/revise` skill&#x27;, &#x27;`/credit` skill&#x27;, &#x27;`/certs` skill&#x27;, &#x27;`tools/certs.py`&#x27;, &#x27;`tools/make_certs.py`&#x27;, &#x27;`tests/check_phase3e.py`&#x27;, &#x27;`audit/documents-log.csv`&#x27;, &#x27;`.github/workflows/checks.yml`&#x27;, &#x27;`dashboard/by-hand.json` + the By hand vs. system tab&#x27;, &#x27;`tests/check_phase3f.py`&#x27;, &#x27;`tools/make_owners.py`&#x27;, &#x27;`company/owner-rules.json`&#x27;, &#x27;`tools/owners.py`&#x27;, &#x27;`/owner-intake` skill&#x27;, &#x27;`/takeover` skill&#x27;, &#x27;`/owner-chase` skill&#x27;, &#x27;`/owner-setup` skill&#x27;, &#x27;`tests/check_phase3g.py`&#x27;, &#x27;`audit/owners-log.csv`&#x27;, &#x27;`money/inputs/`&#x27;, &#x27;`tools/money.py`&#x27;, &#x27;`tests/check_phase3h.py`&#x27;, &#x27;The Approve and watch it land tab (`dashboard/build.py`)&#x27;, &#x27;`tests/check_phase3i.py`&#x27;, &#x27;`company/pm-rules.json`&#x27;, &#x27;`tools/pm.py`&#x27;, &#x27;The Project tab and Start here by role (`dashboard/build.py`)&#x27;, &#x27;`tests/check_phase4a.py`&#x27;, &#x27;`crm/crm.py` + `crm/crm.db`&#x27;, &#x27;`tests/check_phase4b.py`&#x27;, &#x27;`crm/calls/call-script.md` + `crm/calls/calls.py`&#x27;, &#x27;`tests/check_phase4c.py`&#x27;, &#x27;`finance/finance.py`&#x27;, &#x27;`tests/check_phase4d.py`&#x27;, &#x27;`ops/ops.py`&#x27;, &#x27;`tests/check_phase4e.py`&#x27;, &#x27;`crm/contacts/` (people, companies, touches)&#x27;, &#x27;`tests/check_phase4f.py`&#x27;, &#x27;`tests/suite.json`&#x27;]</pre></details><details><summary>Phase 2: every line it printed (6.7 s)</summary><pre>PASS - P1 /intake results = locked answer key (issues, status, approvers) + Stage filled - 8 of 8 intake.json match; 8 of 8 Stage lines start with the status; mismatches {}
+PASS - C6 no personal words; every ID is visibly marked as sample - 634 files scanned for 11 words: 0 hits []; 21 IDs, 0 not marked as sample
+PASS - C7 README maps each piece (industry term + resume line) - 94 filled 5-column rows in the mapping table (want 8+): [&#x27;`CLAUDE.md`&#x27;, &#x27;`company/rules.json`&#x27;, &#x27;`company/people.md`&#x27;, &#x27;`vendors/&lt;name&gt;/`&#x27;, &#x27;`tools/make_vendors.py`&#x27;, &#x27;`tests/answer-key.json` + `LOCK.txt`&#x27;, &#x27;`tests/check_phase1.py`&#x27;, &#x27;`--selftest`&#x27;, &#x27;`audit/audit-log.csv` + `audit-log.chain.txt`&#x27;, &#x27;`/intake` skill&#x27;, &#x27;`/chase` skill&#x27;, &#x27;`/route` skill&#x27;, &#x27;`/status` skill&#x27;, &#x27;`.claude/agents/compliance-checker.md`&#x27;, &#x27;`tests/checker-copies/` + `reviews/`&#x27;, &#x27;`tools/onboard.py`&#x27;, &#x27;`tests/check_phase2.py`&#x27;, &#x27;`projects/unit-4b/`&#x27;, &#x27;`tools/make_project.py`&#x27;, &#x27;`tools/project.py`&#x27;, &#x27;`tests/check_phase3a.py`&#x27;, &#x27;`audit/procurement-log.csv`&#x27;, &#x27;`/scope` skill&#x27;, &#x27;`/source` skill&#x27;, &#x27;`/quote` skill&#x27;, &#x27;`/approve` skill&#x27;, &#x27;`/change` skill&#x27;, &#x27;`/deliver` skill&#x27;, &#x27;`/match` skill&#x27;, &#x27;`dashboard/build.py` + `dashboard/index.html`&#x27;, &#x27;`docs/diagram.png` + `docs/diagram.pdf`&#x27;, &#x27;`docs/video-script.md`&#x27;, &#x27;`docs/explainer.md` + `docs/explainer.pdf`&#x27;, &#x27;`tools/render.py`&#x27;, &#x27;`tests/check_phase3b.py`&#x27;, &#x27;`tools/make_controls.py`&#x27;, &#x27;`tools/controls.py`&#x27;, &#x27;`tests/check_phase3c.py`&#x27;, &#x27;`audit/controls-log.csv`&#x27;, &#x27;`company/exclusion-list.md`&#x27;, &#x27;`/screen` skill&#x27;, &#x27;`/request` skill&#x27;, &#x27;`/closeout` skill&#x27;, &#x27;`tools/exceptions.py`&#x27;, &#x27;`tests/check_phase3d.py`&#x27;, &#x27;`audit/exceptions-log.csv`&#x27;, &#x27;`/revise` skill&#x27;, &#x27;`/credit` skill&#x27;, &#x27;`/certs` skill&#x27;, &#x27;`tools/certs.py`&#x27;, &#x27;`tools/make_certs.py`&#x27;, &#x27;`tests/check_phase3e.py`&#x27;, &#x27;`audit/documents-log.csv`&#x27;, &#x27;`.github/workflows/checks.yml`&#x27;, &#x27;`dashboard/by-hand.json` + the By hand vs. system tab&#x27;, &#x27;`tests/check_phase3f.py`&#x27;, &#x27;`tools/make_owners.py`&#x27;, &#x27;`company/owner-rules.json`&#x27;, &#x27;`tools/owners.py`&#x27;, &#x27;`/owner-intake` skill&#x27;, &#x27;`/takeover` skill&#x27;, &#x27;`/owner-chase` skill&#x27;, &#x27;`/owner-setup` skill&#x27;, &#x27;`tests/check_phase3g.py`&#x27;, &#x27;`audit/owners-log.csv`&#x27;, &#x27;`money/inputs/`&#x27;, &#x27;`tools/money.py`&#x27;, &#x27;`tests/check_phase3h.py`&#x27;, &#x27;The Approve and watch it land tab (`dashboard/build.py`)&#x27;, &#x27;`tests/check_phase3i.py`&#x27;, &#x27;`company/pm-rules.json`&#x27;, &#x27;`tools/pm.py`&#x27;, &#x27;The Project tab and Start here by role (`dashboard/build.py`)&#x27;, &#x27;`tests/check_phase4a.py`&#x27;, &#x27;`crm/crm.py` + `crm/crm.db`&#x27;, &#x27;`tests/check_phase4b.py`&#x27;, &#x27;`crm/calls/call-script.md` + `crm/calls/calls.py`&#x27;, &#x27;`tests/check_phase4c.py`&#x27;, &#x27;`finance/finance.py`&#x27;, &#x27;`tests/check_phase4d.py`&#x27;, &#x27;`ops/ops.py`&#x27;, &#x27;`tests/check_phase4e.py`&#x27;, &#x27;`crm/contacts/` (people, companies, touches)&#x27;, &#x27;`tests/check_phase4f.py`&#x27;, &#x27;`hr/CLAUDE.md`&#x27;, &#x27;`/hire-intake` skill&#x27;, &#x27;`/interview-schedule` skill&#x27;, &#x27;`/interview-kit` skill&#x27;, &#x27;`/offer` skill&#x27;, &#x27;`/new-hire` skill&#x27;, &#x27;`hr/hiring.py`&#x27;, &#x27;The Hiring tab (`dashboard/build.py`)&#x27;, &#x27;`tests/check_phase4h.py`&#x27;, &#x27;`tests/suite.json`&#x27;]</pre></details><details><summary>Phase 2: every line it printed (6.7 s)</summary><pre>PASS - P1 /intake results = locked answer key (issues, status, approvers) + Stage filled - 8 of 8 intake.json match; 8 of 8 Stage lines start with the status; mismatches {}
 PASS - P1b /status prints one correct line per vendor - exit 0; 8 lines; 8 of 8 right (stage, status, blocker, days waiting); problems {} 
 PASS - P2 /chase: 1 good draft per BLOCKED/HOLD vendor, 0 sends - 6 of 6 drafts pass (vendor, item, why, deadline 2026-11-12, how to send, .example contact, no threats, no unsupported facts); 0 drafts for READY vendors []; sends 0 (audit rows marked sent 0, network imports []); problems {}
 PASS - P3 /route: packet for each READY vendor, approvers in order, sign-offs blank - 2 of 2 packets pass; packets for vendors not READY []; approvers {&#x27;kestrelbay-air-heat&#x27;: [&#x27;Facilities Manager&#x27;], &#x27;skyquay-lift-fire&#x27;: [&#x27;Facilities Manager&#x27;, &#x27;Procurement Lead&#x27;, &#x27;Legal&#x27;, &#x27;Finance&#x27;]}; problems {}
 PASS - P4 read-only compliance-checker reviewed everything and caught both plants - agent tools [&#x27;Glob&#x27;, &#x27;Grep&#x27;, &#x27;Read&#x27;]; latest review reviews/2026-11-05-02-all-vendors.md: 18 files, 18 unchanged since review; 16 of 16 real files marked OK by the checker; planted wrong deadline caught True; planted missed name mismatch caught True; problems []
 PASS - P5 audit log: 1 row per action, append-only (hash chain) - 18 rows; 18 actions taken (8 intake + 6 chase drafts + 2 route packets + 2 checker reviews); chain 18 of 18 rows verify; problems []
-PASS - P6 Phase 1 still 8 of 8; 0 personal words; 0 web addresses but .example - Phase 1: RESULT: 8 of 8 checks PASS, 4 of 4 self-test breaks caught, exit 0; 595 files scanned for 11 words: 0 hits []; non-.example addresses 0 []
-PASS - P7 README status + mapping cover the Phase 2 pieces, no overclaims - 7 of 7 new pieces mapped (term + resume line) []; resume lines not &#x27;designed/directed&#x27; []; overclaims []; 85 mapping rows; problems []</pre></details><details><summary>Phase 3a: every line it printed (6.8 s)</summary><pre>PASS - Q0 answer key unchanged since it was locked - lock 6af3d376441e..., now 6af3d376441e...
+PASS - P6 Phase 1 still 8 of 8; 0 personal words; 0 web addresses but .example - Phase 1: RESULT: 8 of 8 checks PASS, 4 of 4 self-test breaks caught, exit 0; 634 files scanned for 11 words: 0 hits []; non-.example addresses 0 []
+PASS - P7 README status + mapping cover the Phase 2 pieces, no overclaims - 7 of 7 new pieces mapped (term + resume line) []; resume lines not &#x27;designed/directed&#x27; []; overclaims []; 94 mapping rows; problems []</pre></details><details><summary>Phase 3a: every line it printed (7.0 s)</summary><pre>PASS - Q0 answer key unchanged since it was locked - lock 6af3d376441e..., now 6af3d376441e...
 PASS - Q0b recomputed from the inputs = answer key (the data really has the planted problems) - 7 activities recomputed; differ from key []; PO total recomputed 4898 vs stated 4898; error none
 PASS - Q1 /scope: brief = key; every request field in brief.md; nothing invented - projects/unit-4b/out/brief.json: = key; 16 of 16 request fields in brief.md; invented measurement False
 PASS - Q2 /source: late items and the in-time alternative = key - projects/unit-4b/out/source.json: = key
@@ -8995,7 +9728,7 @@ PASS - D0b the check&#x27;s own recount from the raw records equals the hand-wri
 PASS - D1 /revise = key: version 2 with the change word for word, earlier signers sign again, route restarts, sign-offs blank - 0 key differences; problems []
 PASS - D2 /credit = key: one polite draft per supplier with the order, item, dates, freight, and ask; not sent - 1 drafts; problems []; harsh words []
 PASS - D3 exceptions log: 1 row per action, right actors, chain verifies, 0 people-only results - 3 rows; actions {&#x27;packet_revision&#x27;: 1, &#x27;freight_credit&#x27;: 1, &#x27;checker_review&#x27;: 1}; not exactly once []; people-only results 0; problems []
-PASS - D4 0 earlier records changed; the only new record files are the expected outputs - 154 frozen, changed 0 []; new 137, unexpected [], expected but missing []
+PASS - D4 0 earlier records changed; the only new record files are the expected outputs - 154 frozen, changed 0 []; new 139, unexpected [], expected but missing []
 PASS - D5 2 skills with front matter; CLAUDE.md section 12 states every Phase 3d rule - 2 of 2 skills ok []; 13 of 13 rules found; missing []
 PASS - D6 the dashboard shows both: waiting rows, quotes from the new records, the replay - 21 waiting rows; 3 exceptions events in the replay; problems []
 PASS - D7 Phases 1, 2, 3a, 3b, 3c and the org-chart check still pass (skipped by --skip-old-phases) - skipped
@@ -9037,7 +9770,9 @@ python -I -X utf8 tests/check_phase4e.py --selftest
 python -I -X utf8 tests/check_phase4f.py
 python -I -X utf8 tests/check_phase4f.py --selftest
 python -I -X utf8 tests/check_phase4g.py
-python -I -X utf8 tests/check_phase4g.py --selftest</pre></details><h2>The checker: a second AI, set up to only read</h2><p class="lead">It reviews the first AI's work blind, against the rules. Its definition gives it read and search tools only. In the Phase 1-3a reviews that limit was an instruction, not enforced; the Phase 3c review ran as a separate agent with no write tools. Each review records how it ran. The first buying review also found one real gap: a rule's wording didn't cover a substitute's order date (the answers were right); the rule was clarified and the second review ran on the same files. Each review mixed in a copy with a planted mistake to prove it was really reading. Reviews logged: <span class="n" data-k="a.reviews">6</span>.</p><table data-audit><thead><tr><th>When</th>
+python -I -X utf8 tests/check_phase4g.py --selftest
+python -I -X utf8 tests/check_phase4h.py
+python -I -X utf8 tests/check_phase4h.py --selftest</pre></details><h2>The checker: a second AI, set up to only read</h2><p class="lead">It reviews the first AI's work blind, against the rules. Its definition gives it read and search tools only. In the Phase 1-3a reviews that limit was an instruction, not enforced; the Phase 3c review ran as a separate agent with no write tools. Each review records how it ran. The first buying review also found one real gap: a rule's wording didn't cover a substitute's order date (the answers were right); the rule was clarified and the second review ran on the same files. Each review mixed in a copy with a planted mistake to prove it was really reading. Reviews logged: <span class="n" data-k="a.reviews">6</span>.</p><table data-audit><thead><tr><th>When</th>
 <th>Subject</th>
 <th>What it reviewed</th>
 <th>Result</th>
@@ -9483,7 +10218,7 @@ python -I -X utf8 tests/check_phase4g.py --selftest</pre></details><h2>The check
     <div class="dg-ctrl"><b>People approve</b>The AI never sends, signs, orders, or pays. It stops and asks.<span class="dg-term">human in the loop, segregation of duties</span></div>
     <div class="dg-ctrl"><b>A second AI, the checker</b>Set up to only read, it reviews the work, with planted mistakes mixed in.<span class="dg-term">maker-checker review, least privilege by design</span></div>
     <div class="dg-ctrl"><b>Audit log</b>Every action is one row. Rows are hash-chained, so an edit shows.<span class="dg-term">audit trail, tamper evidence</span></div>
-    <div class="dg-ctrl"><b>Tests first</b>Answers locked before the first run; 179 of 179 checks pass; planted breaks prove the checks catch errors.<span class="dg-term">acceptance tests, evals, mutation testing</span></div>
+    <div class="dg-ctrl"><b>Tests first</b>Answers locked before the first run; 191 of 191 checks pass; planted breaks prove the checks catch errors.<span class="dg-term">acceptance tests, evals, mutation testing</span></div>
     <div class="dg-ctrl"><b>One screen</b>A dashboard rebuilt from the records; a test recounts every number in its tiles and tables.<span class="dg-term">observability, reconciliation</span></div>
   </div>
 

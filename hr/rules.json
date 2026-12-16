@@ -1,0 +1,147 @@
+{
+ "_note": "Palmquay's hiring rules (sample policy for a fictional company). hr/hiring.py reads these, hr/team.md, hr/question-bank.md, hr/templates.md, and hr/inputs/, and nothing else. Added 12/15/2026; locked in tests/LOCK.txt before hiring.py existed. Every day count and minute is Palmquay's own sample policy or starting guess; none is measured. An employment lawyer reviews the wording and paperwork rules before any real use.",
+ "status_date": "2026-11-12",
+ "status_date_note": "The same frozen date as the Pipeline and Outreach tabs. Nothing after it happens.",
+ "holidays": ["2026-11-26", "2026-11-27"],
+ "business_days_note": "Business days skip Saturdays, Sundays, and the holidays above.",
+ "assistant": "hiring-assistant",
+ "hr_role": "HR Generalist",
+ "roles": ["HR Generalist", "Facilities Manager", "Property Manager", "Lead Maintenance Technician", "Owner Onboarding Coordinator", "Controller", "Candidate"],
+ "events": ["Requisition submitted", "Requisition approved", "Posted", "Applied", "Screen held", "Advanced", "Not moving forward", "Notice sent", "Withdrew",
+            "Availability received", "Interview scheduled", "Interview held", "Scorecard submitted", "Offer decided", "Offer approved", "Offer sent", "Offer accepted", "First day"],
+ "decisions": {
+  "Requisition approved": ["HR Generalist"],
+  "Advanced": ["hiring manager"],
+  "Not moving forward": ["hiring manager"],
+  "Offer decided": ["hiring manager"],
+  "Offer approved": ["HR Generalist", "Controller"]
+ },
+ "decisions_note": "Only a person decides. 'hiring manager' means the role named as hiring manager on that requisition. The assistant's name may never appear as the actor of a decision.",
+ "stages": {
+  "Applied": "Applied", "Screen held": "Screened", "Advanced": "Moved to interview", "Interview scheduled": "Interview scheduled", "Interview held": "Interviewed",
+  "Offer decided": "Offer decided", "Offer approved": "Offer approved", "Offer sent": "Offer sent", "Offer accepted": "Accepted", "First day": "Started",
+  "Withdrew": "Withdrew", "Not moving forward": "Not moving forward", "Notice sent": "Closed, notice sent"
+ },
+ "stages_note": "A candidate's stage is worked out again after every event that names them. Scorecards and availability don't change the stage; they are kept in the history.",
+ "closed_stages": ["Started", "Accepted", "Withdrew", "Closed, notice sent"],
+ "requisition": {
+  "required_fields": ["Title", "Team", "Hiring manager", "Headcount", "Reason", "Pay range", "Schedule", "Budget line"],
+  "min_wage_cents": 1500,
+  "min_wage_source": "Florida Constitution, Article X, Section 24 (Amendment 2, 2020): $15.00 an hour from September 30, 2026",
+  "codes": {"WORDING": "A word or phrase that limits or deters applicants by age, sex, marital status, or family status; HR rewrites it before posting",
+            "MISSING_FIELD": "A required field is blank", "RANGE_BELOW_MIN_WAGE": "The bottom of the pay range is under Florida's minimum wage"}
+ },
+ "wording": {
+  "source": "29 CFR 1625.4(a) (federal age discrimination rule): help-wanted notices may not use terms like 'young', 'college student', or 'recent college graduate' that deter older applicants. A job ad may not state a preference by sex (42 U.S.C. 2000e-3(b)) or, in Florida, by marital status (Fla. Stat. 760.10(6), employers of 15 or more). Palmquay's list goes wider: words about children and caregiving are its own rule.",
+  "scan": "Each requisition's text and every interviewer's evidence note. Nothing else.",
+  "terms": [
+   ["\\byoung\\b", "young"],
+   ["\\brecent (?:college )?grad(?:uate)?s?\\b", "recent graduate"],
+   ["\\bcollege students?\\b", "college student"],
+   ["\\b(?:boys?|girls?)\\b", "boy or girl"],
+   ["\\bages? \\d", "an age range"],
+   ["\\bkids?\\b|\\bchildren\\b", "kids or children"],
+   ["\\bpregnan\\w*|\\bmaternity\\b", "pregnancy"],
+   ["\\bmarried\\b|\\bwife\\b|\\bhusband\\b", "marriage"],
+   ["\\bchurch\\b|\\breligio\\w*", "religion"],
+   ["\\baccent\\b", "accent"],
+   ["\\bdisabilit\\w*", "disability"],
+   ["\\bretire\\w*", "retirement"]
+  ],
+  "note_rule": "A flagged sentence in an evidence note is withheld from the debrief packet and sent to the HR Generalist (PROTECTED_NOTE). The rest of the note is kept."
+ },
+ "due": {
+  "intake_business_days": 1,
+  "notice_business_days": 2,
+  "close_out_business_days": 2,
+  "scorecard_business_days": 1,
+  "offer_approval_business_days": 1,
+  "offer_follow_up_business_days": 2,
+  "schedule_business_days": 2,
+  "screen_decision_business_days": 2,
+  "screen_business_days": 3,
+  "confirm_business_days_before": 1
+ },
+ "next_step_rules": [
+  ["H0", "Closed (started, accepted with a new-hire record, withdrew, or notice sent)", "Nothing here; an accepted offer moves to new-hire paperwork"],
+  ["H1", "Requisition held at intake", "The HR Generalist rewrites the flagged words and approves it, 1 business day after it was submitted"],
+  ["H2", "A person decided not to move forward and no notice went out", "The HR Generalist sends the notice from the template, 2 business days after the decision"],
+  ["H3", "Still open on a requisition that is filled", "The hiring manager decides: keep for the next opening or close out, 2 business days after it filled"],
+  ["H4", "Interview held, a scorecard missing", "That interviewer fills it in, 1 business day after the interview"],
+  ["H5", "Offer decided, approvals missing", "Each approver for its tier, 1 business day after the decision"],
+  ["H6", "Offer sent, no answer", "The HR Generalist follows up, 2 business days after it was sent"],
+  ["H7", "Interview booked when a panel member's calendar is busy", "The HR Generalist sends the new time proposed, today"],
+  ["H8", "Interview booked, no conflict", "The HR Generalist confirms with the panel, 1 business day before"],
+  ["H9", "Moved to interview, no interview booked", "The HR Generalist sends the time proposed, 2 business days after the decision"],
+  ["H10", "Screened, no decision", "The hiring manager decides, 2 business days after the screen"],
+  ["H11", "Applied, not screened", "The HR Generalist screens, 3 business days after applying"]
+ ],
+ "next_step_note": "The first rule that fits wins. A rule's step is a suggestion with a date; the person it names decides.",
+ "scheduling": {
+  "timezone": "Eastern",
+  "zones_from_eastern_hours": {"Eastern": 0, "Central": -1, "Mountain": -2, "Pacific": -3},
+  "day_start": "09:00", "day_end": "17:00", "length_minutes": 60, "no_start": ["12:00"],
+  "notice_business_days": 1, "window_business_days": 5, "backups": 2,
+  "order": "Candidates are proposed in the order they were moved to interview, earliest first; each proposed slot is held for its panel, so two proposals never share a slot.",
+  "panel": {"REQ-01": ["Property Manager", "Owner Onboarding Coordinator"], "REQ-02": ["Facilities Manager", "Lead Maintenance Technician"]},
+  "codes": {"CALENDAR_CONFLICT": "A booked interview overlaps a panel member's busy time on their calendar",
+            "TIME_ZONE": "The candidate wrote their hours in another time zone; converted to Eastern before proposing"}
+ },
+ "scorecards": {
+  "codes": {"SCORECARD_LATE": "A scorecard came in after its due date", "SCORECARD_MISSING": "A scorecard is past due and not in",
+            "PROTECTED_NOTE": "An evidence note mentions age, family, or another protected trait"},
+  "never": "No total, average, or ranking of ratings is worked out anywhere. Each interviewer's ratings are shown as they wrote them; the hiring manager decides in the debrief."
+ },
+ "offers": {
+  "hours_per_year": 2080,
+  "accept_business_days": 3,
+  "within_range": ["HR Generalist"],
+  "above_range": ["HR Generalist", "Controller"],
+  "codes": {"OVER_RANGE": "The pay asked for is above the top of the requisition's approved range",
+            "DECISION_BEFORE_SCORECARDS": "The offer was decided before every interviewer's scorecard was in"}
+ },
+ "candidates": {"codes": {"OPEN_ON_FILLED_REQ": "Still open on a requisition that is already filled"}},
+ "new_hire": {
+  "items_all": [["I-9 Section 1", "first_day"], ["I-9 Section 2", "i9_section2"], ["W-4", "first_day"], ["Direct deposit", "first_day"],
+                ["Handbook acknowledgment", "first_day"], ["Emergency contact", "first_day"],
+                ["Background check consent", "before_first_day"], ["Background check cleared", "before_first_day"],
+                ["E-Verify case", "i9_section2"], ["Florida new-hire report", "new_hire_report"]],
+  "items_by_title": {"Leasing Agent": [["Fair Housing training", "fair_housing"]], "Maintenance Technician": [["EPA 608 card (Type I and II or Universal)", "first_day"], ["Key policy signed", "first_day"]]},
+  "items_if_drives": [["Driver's license", "first_day"]],
+  "hr_items": ["Background check cleared", "E-Verify case", "Florida new-hire report"],
+  "hr_items_why": "These are the HR Generalist's own tasks, so they never go in a chase email to the new hire",
+  "i9_section2_business_days": 3,
+  "i9_source": "8 CFR 274a.2(b)(1)(ii): the employer completes Section 2 within 3 business days of the first day of work, after physically examining the documents. DHS lets only E-Verify employers in good standing examine them over live video instead (USCIS, Remote Examination of Documents); Palmquay examines them in person.",
+  "everify_source": "Fla. Stat. 448.095(2): a private employer with 25 or more employees uses E-Verify within 3 business days after the new employee starts working for pay, keeps the records 3 years, and certifies it on its first reemployment tax return each year. Palmquay has 31 employees (hr/team.md).",
+  "new_hire_report_days": 20,
+  "new_hire_report_source": "Fla. Stat. 409.2576: the employer reports each new hire to the Florida State Directory of New Hires within 20 days of the first day of paid work.",
+  "background_source": "Fla. Stat. 83.515: the landlord of a licensed apartment property requires each employee to pass a background screen (criminal records and the sex-offender registries of all 50 states and DC) as a condition of employment. Whether it reaches a management company's own staff is a lawyer's question; Palmquay screens every hire either way. 15 U.S.C. 1681b(b)(2): before ordering the report, the employer gives a stand-alone written disclosure and gets written consent.",
+  "adverse_action": "If anything in a report could change the offer: the HR Generalist sends the pre-adverse action notice with a copy of the report and the CFPB Summary of Rights (15 U.S.C. 1681b(b)(3)), waits 5 business days (Palmquay policy, from FTC staff guidance; the law sets no number), the hiring manager decides, and the HR Generalist sends the adverse action notice (15 U.S.C. 1681m(a)). The assistant never reads a report: the list says only whether the check is cleared.",
+  "fair_housing_source": "Palmquay policy: no Florida or federal law requires the training, but the company answers for its staff's discrimination (24 CFR 100.7).",
+  "key_policy_source": "Fla. Stat. 509.211(5): a licensed apartment keeps a log of every unit key and written rules for issuing, returning, and storing keys; by Palmquay policy, a technician signs the key policy before the first key is issued.",
+  "fair_housing_days": 30,
+  "chase_by_business_days": 1,
+  "chase_by_why": "A late item is asked for by the next business day after the status date, so it is finished as soon as possible",
+  "license_window_days": 30,
+  "mismatch_due": "The business day before the first day (payroll is set up before then)",
+  "codes": {"I9_SECTION2_OVERDUE": "Form I-9 Section 2 is past its 3-business-day deadline",
+            "ITEM_OVERDUE": "A required item or HR task is past its due date",
+            "NAME_MISMATCH": "The direct-deposit account holder isn't the new hire's legal name; the HR Generalist calls the new hire at the number on their application before payroll is set up",
+            "LICENSE_EXPIRING_30D": "The driver's license expires within 30 days; the company van waits for the renewal",
+            "LICENSE_EXPIRED": "The driver's license has expired"},
+  "statuses": {"READY": "Every item is in and valid", "HOLD": "Only items not due yet, or a license expiring within 30 days", "BLOCKED": "An item past due, a mismatch, or an expired license"},
+  "never": "The assistant never sees or stores I-9 document numbers, a Social Security number, or a bank account number; the paperwork file says only whether each item is in and when."
+ },
+ "sources": ["Career page", "Job board", "Referral"],
+ "by_hand": {
+  "_note": "What the same sample work takes by hand vs. with the system, counted from the records by the rule on each step. Minutes per touch are Palmquay's own starting guesses, the same on both sides, and not measured.",
+  "minutes": {"check": 1, "email": 4, "lookup": 2, "typed field": 0.5, "review": 2, "draft sent": 2},
+  "steps": [
+   ["Requisition intake", "requisitions", "10 checks each (the 8 required fields, the wording list, the minimum wage)", "1 review each"],
+   ["Interview scheduling", "interviews set (booked in the log, plus the ones proposed now)", "1 email asking the candidate for times, 1 to each panel member, 1 invite; 1 calendar lookup per panel member; 1 check per availability line written in another time zone", "1 draft invite reviewed and sent each"],
+   ["Interview kits", "interviewer forms (interviews held times the panel)", "each must-have's question typed into each form", "1 review per kit"],
+   ["Offers", "offer decisions", "6 fields typed into the letter, 1 range check, 1 approver lookup", "1 review each"],
+   ["New-hire paperwork", "required items across new hires", "2 checks per item (is it in, is it due), 1 chase email per new hire with a gap", "1 review per new hire, 1 chase draft reviewed and sent per new hire with a gap"]
+  ]
+ }
+}

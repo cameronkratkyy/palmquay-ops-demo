@@ -1,0 +1,17 @@
+# Phase 4h (the Hiring tab) may not change these records; it may only add hr/out/, audit/hiring-log.*, five skills, and the tab
+ecdf6f4cb79f35cebc0b4f6fba1e9fdc9519280ad091ccbddb257914fbb8b99b  hr/inputs/requisitions/REQ-01.md
+ad128302ea7cff744a710720583ae2d10f02be8c2fe7344e2226b642caf98a6e  hr/inputs/requisitions/REQ-02.md
+5a1540e2673738dc14c1d21f9bc78693f7c1fe3e47b5be2bcd15f5eb2afa6e62  hr/inputs/requisitions/REQ-03.md
+180d3c9168f51422aa6851b2bb04fd748b26309b2d1dbdf22fb1ddeeeb6557ed  hr/inputs/candidates.csv
+021f734a366caf70ce7f11bf0a3f6a60c3b0948010d8937e3cc67430d4cf3cdc  hr/inputs/events.csv
+83c89e7d48c17d910678fead3538835a764dd5c33f1be2b0de60b9c93518f7cb  hr/inputs/calendars.csv
+cd685e79509bc4ee9a43325b76cf0bbbfe987d9326b872bf90b0d8e48a83c7c7  hr/inputs/availability.csv
+f76ba61dee1e5a8e06ce18778807d13b25727d9dfc2ce1762bc203b1ec706dc7  hr/inputs/scorecards.csv
+16aa847a57e35a8c782dcda2b98397f4c2f88ae6f644a16b95ff06581dc26d26  hr/inputs/offer-requests.csv
+c8aca4512e716c548e71bed5e28376dcfdb956dccb00d98935fc10e16b027345  hr/inputs/new-hires.csv
+61fed18339e2a2cbd8525a1c30ab0e2b832612666eb5bc26fda06b2514c1dbe2  hr/inputs/paperwork.csv
+e5858ff5c6734ceb9eefb66d95c3ee7ec8804a2d201faa4ecd5df29664162604  hr/rules.json
+189cd60c45084dfdab20ca9618e9556467c5dc6091c067639b6da2e182c90071  hr/team.md
+dbcc8918a671bf7939d37f230d10b013aa6b908ecde8bac88e485ef1585ed54d  hr/question-bank.md
+d6f1d22392213db56d54c805cfe1913330a64d97f8613724835c79996fdff2ce  hr/templates.md
+70185bbed3c7158a2dc804e19485c208c6d28999a9663950a853ec80b634a61e  hr/CLAUDE.md

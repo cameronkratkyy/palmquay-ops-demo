@@ -49,7 +49,7 @@ MEANING = {
     "CLAIM_CONTRADICTED": "A supplier said all delivered; the receipt disagrees",
     "MISSING_DISCLOSURE": "No conflict-of-interest disclosure", "PAID_SOLICITATION": "Someone was paid to help win the work",
     "FORMAL_BID_REQUIRED": "Too large for quotes: needs a formal bid", "FUNDS_SHORT": "The budget line doesn't cover it"}
-TABS = [("overview", "Overview"), ("approve", "Approve and watch it land"), ("byhand", "By hand vs. system"), ("onboarding", "Onboarding"), ("owners", "New owners"), ("buying", "Buying"), ("project", "Project"), ("pipeline", "Pipeline"), ("outreach", "Outreach"), ("calls", "Calls"), ("contacts", "Contacts"), ("finances", "Finances"), ("success", "Customer success"), ("signoffs", "Sign-offs"), ("documents", "Documents"), ("marketing", "Marketing"), ("checks", "Checks"),
+TABS = [("overview", "Overview"), ("approve", "Approve and watch it land"), ("byhand", "By hand vs. system"), ("onboarding", "Onboarding"), ("owners", "New owners"), ("hiring", "Hiring"), ("buying", "Buying"), ("project", "Project"), ("pipeline", "Pipeline"), ("outreach", "Outreach"), ("calls", "Calls"), ("contacts", "Contacts"), ("finances", "Finances"), ("success", "Customer success"), ("signoffs", "Sign-offs"), ("documents", "Documents"), ("marketing", "Marketing"), ("checks", "Checks"),
         ("audit", "Audit log"), ("map", "Map")]
 
 K = {}  # every tagged fact on the page: key -> value
@@ -1458,6 +1458,8 @@ def checks():
                                      "filters, touches, own field, and CSV download pressed in a headless browser, and a rebuild from a two-person set"),
              "phase4g": ("Phase 4g", "The Outreach tab: every lead's heat after each try, the next step and its due date by written rule, the email "
                                      "campaign's sends and stops, and the funnel, recounted from the try log and the CRM against a locked answer key"),
+             "phase4h": ("Phase 4h", "The Hiring tab: requisition intake, interview times from the calendars, kits and debriefs, offers and their approvals, and "
+                                     "new-hire paperwork, recounted from the hiring log against a locked answer key, with nothing ranked, scored, or decided by the assistant"),
              "phase3i": ("Phase 3i", "The Approve and watch it land tab: every value recounted from the raw records, each problem's fingerprint "
                                      "worked out its own way, and the buttons pressed in a headless browser")}
     for f, n in SUITE_AFTER:
@@ -1994,7 +1996,7 @@ code,.code{background:var(--soft);padding:1px 4px;border-radius:4px}.id.plain{fo
 .src{border-bottom:1px dotted #8a8983}.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;white-space:nowrap}
 .chip i{font-style:normal;display:inline-grid;place-items:center;min-width:16px;height:16px;border-radius:8px;color:#fff;font-size:9px;padding:0 3px}
 .st-READY i,.st-OK i,.st-PASS i,.st-DONE i{background:var(--good)}.st-HOLD i,.st-WAITING i{background:var(--warn);color:#0b0b0b}
-.st-BLOCKED i,.st-FAIL i{background:var(--crit)}.st-PERSON i{background:var(--serious)}.st-SUBMITTED i{background:#8f8e88}
+.st-BLOCKED i,.st-FAIL i,.st-LATE i{background:var(--crit)}.st-PERSON i{background:var(--serious)}.st-SUBMITTED i{background:#8f8e88}
 details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:6px 10px}summary{cursor:pointer;padding:2px 0}
 pre{white-space:pre-wrap;font:12px/1.45 Consolas,"Cascadia Mono",monospace;background:#fbfbf9;border:1px solid var(--line);padding:10px;border-radius:6px;max-height:460px;overflow:auto}
 .stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:4px 0 10px}.stage{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:10px 11px;font-size:12.5px}.sname{font-weight:600;font-size:14px}.snum{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;margin-right:4px}.slab{font-size:11px;color:var(--ink2);margin-top:7px}.qbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 10px}.qbar>div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:18px;font-weight:600}.qbar .lab{display:block;font-size:12px;font-weight:400;color:var(--ink2)}.money{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-weight:600}.money .lab{display:block;font-size:12px;font-weight:400;color:var(--ink2)}.money .arr{color:var(--ink2)}td.nw{white-space:nowrap}tr.stagerow th{background:var(--soft);font-size:12px;letter-spacing:.02em}@media (max-width:760px){.stages,.qbar{grid-template-columns:1fr}}.stages.four{grid-template-columns:repeat(4,minmax(0,1fr))}.qbar.six{grid-template-columns:repeat(6,minmax(0,1fr))}.scroll{overflow-x:auto}@media (max-width:760px){.stages.four,.qbar.six{grid-template-columns:1fr}nav{flex-wrap:wrap}main{padding:6px 14px 48px}header{padding:14px 14px 0}}.budget{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0}.bnums{display:flex;gap:28px;flex-wrap:wrap;font-size:15px;font-weight:600}
@@ -2617,6 +2619,264 @@ def outreach_tab():
               'no email tool or phone system is connected, and nothing here writes back to the CRM. A real campaign also needs the office\'s mailing address in every email '
               '(the federal CAN-SPAM rule), and a lawyer looks at the calling and email rules before any real outreach.</p>')
     return head + today + how + log + camp + funnel + limits
+
+
+def hh(path_, value):
+    """A value from hr/out/hiring.json, tagged with its path; tests/check_phase4h.py H11 reads it back."""
+    shown = f"{value}%" if path_.endswith("_pct") or (path_.startswith("funnel.stages.") and path_.endswith(".2")) else (f"{value:,}" if isinstance(value, int) and value >= 1000 else str(value))
+    return f'<span class="n" data-hr="{E(path_)}">{E(shown)}</span>'
+
+
+def hire_day(iso):
+    d = dt.date.fromisoformat(iso[:10])
+    return f"{d.strftime('%a')} {d.month}/{d.day}" + (f" {iso[11:]}" if len(iso) > 10 else "")
+
+
+def hire_chip(status):
+    return chip({"CLEAR": "READY", "ACCEPTED": "READY", "READY": "READY", "SENT": "WAITING", "APPROVED": "WAITING", "HELD": "HOLD", "HOLD": "HOLD", "BLOCKED": "BLOCKED"}.get(status, "PERSON"), status)
+
+
+def hiring_tab():
+    f = path("hr", "out", "hiring.json")
+    if not os.path.exists(f):
+        return "<h2>Hiring</h2><p class=\"lead\">Not built yet: run <code>python -I -X utf8 hr/hiring.py</code>.</p>"
+    j = jread("hr", "out", "hiring.json")
+    R = jread("hr", "rules.json")
+    team = {}
+    for line in read("hr", "team.md").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) == 4 and cells[0] in R["roles"]:
+            team[cells[0]] = cells[1]
+    cand = {c["id"]: c for c in j["candidates"]}
+    reqs, nxt, fl, g = j["requisitions"], j["next"], j["flags"], j["guardrails"]
+    plain_codes = {}
+
+    def gather(o):
+        if isinstance(o, dict):
+            for k_, v_ in o.items():
+                if k_ == "codes" and isinstance(v_, dict):
+                    plain_codes.update(v_)
+                else:
+                    gather(v_)
+    gather(R)
+
+    def plain(codes):
+        # A code's plain meaning from hr/rules.json (its first clause); the code itself stays on hover.
+        return "; ".join(f'<span title="{E(c)}">{E(plain_codes.get(c, c).split(";")[0])}</span>' for c in codes)
+
+    def who(i):
+        if i in reqs:
+            return f'{E(i)} &middot; {E(reqs[i]["title"])}'
+        if i in cand:
+            return f'{E(i)} &middot; {E(cand[i]["name"])}'
+        return f'{E(i)} &middot; {E(j["new_hires"][i]["name"])}'
+
+    head = ('<h2>Hiring: from the request to the first day</h2><p class="lead">For the HR Generalist and the hiring managers. A manager asks for a hire, '
+            'HR checks the request, the panel interviews, the manager decides, the approvers sign the offer, and the new hire\'s paperwork comes in. '
+            f'A plain script, <code>hr/hiring.py</code>, with no AI model in it, reads the hiring log ({pm_file("hr/inputs/events.csv")}), the calendars, the scorecards, '
+            f'and the paperwork list, and works out each candidate\'s stage after every event, the next step and its due date by written rule ({pm_file("hr/rules.json")}), '
+            'and the drafts a person sends. Sample records, frozen at the same status date as the Pipeline tab '
+            f'({E(j["status_date"])}).</p>'
+            f'<p class="pm-now"><b>Today:</b> {hh("today.overdue", j["today"]["overdue"])} steps are overdue and {hh("today.due_today", j["today"]["due_today"])} are due today. '
+            f'{len(j["kits_held"])} request is held at intake for its wording, {len(j["schedule"]["proposals"])} candidates need an interview time, '
+            f'{sum(1 for o in j["offers"].values() if o["status"] == "HELD")} offer waits on its approvals, and '
+            f'{sum(1 for v in j["new_hires"].values() if v["status"] == "BLOCKED")} new hires are blocked on paperwork.</p>')
+
+    guard = ('<div class="callcard"><b>What the assistant never does</b><ul class="pm-list">'
+             '<li>It never ranks, scores, or compares candidates. Interviewers rate each answer; there is no total, average, or shortlist anywhere, and the candidates below are '
+             'listed in the order they applied.</li>'
+             '<li>A person decides every step: the hiring manager advances, turns down, and picks the offer; the HR Generalist and, above the range, the Controller approve it. '
+             'Every decision in the log is in a person\'s role.</li>'
+             '<li>No protected-trait data: the records have no field for age, birth date, sex, race, religion, national origin, family status, disability, or photo, and the run stops if one is added. '
+             'A note can still mention one (the sample plants one): that sentence is left out of the debrief and this page and held for the HR Generalist. The interviewer\'s note itself is kept as written: hiring records are kept at least 1 year (29 CFR 1602.14).</li>'
+             '<li>No ID numbers: the paperwork list says only whether each item is in and when.</li>'
+             '<li>The HR Generalist sends every email and books every interview; the assistant only drafts.</li></ul>'
+             f'<p class="muted">Counted this run: {hh("guardrails.protected_fields", g["protected_fields"])} protected-trait fields in the records or the output, '
+             f'{hh("guardrails.ranking_keys", g["ranking_keys"])} ranking or score fields, {hh("guardrails.decisions_by_assistant", g["decisions_by_assistant"])} decisions '
+             f'logged in the assistant\'s name, {hh("guardrails.notes_withheld", g["notes_withheld"])} interviewer sentence withheld, '
+             f'{hh("guardrails.wording_terms", g["wording_terms"])} flagged terms in a request. Rules: {pm_file("hr/CLAUDE.md")}</p></div>')
+
+    def sort_key(i):
+        n = nxt[i]
+        return (0 if n["overdue_days"] else 1, -n["overdue_days"], n["due"] or "9999", i)
+    rows = []
+    for i in sorted((i for i, n in nxt.items() if n["rule"] not in ("H0", "N0")), key=sort_key):
+        n = nxt[i]
+        due = hh(f"next.{i}.due", n["due"]) + (f' {chip("LATE", str(n["overdue_days"]) + " days late")}' if n["overdue_days"] else "")
+        due += f' {chip("HOLD", "today")}' if i in j["queue"]["due_today"] else ""
+        codes = sorted(c for c, ids in fl.items() if i in ids)
+        rows.append(f'<tr data-next="{E(i)}"><td>{who(i)}</td><td>{E(n["action"])}<div class="muted">Rule {E(n["rule"])}: {E(n["why"])}</div></td>'
+                    f'<td>{E(n["owner"])}</td><td>{due}</td><td class="muted">{plain(codes) or "none"}</td></tr>')
+    today = ('<h2>Who to work today</h2><p class="lead">Late steps first, then by due date. Each step comes from the first rule that fits, with the date the rule sets; '
+             'the person it names decides. Flags are the problems the script found in the records. Days late are calendar days; due dates follow the business-day rules.</p>'
+             '<table><thead><tr><th>Request, candidate, or new hire</th><th>Next step (rule)</th><th>Whose</th><th>Due</th><th>Flags</th></tr></thead><tbody>'
+             + "".join(rows) + '</tbody></table>')
+
+    rq = []
+    for r, v in reqs.items():
+        it = v["intake"]
+        trend = " &rarr; ".join(E(s) for _, s, _ in v["history"])
+        why = f'<div class="muted">{plain(it["codes"])}: {E(", ".join(it["terms"]))}</div>' if it["codes"] else ""
+        rq.append(f'<tr><td>{E(r)} &middot; {E(v["title"])}<div class="muted">{E(v["team"])}</div></td><td>{E(team[v["hiring_manager"]])} ({E(v["hiring_manager"])})</td>'
+                  f'<td>{E(v["pay_range"])}</td><td>{hire_chip(it["status"])}{why}</td><td>{E(v["state"])}<div class="muted">{trend}</div></td>'
+                  f'<td class="num">{hh(f"requisitions.{r}.filled", v["filled"])} of {v["headcount"]}</td></tr>')
+    held = [r for r in j["kits_held"]]
+    reqs_t = ('<h2>Requisitions</h2><p class="lead">Every request is checked before it is posted: the 8 required fields, the pay range against Florida\'s '
+              f'${R["requisition"]["min_wage_cents"] / 100:.2f} minimum wage, and the manager\'s words against a list of terms that limit who applies by age, sex, marital status, or family status '
+              '(age words: 29 CFR 1625.4(a); a preference by sex: 42 U.S.C. 2000e-3(b); by sex or marital status in Florida: Fla. Stat. 760.10(6); words about children and caregiving are Palmquay\'s own wider rule). The list matches words, not meanings, so a harmless use (an accent wall, a children\'s playground) gets flagged too, and the HR Generalist clears it. '
+              'A held request isn\'t posted until the HR Generalist rewrites it with the manager. State over time follows the log.</p>'
+              '<table><thead><tr><th>Request</th><th>Hiring manager</th><th>Pay range</th><th>Intake</th><th>State (and how it got there)</th><th class="num">Filled</th></tr></thead><tbody>'
+              + "".join(rq) + '</tbody></table>'
+              + "".join(f'<p class="muted">{E(r)} draft for the HR Generalist: {pm_file("hr/out/intake-" + r + ".md")}</p>' for r in held))
+
+    cr = []
+    for c in j["candidates"]:
+        steps_ = []
+        for _, s in c["history"]:
+            if not steps_ or steps_[-1] != s:
+                steps_.append(s)
+        n = nxt[c["id"]]
+        nx = "closed" if n["rule"] == "H0" else f'{E(n["rule"])}, due {E(n["due"])}'
+        cr.append(f'<tr data-cand="{E(c["id"])}"><td>{E(c["id"])} &middot; {E(c["name"])}</td><td>{E(c["req"])}</td><td>{E(c["source"])}</td><td>{E(c["applied"])}</td>'
+                  f'<td>{E(c["stage"])}<div class="muted">since {E(c["since"])}, {hh("candidates." + str(j["candidates"].index(c)) + ".days_in_stage", c["days_in_stage"])} days</div></td>'
+                  f'<td class="muted">{" &rarr; ".join(E(s) for s in steps_)}</td><td class="muted">{nx}</td></tr>')
+    cands_t = ('<h2>Candidates</h2><p class="lead">In the order they applied, never in any order of merit. The stage is worked out again after every event that names the '
+               'candidate; scorecards and availability notes stay in the history without moving the stage.</p>'
+               '<table><thead><tr><th>Candidate</th><th>Request</th><th>Source</th><th>Applied</th><th>Stage</th><th>How they got there</th><th>Next</th></tr></thead><tbody>'
+               + "".join(cr) + '</tbody></table>')
+
+    s = j["schedule"]
+    tt = s["time_to_schedule"]
+    S_ = R["scheduling"]
+
+    def ampm(hhmm_):
+        h_ = int(hhmm_[:2])
+        return f"{(h_ - 1) % 12 + 1} {'AM' if h_ < 12 else 'PM'}"
+    sched_txt = (f'{S_["notice_business_days"]} to {S_["notice_business_days"] + S_["window_business_days"] - 1} business days out, {ampm(S_["day_start"])} to '
+                 f'{ampm(S_["day_end"])} Eastern, never starting at noon, with up to {S_["backups"]} backups')
+    conf = "".join(f'<li>{E(c)} {E(cand[c]["name"])}: booked for {E(hire_day(slot))} Eastern ({E(ev)}), but {E(team[role])} ({E(role)}) has {E(what)} that day.</li>'
+                   for c, ev, slot, role, what in s["conflicts"])
+    props = []
+    for c in s["order"]:
+        p = s["proposals"][c]
+        extra = ""
+        if p["naive_slot"]:
+            extra = (f'<div class="muted">Hours written in {E(p["zone"])} time. Read as Eastern, the first open hour would have been {E(hire_day(p["naive_slot"]))} Eastern, '
+                     'before the candidate\'s day starts.</div>')
+        props.append(f'<tr><td>{E(c)} &middot; {E(cand[c]["name"])}</td><td>{"New time (calendar conflict)" if p["kind"] == "reschedule" else "First interview"}</td>'
+                     f'<td>{hh(f"schedule.proposals.{c}.when", p["when"])}{extra}</td><td class="muted">{E(", ".join(hire_day(b) + " Eastern" for b in p["backups"]))}</td>'
+                     f'<td class="muted">{E(", ".join(team[x] for x in p["panel"]))}</td><td>{pm_file("hr/out/" + p["file"])}</td></tr>')
+    trs = "".join(f'<tr><td>{E(c)} &middot; {E(cand[c]["name"])}</td><td>{E(a)}</td><td>{E(b)}</td><td class="num">{n}</td><td>{chip("OK", "on time") if ok else chip("LATE", "late")}</td></tr>'
+                  for c, a, b, n, ok in tt["rows"])
+    sched = ('<h2>Interview scheduling</h2><p class="lead">Scheduling is back-and-forth work: the panel\'s calendars, the candidate\'s hours, and time zones. The script reads the panel\'s calendars and the hours each '
+             f'candidate wrote, converts any other time zone to Eastern, and proposes the earliest hour that fits everyone, {sched_txt}. '
+             'Each proposal is held so the next candidate can\'t get the same hour. The HR Generalist sends the invite and books the calendar.</p>'
+             f'<ul class="pm-list">{conf}</ul>'
+             '<table><thead><tr><th>Candidate</th><th>Why</th><th>Proposed time</th><th>Backups</th><th>Panel</th><th>Draft</th></tr></thead><tbody>' + "".join(props) + '</tbody></table>'
+             f'<h4>Days from "move to interview" to a booked interview</h4><p class="muted">The rule is {R["due"]["schedule_business_days"]} business days. '
+             f'{hh("schedule.time_to_schedule.on_time", tt["on_time"])} of {hh("schedule.time_to_schedule.total", tt["total"])} interviews were booked in time '
+             f'({hh("schedule.time_to_schedule.on_time_pct", tt["on_time_pct"])}); the middle case took {hh("schedule.time_to_schedule.median_business_days", tt["median_business_days"])} business days.</p>'
+             '<table><thead><tr><th>Candidate</th><th>Moved to interview</th><th>Booked</th><th class="num">Business days</th><th>Rule</th></tr></thead><tbody>' + trs + '</tbody></table>')
+
+    sc = j["scorecards"]
+    kits = "".join(f'<div class="callcard"><b>{E(r)} &middot; {E(v["title"])}</b> <span class="muted">panel: {E(", ".join(team[x] for x in v["panel"]))}</span>'
+                   '<ol class="pm-list">' + "".join(f'<li><b>{E(m)}: {E(t)}</b><div>{E(q_)}</div></li>' for m, t, q_ in v["must_haves"]) + f'</ol>{pm_file("hr/out/" + v["file"])}</div>'
+                   for r, v in j["kits"].items())
+    cards = "".join(f'<tr><td>{E(iv)}</td><td>{E(c)} &middot; {E(cand[c]["name"])}</td><td>{E(team[role])} ({E(role)})</td><td>{E(hd)}</td><td>{E(due)}</td><td>{E(sub)}</td>'
+                    f'<td>{chip("OK", "on time") if ok else chip("LATE", "late")}</td></tr>' for iv, c, role, hd, due, sub, ok in sc["cards"])
+    deb = "".join(f'<li>{E(c)} {E(cand[c]["name"])}: the offer was decided {E(d)}, before the last scorecard came in on {E(last)}. '
+                  f'Packet for the hiring manager: {pm_file("hr/out/" + j["debrief"][c]["file"])} ({j["debrief"][c]["withheld"]} sentence withheld).</li>'
+                  for c, d, last in sc["decided_before_all_in"])
+    kits_t = ('<h2>Interview kits and debriefs</h2><p class="lead">One kit per approved request: one approved question per must-have, the same 1-to-4 scale, and the list of '
+              f'questions never asked of anyone ({pm_file("hr/question-bank.md")}). Every candidate for a request gets the same kit. Nobody adds the ratings up: the debrief '
+              'packet shows each interviewer\'s ratings as written, and the hiring manager decides.</p>'
+              f'<div class="calllist">{kits}</div>'
+              + (f'<p class="muted">No kit yet for {E(", ".join(j["kits_held"]))}: its request is held at intake.</p>' if j["kits_held"] else "")
+              + f'<h4>Scorecards</h4><p class="muted">Each is due {R["due"]["scorecard_business_days"]} business day after the interview. '
+              f'{hh("scorecards.on_time", sc["on_time"])} of {hh("scorecards.submitted", sc["submitted"])} came in on time ({hh("scorecards.on_time_pct", sc["on_time_pct"])}). '
+              f'{len(sc["protected"])} sentence in an interviewer\'s note mentions family status; it is left out of the debrief and held for the HR Generalist, and it isn\'t shown here.</p>'
+              '<table><thead><tr><th>Interview</th><th>Candidate</th><th>Interviewer</th><th>Held</th><th>Due</th><th>In</th><th>On time</th></tr></thead><tbody>' + cards + '</tbody></table>'
+              + (f'<ul class="pm-list">{deb}</ul>' if deb else ""))
+
+    orows = []
+    for c, o in j["offers"].items():
+        lo, top = o["range"]
+        over = (f'{hh(f"offers.{c}.yearly_over", o["yearly_over"])} a year over the top' if o["over_cents"] else "inside the range")
+        orows.append(f'<tr><td>{E(c)} &middot; {E(o["name"])}</td><td>{E(o["req"])}</td><td class="num">{hh(f"offers.{c}.pay", o["pay"])}</td>'
+                     f'<td>${lo / 100:.2f} to ${top / 100:.2f}</td><td>{over}</td><td>{E(", then ".join(o["approvers"]))}<div class="muted">signed: {E(", ".join(o["approved_by"]) or "none yet")}</div></td>'
+                     f'<td>{hire_chip(o["status"])}<div class="muted">{plain(o["codes"])}</div></td></tr>')
+    offers_t = ('<h2>Offers</h2><p class="lead">The pay a hiring manager asks for is checked against the request\'s approved range. Inside it, the HR Generalist approves; above it, '
+                'the HR Generalist and then the Controller, because it changes the budget. An offer not yet fully approved gets a draft marked HELD, with a blank line for each '
+                'approver; the HR Generalist sends the letter after the last signature.</p>'
+                '<table><thead><tr><th>Candidate</th><th>Request</th><th class="num">Pay an hour</th><th>Approved range</th><th>Against the range</th><th>Approvals</th><th>Status</th></tr></thead><tbody>'
+                + "".join(orows) + '</tbody></table>'
+                + "".join(f'<p class="muted">Held draft: {pm_file("hr/out/offer-" + c + ".md")}</p>' for c, o in j["offers"].items() if o["status"] == "HELD"))
+
+    nh = []
+    for h, v in j["new_hires"].items():
+        items = "".join(f'<tr><td>{E(n)}</td><td class="muted">{"HR Generalist" if n in R["new_hire"]["hr_items"] else "New hire"}</td><td>{E(d)}</td><td>{E(got or "not in")}</td><td>{chip({"in": "OK", "open": "WAITING", "late": "LATE", "mismatch": "BLOCKED", "expiring": "HOLD", "expired": "BLOCKED"}[st], st)}</td></tr>'
+                        for n, d, got, st in v["items"])
+        nh.append(f'<div class="callcard"><b>{E(h)} &middot; {E(v["name"])}, {E(v["title"])}</b> <span class="muted">first day {E(v["first_day"])}</span> '
+                  f'<span class="chip st-{"BLOCKED" if v["status"] == "BLOCKED" else "HOLD" if v["status"] == "HOLD" else "READY"}"><i aria-hidden="true">{"&#10005;" if v["status"] == "BLOCKED" else "&#10074;&#10074;" if v["status"] == "HOLD" else "&#10003;"}</i>{hh(f"new_hires.{h}.status", v["status"])}</span> <span class="muted">{plain(v["codes"])}</span>'
+                  '<table><thead><tr><th>Item</th><th>Whose</th><th>Due</th><th>Done or in</th><th>State</th></tr></thead><tbody>' + items + '</tbody></table>'
+                  + (f'<div class="muted">Chase draft: {pm_file("hr/out/chase-" + h + ".md")}</div>' if any(d_["new_hire"] == h for d_ in j["chase_drafts"]) else "") + '</div>')
+    nh_t = ('<h2>New-hire paperwork</h2><p class="lead">The same check-and-chase pattern as contractor onboarding, run on a new hire\'s packet. Form I-9 Section 2 is due '
+            f'{R["new_hire"]["i9_section2_business_days"]} business days after the first day (8 CFR 274a.2), completed by the HR Generalist after seeing the documents in person (only an E-Verify employer in good standing may examine them over live video instead). '
+            'Palmquay has 31 employees, so Florida also requires an E-Verify case in the same 3 business days (Fla. Stat. 448.095) and a report to the state\'s new-hire directory within 20 days (Fla. Stat. 409.2576). '
+            'Florida requires a background check for the staff of licensed apartment properties (Fla. Stat. 83.515); whether that reaches a management company\'s own staff is a question for a lawyer, and Palmquay screens every hire either way. '
+            'The new hire signs a stand-alone consent (15 U.S.C. 1681b(b)(2)) and the HR Generalist clears the check before the first day. '
+            'The assistant never reads a report; if anything in one could change the offer, the HR Generalist sends the pre-adverse action notice with the report and the CFPB summary of rights, '
+            'waits 5 business days (Palmquay policy; the law sets no number), and the hiring manager decides. Fair Housing training is Palmquay policy, not a law. So is the technician\'s signed key policy; the state requires the key log and written key rules behind it (Fla. Stat. 509.211(5)). '
+            'A direct-deposit form in another name and a license about to expire both stop the line. The list holds only whether each item is in and when, and the chase email asks the new hire only for their own items.</p>'
+            '<div class="calllist">' + "".join(nh) + '</div>')
+
+    fu = j["funnel"]
+    st = "".join(f'<tr><td>{E(n)}</td><td class="num">{hh(f"funnel.stages.{i}.1", c)}</td><td class="num">{hh(f"funnel.stages.{i}.2", p_) if p_ is not None else ""}</td></tr>'
+                 for i, (n, c, p_) in enumerate(fu["stages"]))
+    bs = "".join(f'<tr><td>{E(n)}</td><td class="num">{a}</td><td class="num">{b_}</td><td class="num">{c}</td></tr>' for n, a, b_, c in fu["by_source"])
+    funnel_t = ('<h2>The funnel</h2><p class="lead">How far the applicants got, step by step, counted from the log. Ten applicants are far too few to read anything into a rate; '
+                'the point is that the same math runs on a real year of hiring, so the step that leaks shows.</p>'
+                '<div class="out-two"><table><thead><tr><th>Step</th><th class="num">Candidates</th><th class="num">Of the step before</th></tr></thead><tbody>' + st + '</tbody></table>'
+                '<table><thead><tr><th>Source</th><th class="num">Applied</th><th class="num">Moved to interview</th><th class="num">Accepted</th></tr></thead><tbody>' + bs + '</tbody></table></div>'
+                f'<p class="muted">Days from approval to an accepted offer: {E("; ".join(f"{r} {d}" for r, d in fu["days_to_fill"]))}. Still open: '
+                f'{E("; ".join(f"{r}, {d} days since approval" for r, d in fu["days_open"]))}. Days from applying to accepting: {E("; ".join(f"{c} {d}" for c, d in fu["applied_to_accepted"]))}.</p>')
+
+    bh = j["by_hand"]
+    brs = "".join(f'<tr><td>{E(n)}<div class="muted">{E(how[2])} by hand; {E(how[3])} with the system</div></td><td class="num">{hh(f"by_hand.steps.{i}.1", u)} {E(how[1])}</td>'
+                  f'<td class="num">{hh(f"by_hand.steps.{i}.2", a)}</td><td class="num">{hh(f"by_hand.steps.{i}.4", c)}</td><td class="num">{hh(f"by_hand.steps.{i}.3", b_)}</td>'
+                  f'<td class="num">{hh(f"by_hand.steps.{i}.5", d)}</td></tr>' for i, ((n, u, a, b_, c, d), how) in enumerate(zip(bh["steps"], bh["how"])))
+    t_ = bh["totals"]
+    byhand_t = ('<h2>By hand vs. with the system</h2><p class="lead">The same sample work counted both ways from the records, by the rule on each step. '
+                'A touch is one thing a person does by hand: an email written, a calendar checked, a form looked over, a reminder sent. '
+                f'{E(bh["note"])}</p>'
+                '<table><thead><tr><th>Step</th><th class="num">How much</th><th class="num">Touches by hand</th><th class="num">Minutes by hand</th><th class="num">Touches with the system</th>'
+                '<th class="num">Minutes with the system</th></tr></thead><tbody>' + brs
+                + f'<tr><td><b>All five steps</b></td><td></td><td class="num">{hh("by_hand.totals.by_hand_touches", t_["by_hand_touches"])}</td>'
+                f'<td class="num">{hh("by_hand.totals.by_hand_minutes", t_["by_hand_minutes"])}</td><td class="num">{hh("by_hand.totals.system_touches", t_["system_touches"])}</td>'
+                f'<td class="num">{hh("by_hand.totals.system_minutes", t_["system_minutes"])}</td></tr></tbody></table>'
+                '<p class="muted">Minutes per touch: ' + E(", ".join(f"{k_} {v_}" for k_, v_ in bh["minutes"].items())) + '. These are starting guesses, not measured; '
+                'a real pilot times each touch for two weeks before and after.</p>')
+
+    lg = []
+    if os.path.exists(path("audit", "hiring-log.csv")):
+        lines = read("audit", "hiring-log.csv").rstrip("\n").split("\n")
+        links = read("audit", "hiring-log.chain.txt").split() if os.path.exists(path("audit", "hiring-log.chain.txt")) else []
+        h_ = hashlib.sha256(lines[0].encode()).hexdigest()
+        ok = 0
+        for i, line in enumerate(lines[1:]):
+            h_ = hashlib.sha256((h_ + "\n" + line).encode()).hexdigest()
+            ok += i < len(links) and links[i] == h_
+        rows_ = list(csv.DictReader(io.StringIO("\n".join(lines))))
+        lg = [details(f'The hiring log: {len(rows_)} rows; {ok} of {len(rows_)} still match the row before them (editing a past row would break that)', '<table class="log"><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Detail</th><th>Result</th></tr></thead><tbody>'
+                      + "".join(f'<tr><td class="nowrap">{E(r["timestamp"])}</td><td>{E(r["actor"])}</td><td>{E(r["action"])}</td><td class="muted">{E(r["detail"])}</td><td>{E(r["result"])}</td></tr>' for r in rows_)
+                      + '</tbody></table>')]
+    limits = ('<p class="muted">What this is and isn\'t: sample records for a fictional company. No applicant tracking system, calendar, or payroll system is connected; '
+              'the HR Generalist sends every email and books every interview, and a person decides every hire. I-9 documents are examined by a person and never stored. '
+              'Checking who moves forward by group (the four-fifths rule, 29 CFR 1607.4(D)) needs demographic data this system never holds, so it stays with HR on their own '
+              'records. Laws on automated hiring tools (New York City\'s Local Law 144, Illinois from 1/1/2026, Colorado from 1/1/2027) reach employers hiring in those places; Florida has none as of 12/2026, '
+              'and this design keeps the AI out of every decision either way. Whether an hourly leasing agent fits Florida\'s on-site leasing exemption from a real estate license (Fla. Stat. 475.011(4)) '
+              'is a question for a lawyer, as is whether Florida\'s apartment-staff background check (Fla. Stat. 83.515) reaches a management company\'s own staff. Day counts and minutes are Palmquay\'s own sample policy. An employment lawyer reviews the wording list and the paperwork rules before any real use.</p>')
+    return head + guard + today + reqs_t + cands_t + sched + kits_t + offers_t + nh_t + funnel_t + byhand_t + "".join(lg) + limits
 
 
 def calls_tab():
@@ -3294,7 +3554,11 @@ ROLE_LINKS = [("Project management", [("project", "Project", "charter, schedule,
                          ("calls", "Calls", "every call card, filled for each lead, and a practice call"),
                          ("contacts", "Contacts", "people, companies, each touch, and the ego network"), ("marketing", "Marketing", "records to an executive page to a public one-pager"),
                          ("byhand", "By hand vs. system", "demo numbers to sell it with"), ("owners", "New owners", "what the firm earns per door"),
-                         ("approve", "Approve and watch it land", "what a buyer would press in a demo")])]
+                         ("approve", "Approve and watch it land", "what a buyer would press in a demo")]),
+              # 12/15/2026 (Phase 4h): a lane for HR and talent acquisition
+              ("HR and hiring", [("hiring", "Hiring", "requests checked before posting, interview times from the calendars, kits and debriefs, offer approvals, new-hire paperwork"),
+                                 ("onboarding", "Onboarding", "the same check-and-chase pattern, run on contractor paperwork"),
+                                 ("checks", "Checks", "how every hiring number is tested")])]
 
 
 def roles_row():
@@ -3311,7 +3575,7 @@ def roles_row():
 def page():
     stamp = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
     head_tiles = tiles()
-    secs = {"overview": overview(), "approve": approve_tab(), "byhand": byhand(), "onboarding": onboarding(), "owners": owners_tab(), "buying": buying(), "project": project_tab(), "pipeline": pipeline_tab(), "outreach": outreach_tab(), "calls": calls_tab(), "contacts": contacts_tab(), "finances": finances_tab(), "success": success_tab(), "signoffs": signoffs_tab(), "documents": documents_tab(), "marketing": marketing_tab(), "checks": checks(), "audit": audit(), "map": diagram()}
+    secs = {"overview": overview(), "approve": approve_tab(), "byhand": byhand(), "onboarding": onboarding(), "owners": owners_tab(), "hiring": hiring_tab(), "buying": buying(), "project": project_tab(), "pipeline": pipeline_tab(), "outreach": outreach_tab(), "calls": calls_tab(), "contacts": contacts_tab(), "finances": finances_tab(), "success": success_tab(), "signoffs": signoffs_tab(), "documents": documents_tab(), "marketing": marketing_tab(), "checks": checks(), "audit": audit(), "map": diagram()}
     nav = "".join(f'<button type="button" data-for="{t}" data-tab-label="{lab}" aria-selected="false">{lab}</button>' for t, lab in TABS)
     body = "".join(f'<section data-tab="{t}" id="tab-{t}"{" class=on" if t == "overview" else ""}>{secs[t]}</section>' for t, _ in TABS)
     body = body.replace('<div class="replay">', '<div class="replay" id="replay" data-rstep="0">')

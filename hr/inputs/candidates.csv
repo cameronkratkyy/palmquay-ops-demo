@@ -1,0 +1,11 @@
+id,req,name,email,source,applied
+C-01,REQ-01,Jordan Ellery,jordan.ellery@candidate.example,Career page,2026-10-09
+C-02,REQ-01,Maya Fairbanks,maya.fairbanks@candidate.example,Job board,2026-10-12
+C-03,REQ-01,Ben Castellano,ben.castellano@candidate.example,Referral,2026-10-12
+C-04,REQ-01,Hannah Brightwell,hannah.brightwell@candidate.example,Job board,2026-10-19
+C-05,REQ-01,Luis Ferrante,luis.ferrante@candidate.example,Career page,2026-10-28
+C-06,REQ-02,Darnell Price,darnell.price@candidate.example,Referral,2026-10-14
+C-07,REQ-02,Eli Navarro,eli.navarro@candidate.example,Job board,2026-10-16
+C-08,REQ-02,Grace Tolliver,grace.tolliver@candidate.example,Career page,2026-10-28
+C-09,REQ-02,Sam Okonjo,sam.okonjo@candidate.example,Job board,2026-11-02
+C-10,REQ-02,Rhys Calder,rhys.calder@candidate.example,Job board,2026-10-21

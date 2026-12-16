@@ -1,0 +1,68 @@
+id,date,req,candidate,event,actor,slot,panel,note
+E-001,2026-10-05,REQ-01,,Requisition submitted,Property Manager,,,
+E-002,2026-10-06,REQ-01,,Requisition approved,HR Generalist,,,
+E-003,2026-10-07,REQ-01,,Posted,HR Generalist,,,Career page and one job board
+E-004,2026-10-09,REQ-01,C-01,Applied,Candidate,,,
+E-005,2026-10-12,REQ-01,C-02,Applied,Candidate,,,
+E-006,2026-10-12,REQ-01,C-03,Applied,Candidate,,,Referred by a resident
+E-007,2026-10-12,REQ-02,,Requisition submitted,Facilities Manager,,,
+E-008,2026-10-13,REQ-01,C-01,Screen held,HR Generalist,,,20-minute phone screen
+E-009,2026-10-13,REQ-02,,Requisition approved,HR Generalist,,,
+E-010,2026-10-13,REQ-02,,Posted,HR Generalist,,,Career page and one job board
+E-011,2026-10-14,REQ-01,C-01,Advanced,Property Manager,,,
+E-012,2026-10-14,REQ-02,C-06,Applied,Candidate,,,Referred by the Lead Maintenance Technician
+E-013,2026-10-15,REQ-01,C-02,Screen held,HR Generalist,,,
+E-014,2026-10-15,REQ-01,C-03,Screen held,HR Generalist,,,
+E-015,2026-10-16,REQ-01,C-02,Advanced,Property Manager,,,
+E-016,2026-10-16,REQ-01,C-03,Advanced,Property Manager,,,
+E-017,2026-10-16,REQ-02,C-07,Applied,Candidate,,,
+E-018,2026-10-19,REQ-01,C-04,Applied,Candidate,,,
+E-019,2026-10-19,REQ-02,C-06,Screen held,HR Generalist,,,
+E-020,2026-10-20,REQ-01,C-01,Interview scheduled,HR Generalist,2026-10-22 10:00,Property Manager; Owner Onboarding Coordinator,
+E-021,2026-10-20,REQ-01,C-03,Interview scheduled,HR Generalist,2026-10-23 14:00,Property Manager; Owner Onboarding Coordinator,
+E-022,2026-10-20,REQ-02,C-06,Advanced,Facilities Manager,,,
+E-023,2026-10-21,REQ-01,C-02,Withdrew,Candidate,,,Took another job
+E-024,2026-10-21,REQ-02,C-10,Applied,Candidate,,,
+E-025,2026-10-22,REQ-01,C-01,Interview held,Property Manager,,,
+E-026,2026-10-22,REQ-01,C-01,Scorecard submitted,Property Manager,,,
+E-027,2026-10-22,REQ-01,C-04,Screen held,HR Generalist,,,
+E-028,2026-10-22,REQ-02,C-06,Interview scheduled,HR Generalist,2026-10-27 09:00,Facilities Manager; Lead Maintenance Technician,
+E-029,2026-10-23,REQ-01,C-01,Scorecard submitted,Owner Onboarding Coordinator,,,
+E-030,2026-10-23,REQ-01,C-03,Interview held,Property Manager,,,
+E-031,2026-10-23,REQ-01,C-03,Scorecard submitted,Property Manager,,,
+E-032,2026-10-23,REQ-02,C-07,Screen held,HR Generalist,,,
+E-033,2026-10-26,REQ-01,C-01,Offer decided,Property Manager,,,After the debrief with both scorecards
+E-034,2026-10-26,REQ-01,C-03,Scorecard submitted,Owner Onboarding Coordinator,,,
+E-035,2026-10-26,REQ-02,C-07,Advanced,Facilities Manager,,,
+E-036,2026-10-27,REQ-01,C-01,Offer approved,HR Generalist,,,Inside the range
+E-037,2026-10-27,REQ-01,C-01,Offer sent,HR Generalist,,,
+E-038,2026-10-27,REQ-01,C-03,Not moving forward,Property Manager,,,
+E-039,2026-10-27,REQ-02,C-06,Interview held,Facilities Manager,,,
+E-040,2026-10-27,REQ-02,C-06,Scorecard submitted,Facilities Manager,,,
+E-041,2026-10-27,REQ-02,C-06,Scorecard submitted,Lead Maintenance Technician,,,
+E-042,2026-10-28,REQ-01,C-03,Notice sent,HR Generalist,,,
+E-043,2026-10-28,REQ-01,C-05,Applied,Candidate,,,
+E-044,2026-10-28,REQ-02,C-06,Offer decided,Facilities Manager,,,After the debrief with both scorecards
+E-045,2026-10-28,REQ-02,C-08,Applied,Candidate,,,
+E-046,2026-10-29,REQ-01,C-01,Offer accepted,Candidate,,,
+E-047,2026-10-29,REQ-02,C-06,Offer approved,HR Generalist,,,Inside the range
+E-048,2026-10-29,REQ-02,C-06,Offer sent,HR Generalist,,,
+E-049,2026-10-30,REQ-02,C-10,Screen held,HR Generalist,,,
+E-050,2026-11-02,REQ-02,C-06,Offer accepted,Candidate,,,
+E-051,2026-11-02,REQ-02,C-09,Applied,Candidate,,,
+E-052,2026-11-03,REQ-02,C-07,Interview scheduled,HR Generalist,2026-11-09 13:00,Facilities Manager; Lead Maintenance Technician,
+E-053,2026-11-04,REQ-01,C-01,First day,HR Generalist,,,
+E-054,2026-11-04,REQ-02,C-08,Screen held,HR Generalist,,,
+E-055,2026-11-05,REQ-02,C-08,Advanced,Facilities Manager,,,
+E-056,2026-11-05,REQ-02,C-08,Availability received,Candidate,,,
+E-057,2026-11-05,REQ-02,C-10,Not moving forward,Facilities Manager,,,
+E-058,2026-11-06,REQ-02,C-08,Interview scheduled,HR Generalist,2026-11-13 10:00,Facilities Manager; Lead Maintenance Technician,
+E-059,2026-11-06,REQ-02,C-09,Screen held,HR Generalist,,,
+E-060,2026-11-06,REQ-02,C-10,Notice sent,HR Generalist,,,
+E-061,2026-11-09,REQ-02,C-07,Interview held,Facilities Manager,,,
+E-062,2026-11-09,REQ-02,C-07,Scorecard submitted,Facilities Manager,,,
+E-063,2026-11-09,REQ-02,C-09,Advanced,Facilities Manager,,,
+E-064,2026-11-10,REQ-02,C-07,Offer decided,Facilities Manager,,,Candidate says they have two other offers
+E-065,2026-11-11,REQ-02,C-07,Scorecard submitted,Lead Maintenance Technician,,,
+E-066,2026-11-11,REQ-02,C-09,Availability received,Candidate,,,
+E-067,2026-11-11,REQ-03,,Requisition submitted,Property Manager,,,

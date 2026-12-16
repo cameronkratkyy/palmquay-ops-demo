@@ -41,7 +41,7 @@ PM = PROJ + "/pm"
 N_CHECKS = 10
 BROWSERS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
             r"C:\Program Files\Google\Chrome\Application\chrome.exe"]
-ROLES = ["Project management", "Procurement", "Customer success", "Sales"]
+ROLES = ["Project management", "Procurement", "Customer success", "Sales", "HR and hiring"]  # 12/15: "HR and hiring" (Phase 4h)
 BANNED = [r"\bfake\b", r"\bbiggest\b", r"\blargest\b", r"\bseamless(?:ly)?\b", r"\brobust\b", r"\bleverag\w*", r"\bdelve\b",
           r"\bgame[- ]changer\b", r"\bcutting[- ]edge\b", r"\bin production\b", r"\bI (?:coded|programmed)\b", "\u2014"]
 LABEL = "*Sample records for a demo."

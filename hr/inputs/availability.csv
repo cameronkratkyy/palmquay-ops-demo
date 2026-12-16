@@ -1,0 +1,6 @@
+candidate,date,start,end,zone,as_written
+C-08,2026-11-13,09:00,12:00,Eastern,"Friday the 13th, 9 to noon"
+C-08,2026-11-17,09:00,12:00,Eastern,"Tuesday the 17th, 9 to noon"
+C-08,2026-11-18,13:00,17:00,Eastern,"Wednesday the 18th, 1 to 5"
+C-09,2026-11-16,09:00,11:00,Central,"Monday 11/16, 9 to 11 AM my time (Central)"
+C-09,2026-11-18,09:00,11:00,Central,"Wednesday 11/18, 9 to 11 AM Central"
