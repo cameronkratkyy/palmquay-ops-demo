@@ -1,0 +1,358 @@
+{
+ "_note": "Sample policy (fictional) for Palmquay Properties, written 2026-12-16: who acts on each step the assistants log. tools/authority.py reads it with the six step logs and two records, and writes controls/out/authority.json; tests/check_authority.py recounts every number from the raw logs. A level comes from the rule below, never typed by hand.",
+ "questions": [
+  {
+   "id": "undo",
+   "ask": "Can it be undone cheaply?",
+   "answers": [
+    "yes",
+    "no"
+   ]
+  },
+  {
+   "id": "signer",
+   "ask": "Does a named person have to sign?",
+   "answers": [
+    "a role is named",
+    "none"
+   ]
+  },
+  {
+   "id": "cost",
+   "ask": "What does a wrong answer cost?",
+   "answers": [
+    "low",
+    "money",
+    "a person or the law"
+   ]
+  }
+ ],
+ "levels": {
+  "RUNS_ALONE": "AI runs alone",
+  "PERSON_APPROVES": "A person approves",
+  "FLAG_ONLY": "AI only flags"
+ },
+ "rule": [
+  {
+   "n": 1,
+   "if": "a wrong answer costs a person or the law",
+   "level": "FLAG_ONLY",
+   "means": "The AI says what it found and suggests no answer; the named person decides."
+  },
+  {
+   "n": 2,
+   "if": "a named person signs, or it can't be undone cheaply, or a wrong answer costs money",
+   "level": "PERSON_APPROVES",
+   "means": "The AI drafts; nothing is sent, signed, paid, ordered, scheduled, or entered until that person does it."
+  },
+  {
+   "n": 3,
+   "if": "anything else",
+   "level": "RUNS_ALONE",
+   "means": "The AI does it and logs it; a person reads the log."
+  }
+ ],
+ "mismatch_rules": [
+  {
+   "n": 4,
+   "what": "A logged run of a step marked A person approves or AI only flags whose result says the assistant itself sent, signed, paid, approved, rejected, ordered, scheduled, hired, decided, entered, or posted something. A word right after not, nothing, never, or no doesn't count, nor do the next ones in the same list (\"nothing sent, scheduled, or signed\"); any other word ends the not."
+  },
+  {
+   "n": 5,
+   "what": "A record shows work went past a step a person had to approve: a phase gate marked PASSED_WITH_EXCEPTION, or an approval line still blank on a Sign-offs step that comes before the order approval a person signed."
+  },
+  {
+   "n": 6,
+   "what": "Each mismatch is listed for that step's named person to answer by the next business day after its date. Nothing is sent to them by the AI. Until they answer, the step stays at its level."
+  }
+ ],
+ "acted_words": [
+  "sent",
+  "signed",
+  "paid",
+  "approved",
+  "rejected",
+  "ordered",
+  "scheduled",
+  "hired",
+  "decided",
+  "entered",
+  "posted"
+ ],
+ "negators": [
+  "not",
+  "nothing",
+  "never",
+  "no"
+ ],
+ "loosen_after_runs": 30,
+ "loosen_rule": "A step moves one level looser only after 30 logged runs in a row with 0 mismatches, and only when a person changes one of its three answers here.",
+ "order_approval_step": "5",
+ "logs": [
+  "audit/audit-log.csv",
+  "audit/procurement-log.csv",
+  "audit/controls-log.csv",
+  "audit/exceptions-log.csv",
+  "audit/owners-log.csv",
+  "audit/hiring-log.csv"
+ ],
+ "areas": {
+  "audit-log.csv": "Contractors",
+  "procurement-log.csv": "Buying",
+  "controls-log.csv": "Buying",
+  "exceptions-log.csv": "Buying",
+  "owners-log.csv": "New owners",
+  "hiring-log.csv": "Hiring"
+ },
+ "steps": [
+  {
+   "id": "intake",
+   "step": "Check a contractor's paperwork against the policy",
+   "who": "nobody; a person approves every contractor later",
+   "undo": "yes",
+   "signer": "none",
+   "cost": "low",
+   "why": "It only sets a status on the contractor's file; the approval packet still needs a person before any work."
+  },
+  {
+   "id": "chase_draft",
+   "step": "Write the follow-up asking a contractor for missing papers",
+   "who": "the reviewer named in the draft",
+   "undo": "no",
+   "signer": "none",
+   "cost": "low",
+   "why": "An email can't be unsent."
+  },
+  {
+   "id": "route_packet",
+   "step": "Build the approval packet and route it",
+   "who": "the approvers in company/people.md",
+   "undo": "yes",
+   "signer": "a role is named",
+   "cost": "money",
+   "why": "Approving a contractor lets them bill Palmquay; the approvers sign."
+  },
+  {
+   "id": "screen",
+   "step": "Conflict-of-interest and exclusion-list screen",
+   "who": "Legal",
+   "undo": "yes",
+   "signer": "a role is named",
+   "cost": "a person or the law",
+   "why": "Whether a company may work for Palmquay is a legal call about real people."
+  },
+  {
+   "id": "checker_review",
+   "step": "A second AI reads the work, with read-only tools",
+   "who": "nobody; a person reads the review",
+   "undo": "yes",
+   "signer": "none",
+   "cost": "low",
+   "why": "It changes nothing; it only writes a review."
+  },
+  {
+   "id": "scope_brief",
+   "step": "Turn the furnishing request into a scope brief",
+   "who": "nobody; the order itself needs a person",
+   "undo": "yes",
+   "signer": "none",
+   "cost": "low",
+   "why": "A brief is a working document; nothing is ordered from it."
+  },
+  {
+   "id": "source_check",
+   "step": "Check each item's lead time against the install date",
+   "who": "nobody",
+   "undo": "yes",
+   "signer": "none",
+   "cost": "low",
+   "why": "It reads dates and marks what's late."
+  },
+  {
+   "id": "quote_compare",
+   "step": "Compare the suppliers' quotes",
+   "who": "Facilities Manager",
+   "undo": "yes",
+   "signer": "a role is named",
+   "cost": "money",
+   "why": "Picking a supplier spends money; the approver tier by order total signs."
+  },
+  {
+   "id": "product_approval",
+   "step": "Check each product against the design plan",
+   "who": "Facilities Manager",
+   "undo": "yes",
+   "signer": "a role is named",
+   "cost": "money",
+   "why": "A failed or borderline item goes to a person before it's bought."
+  },
+  {
+   "id": "change_request",
+   "step": "Draft a change request after the order is approved",
+   "who": "Facilities Manager",
+   "undo": "yes",
+   "signer": "a role is named",
+   "cost": "money",
+   "why": "A change to an approved order changes the spend; it restarts at the first approver."
+  },
+  {
+   "id": "delivery_exceptions",
+   "step": "Track deliveries and draft the update to the requester",
+   "who": "Facilities Manager",
+   "undo": "no",
+   "signer": "none",
+   "cost": "low",
+   "why": "The update is an email; an email can't be unsent."
+  },
+  {
+   "id": "invoice_match",
+   "step": "Match each invoice to the order and the receipt",
+   "who": "Finance (accounts payable)",
+   "undo": "no",
+   "signer": "a role is named",
+   "cost": "money",
+   "why": "A payment is hard to pull back; Finance pays or holds."
+  },
+  {
+   "id": "approval_request",
+   "step": "Fill in the approval request checklist",
+   "who": "Facilities Manager",
+   "undo": "yes",
+   "signer": "a role is named",
+   "cost": "money",
+   "why": "Its certification is a signature."
+  },
+  {
+   "id": "closeout",
+   "step": "Prepare the close-out and the supplier reply",
+   "who": "the supplier, then the Facilities Manager",
+   "undo": "no",
+   "signer": "a role is named",
+   "cost": "money",
+   "why": "Signing the completion certificate accepts the work and releases payment."
+  },
+  {
+   "id": "packet_revision",
+   "step": "Rebuild a packet after a signer's change",
+   "who": "the approvers, from the first",
+   "undo": "yes",
+   "signer": "a role is named",
+   "cost": "money",
+   "why": "A changed packet restarts its sign-offs."
+  },
+  {
+   "id": "freight_credit",
+   "step": "Draft the shipping-credit request for a late delivery",
+   "who": "Facilities Manager sends it; Procurement owns the step on Sign-offs",
+   "undo": "no",
+   "signer": "none",
+   "cost": "money",
+   "why": "It asks a supplier for money, by email."
+  },
+  {
+   "id": "owner_intake",
+   "step": "Check a new owner's packet",
+   "who": "nobody; four gates need people later",
+   "undo": "yes",
+   "signer": "none",
+   "cost": "low",
+   "why": "It only says what's in the packet and what isn't; each gate is signed by a person."
+  },
+  {
+   "id": "takeover",
+   "step": "Reconcile tenants and deposits from the outgoing manager",
+   "who": "Trust Accountant",
+   "undo": "no",
+   "signer": "a role is named",
+   "cost": "money",
+   "why": "Deposits are tenants' money and the letters go out by mail or email."
+  },
+  {
+   "id": "owner_chase",
+   "step": "Write the follow-up to an owner",
+   "who": "Owner Onboarding Coordinator",
+   "undo": "no",
+   "signer": "none",
+   "cost": "low",
+   "why": "An email can't be unsent."
+  },
+  {
+   "id": "owner_setup",
+   "step": "Draft the owner's setup sheet",
+   "who": "the four gate signers",
+   "undo": "yes",
+   "signer": "a role is named",
+   "cost": "money",
+   "why": "The sheet sets where owner payouts go; each gate is signed."
+  },
+  {
+   "id": "acceptance_review",
+   "step": "Suggest whether to take on each owner",
+   "who": "Broker of Record",
+   "undo": "yes",
+   "signer": "a role is named",
+   "cost": "money",
+   "why": "Taking on an owner is a management agreement; the broker decides."
+  },
+  {
+   "id": "month_close",
+   "step": "Draft owner statements and the payout batch",
+   "who": "Trust Accountant",
+   "undo": "no",
+   "signer": "a role is named",
+   "cost": "money",
+   "why": "Payouts move owners' money."
+  },
+  {
+   "id": "hire_intake_round",
+   "step": "Check a hiring request's fields, pay, and wording",
+   "who": "HR Generalist",
+   "undo": "yes",
+   "signer": "a role is named",
+   "cost": "a person or the law",
+   "why": "It marks a request CLEAR or HELD on written checks, and wording in a job request can break hiring law; the HR Generalist approves every request either way."
+  },
+  {
+   "id": "schedule_round",
+   "step": "Propose interview times from the panel's calendars",
+   "who": "HR Generalist",
+   "undo": "no",
+   "signer": "none",
+   "cost": "low",
+   "why": "An invite reaches a candidate and can't be unsent."
+  },
+  {
+   "id": "interview_kit_round",
+   "step": "Build the interview kit and the debrief packet",
+   "who": "HR Generalist, then the hiring manager in the debrief",
+   "undo": "yes",
+   "signer": "none",
+   "cost": "a person or the law",
+   "why": "It uses only approved questions and the interviewers' own ratings, never ranks anyone, and withholds any note sentence that mentions a protected trait for the HR Generalist; who moves forward is a person's call."
+  },
+  {
+   "id": "offer_round",
+   "step": "Draft the offer and its approvals",
+   "who": "HR Generalist, and the Controller above the range",
+   "undo": "no",
+   "signer": "a role is named",
+   "cost": "money",
+   "why": "An offer is a promise of pay to a person."
+  },
+  {
+   "id": "new_hire_round",
+   "step": "Track new-hire paperwork and its due dates",
+   "who": "HR Generalist",
+   "undo": "no",
+   "signer": "a role is named",
+   "cost": "a person or the law",
+   "why": "Form I-9 documents are examined by a person in person, and its chase emails can't be unsent; the AI says only whether each item is in and when."
+  }
+ ],
+ "negation_carries": [
+  "or",
+  "and",
+  "nor",
+  "yet"
+ ]
+}

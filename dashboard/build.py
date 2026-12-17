@@ -49,7 +49,7 @@ MEANING = {
     "CLAIM_CONTRADICTED": "A supplier said all delivered; the receipt disagrees",
     "MISSING_DISCLOSURE": "No conflict-of-interest disclosure", "PAID_SOLICITATION": "Someone was paid to help win the work",
     "FORMAL_BID_REQUIRED": "Too large for quotes: needs a formal bid", "FUNDS_SHORT": "The budget line doesn't cover it"}
-TABS = [("overview", "Overview"), ("approve", "Approve and watch it land"), ("byhand", "By hand vs. system"), ("onboarding", "Onboarding"), ("owners", "New owners"), ("hiring", "Hiring"), ("buying", "Buying"), ("project", "Project"), ("pipeline", "Pipeline"), ("outreach", "Outreach"), ("calls", "Calls"), ("contacts", "Contacts"), ("finances", "Finances"), ("success", "Customer success"), ("signoffs", "Sign-offs"), ("documents", "Documents"), ("marketing", "Marketing"), ("checks", "Checks"),
+TABS = [("overview", "Overview"), ("approve", "Approve and watch it land"), ("byhand", "By hand vs. system"), ("onboarding", "Onboarding"), ("owners", "New owners"), ("hiring", "Hiring"), ("buying", "Buying"), ("project", "Project"), ("pipeline", "Pipeline"), ("outreach", "Outreach"), ("calls", "Calls"), ("contacts", "Contacts"), ("finances", "Finances"), ("success", "Customer success"), ("signoffs", "Sign-offs"), ("authority", "Who acts"), ("documents", "Documents"), ("marketing", "Marketing"), ("checks", "Checks"),
         ("audit", "Audit log"), ("map", "Map")]
 
 K = {}  # every tagged fact on the page: key -> value
@@ -3092,6 +3092,85 @@ def success_tab():
     return head + now + table + review + plan + limits
 
 
+# ------------------------------------------------------------- who acts (12/16) -------------------------------------------------------------
+# The author's ask (12/16): for each step, does the AI act alone, does a person approve, or does the AI only flag, decided by three questions
+# (can it be undone cheaply, does a named person have to sign, what does a wrong answer cost). tools/authority.py runs at every build and
+# writes controls/out/authority.json; this tab reads only that file, and each value carries its path (data-au). tests/check_authority.py recounts.
+AU_CHIP = {"RUNS_ALONE": ("READY", "AI runs alone"), "PERSON_APPROVES": ("PERSON", "A person approves"), "FLAG_ONLY": ("HOLD", "AI only flags")}
+
+
+def av(path_, value):
+    return f'<span class="n" data-au="{E(path_)}">{E(f"{value:,}" if isinstance(value, int) and not isinstance(value, bool) else str(value))}</span>'
+
+
+def authority_tab():
+    r = subprocess.run([sys.executable, "-I", "-X", "utf8", path("tools", "authority.py")], capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
+    if r.returncode != 0 or not os.path.exists(path("controls", "out", "authority.json")):
+        return f'<h2>Who acts</h2><p class="lead">Not built: <code>python -I -X utf8 tools/authority.py</code> stopped: {E((r.stderr or r.stdout)[-300:])}</p>'
+    A = jread("controls", "out", "authority.json")
+    t, ru, wi = A["totals"], A["rules"], A["what_if"]
+    head = ('<h2>Who acts: the AI alone, a person approves, or the AI only flags</h2><p class="lead">Every step the assistants log, and who acts on it. '
+            'Three questions set each step\'s level by a written rule: can it be undone cheaply, does a named person have to sign, and what does a wrong answer cost. '
+            f'The answers and the rule are Palmquay\'s sample policy in {pm_file("company/authority-rules.json")}; a level is never typed by hand. '
+            'Read with the Sign-offs and Project tabs, where a person\'s own approvals show. Sample records.</p>')
+    now = (f'<p class="pm-now"><b>Where it stands:</b> {av("totals.events", t["events"])} logged runs across six logs: '
+           f'{av("totals.straight", t["straight"])} ran with no person needed ({av("totals.straight_pct", t["straight_pct"])}%), '
+           f'{av("totals.needs_person", t["needs_person"])} needed a person ({av("totals.by_level.PERSON_APPROVES", t["by_level"]["PERSON_APPROVES"])} a person approves, '
+           f'{av("totals.by_level.FLAG_ONLY", t["by_level"]["FLAG_ONLY"])} the AI only flags). '
+           f'Mismatches between a step\'s level and what happened: {av("totals.log_mismatches", t["log_mismatches"])} in the logs, '
+           f'{av("totals.record_mismatches", t["record_mismatches"])} in the records. Steps: {av("totals.steps", t["steps"])} '
+           f'({av("totals.steps_by_level.RUNS_ALONE", t["steps_by_level"]["RUNS_ALONE"])} alone, {av("totals.steps_by_level.PERSON_APPROVES", t["steps_by_level"]["PERSON_APPROVES"])} '
+           f'a person approves, {av("totals.steps_by_level.FLAG_ONLY", t["steps_by_level"]["FLAG_ONLY"])} flag only).</p>')
+    qs = "".join(f'<li><b>{E(q_["ask"])}</b> ({E(" / ".join(q_["answers"]))})</li>' for q_ in ru["questions"])
+    rl = "".join(f'<li><b>Rule {x["n"]}:</b> if {E(x["if"])}: {chip(*AU_CHIP[x["level"]])} {E(x["means"])}</li>' for x in ru["rule"])
+    mr = "".join(f'<li><b>Rule {x["n"]}:</b> {E(x["what"])}</li>' for x in ru["mismatch_rules"])
+    rules = (f'<div class="pm-grid"><div class="pm-box"><b>The three questions, then the rule, in order</b><ul class="pm-list">{qs}</ul><ul class="pm-list">{rl}</ul></div>'
+             f'<div class="pm-box"><b>When the level and what happened disagree</b><ul class="pm-list">{mr}<li><b>Loosening:</b> {E(ru["loosen_rule"])}</li></ul></div></div>')
+    mrows = ""
+    for i, m in enumerate(A["record_mismatches"]):
+        mrows += (f'<tr data-mismatch="{E(m["kind"])}-{E(m["ref"])}"><td>{chip("FAIL", "MISMATCH")}</td><td>{E(m["what"])}</td>'
+                  f'<td><code>{E(m["note"][:220])}</code> {pm_file(m["record"])}</td><td class="nowrap">{av(f"record_mismatches.{i}.date", m["date"])}</td>'
+                  f'<td>{E(m["who"])}</td><td>{E(m["next"])}</td><td class="nowrap">{av(f"record_mismatches.{i}.due", m["due"])}</td></tr>')
+    for i, m in enumerate(A["log_mismatches"]):
+        mrows += (f'<tr data-mismatch="log-{E(m["step"])}"><td>{chip("FAIL", "MISMATCH")}</td><td>{E(m["step"])}: {E(m["result"])}</td><td>{pm_file("audit/" + m["log"])}</td>'
+                  f'<td class="nowrap">{av(f"log_mismatches.{i}.date", m["date"])}</td><td>{E(m["who"])}</td><td>{E(m["next"])}</td><td class="nowrap">{av(f"log_mismatches.{i}.due", m["due"])}</td></tr>')
+    mism = ('<h2>Mismatches: where the level and what happened disagree</h2><p class="lead">The logs show no run where an assistant sent, signed, paid, approved, '
+            'ordered, scheduled, or entered anything on a step a person owns. The records show two places where the work went past a person\'s approval.</p>'
+            '<table><thead><tr><th>Flag</th><th>What</th><th>The record says</th><th>Date</th><th>Who answers</th><th>Next step (rule 6)</th><th>Due</th></tr></thead><tbody>'
+            + (mrows or '<tr><td colspan="7" class="muted">none</td></tr>') + '</tbody></table>')
+    srows = ""
+    for i, s in enumerate(A["steps"]):
+        ready = "yes" if s["loosen_ready"] else f'no, {s["loosen_left"]} more runs'
+        srows += (f'<tr data-step="{E(s["id"])}" data-level="{E(s["level"])}"><td>{E(s["area"])}</td><td>{E(s["step"])} <span class="muted">({E(s["id"])})</span></td>'
+                  f'<td>{E(s["undo"])}</td><td>{E(s["signer"])}</td><td>{E(s["cost"])}</td><td>{chip(*AU_CHIP[s["level"]])} <span class="muted">rule {s["rule"]}</span></td>'
+                  f'<td>{E(s["who"])}</td><td>{E(s["why"])}</td><td class="num">{av(f"steps.{i}.runs", s["runs"])}</td><td class="num">{av(f"steps.{i}.held", s["held"])}</td>'
+                  f'<td class="num">{av(f"steps.{i}.mismatches", s["mismatches"])}</td><td class="nowrap">{E(s["first"])} to {E(s["last"])}</td><td>{E(ready)}</td></tr>')
+    steps = ('<h2>Every step, its three answers, and what its runs did</h2><table><thead><tr><th>Area</th><th>Step</th><th>Undone cheaply?</th><th>Named signer</th>'
+             '<th>Wrong answer costs</th><th>Level</th><th>Who acts</th><th>Why</th><th class="num">Runs</th><th class="num">Held as its level says</th>'
+             '<th class="num">Log mismatches</th><th>First to last run</th><th>Ready to loosen</th></tr></thead><tbody>' + srows + '</tbody></table>')
+    arows = "".join(f'<tr><td>{E(a["area"])}</td><td class="num">{av(f"areas.{i}.events", a["events"])}</td><td class="num">{av(f"areas.{i}.alone", a["alone"])}</td>'
+                    f'<td class="num">{av(f"areas.{i}.person", a["person"])}</td><td class="num">{av(f"areas.{i}.straight_pct", a["straight_pct"])}%</td></tr>'
+                    for i, a in enumerate(A["areas"]))
+    hrows = "".join(f'<tr><td class="nowrap">{av(f"history.{i}.date", h["date"])}</td><td class="num">{av(f"history.{i}.events", h["events"])}</td>'
+                    f'<td class="num">{av(f"history.{i}.alone", h["alone"])}</td><td class="num">{av(f"history.{i}.person", h["person"])}</td>'
+                    f'<td class="num">{av(f"history.{i}.running", h["running"])}</td><td class="num">{av(f"history.{i}.running_straight_pct", h["running_straight_pct"])}%</td>'
+                    f'<td class="num">{av(f"history.{i}.running_log_mismatches", h["running_log_mismatches"])}</td></tr>' for i, h in enumerate(A["history"]))
+    rates = ('<div class="pm-grid"><div><h2>The rate after each day\'s runs</h2><p class="muted">Recounted from the first run on each day; every day is kept.</p>'
+             '<table><thead><tr><th>Date</th><th class="num">Runs</th><th class="num">Alone</th><th class="num">Needed a person</th><th class="num">Running total</th>'
+             '<th class="num">Ran alone, so far</th><th class="num">Log mismatches, so far</th></tr></thead><tbody>' + hrows + '</tbody></table></div>'
+             '<div><h2>By area</h2><table><thead><tr><th>Area</th><th class="num">Runs</th><th class="num">Alone</th><th class="num">Needed a person</th>'
+             '<th class="num">Ran alone</th></tr></thead><tbody>' + arows + '</tbody></table></div></div>')
+    wrows = "".join(f'<li>{chip("PASS" if w["caught"] else "FAIL", "CAUGHT" if w["caught"] else "MISSED")} What if {E(w["what"])}? Planted result: '
+                    f'<code>{E(w["result"])}</code></li>' for w in wi["rows"])
+    whatif = (f'<h2>What if an assistant acted alone on a step a person owns?</h2><p class="lead">Each time this page is built, the same rule runs again on a copy of the '
+              f'runs with {av("what_if.planted", wi["planted"])} planted rows added; the logs themselves are never touched. Caught: {av("what_if.caught", wi["caught"])} of {wi["planted"]}.</p>'
+              f'<ul class="pm-terms">{wrows}</ul><p class="muted">{pm_file("tests/check_authority.py")} plants the same rows in a throwaway copy of the files, '
+              'runs the tool on it, and checks that every one is caught and the shipped logs are unchanged.</p>')
+    limits = ('<p class="muted">What this is and isn\'t: the three answers for each step are Palmquay\'s sample policy; a real office sets its own with its counsel. '
+              'The logs hold the assistants\' runs; a person\'s approval shows on the record it signs, which is why rule 5 reads the Sign-offs lines and the phase gates.</p>')
+    return head + now + rules + mism + steps + rates + whatif + limits
+
+
 def signoffs_tab():
     j = ops_load()
     if not j:
@@ -3540,7 +3619,7 @@ CONTACTS_JS = r"""
 """
 
 
-ROLE_LINKS = [("Project management", [("project", "Project", "charter, schedule, RAID log, gates"), ("signoffs", "Sign-offs", "who signs each step, under which rule"), ("buying", "Buying", "the work itself, step by step"),
+ROLE_LINKS = [("Project management", [("project", "Project", "charter, schedule, RAID log, gates"), ("signoffs", "Sign-offs", "who signs each step, under which rule"), ("authority", "Who acts", "which steps the AI runs alone, which a person approves, which it only flags"), ("buying", "Buying", "the work itself, step by step"),
                                       ("approve", "Approve and watch it land", "decisions with the proof"), ("checks", "Checks", "how the results are tested"), ("finances", "Finances", "budget against spend, runway"),
                                       ("map", "Map", "how it all fits on one page")]),
               ("Procurement", [("signoffs", "Sign-offs", "every step, who signs it, which rule, the proof"), ("buying", "Buying", "quotes, approvals, three-way match, close-out"), ("contacts", "Contacts", "each contractor's and supplier's people, and every touch"), ("documents", "Documents", "signed copies and edits as they arrive"), ("onboarding", "Onboarding", "contractor vetting and controls"),
@@ -3557,6 +3636,7 @@ ROLE_LINKS = [("Project management", [("project", "Project", "charter, schedule,
                          ("approve", "Approve and watch it land", "what a buyer would press in a demo")]),
               # 12/15/2026 (Phase 4h): a lane for HR and talent acquisition
               ("HR and hiring", [("hiring", "Hiring", "requests checked before posting, interview times from the calendars, kits and debriefs, offer approvals, new-hire paperwork"),
+                                 ("authority", "Who acts", "what the hiring assistant may do alone, and what only a person decides"),
                                  ("onboarding", "Onboarding", "the same check-and-chase pattern, run on contractor paperwork"),
                                  ("checks", "Checks", "how every hiring number is tested")])]
 
@@ -3575,7 +3655,7 @@ def roles_row():
 def page():
     stamp = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
     head_tiles = tiles()
-    secs = {"overview": overview(), "approve": approve_tab(), "byhand": byhand(), "onboarding": onboarding(), "owners": owners_tab(), "hiring": hiring_tab(), "buying": buying(), "project": project_tab(), "pipeline": pipeline_tab(), "outreach": outreach_tab(), "calls": calls_tab(), "contacts": contacts_tab(), "finances": finances_tab(), "success": success_tab(), "signoffs": signoffs_tab(), "documents": documents_tab(), "marketing": marketing_tab(), "checks": checks(), "audit": audit(), "map": diagram()}
+    secs = {"overview": overview(), "approve": approve_tab(), "authority": authority_tab(), "byhand": byhand(), "onboarding": onboarding(), "owners": owners_tab(), "hiring": hiring_tab(), "buying": buying(), "project": project_tab(), "pipeline": pipeline_tab(), "outreach": outreach_tab(), "calls": calls_tab(), "contacts": contacts_tab(), "finances": finances_tab(), "success": success_tab(), "signoffs": signoffs_tab(), "documents": documents_tab(), "marketing": marketing_tab(), "checks": checks(), "audit": audit(), "map": diagram()}
     nav = "".join(f'<button type="button" data-for="{t}" data-tab-label="{lab}" aria-selected="false">{lab}</button>' for t, lab in TABS)
     body = "".join(f'<section data-tab="{t}" id="tab-{t}"{" class=on" if t == "overview" else ""}>{secs[t]}</section>' for t, _ in TABS)
     body = body.replace('<div class="replay">', '<div class="replay" id="replay" data-rstep="0">')
