@@ -22,6 +22,7 @@
   "check_phase4g.py": 9,
   "check_phase4h.py": 12,
   "check_authority.py": 10,
-  "check_gates.py": 11
+  "check_gates.py": 11,
+  "check_decisions.py": 7
  }
 }

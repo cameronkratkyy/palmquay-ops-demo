@@ -229,6 +229,27 @@ revisions = {s: jread("vendors", s, "revision.json") for s in slugs if os.path.e
 credit = jread("projects", PROJECT, "exceptions", "freight-credit.json") if os.path.exists(P("exceptions", "freight-credit.json")) else None
 credit_drafts = sorted(os.path.relpath(f, ROOT).replace("\\", "/") for f in glob.glob(P("exceptions", "credit-request-*.md")))
 catalog = {r["SKU"]: dict(r, supplier=line_fields(open(f, encoding="utf-8").read())["Supplier"]) for f in glob.glob(P("catalogs", "*.md")) for r in table_rows(open(f, encoding="utf-8").read(), "SKU")}
+# 12/18: decisions made on this page, once downloaded and imported by tools/decisions.py (tests/check_decisions.py)
+dec_rows = log_rows("decisions-log.csv") if os.path.exists(path("audit", "decisions-log.csv")) else []
+
+
+def newest_written():
+    """(time, file): the newest moment any audit log row was written, on this machine's clock: every other log's timestamp
+    column, plus each import time the decisions log records in its detail. The decisions log's own timestamp column is left out:
+    it is the click, on the clock of whatever computer clicked, which may sit in another time zone."""
+    best = ("", "")
+    for f in sorted(glob.glob(path("audit", "*.csv"))):
+        name = "audit/" + os.path.basename(f)
+        dec = name.endswith("decisions-log.csv")
+        for r in csv.DictReader(io.StringIO(open(f, encoding="utf-8").read())):
+            extra = re.findall(r"imported (\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})", r.get("detail", "")) if dec else []
+            for t in ([] if dec else [r.get("timestamp", "")]) + extra:
+                if re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$", t or "") and t > best[0]:
+                    best = (t, name)
+    return best
+
+
+last_run, last_run_src = newest_written()
 
 
 # ------------------------------------------------------------- live checks -------------------------------------------------------------
@@ -277,6 +298,7 @@ onb_links, onb_verify = chain("onboard.py", "verify-audit")
 proc_links, proc_verify = chain("project.py", "verify-log")
 ctl_links, ctl_verify = chain("controls.py", "verify-log") if ctl_rows else (0, "")
 exc_links, exc_verify = chain("exceptions.py", "verify-log") if exc_rows else (0, "")
+dec_links, dec_verify = chain("decisions.py", "verify-log") if os.path.exists(path("tools", "decisions.py")) else (None, "")
 
 
 # ------------------------------------------------------------- facts -------------------------------------------------------------
@@ -580,7 +602,9 @@ def overview():
     problems = ('<h2>Problems caught, by cause</h2><p class="lead">Each one was planted in the sample data on purpose, written into a locked answer '
                 'key first, and caught by the step named here.</p><table data-audit><thead><tr><th>Half</th><th>Code</th><th>What it means</th>'
                 '<th>Caught by</th><th>Where</th><th class="num">Count</th></tr></thead><tbody>' + "".join(prow) + "</tbody></table>")
-    return org_chart() + roles_row() + waiting + problems
+    lastrun = (f'<p class="lastrun" data-lastrun="{last_run}" data-lastrun-src="{last_run_src}">Last system run: <b>{last_run[:16].replace("T", " ")}</b>, '
+               f'the newest row written in the audit logs (<code>{last_run_src}</code>).</p>' if last_run else "")
+    return lastrun + org_chart() + roles_row() + waiting + problems
 
 
 def Counter_codes():
@@ -1984,10 +2008,30 @@ def approve_tab():
 
 
 def ap_log():
-    return ('<h2>Decisions made on this page</h2><p class="lead">Each Approve or Reject on the "Approve and watch it land" tab adds a row here. These rows '
-            'stay in this browser only (a working demo with sample records). The logs below are the system\'s own files, where each row is locked to the one before it.</p>'
+    # 12/18: page decisions reach the system's own log: Download decisions saves them as a dated file, tools/decisions.py imports it
+    # (one row per decision, chained like every other log), and the next build shows those rows below. tests/check_decisions.py.
+    drows = "".join(
+        f'<tr data-dec-row data-t="{E(r["timestamp"])}"><td class="nowrap">{E(r["timestamp"].replace("T", " "))}</td><td>{E(r["actor"])}</td><td>{E(r["subject"])}</td>'
+        f'<td>{E(r["action"])}</td><td>{E(r["result"])}</td><td class="muted small">{E(r["detail"])}</td></tr>' for r in dec_rows)
+    n, links = len(dec_rows), dec_links if dec_links is not None else 0
+    summary = (f'<p data-dec-summary data-dec-rows="{n}" data-dec-links="{links}">'
+               + (f'{n} decision{"" if n == 1 else "s"} imported from this page, oldest import first; {links} of {n} chain links verify.'
+                  if n else 'No decisions from this page have been imported yet.')
+               + (' ' + chip("FAIL", "The chain does not verify") if dec_links is None or links != n else '') + '</p>')
+    return ('<h2>Decisions made on this page</h2><p class="lead">Each Approve or Reject on the "Approve and watch it land" tab adds a row here, '
+            'with the time on this computer (a working demo with sample records). The rows stay in this browser until you press '
+            '<b>Download decisions</b>, which saves them as a dated file. Then <code>python -I -X utf8 tools/decisions.py import &lt;file&gt;</code> adds each '
+            'one to the system\'s own decisions log, locked to the row before it, so the next Claude Code run sees what was decided, on which card, and when. '
+            'The name logged is the person the card names: this page has no sign-in, so it can\'t tell who clicked. '
+            'Reset demo clears this table, so download first.</p>'
+            '<div class="ap-dl"><button type="button" class="ap-btn" data-ap-download>Download decisions</button>'
+            '<span class="ap-dlmsg" data-ap-dlmsg aria-live="polite"></span></div>'
             '<table class="log" data-ap-log><thead><tr><th>Time (this computer)</th><th>Who</th><th>Subject</th><th>Action</th><th>Result</th><th>Detail</th></tr></thead>'
-            '<tbody data-ap-logbody></tbody></table>')
+            '<tbody data-ap-logbody></tbody></table>'
+            '<h3 class="dec-h">In the system\'s decisions log (<code>audit/decisions-log.csv</code>)</h3>' + summary
+            + ('<table class="log" data-dec-log><thead><tr><th>Clicked</th><th>Who</th><th>Subject</th><th>Action</th><th>Result</th><th>Detail</th></tr></thead>'
+               f'<tbody>{drows}</tbody></table>' if n else '')
+            + '<p class="muted small">The logs below are the system\'s own files, where each row is locked to the one before it.</p>')
 
 
 CSS = """
@@ -2085,6 +2129,8 @@ table.sw-fields{border:0;border-radius:0;margin:0}.sw-fields td{font-size:13px;p
 .ap-box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:12px}.ap-box h4{margin:2px 0 6px}
 .ap-stuck,.ap-mini{margin:0 0 4px;padding-left:18px;font-size:12.5px}.ap-stuck li,.ap-mini li{margin:3px 0}.ap-empty{font-size:12.5px;margin:0}
 @media (max-width:1000px){.ap-grid{grid-template-columns:1fr}.ap-proof{grid-template-columns:1fr}}
+.ap-dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 10px}.ap-dlmsg{font-size:13px;color:var(--ink2)}.ap-dlmsg:empty{display:none}
+.dec-h{font-size:14px;margin:16px 0 4px}.lastrun{margin:10px 0 8px;font-size:13px;color:var(--ink2)}.lastrun b{color:var(--ink)}
 .roles{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 14px 10px;margin:10px 0 6px}.roles h2{margin-top:10px}
 .role{padding:5px 0;border-top:1px solid var(--line)}.role b{display:inline-block;min-width:170px}.role a{color:var(--accent)}
 .pm-now{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;max-width:980px}.pm-terms{margin:6px 0;padding-left:18px}
@@ -2209,8 +2255,10 @@ APPROVE_JS = r"""
   function q(s,r){return (r||document).querySelector(s);}
   function qa(s,r){return [].slice.call((r||document).querySelectorAll(s));}
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function stamp(){var d=new Date();function p(n){return (n<10?'0':'')+n;}
-    return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());}
+  function p2(n){return (n<10?'0':'')+n;}
+  function stamp(d){d=d||new Date();
+    return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+' '+p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds());}
+  function offset(d){var o=-d.getTimezoneOffset(),s=o<0?'-':'+';o=Math.abs(o);return s+p2(Math.floor(o/60))+':'+p2(o%60);}
   var cards=qa('[data-ap-card]',sec),queue=q('[data-ap-queue]',sec),done=q('[data-ap-decided]',sec),runout=q('[data-ap-runout]',sec),
       msg=q('[data-ap-msg]',sec),stuck=q('[data-ap-stuck]',sec),mini=q('[data-ap-mini]',sec),logbody=q('[data-ap-logbody]'),info={},order=[];
   cards.forEach(function(c){var id=c.getAttribute('data-ap-card');order.push(id);
@@ -2261,10 +2309,11 @@ APPROVE_JS = r"""
     mini.innerHTML=rows.length?rows.slice(-3).reverse().map(function(r){return '<li><span class="muted">'+esc(r.at.slice(11))+'</span> '+esc(r.who)+' · <code>'+esc(r.action)+'</code> · '+esc(r.subject)+'</li>';}).join('')
       :'<li class="muted">No decisions yet.</li>';
     showRun();flash=null;}
-  function decide(id,action,why){var c=info[id];if(decision(id))return;var at=stamp();
+  function decide(id,action,why){var c=info[id];if(decision(id))return;var now=new Date(),at=stamp(now);
     st.decided[c.fp]={id:id,action:action,why:why||'',at:at,by:c.who+', '+c.role};
     st.log.push({at:at,who:c.who+', '+c.role,subject:c.subject,action:action==='approved'?'approve_fix':'reject_fix',
-      result:action==='approved'?'Record updated':'Record left as typed',detail:action==='approved'?c.change:'Reason: '+why});
+      result:action==='approved'?'Record updated':'Record left as typed',detail:action==='approved'?c.change:'Reason: '+why,
+      card:id,fp:c.fp,why:why||'',off:offset(now)});
     save();sel=id;flash=id;msg.textContent='';render();}
   cards.forEach(function(el){var id=el.getAttribute('data-ap-card'),box=q('.ap-rejectbox',el),reason=q('[data-ap-reason]',el);
     el.addEventListener('click',function(e){if(e.target.closest('button,textarea,a'))return;sel=id;render();});
@@ -2281,6 +2330,27 @@ APPROVE_JS = r"""
   q('[data-ap-reset]',sec).addEventListener('click',function(){st=fresh();sel=null;msg.textContent='';
     qa('.ap-rejectbox',sec).forEach(function(b){b.hidden=true;});qa('.ap-err',sec).forEach(function(e){e.textContent='';});qa('[data-ap-reason]',sec).forEach(function(t){t.value='';t.classList.remove('err');});
     scan();render();});
+  // 12/18: Download decisions (Audit log tab). The rows of the table above as a dated file, palmquay-decisions-YYYY-MM-DD-HHMMSS.json,
+  // for python -I -X utf8 tools/decisions.py import <file>. Rows saved before 12/18 carry no card or fingerprint: found in st.decided.
+  function exportRows(){return st.log.map(function(r){var id=r.card,fp=r.fp;
+      if(!id)Object.keys(st.decided).forEach(function(k){var x=st.decided[k];if(x.at===r.at&&x.by===r.who){id=x.id;fp=k;}});
+      var why=r.why!==undefined?r.why:String(r.detail||'').replace(/^Reason: /,'');
+      return {time:String(r.at).replace(' ','T'),utc_offset:r.off||'',approver:r.who,card:id||'',card_title:id&&info[id]?info[id].title:'',
+        subject:r.subject,fingerprint:fp||'',decision:r.action==='approve_fix'?'approved':'rejected',
+        reason:(r.action==='reject_fix'?why:''),change:r.action==='approve_fix'?r.detail:''};});}
+  var dl=q('[data-ap-download]'),dlmsg=q('[data-ap-dlmsg]');
+  if(dl)dl.addEventListener('click',function(){
+    if(!st.log.length){dlmsg.textContent='No decisions to download yet. Approve or reject a card on the Approve and watch it land tab first.';return;}
+    var now=new Date(),name='palmquay-decisions-'+stamp(now).replace(' ','-').replace(/:/g,'')+'.json',rows=exportRows();
+    var file={format:'palmquay-page-decisions',version:1,exported:stamp(now).replace(' ','T')+offset(now),
+      page:location.protocol==='file:'?'a copy of the dashboard on this computer':'the hosted dashboard',
+      note:'Decisions made on the Approve and watch it land tab (working demo, sample records). Next: python -I -X utf8 tools/decisions.py import <this file>',
+      rows:rows};
+    var blob=new Blob([JSON.stringify(file,null,1)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=name;a.hidden=true;document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url);},5000);
+    dlmsg.textContent='Downloaded '+name+' with '+rows.length+' decision'+(rows.length===1?'':'s')+'. Next: run the import, so the system logs '
+      +(rows.length===1?'it':'each one')+' with the time, the card, and the name on the card.';});
   if(!st.runs)scan();
   render();sec.setAttribute('data-ap-js','1');
 })();

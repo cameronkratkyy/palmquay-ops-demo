@@ -88,6 +88,9 @@ jobs:
       - name: One email, every gate (the outreach gates and the parts index)
         if: success() || failure()
         run: python -I -X utf8 tests/check_gates.py
+      - name: Page decisions (Download decisions, the import into the decisions log, pressed in a headless browser)
+        if: success() || failure()
+        run: python -I -X utf8 tests/check_decisions.py --copy
       - name: Phase 3f (by hand vs. system, one check count everywhere)
         if: success() || failure()
         run: python -I -X utf8 tests/check_phase3f.py --copy
