@@ -733,6 +733,52 @@ def b2(E, info, page):
         probs.append(f"rendered replay end: vendors {rv_end}, activities {sorted(ra_end)}")
     if set(rv_0.values()) != {"SUBMITTED"} or len(rv_0) != len(info["slugs"]) or ra_0:
         probs.append(f"rendered replay start: vendors {rv_0}, activities {sorted(ra_0)}")
+    # 12/18 (written before the build): the Map tab replays the same rows and lights each diagram box as its row plays.
+    # The check's own mapping from log action to diagram box, and its own expected counts from the events.
+    map_skill = {"intake": "/intake", "chase_draft": "/chase", "route_packet": "/route", "scope_brief": "/scope", "source_check": "/source",
+                 "quote_compare": "/quote", "product_approval": "/approve", "change_request": "/change", "delivery_exceptions": "/deliver",
+                 "invoice_match": "/match", "screen": "/screen", "approval_request": "/request", "closeout": "/closeout"}
+    person_after = ("/chase", "/route", "/match", "/screen", "/request", "/closeout")  # each is followed on the map by a person's box
+    key_of = lambda e: map_skill.get(e.get("action")) or ("checker" if e.get("action") == "checker_review" else None)
+    runs = Counter(k for k in (key_of(e) for e in ev) if k)
+    off_map = sum(1 for e in ev if key_of(e) is None)
+    # each box's own label on the diagram, read by hand from docs/diagram.html (12/18 review 36: a lit box must be the right box)
+    label = {"checker": "A second AI, the checker", "audit": "Audit log", "paperwork": "Paperwork arrives",
+             "after:/chase": "Facilities Manager", "after:/route": "1 to 4 people sign", "after:/match": "People decide",
+             "after:/screen": "Legal reviews", "after:/request": "Facilities Manager", "after:/closeout": "Two signatures"}
+    lab = lambda k: label.get(k, k)  # an AI box's label is its skill name
+    want_end = {k: ("done", c, lab(k)) for k, c in runs.items()}
+    want_end.update({"after:" + s: ("wait", runs[s], lab("after:" + s)) for s in person_after if runs.get(s)})
+    if runs.get("/intake"):
+        want_end["paperwork"] = ("done", runs["/intake"], lab("paperwork"))
+    want_end["audit"] = ("done", len(ev), lab("audit"))
+    if ev and key_of(ev[-1]):
+        want_end[key_of(ev[-1])] = ("now",) + want_end[key_of(ev[-1])][1:]
+
+    def own_label(n):  # the box's skill name, person, or bold title, as the page shows it
+        k = next((k for k in walk(n) if k is not n and ({"dg-skill", "dg-who"} & set(classes(k)) or k.tag == "b")), None)
+        return norm(text(k)).strip() if k else ""
+
+    def lit(dom):
+        return {n.attrs["data-mp"]: (n.attrs.get("data-mp-state"), int(n.attrs.get("data-mp-runs") or 0), own_label(n))
+                for n in walk(dom) if n.attrs.get("data-mp") and n.attrs.get("data-mp-state")}
+
+    def strip(dom):
+        n = next((n for n in walk(dom) if n.attrs.get("id") == "mapplay"), None)
+        return (n.attrs.get("data-mp-row"), n.attrs.get("data-mp-off")) if n else (None, None)
+
+    def on_tab(dom):
+        return next((n.attrs.get("data-tab") for n in walk(dom) if n.tag == "section" and "on" in classes(n)), None)
+    first_chase = next((i + 1 for i, e in enumerate(ev) if e.get("action") == "chase_draft"), 0)
+    m_end, m_0 = parse(dump(page, f"#tab=map&replay={len(ev)}")), parse(dump(page, "#tab=map&replay=0"))
+    m_mid = parse(dump(page, f"#tab=map&replay={first_chase}"))
+    lit_end, lit_0, lit_mid = lit(m_end), lit(m_0), lit(m_mid)
+    if lit_end != want_end or strip(m_end) != (str(len(ev)), str(off_map)) or on_tab(m_end) != "map":
+        probs.append(f"map replay end: lit {sorted(lit_end.items())} vs {sorted(want_end.items())}, strip {strip(m_end)}, tab {on_tab(m_end)}")
+    if lit_0 or strip(m_0) != ("0", "0"):
+        probs.append(f"map replay start: lit {lit_0}, strip {strip(m_0)}")
+    if not first_chase or lit_mid.get("/chase") != ("now", 1, "/chase") or lit_mid.get("after:/chase") != ("wait", 1, "Facilities Manager"):
+        probs.append(f"map replay at row {first_chase}: /chase {lit_mid.get('/chase')}, its person box {lit_mid.get('after:/chase')}")
     table = [n for n in walk(root) if "data-log" in n.attrs and n.tag == "tr"]
     bad_t = 0
     for n in table:
@@ -749,7 +795,9 @@ def b2(E, info, page):
         f"{len(ev)} events vs {len(onb_rows)} + {len(proc_rows)} + {len(ctl_rows)} + {len(exc_rows)} log rows; own replay: vendor statuses wrong {bad_status}, "
         f"{len(done) + len(done_ctl)} of {len(want_acts)} activities and controls with output files (missing {missing_out}); rendered at the end: {len(rv_end)} vendors, "
         f"{len(ra_end)} activities done; at the start: {len(rv_0)} vendors all SUBMITTED, {len(ra_0)} done; log table {len(table)} rows, "
-        f"{bad_t} differ; chains {E.get('a.onb_links')} of {len(onb_rows)} + {E.get('a.proc_links')} of {len(proc_rows)} links; {probs[:3]}")
+        f"{bad_t} differ; chains {E.get('a.onb_links')} of {len(onb_rows)} + {E.get('a.proc_links')} of {len(proc_rows)} links; "
+        f"map tab at the end: {len(lit_end)} of {len(want_end)} boxes lit as expected {lit_end == want_end}, rows not drawn on the map {off_map}; "
+        f"at the start {len(lit_0)} lit; at row {first_chase} /chase {lit_mid.get('/chase')}; {probs[:3]}")
 
 
 def tree_hashes():
@@ -966,6 +1014,11 @@ def selftest():
             raise SystemExit("self-test setup: v.total tag not found")
         open(fp, "w", encoding="utf-8").write(t2)
 
+    def swap_people(cp):  # B2 (12/18): two person boxes with the same count trade tags, so keys and counts still match
+        sub("dashboard/index.html", "mstep.max=String(ev.length);}",
+            "mstep.max=String(ev.length);var q1=dg.querySelector('[data-mp=\"after:/screen\"]'),q2=dg.querySelector('[data-mp=\"after:/request\"]');"
+            "if(q1&&q2){q1.setAttribute('data-mp','after:/request');q2.setAttribute('data-mp','after:/screen');}}")(cp)
+
     def drop_event(cp):  # B2: one audit row missing from the replay
         fp = os.path.join(cp, "dashboard", "index.html")
         t = open(fp, encoding="utf-8").read()
@@ -985,6 +1038,7 @@ def selftest():
     breaks = [
         ("B1", "a dashboard tile off by one", retag),
         ("B2", "one audit row left out of the replay", drop_event),
+        ("B2", "two person boxes on the Map swapped (same counts, wrong boxes)", swap_people),
         ("B3", "an outside font loaded by the page", sub("dashboard/index.html", "</head>", '<link rel="stylesheet" href="' + "".join(["https", "://", "fonts", ".", "googleapis", ".", "com"]) + '/css2">\n</head>')),
         ("B4", "the diagram edited after its PNG and PDF were made", touch_later("docs/diagram.html")),
         ("B5", "an invented number in the narration", _plant_narration),

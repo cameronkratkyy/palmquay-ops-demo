@@ -1720,7 +1720,8 @@ def audit():
     head = ('<h2>Replay the run</h2><p class="lead">The page rebuilds the board from the audit log, one row at a time. Press play, or drag. '
             'The log is append-only by rule and hash-chained: editing any past row breaks every link after it.</p>'
             '<div class="replay"><div class="controls"><button id="play" type="button">&#9654; Play</button>'
-            '<input id="step" type="range" min="0" value="0" aria-label="Replay step"><span id="steplabel" class="muted"></span></div>'
+            '<input id="step" type="range" min="0" value="0" aria-label="Replay step"><span id="steplabel" class="muted"></span>'
+            '<button id="tomap" type="button">See this run on the Map tab</button></div>'
             '<div id="nowevent" class="nowevent"></div><div class="board"><div><h4>Vendors</h4><div id="rvendors" class="rgrid"></div></div>'
             '<div><h4>Buying steps, controls, and exceptions</h4><div id="racts" class="rgrid"></div></div></div><div id="rcount" class="muted"></div></div>')
     chain_t = ('<h2>Hash chains</h2><table data-audit><tbody>'
@@ -1745,7 +1746,18 @@ def diagram():
     if not os.path.exists(f):
         return "<p>The diagram isn't built yet (docs/diagram.html).</p>"
     m = re.search(r"<!-- DIAGRAM START -->.*?<!-- DIAGRAM END -->", open(f, encoding="utf-8").read(), re.S)
-    return m.group(0) if m else "<p>docs/diagram.html has no diagram markers.</p>"
+    if not m:
+        return "<p>docs/diagram.html has no diagram markers.</p>"
+    # 12/18: the same audit log replay as the Audit log tab, played on the diagram. The diagram itself stays byte for byte
+    # (check B4); the script lights its boxes at run time: the AI step that wrote each row, the person's box it hands to,
+    # the checker, and the audit log. Rows from the exceptions lane, which the diagram doesn't draw, are counted as such.
+    strip = ('<div class="mapplay" id="mapplay" data-mp-row="0" data-mp-off="0"><div class="controls">'
+             '<button id="mplay" type="button">&#9654; Play the run on the map</button>'
+             '<input id="mstep" type="range" min="0" value="0" aria-label="Map replay step"><span id="mlabel" class="muted"></span></div>'
+             '<div id="mnow" class="nowevent"></div><div id="mcount" class="muted"></div>'
+             '<p class="muted small mkey">Blue outline: the AI step that wrote the row (the badge counts its rows so far). '
+             'Orange: a person\'s box now holding work the AI prepared and left for that person to decide. Faded: not reached yet.</p></div>')
+    return strip + m.group(0)
 
 
 events = sorted([{"log": "onb", "i": i, "t": r["timestamp"], "actor": r["actor"], "subject": r["vendor"], "action": r["action"],
@@ -2011,6 +2023,15 @@ ul.plain{padding-left:18px}.replay{background:var(--card);border:1px solid var(-
 .nowevent{margin:10px 0;padding:8px 10px;background:var(--soft);border-radius:6px;min-height:38px;font-size:13px}
 .board{display:grid;grid-template-columns:1fr 1fr;gap:18px}.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .rc{border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:12.5px;transition:background .3s}.rc.flash{background:#fff4d6}
+.mapplay{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0 12px;max-width:1600px;position:sticky;z-index:4}
+.mapplay .nowevent{margin:8px 0 4px}.mapplay .mkey{margin:4px 0 0}
+section[data-tab="map"] .dg-box,section[data-tab="map"] .dg-ctrl{position:relative;transition:box-shadow .25s,opacity .25s}
+.dg[data-mp-on="1"] .dg-box:not([data-mp-state]),.dg[data-mp-on="1"] .dg-ctrl:not([data-mp-state]){opacity:.42}
+.dg [data-mp-state="done"]{box-shadow:0 0 0 2px #1d5a85}
+.dg [data-mp-state="now"]{box-shadow:0 0 0 4px #1d5a85,0 0 22px 4px rgba(29,90,133,.45)}
+.dg .dg-pp[data-mp-state="wait"]{box-shadow:0 0 0 3px #c27c0e;background:#ffe9c2}
+.mp-badge{position:absolute;top:-11px;right:8px;background:#1d5a85;color:#fff;font:600 12px "Segoe UI",system-ui,sans-serif;border-radius:10px;padding:1px 8px;white-space:nowrap}
+.dg-pp .mp-badge{background:#a8650a}
 .rc .badges{font-size:11px;color:var(--ink2)}table.log td{font-size:12px}
 .bh-head{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0}
 .bh-row{display:grid;grid-template-columns:130px 1fr 110px;gap:12px;align-items:center;margin:8px 0}.bh-lab{font-weight:600}
@@ -2087,6 +2108,44 @@ JS = """
   var ev=JSON.parse(document.getElementById('replay-data').textContent),vs=JSON.parse(document.getElementById('replay-vendors').textContent),
       acts=JSON.parse(document.getElementById('replay-acts').textContent),slider=document.getElementById('step'),timer=null;
   slider.max=String(ev.length);
+  // 12/18: the Map tab plays the same rows on the diagram (boxes found by their own labels; the diagram's markup never changes)
+  var mapSec=document.querySelector('section[data-tab="map"]'),dg=mapSec?mapSec.querySelector('.dg'):null,
+      mplay=document.getElementById('mplay'),mstep=document.getElementById('mstep'),hd=document.querySelector('header'),
+      skillOf={intake:'/intake',chase_draft:'/chase',route_packet:'/route'};
+  acts.forEach(function(a){skillOf[a.action]=a.skill;});
+  if(dg&&mstep){
+    [].forEach.call(dg.querySelectorAll('.dg-box .dg-skill'),function(s){var b=s.parentNode,k=s.textContent.trim();b.setAttribute('data-mp',k);
+      var a=b.nextElementSibling,p=a&&a.nextElementSibling;if(p&&p.classList.contains('dg-pp'))p.setAttribute('data-mp','after:'+k);});
+    [].forEach.call(dg.querySelectorAll('.dg-ctrl b'),function(b){var t=b.textContent.trim();
+      if(t==='A second AI, the checker')b.parentNode.setAttribute('data-mp','checker');if(t==='Audit log')b.parentNode.setAttribute('data-mp','audit');});
+    var pw=dg.querySelector('.dg-box.dg-in');if(pw)pw.setAttribute('data-mp','paperwork');
+    mstep.max=String(ev.length);}
+  function keyOf(e){if(e.action==='checker_review')return 'checker';var s=skillOf[e.action];return s&&dg&&dg.querySelector('[data-mp="'+s+'"]')?s:null;}
+  function mapRender(n){if(!dg||!mstep)return;
+    [].forEach.call(dg.querySelectorAll('[data-mp-state]'),function(x){x.removeAttribute('data-mp-state');x.removeAttribute('data-mp-runs');});
+    [].forEach.call(dg.querySelectorAll('.mp-badge'),function(x){x.parentNode.removeChild(x);});
+    var runs={},off=0,i,k,waits=0,last=n>0?ev[n-1]:null,lk=last?keyOf(last):null;
+    for(i=0;i<n;i++){k=keyOf(ev[i]);if(k)runs[k]=(runs[k]||0)+1;else off++;}
+    function mark(key,state,cnt,txt){var x=dg.querySelector('[data-mp="'+key+'"]');if(!x)return;x.setAttribute('data-mp-state',state);x.setAttribute('data-mp-runs',String(cnt));
+      if(txt){var b=document.createElement('span');b.className='mp-badge';b.textContent=txt;x.appendChild(b);}}
+    Object.keys(runs).forEach(function(k){mark(k,k===lk?'now':'done',runs[k],(k==='checker'?'reviews: ':'rows: ')+runs[k]);
+      if(k!=='checker'&&dg.querySelector('[data-mp="after:'+k+'"]')){mark('after:'+k,'wait',runs[k],'waiting: '+runs[k]);waits+=runs[k];}});
+    if(runs['/intake'])mark('paperwork','done',runs['/intake'],null);
+    if(n>0)mark('audit','done',n,'rows: '+n);
+    dg.setAttribute('data-mp-on',n>0?'1':'0');
+    var st=document.getElementById('mapplay');st.setAttribute('data-mp-row',String(n));st.setAttribute('data-mp-off',String(off));
+    st.style.top=(hd&&getComputedStyle(hd).position==='sticky'?hd.offsetHeight:0)+'px';
+    mstep.value=String(n);document.getElementById('mlabel').textContent='Row '+n+' of '+ev.length;
+    var who=lk&&lk!=='checker'?dg.querySelector('[data-mp="after:'+lk+'"] .dg-who'):null;
+    document.getElementById('mnow').innerHTML=!last?'Before the first row: nothing has run yet. Press play to light up each step as it writes its row in the audit log.':
+      ('<b>'+esc(last.t.replace('T',' '))+'</b> \\u00b7 '+esc(last.actor)+' \\u00b7 <code>'+esc(last.action)+'</code> \\u00b7 '+esc(last.subject)+' \\u2192 '+esc(last.result)+'<br>'
+       +(lk==='checker'?'On the map: the checker, a second AI that can only read, reviewed the work.':
+         lk?('On the map: <code>'+esc(lk)+'</code> wrote this row'+(who?', and what it built now waits on a person: <b>'+esc(who.textContent)+'</b>':'')+'.'):
+         'Not drawn on the map: an exceptions step (<code>'+esc(skillOf[last.action]||last.action)+'</code>), shown on the Audit log tab.'));
+    document.getElementById('mcount').textContent='AI steps run: '+(n-off-(runs.checker||0))+' \\u00b7 handed to a person: '+waits+' \\u00b7 checker reviews: '+(runs.checker||0)
+      +' \\u00b7 exception rows (not drawn): '+off+' \\u00b7 sent, signed, ordered, or paid by the AI: 0';}
+  function onMap(){return mapSec&&mapSec.classList.contains('on');}
+  function syncPlay(){if(mplay)mplay.innerHTML=timer?'\\u275a\\u275a Pause':'\\u25b6 Play the run on the map';}
   function stateAt(n){var st={v:{},a:{},drafts:0,packets:0,reviews:0};
     vs.forEach(function(v){st.v[v.slug]={status:'SUBMITTED',draft:false,packet:false};});
     for(var i=0;i<n;i++){var e=ev[i];
@@ -2108,13 +2167,17 @@ JS = """
     document.getElementById('steplabel').textContent='Row '+n+' of '+ev.length;
     document.getElementById('nowevent').innerHTML=last?('<b>'+esc(last.t.replace('T',' '))+'</b> \\u00b7 '+esc(last.actor)+' \\u00b7 <code>'+esc(last.action)+'</code> \\u00b7 '+esc(last.subject)+' \\u2192 '+esc(last.result)):('Before the first row: '+vs.length+' vendors have sent paperwork; nothing has been reviewed yet.');
     document.getElementById('rcount').textContent='Follow-ups drafted: '+st.drafts+' \\u00b7 approval packets built: '+st.packets+' \\u00b7 checker reviews: '+st.reviews+' \\u00b7 sent, signed, ordered, or paid by the AI: 0';
-    slider.value=String(n);document.getElementById('replay').setAttribute('data-rstep',String(n));}
+    slider.value=String(n);document.getElementById('replay').setAttribute('data-rstep',String(n));mapRender(n);}
   slider.addEventListener('input',function(){stop();render(parseInt(slider.value,10));});
-  function stop(){if(timer){clearInterval(timer);timer=null;document.getElementById('play').innerHTML='\\u25b6 Play';}}
+  function stop(){if(timer){clearInterval(timer);timer=null;document.getElementById('play').innerHTML='\\u25b6 Play';}syncPlay();}
   document.getElementById('play').addEventListener('click',function(){if(timer){stop();return;}var n=parseInt(slider.value,10);if(n>=ev.length)n=0;render(n);
-    this.innerHTML='\\u275a\\u275a Pause';timer=setInterval(function(){n++;render(n);if(n>=ev.length)stop();},280);});
+    this.innerHTML='\\u275a\\u275a Pause';timer=setInterval(function(){n++;render(n);if(n>=ev.length)stop();},onMap()?900:280);syncPlay();});
+  if(mplay)mplay.addEventListener('click',function(){document.getElementById('play').click();});
+  if(mstep)mstep.addEventListener('input',function(){stop();render(parseInt(mstep.value,10));});
+  var tomap=document.getElementById('tomap');
+  if(tomap)tomap.addEventListener('click',function(){show('map');history.replaceState(null,'','#tab=map&replay='+slider.value);mapRender(parseInt(slider.value,10));window.scrollTo(0,0);});
   function fromHash(){var h=location.hash.replace('#','');var m=/(?:^|&)tab=(\\w+)/.exec(h),r=/(?:^|&)replay=(\\d+)/.exec(h);
-    if(r){show('audit');render(Math.min(parseInt(r[1],10),ev.length));}else{show(m?m[1]:'overview');render(0);}}
+    if(r){show(m&&m[1]==='map'?'map':'audit');render(Math.min(parseInt(r[1],10),ev.length));}else{show(m?m[1]:'overview');render(0);}}
   window.addEventListener('hashchange',fromHash);fromHash();
   document.body.setAttribute('data-rendered',String(sections.length));
 })();
