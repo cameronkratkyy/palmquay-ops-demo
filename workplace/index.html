@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palmquay Workplace (sample)</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#2f3e52;--ink2:#56677c;--ink3:#7a8899;--line:#d9e1ea;--line2:#edf1f5;--bg:#f2f5f8;--panel:#ffffff;--rail:#2c4762;--rail2:#3d5f7f;--railink:#e8eff6;--accent:#276d8c;--accent2:#e2eff5;--gold:#c99a3b;--goldbg:#fbf3df;--goldink:#6b5217;--hold:#995118;--holdbg:#fcefe2;--ok:#2d7652;--okbg:#e3f2e9;--bad:#a03a3a;--badbg:#f8e5e5}
+html,body{height:100%;margin:0}
+body{font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+a,a:visited{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{margin:0;font-weight:600;color:var(--ink)}
+h1{font-size:18px}h2{font-size:17px}h3{font-size:14px}
+p{margin:8px 0}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.top{height:46px;flex:none;display:flex;align-items:center;gap:14px;padding:0 12px 0 0;background:var(--rail);color:var(--railink)}
+.brand{display:flex;align-items:center;gap:10px;padding-left:14px}
+.mark{width:28px;height:28px;border-radius:5px;background:var(--gold);color:var(--rail);font-weight:700;font-size:12px;display:grid;place-items:center;letter-spacing:.5px}
+.bname{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:17px;letter-spacing:.2px;white-space:nowrap}
+.sample{background:var(--goldbg);color:var(--goldink);border-radius:3px;padding:2px 8px;font-size:12px;white-space:nowrap}
+.search{position:relative;flex:1 1 140px;min-width:140px;max-width:440px;display:flex;align-items:center;background:var(--rail2);border-radius:4px;padding:0 8px;gap:6px}
+.search input{flex:1;border:0;background:transparent;color:var(--railink);height:30px;outline:none;min-width:0}
+.search input::placeholder{color:#b9cad9}
+#search-results{position:absolute;top:34px;left:0;right:0;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 18px rgba(44,71,98,.18);z-index:30;max-height:380px;overflow:auto}
+.sr{display:block;width:100%;text-align:left;border:0;background:#fff;padding:7px 10px;cursor:pointer;border-bottom:1px solid var(--line2)}
+.sr:hover{background:var(--accent2)}
+.sr small{color:var(--ink3);display:block}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.tbtn{background:transparent;border:1px solid #6b8aa6;color:var(--railink);border-radius:4px;padding:4px 10px;cursor:pointer;font-size:13px;white-space:nowrap}
+.tbtn:hover{background:var(--rail2)}
+.me{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.2;white-space:nowrap}
+.av{width:28px;height:28px;border-radius:50%;background:#dbe8f2;color:var(--rail);font-weight:700;font-size:11px;display:grid;place-items:center;flex:none}
+.av.sup{background:#efe4cc;color:var(--goldink)}
+.av.bot{background:var(--accent2);color:var(--accent)}
+
+.guide{flex:none;display:flex;align-items:center;gap:12px;min-height:38px;padding:6px 16px 6px 92px;background:var(--goldbg);border-bottom:1px solid #ecdcb4;color:var(--goldink);font-size:13px}
+.guide .btn{padding:3px 10px}
+
+.shell{flex:1;display:flex;min-height:0}
+.rail{width:76px;flex:none;background:var(--rail);display:flex;flex-direction:column;padding:4px 0;overflow-y:auto}
+.rail button{position:relative;background:none;border:0;border-left:3px solid transparent;color:var(--railink);display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;font-size:11px;cursor:pointer;line-height:1.15;text-align:center}
+.rail button:hover{background:var(--rail2)}
+.rail button.on{background:var(--rail2);border-left-color:var(--gold)}
+.rail .ic{width:22px;height:22px}
+.bdg{position:absolute;top:5px;right:13px;min-width:17px;height:17px;border-radius:9px;background:var(--gold);color:var(--rail);font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+main#screen{flex:1;min-width:0;display:flex;background:var(--panel)}
+[data-screen]{flex:1;display:flex;min-width:0;min-height:0}
+
+.side{width:200px;flex:none;background:#f7f9fb;border-right:1px solid var(--line);padding:14px 10px;overflow:auto}
+.side h1{padding:0 6px 8px}
+.grp{font-size:11px;color:var(--ink3);padding:10px 6px 4px;font-weight:600;letter-spacing:.3px}
+.item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:4px;padding:6px 8px;cursor:pointer;color:var(--ink)}
+.item:hover{background:var(--line2)}
+.item.on{background:var(--accent2);color:var(--accent);font-weight:600}
+.count{margin-left:auto;font-size:11px;background:var(--line2);color:var(--ink2);border-radius:9px;padding:0 7px}
+.item.on .count{background:#fff}
+.list{width:330px;flex:none;border-right:1px solid var(--line);overflow:auto;background:#fff}
+.list-head{padding:12px 12px 8px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.li{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line2);border-left:3px solid transparent;padding:10px 12px;cursor:pointer;color:var(--ink)}
+.li:hover{background:#f6f9fb}
+.li.on{background:var(--accent2)}
+.li.unread{border-left-color:var(--accent)}
+.li.unread .who,.li.unread .subj{font-weight:700}
+.li .row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.li .when{font-size:12px;color:var(--ink3);white-space:nowrap}
+.li .row>span:first-child{min-width:0;overflow-wrap:anywhere}
+.li .subj{font-size:13px;margin-top:1px}
+.li .prev{font-size:12px;color:var(--ink2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .tags{margin-top:4px}
+.reading{flex:1;min-width:0;overflow:auto;padding:18px 26px 40px;container-type:inline-size}
+.page{flex-direction:column}
+.page-head{display:flex;align-items:baseline;gap:12px;padding:14px 22px 8px;flex:none}
+.page-head .sub{color:var(--ink3);font-size:13px}
+.tabs{display:flex;gap:2px;padding:0 18px;border-bottom:1px solid var(--line);flex:none}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;cursor:pointer;color:var(--ink2)}
+.tab.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:600}
+.page-body{flex:1;overflow:auto;padding:16px 22px 40px;min-height:0}
+.split{display:flex;gap:22px;align-items:flex-start}
+.split>.main{flex:1;min-width:0}
+.right{width:300px;flex:none;border:1px solid var(--line);border-radius:6px;padding:14px 16px;background:#f9fbfc}
+.right h3{margin-bottom:6px}
+
+.tbl{border-collapse:collapse;width:100%;font-size:13px}
+.tbl th{text-align:left;font-weight:600;color:var(--ink2);font-size:12px;border-bottom:1px solid var(--line);padding:6px 8px;background:#f7f9fb;white-space:nowrap}
+.tbl td{padding:7px 8px;border-bottom:1px solid var(--line2);vertical-align:top}
+.tbl tr.sel td{background:#fbf6e8}
+.tbl tfoot td{font-weight:600;border-top:1px solid var(--line)}
+.num,.tbl th.num{text-align:right;white-space:nowrap}
+.tbl td.id{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:4px;padding:6px 12px;cursor:pointer;font-size:13px;white-space:nowrap}
+.btn:hover{background:#f3f7fa}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#215f7a}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.small{padding:3px 9px;font-size:12px}
+[data-next]{outline:3px solid var(--gold);outline-offset:2px}
+.st{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--line2);color:var(--ink2)}
+.st.hold{background:var(--holdbg);color:var(--hold)}
+.st.ok{background:var(--okbg);color:var(--ok)}
+.st.bad{background:var(--badbg);color:var(--bad)}
+.st.wait{background:var(--goldbg);color:var(--goldink)}
+.st.new{background:var(--accent2);color:var(--accent)}
+.muted{color:var(--ink3)}
+.small{font-size:12px}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;font-size:13px;margin:8px 0}
+.kv dt{color:var(--ink3)}
+.kv dd{margin:0}
+section.blk{margin:20px 0 0}
+section.blk>h3{margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--line2)}
+.ai-box{border:1px solid #c9dde8;border-left:4px solid var(--accent);background:#f4f9fc;border-radius:4px;padding:12px 14px;margin:14px 0;max-width:900px}
+.ai-head{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:4px}
+.ai-head .st,.li .tags .st{white-space:normal}
+.hint{font-size:12px;color:var(--ink3);margin-left:10px}
+.run{list-style:none;margin:10px 0 0;padding:0}
+.run-step{display:grid;grid-template-columns:92px 150px 1fr;gap:10px;padding:6px 0;border-top:1px solid #dfeaf1;font-size:13px}
+.run-step .t{color:var(--ink3);font-variant-numeric:tabular-nums}
+.run-step .app{color:var(--accent);font-weight:600;font-size:12px}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+.msg-head h2{margin-bottom:10px}
+.from{display:flex;gap:10px;align-items:center}
+.from .sub{font-size:12px;color:var(--ink3)}
+.msg-body{max-width:760px;margin-top:14px}
+.doc{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-top:10px;background:#fcfdfe;max-width:760px;font-family:Georgia,'Times New Roman',serif}
+.doc h3{margin-bottom:4px}
+.attach{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:4px;padding:6px 10px;margin-top:12px;font-size:13px;background:#f7f9fb}
+.card{border:1px solid var(--line);border-radius:6px;padding:18px 20px;background:#fff;max-width:900px}
+.card .meta{color:var(--ink2);font-size:13px;margin:4px 0 12px}
+.area{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent2);padding:1px 8px;border-radius:3px}
+.ap-top{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+td.diff{color:var(--hold);font-weight:600;background:var(--holdbg)}
+.sugg{background:#f4f9fc;border-left:4px solid var(--accent);padding:10px 12px;border-radius:3px}
+.actions{display:flex;gap:10px;margin-top:14px;align-items:center;flex-wrap:wrap}
+.reject-box{margin-top:12px;border:1px solid #e7c9c9;background:#fdf6f6;border-radius:4px;padding:12px}
+.reject-box label{display:block;font-size:13px;margin-bottom:6px}
+textarea.field{width:100%;border:1px solid var(--line);border-radius:4px;padding:8px 10px;resize:vertical;background:#fff;line-height:1.45}
+td.kind{font-weight:600;white-space:nowrap}td.k-ai{color:#1d5f8a}td.k-rule{color:#7a5a12}td.k-person{color:#2f6b3f}
+input.num-in{width:96px;border:1px solid var(--line);border-radius:4px;padding:5px 8px;font:inherit;background:#fff}
+.rule-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:8px 0}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin:6px 0;font-weight:600}
+.decided{margin-top:14px;border-radius:4px;padding:12px 14px}
+.decided.ok{background:var(--okbg)}
+.decided.bad{background:var(--badbg)}
+.decided ul{margin:6px 0 0;padding-left:18px}
+.chatmain{flex:1;min-width:0;display:flex;flex-direction:column}
+.chathead{padding:12px 22px;border-bottom:1px solid var(--line);flex:none}
+.msgs{flex:1;overflow:auto;padding:10px 22px}
+.cm{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2)}
+.cm .who{font-weight:600}
+.cm .when{font-size:12px;color:var(--ink3);margin-left:6px}
+.tagbot{font-size:11px;background:var(--accent2);color:var(--accent);border-radius:3px;padding:0 5px;margin-left:6px}
+.composer{display:flex;gap:8px;padding:10px 22px;border-top:1px solid var(--line);flex:none}
+.composer input,.ask input{flex:1;border:1px solid var(--line);border-radius:4px;padding:7px 10px;background:#fff;min-width:0}
+.band{background:#eaf2f7;border-bottom:1px solid var(--line);padding:16px 22px;flex:none}
+.band p{margin:4px 0 0;color:var(--ink2)}
+.ask{display:flex;gap:8px;margin-top:12px;max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:13px;align-items:center}
+.chip{border:1px solid #bcd3e0;background:#fff;border-radius:14px;padding:3px 10px;cursor:pointer;font-size:12px;color:var(--accent)}
+.chip:hover{background:var(--accent2)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.whatif{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 2px}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.answer{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:12px 14px;background:#fff}
+.answer .q{font-size:12px;color:var(--ink3)}
+.answer .cite{font-size:12px;color:var(--ink2)}
+.kb{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line2);padding:8px 2px;cursor:pointer;color:var(--ink)}
+.kb:hover{background:#f6f9fb}
+.kb .id{font-size:12px;color:var(--ink3);margin-right:8px}
+.art{max-width:780px}
+.siteband{background:#e7f0f5;border-bottom:1px solid var(--line);padding:16px 22px 12px;flex:none}
+.siteband .sub{color:var(--ink2);font-size:13px}
+#map-panel{position:fixed;top:46px;right:0;bottom:0;width:700px;max-width:94vw;background:#fff;border-left:1px solid var(--line);box-shadow:-10px 0 30px rgba(44,71,98,.18);z-index:40;display:flex;flex-direction:column}
+#map-panel[hidden]{display:none}
+.mp-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);flex:none}
+.mp-body{overflow:auto;padding:12px 18px 30px}
+#modal{position:fixed;inset:0;background:rgba(44,71,98,.35);display:grid;place-items:center;z-index:50}
+#modal[hidden]{display:none}
+.mbox{background:#fff;border-radius:6px;padding:18px 20px;max-width:470px;box-shadow:0 12px 30px rgba(44,71,98,.25)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--rail);color:#fff;padding:8px 14px;border-radius:4px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+#toast.show{opacity:1}
+.empty{color:var(--ink2);padding:24px 4px}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid #bcd3e0;border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* smaller screens: placed last so they win over the rules above */
+@media (max-width:1280px){.me>span:not(.av){display:none}}
+@media (max-width:1280px){.sample .s-date{display:none}}
+@media (max-width:900px){.sample .s-long{display:none}.bname{font-size:15px}.top{gap:10px}}
+@media (max-width:1280px){.side{width:170px}.list{width:290px}.right{width:270px}}
+@media (max-width:1100px){.side{width:150px}.list{width:250px}.right{width:240px}.reading{padding:16px 18px 36px}}
+@container (max-width:560px){.run-step{grid-template-columns:70px 1fr;gap:2px 10px}.run-step>span:nth-child(3){grid-column:2}.tbl th,.tbl th.num{white-space:normal}.tbl th,.tbl td{padding-left:6px;padding-right:6px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">PQ</span><span class="bname">Palmquay Workplace</span></div>
+  <span class="sample" id="sample-tag">Sample: fictional company, sample records</span>
+  <div class="search">
+    <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+    <input id="search" type="text" placeholder="Search bills, orders, suppliers, articles" autocomplete="off" aria-label="Search">
+    <div id="search-results" hidden></div>
+  </div>
+  <div class="top-right">
+    <button class="tbtn" data-act="map-open">How this maps</button>
+    <button class="tbtn" data-act="reset">Reset sample</button>
+    <span class="me" id="me"></span>
+  </div>
+</header>
+<div class="guide" id="guide"></div>
+<div class="shell">
+  <nav class="rail" id="rail" aria-label="Apps"></nav>
+  <main id="screen"></main>
+</div>
+
+<aside id="map-panel" hidden aria-label="How this maps">
+  <div class="mp-head">
+    <h2>How this maps to a Microsoft company</h2>
+    <button class="btn small" data-act="map-close">Close</button>
+  </div>
+  <div class="mp-body">
+    <p>Palmquay Properties is a fictional company and every record here is a sample. Each screen in this workplace stands in for a system a company on Microsoft 365 already runs. Their product names appear only on this panel; the screens use an original sample look.</p>
+    <table class="tbl">
+      <thead><tr><th>This screen</th><th>Stands in for</th><th>The AI layer's part</th></tr></thead>
+      <tbody>
+        <tr><td>Mail</td><td>Outlook</td><td>The supplier's bill lands here. The assistant reads the email and the attached invoice, and writes the reply a person sends from Drafts.</td></tr>
+        <tr><td>Chat and Approvals</td><td>Teams, with the flow's approval card</td><td>The approval card reaches the person who signs, with the question, the suggestion and the bill, order and receipt side by side. In the flow this is "Start and wait for an approval" plus a condition on the answer: the run waits there, the person can answer from Teams, Outlook or the approvals center, and only an Approve goes on to Books.</td></tr>
+        <tr><td>Books</td><td>Oracle (finance and HR), or the company's accounting system</td><td>The assistant reads the purchase order and the receipt and sets the hold. It never pays: Release payment is a person's button.</td></tr>
+        <tr><td>Team site</td><td>A SharePoint site and its lists</td><td>The rules page Finance edits (each save is a new rule set version), the approved suppliers it reads from, and the bill tracker list it updates.</td></tr>
+        <tr><td>Help desk</td><td>ServiceNow Employee Center and its assistant</td><td>Answers an employee's question from the knowledge articles plus the live record, and says so when no article covers it.</td></tr>
+        <tr><td>Owner cases</td><td>Salesforce Service Cloud</td><td>The hold shows on the owner's case, with a suggested reply the case owner sends.</td></tr>
+        <tr><td>Assistant activity</td><td>A Power Automate flow with AI Builder's invoice model, or a Copilot Studio agent flow (Claude can be the model it calls)</td><td>Every step it took with its time, the rule set it ran under, and what it did not do.</td></tr>
+        <tr><td>The Run the assistant button</td><td>The flow's trigger, "When a new email arrives"</td><td>In the live setup nobody clicks it: the bill email starts the run.</td></tr>
+      </tbody>
+    </table>
+    <p>Microsoft 365 Copilot is the helper a person asks in Outlook or Teams, and it sees only what that person can see. The run itself is the flow above.</p><p><b>What this sandbox doesn't show:</b> sign-in, data-loss-prevention policies, the accounting system's own checks when a bill is posted, the ticket system's fields, and the security review a real rollout goes through.</p><p class="small muted">Nothing on this page sends, pays or leaves the page. Email addresses use the reserved .example domain, which can't receive mail.</p>
+  </div>
+</aside>
+<div id="modal" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px">This sample needs JavaScript turned on.</p></noscript>
+
+<script id="records" type="application/json">
+{
+ "read_at": "2026-12-18 06:23 PM",
+ "sources": {
+  "invoice_kc": "projects/unit-4b/invoices/INV-KC-3307.md",
+  "invoice_gw": "projects/unit-4b/invoices/INV-GW-5521.md",
+  "po": "projects/unit-4b/approved/po-PQ-1042.md",
+  "receipt": "projects/unit-4b/received/receipt-2026-11-12.md",
+  "match": "projects/unit-4b/out/match.json",
+  "people": "company/people.md",
+  "authority": "company/authority-rules.json",
+  "suppliers": "company/approved-suppliers.md",
+  "request": "projects/unit-4b/request.md",
+  "funding": "projects/unit-4b/funding.md",
+  "dash_facts": "dashboard/data.json",
+  "byhand_minutes": "dashboard/by-hand.json"
+ },
+ "invoices": [
+  {
+   "number": "INV-KC-3307",
+   "supplier": "Keystone Coast Furniture",
+   "date": "2026-11-12",
+   "po": "PQ-1042",
+   "payment_status": "unpaid",
+   "lines": [
+    {
+     "sku": "KC-RUG-96",
+     "item": "Area rug",
+     "qty": 1,
+     "unit": 395,
+     "total": 395
+    },
+    {
+     "sku": "KC-LMP-14N",
+     "item": "Floor lamp",
+     "qty": 3,
+     "unit": 139,
+     "total": 417
+    }
+   ],
+   "freight": 60,
+   "total": 872
+  },
+  {
+   "number": "INV-GW-5521",
+   "supplier": "Gulfweave Furnishings",
+   "date": "2026-11-12",
+   "po": "PQ-1042",
+   "payment_status": "unpaid",
+   "lines": [
+    {
+     "sku": "GW-NS-22",
+     "item": "Nightstand",
+     "qty": 2,
+     "unit": 175,
+     "total": 350
+    }
+   ],
+   "freight": 185,
+   "total": 535
+  }
+ ],
+ "po": {
+  "number": "PQ-1042",
+  "project": "unit-4b",
+  "approved_by": "Dana Reyes",
+  "approved_by_role": "Facilities Manager",
+  "approved_on": "2026-11-06",
+  "budget": 5200,
+  "ship_to": "Bayfront Commons, Unit 4B, 400 Palm Quay Way, Sarasota FL",
+  "lines": [
+   {
+    "sku": "MH-SOF-118",
+    "item": "Sofa",
+    "supplier": "Mangrove Home Supply",
+    "qty": 1,
+    "unit": 1520,
+    "promised": "2026-11-13"
+   },
+   {
+    "sku": "KC-RUG-96",
+    "item": "Area rug",
+    "supplier": "Keystone Coast Furniture",
+    "qty": 1,
+    "unit": 395,
+    "promised": "2026-11-11"
+   },
+   {
+    "sku": "GW-CT-48",
+    "item": "Coffee table",
+    "supplier": "Gulfweave Furnishings",
+    "qty": 1,
+    "unit": 340,
+    "promised": "2026-11-16"
+   },
+   {
+    "sku": "KC-LMP-14N",
+    "item": "Floor lamp",
+    "supplier": "Keystone Coast Furniture",
+    "qty": 2,
+    "unit": 129,
+    "promised": "2026-11-10"
+   },
+   {
+    "sku": "MH-CHR-32",
+    "item": "Accent chair",
+    "supplier": "Mangrove Home Supply",
+    "qty": 1,
+    "unit": 460,
+    "promised": "2026-11-13"
+   },
+   {
+    "sku": "GW-BED-Q",
+    "item": "Bed frame, queen",
+    "supplier": "Gulfweave Furnishings",
+    "qty": 1,
+    "unit": 690,
+    "promised": "2026-11-18"
+   },
+   {
+    "sku": "GW-NS-22",
+    "item": "Nightstand",
+    "supplier": "Gulfweave Furnishings",
+    "qty": 2,
+    "unit": 175,
+    "promised": "2026-11-18"
+   },
+   {
+    "sku": "MH-DR-60",
+    "item": "Dresser",
+    "supplier": "Mangrove Home Supply",
+    "qty": 1,
+    "unit": 640,
+    "promised": "2026-11-15"
+   }
+  ],
+  "freight": {
+   "Gulfweave Furnishings": 185,
+   "Keystone Coast Furniture": 60,
+   "Mangrove Home Supply": 0
+  },
+  "total": 4898
+ },
+ "receipt": {
+  "as_of": "2026-11-12",
+  "signed_by": "building staff",
+  "lines": [
+   {
+    "sku": "KC-RUG-96",
+    "qty": 1
+   },
+   {
+    "sku": "KC-LMP-14N",
+    "qty": 2
+   },
+   {
+    "sku": "GW-NS-22",
+    "qty": 2
+   }
+  ]
+ },
+ "match": {
+  "invoices": {
+   "INV-GW-5521": {
+    "result": "MATCH",
+    "codes": []
+   },
+   "INV-KC-3307": {
+    "result": "HOLD",
+    "codes": [
+     "PRICE_MISMATCH",
+     "QTY_MISMATCH"
+    ],
+    "billed": 872,
+    "expected": 713,
+    "difference": 159
+   }
+  },
+  "payment_approver": "Finance"
+ },
+ "people": [
+  {
+   "role": "Facilities Manager",
+   "name": "Dana Reyes",
+   "approves": "Every vendor (first sign-off)",
+   "email": "dana.reyes@palmquay.example"
+  },
+  {
+   "role": "Procurement Lead",
+   "name": "Marcus Hale",
+   "approves": "Work over $10,000",
+   "email": "marcus.hale@palmquay.example"
+  },
+  {
+   "role": "Legal",
+   "name": "Priya Natarajan",
+   "approves": "Work over $50,000",
+   "email": "priya.natarajan@palmquay.example"
+  },
+  {
+   "role": "Finance (Controller)",
+   "name": "Tom Becker",
+   "approves": "Work over $50,000 (last sign-off)",
+   "email": "tom.becker@palmquay.example"
+  }
+ ],
+ "suppliers": [
+  {
+   "name": "Gulfweave Furnishings",
+   "code": "GW",
+   "email": "orders@gulfweave.example",
+   "status": "Approved"
+  },
+  {
+   "name": "Mangrove Home Supply",
+   "code": "MH",
+   "email": "orders@mangrovehome.example",
+   "status": "Approved"
+  },
+  {
+   "name": "Keystone Coast Furniture",
+   "code": "KC",
+   "email": "orders@keystonecoast.example",
+   "status": "Approved"
+  }
+ ],
+ "authority": {
+  "questions": [
+   {
+    "id": "undo",
+    "ask": "Can it be undone cheaply?",
+    "answers": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "id": "signer",
+    "ask": "Does a named person have to sign?",
+    "answers": [
+     "a role is named",
+     "none"
+    ]
+   },
+   {
+    "id": "cost",
+    "ask": "What does a wrong answer cost?",
+    "answers": [
+     "low",
+     "money",
+     "a person or the law"
+    ]
+   }
+  ],
+  "levels": {
+   "RUNS_ALONE": "AI runs alone",
+   "PERSON_APPROVES": "A person approves",
+   "FLAG_ONLY": "AI only flags"
+  },
+  "rule": [
+   {
+    "n": 1,
+    "if": "a wrong answer costs a person or the law",
+    "level": "FLAG_ONLY",
+    "means": "The AI says what it found and suggests no answer; the named person decides."
+   },
+   {
+    "n": 2,
+    "if": "a named person signs, or it can't be undone cheaply, or a wrong answer costs money",
+    "level": "PERSON_APPROVES",
+    "means": "The AI drafts; nothing is sent, signed, paid, ordered, scheduled, or entered until that person does it."
+   },
+   {
+    "n": 3,
+    "if": "anything else",
+    "level": "RUNS_ALONE",
+    "means": "The AI does it and logs it; a person reads the log."
+   }
+  ],
+  "steps": [
+   {
+    "id": "scope_brief",
+    "step": "Turn the furnishing request into a scope brief",
+    "who": "nobody; the order itself needs a person",
+    "undo": "yes",
+    "signer": "none",
+    "cost": "low",
+    "why": "A brief is a working document; nothing is ordered from it.",
+    "rule_n": 3,
+    "level": "RUNS_ALONE"
+   },
+   {
+    "id": "source_check",
+    "step": "Check each item's lead time against the install date",
+    "who": "nobody",
+    "undo": "yes",
+    "signer": "none",
+    "cost": "low",
+    "why": "It reads dates and marks what's late.",
+    "rule_n": 3,
+    "level": "RUNS_ALONE"
+   },
+   {
+    "id": "quote_compare",
+    "step": "Compare the suppliers' quotes",
+    "who": "Facilities Manager",
+    "undo": "yes",
+    "signer": "a role is named",
+    "cost": "money",
+    "why": "Picking a supplier spends money; the approver tier by order total signs.",
+    "rule_n": 2,
+    "level": "PERSON_APPROVES"
+   },
+   {
+    "id": "product_approval",
+    "step": "Check each product against the design plan",
+    "who": "Facilities Manager",
+    "undo": "yes",
+    "signer": "a role is named",
+    "cost": "money",
+    "why": "A failed or borderline item goes to a person before it's bought.",
+    "rule_n": 2,
+    "level": "PERSON_APPROVES"
+   },
+   {
+    "id": "change_request",
+    "step": "Draft a change request after the order is approved",
+    "who": "Facilities Manager",
+    "undo": "yes",
+    "signer": "a role is named",
+    "cost": "money",
+    "why": "A change to an approved order changes the spend; it restarts at the first approver.",
+    "rule_n": 2,
+    "level": "PERSON_APPROVES"
+   },
+   {
+    "id": "delivery_exceptions",
+    "step": "Track deliveries and draft the update to the requester",
+    "who": "Facilities Manager",
+    "undo": "no",
+    "signer": "none",
+    "cost": "low",
+    "why": "The update is an email; an email can't be unsent.",
+    "rule_n": 2,
+    "level": "PERSON_APPROVES"
+   },
+   {
+    "id": "invoice_match",
+    "step": "Match each invoice to the order and the receipt",
+    "who": "Finance (accounts payable)",
+    "undo": "no",
+    "signer": "a role is named",
+    "cost": "money",
+    "why": "A payment is hard to pull back; Finance pays or holds.",
+    "rule_n": 2,
+    "level": "PERSON_APPROVES"
+   },
+   {
+    "id": "approval_request",
+    "step": "Fill in the approval request checklist",
+    "who": "Facilities Manager",
+    "undo": "yes",
+    "signer": "a role is named",
+    "cost": "money",
+    "why": "Its certification is a signature.",
+    "rule_n": 2,
+    "level": "PERSON_APPROVES"
+   },
+   {
+    "id": "closeout",
+    "step": "Prepare the close-out and the supplier reply",
+    "who": "the supplier, then the Facilities Manager",
+    "undo": "no",
+    "signer": "a role is named",
+    "cost": "money",
+    "why": "Signing the completion certificate accepts the work and releases payment.",
+    "rule_n": 2,
+    "level": "PERSON_APPROVES"
+   },
+   {
+    "id": "freight_credit",
+    "step": "Draft the shipping-credit request for a late delivery",
+    "who": "Facilities Manager sends it; Procurement owns the step on Sign-offs",
+    "undo": "no",
+    "signer": "none",
+    "cost": "money",
+    "why": "It asks a supplier for money, by email.",
+    "rule_n": 2,
+    "level": "PERSON_APPROVES"
+   }
+  ],
+  "loosen_rule": "A step moves one level looser only after 30 logged runs in a row with 0 mismatches, and only when a person changes one of its three answers here."
+ },
+ "request": {
+  "building": "Bayfront Commons",
+  "unit": "4B",
+  "requested_by": "Lena Ortiz, Property Manager",
+  "contact": "lena.ortiz@palmquay.example",
+  "request_date": "2026-11-05",
+  "budget": 5200,
+  "install_by": "2026-11-20",
+  "rooms": "living room, bedroom"
+ },
+ "funding": {
+  "budget_line": "FAC-TURN-2026",
+  "approved": 5200,
+  "owner": "Finance"
+ },
+ "byhand": {
+  "hand": [
+   {
+    "kind": "check",
+    "label": "Checks by eye or calculator",
+    "count": 11
+   },
+   {
+    "kind": "lookup",
+    "label": "Lookups in another list, catalog, or record",
+    "count": 4
+   },
+   {
+    "kind": "sign",
+    "label": "Sign-offs and approvals",
+    "count": 2
+   }
+  ],
+  "system": [
+   {
+    "kind": "flag",
+    "label": "AI flags a person reads",
+    "count": 2
+   },
+   {
+    "kind": "sign",
+    "label": "Sign-offs and approvals",
+    "count": 2
+   }
+  ],
+  "total_hand": 17,
+  "total_system": 4
+ }
+}
+</script>
+<script>
+(function () {
+'use strict';
+window.__errors = [];
+window.addEventListener('error', function (e) { window.__errors.push(String(e.message || e)); });
+
+// ---------------------------------------------------------------- records (read from the demo's files by build.py)
+const R = JSON.parse(document.getElementById('records').textContent);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const usd = n => '$' + Number(n).toLocaleString('en-US');
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+function d8(iso) { const p = iso.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+function fmtDate(v) { const d = typeof v === 'string' ? d8(v) : new Date(v); return MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(); }
+function fmtDay(v) { const d = typeof v === 'string' ? d8(v) : new Date(v); return DOW[d.getDay()] + ', ' + fmtDate(d); }
+function fmtTime(ms, secs) {
+  const d = new Date(ms); let h = d.getHours(); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+  return h + ':' + String(d.getMinutes()).padStart(2, '0') + (secs ? ':' + String(d.getSeconds()).padStart(2, '0') : '') + ' ' + ap;
+}
+function fmtWhen(ms, secs) { return fmtDate(ms) + ', ' + fmtTime(ms, secs); }
+
+const HOLD_NO = Object.keys(R.match.invoices).find(k => R.match.invoices[k].result === 'HOLD');
+const KC = R.invoices.find(i => i.number === HOLD_NO);
+const GW = R.invoices.find(i => i !== KC);
+const MREC = R.match.invoices[KC.number];
+const PO = R.po, RC = R.receipt, REQ = R.request;
+const DECIDER = R.people.find(p => p.role === 'Finance (Controller)');
+const SUP = R.suppliers.find(s => s.name === KC.supplier);
+const SUP_GW = R.suppliers.find(s => s.name === GW.supplier);
+const STEP = R.authority.steps.find(s => s.id === 'invoice_match');
+const LEVEL = R.authority.levels[STEP.level];
+const COMPANY = 'Palmquay Properties';
+const DASH = 'https://cameronkratkyy.github.io/palmquay-ops-demo/dashboard/#approve';
+const REQ_NAME = REQ.requested_by.split(',')[0].trim();
+const REQ_ROLE = REQ.requested_by.split(',').slice(1).join(',').trim();
+const DAY = d8(KC.date);
+function at(h, m) { const d = new Date(DAY); d.setHours(h, m, 0, 0); return d.getTime(); }
+const T_CASE = at(8, 31), T_GW_MAIL = at(8, 47), T_GW_RUN = at(8, 48), T_KC_MAIL = at(9, 14), BASE = at(9, 15);
+const initials = s => s.split(/[\s,]+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+
+function itemName(sku) { const l = PO.lines.find(x => x.sku === sku); return l ? l.item : sku; }
+function plural(item, n) { const s = item.toLowerCase(); return n === 1 ? s : s + 's'; }
+function compare(inv) {
+  return inv.lines.map(l => {
+    const o = PO.lines.find(x => x.sku === l.sku) || { qty: 0, unit: 0 };
+    const got = (RC.lines.find(x => x.sku === l.sku) || { qty: 0 }).qty;
+    const flags = [];
+    if (l.unit !== o.unit) flags.push('price');
+    if (l.qty !== o.qty || l.qty !== got) flags.push('quantity');
+    return { l, o, got, flags };
+  });
+}
+const FR_KC = PO.freight[KC.supplier] || 0;
+const FR_GW = PO.freight[GW.supplier] || 0;
+// The bill check under a price tolerance: a unit price up to `tol` over the order is accepted; a bill never
+// charges for more than was ordered and received (no tolerance on quantity). With tol 0 this is the demo's own
+// match result, checked against match.json when the page loads.
+function calc(tol) {
+  const lines = compare(KC).map(c => {
+    const over = c.l.unit - c.o.unit;
+    const priceOk = over <= tol;
+    const unit = over <= 0 ? c.l.unit : priceOk ? c.l.unit : c.o.unit;
+    const pay = Math.min(c.l.qty, c.got, c.o.qty) * unit;
+    const flags = [];
+    if (!priceOk) flags.push('price');
+    if (c.l.qty !== c.o.qty || c.l.qty !== c.got) flags.push('quantity');
+    return { l: c.l, o: c.o, got: c.got, unit, pay, flags, within: over > 0 && priceOk };
+  });
+  const expected = lines.reduce((n, x) => n + x.pay, 0) + Math.min(KC.freight, FR_KC);
+  return { lines, expected, difference: KC.total - expected };
+}
+const M = { get expected() { return calc(S.rules.tol).expected; }, get difference() { return calc(S.rules.tol).difference; } };
+const CMP = { lines: () => calc(S.rules.tol).lines };
+function bad() { return CMP.lines().find(c => c.flags.length); }
+function okLines() { return CMP.lines().filter(c => !c.flags.length); }
+function cardTitle() { const b = bad(); return b.flags.includes('price') ? 'Billed for more ' + plural(b.l.item, 2) + ', at a higher price, than were ordered' : 'Billed for more ' + plural(b.l.item, 2) + ' than were received'; }
+const SECOND = R.people.find(p => p.role === 'Procurement Lead');
+const SECOND_LINE = (() => { const m = SECOND && SECOND.approves.match(/\$([\d,]+)/); return m ? Number(m[1].replace(/,/g, '')) : null; })();
+const TOL_CAP = Math.floor(0.2 * Math.min.apply(null, PO.lines.map(l => l.unit)));
+function needsSecond() { return SECOND_LINE !== null && M.expected > S.rules.second; }
+function approvedBy() { return S.first ? DECIDER.name + ' and ' + SECOND.name : DECIDER.name; }
+function rv() { return 'rule set v' + S.rules.v; }
+const VENDOR_TITLE = "Bill from a supplier that isn't on the approved list";
+const VS = R.people.find(p => /every vendor/i.test(p.approves));
+const SCEN = { record: 'As received', 'no-receipt': 'Receipt not logged yet', unapproved: 'Supplier off the approved list' };
+const SCEN_WHY = { record: 'The bill exactly as the records hold it.', 'no-receipt': "Building staff haven't logged the delivery yet, so there is nothing to match the bill against.", unapproved: "The supplier isn't on the approved list, so a person rules on the vendor before any matching." };
+function supplierListed() { return !(S.scenario === 'unapproved' && !(S.vendor && S.vendor.kind === 'approved')); }
+function receiptIn() { return !(S.scenario === 'no-receipt' && !S.receiptLogged); }
+function supStatus(x) { return x.name === KC.supplier && !supplierListed() ? { cls: 'bad', text: 'Not on the list (what-if)' } : { cls: 'ok', text: x.status }; }
+function kcCardExists() { return ['hold', 'second', 'approved'].includes(S.bill.status); }
+function vendorCardExists() { return S.scenario === 'unapproved' && (S.bill.status === 'stopped' || !!S.vendor); }
+function pendingCount() { return (S.bill.status === 'hold' && !S.decision ? 1 : 0) + (S.bill.status === 'second' && !S.decision ? 1 : 0) + (S.bill.status === 'stopped' && !S.vendor ? 1 : 0); }
+
+// ---------------------------------------------------------------- state (shared across screens, kept in this browser)
+const KEY = 'palmquay-workplace-v2';
+function rulesV1() { return { v: 1, tol: 0, second: SECOND_LINE, by: null, t: null, what: '' }; }
+function fresh() { return { v: 3, origin: Date.now(), seq: 0, scenario: 'record', receiptLogged: false, vendor: null, flagAt: null, read: false, run: { status: 'none', steps: [] }, bill: { status: 'new' }, first: null, decision: null, draft: null, audit: [], chat: [], gwReleased: null, rules: rulesV1(), rulesLog: [] }; }
+let S = null;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+if (!S || S.v !== 3) S = fresh();
+if (S.run.status === 'none' && !S.decision && !S.gwReleased && !S.chat.length && !S.rulesLog.length) S.origin = Date.now();
+{ const c0 = calc(0); if (c0.expected !== MREC.expected || c0.difference !== MREC.difference) window.__errors.push('bill check differs from match.json: ' + c0.expected + ' vs ' + MREC.expected); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode: state lives for this visit */ } }
+const now = () => BASE + (Date.now() - S.origin);
+function audit(who, what, record, where, kind) { S.audit.push({ t: now(), seq: ++S.seq, who, what, record, where, kind: kind || (who === 'Assistant' ? 'Rule' : 'Person'), rs: S.rules.v }); }
+function kindOf(a) { return a.kind || (a.who === 'Assistant' ? 'Rule' : 'Person'); }
+function readRow() { audit('Assistant', 'Read bill ' + KC.number + ' from the email\'s attachment: ' + KC.lines.length + ' lines with quantities and unit prices, ' + usd(KC.freight) + ' freight, total ' + usd(KC.total), KC.number, 'Mail', 'AI'); }
+let ui = { reject: false, reason: '', err: '', ap: null, ask: '', answer: null, chat: '' };
+let runToken = 0;
+
+function baseAudit() {
+  return [
+    { t: d8(PO.approved_on).getTime(), seq: -2, dateOnly: true, who: PO.approved_by, what: 'Approved purchase order ' + PO.number + ' for ' + usd(PO.total), record: PO.number, where: 'Chat > Approvals', kind: 'Person', rs: 1 },
+    { t: T_GW_RUN, seq: -1, who: 'Assistant', what: 'Matched bill ' + GW.number + ' to ' + PO.number + ' and the receipt from ' + fmtDate(RC.as_of) + ': ready for Finance to release', record: GW.number, where: 'Books', kind: 'Rule', rs: 1 }
+  ];
+}
+function ruleRows() { return S.rulesLog.map(x => ({ t: x.t, seq: x.seq, who: x.by, what: 'Saved the bill rules as rule set v' + x.v + ': ' + x.what, record: 'Rule set v' + x.v, where: 'Team site > Approval rules', kind: 'Person', rs: x.v })); }
+function auditRows() { return baseAudit().concat(ruleRows(), S.audit).sort((a, b) => (b.t - a.t) || (b.seq - a.seq)); }
+const when = a => a.dateOnly ? fmtDate(a.t) : fmtWhen(a.t);
+
+// ---------------------------------------------------------------- what the assistant does on the bill email
+function kcPOLines() { return PO.lines.filter(l => l.supplier === KC.supplier); }
+function stepRead() { return { app: 'Mail', text: 'Read the email from ' + KC.supplier + ' and the attached invoice ' + KC.number + ': ' + KC.lines.length + ' lines plus ' + usd(KC.freight) + ' freight, total due ' + usd(KC.total) + '.' }; }
+function stepSupplier() { return { app: 'Team site', text: 'Checked the supplier against the approved list: ' + KC.supplier + ' is on it.' }; }
+function stepPO() { return { app: 'Books', text: 'Found purchase order ' + PO.number + ', approved by ' + PO.approved_by + ' on ' + fmtDate(PO.approved_on) + '. For ' + KC.supplier + ': ' + kcPOLines().map(l => plural(l.item, l.qty) + ', ' + l.qty + ' at ' + usd(l.unit)).join('; ') + '; freight ' + usd(FR_KC) + '.' }; }
+function stepReceipt() { const rcv = RC.lines.filter(r => kcPOLines().some(l => l.sku === r.sku)); return { app: 'Books', text: 'Found the receipt from ' + fmtDate(RC.as_of) + ', signed by ' + RC.signed_by + ': ' + rcv.map(r => plural(itemName(r.sku), r.qty) + ', ' + r.qty).join('; ') + ' received.' }; }
+function stepCompare() { return { app: 'Books', text: CMP.lines().map(c => cap(c.l.item.toLowerCase()) + ': billed ' + c.l.qty + ' at ' + usd(c.l.unit) + ', ordered ' + c.o.qty + ' at ' + usd(c.o.unit) + ', received ' + c.got + '. ' + (c.within ? 'Price is inside the ' + usd(S.rules.tol) + ' tolerance in ' + rv() + '. ' : '') + (c.flags.length ? cap(c.flags.join(' and ')) + (c.flags.length > 1 ? " don't" : " doesn't") + ' match.' : 'Matches.')).join(' ') }; }
+function stepHold() { return { app: 'Books', text: 'Under ' + rv() + ', the order and the receipt support ' + usd(M.expected) + '. Held the other ' + usd(M.difference) + '. Payment status left at "' + KC.payment_status + '".' }; }
+function stepRules() { return { app: 'Team site', text: 'Checked the approval rules: "' + STEP.step + '" is "' + LEVEL + '" (rule ' + STEP.rule_n + '). ' + STEP.why + ' The card goes to ' + DECIDER.name + ', ' + DECIDER.role + '; ' + PO.approved_by + ' approved the order, so the bill goes to someone else. ' + cap(rv()) + ': ' + (needsSecond() ? usd(M.expected) + ' is over the ' + usd(S.rules.second) + ' line, so ' + SECOND.name + ', ' + SECOND.role + ', signs second.' : 'no second sign-off under ' + usd(S.rules.second) + '.') }; }
+function stepPost() { return { app: 'Books, Team site, Chat, Mail', text: 'Put the bill on hold in Books, updated the bill tracker, sent the approval card to ' + DECIDER.name + ' in Chat, and wrote the corrected-invoice request in Drafts. Nothing was paid, sent or approved.' }; }
+function matchSteps() { return [stepReceipt(), stepCompare(), stepHold(), stepRules(), stepPost()]; }
+function runSteps() {
+  if (!supplierListed()) return [stepRead(),
+    { app: 'Team site', text: 'Checked the supplier against the approved list: ' + KC.supplier + " isn't on it. Only suppliers on this list can be quoted or ordered from." },
+    { app: 'Team site', text: "A vendor is a person's call: " + VS.name + ', ' + VS.role + ', approves every vendor (first sign-off). Stopped before matching: nothing held, paid or sent.' },
+    { app: 'Chat', text: 'Sent a flag card to ' + VS.name + ' in Chat. Once the supplier is confirmed, the bill check runs again by itself.' }];
+  if (!receiptIn()) return [stepRead(), stepSupplier(), stepPO(),
+    { app: 'Books', text: 'No receipt is logged yet for ' + KC.supplier + "'s items on " + PO.number + ". A bill is checked against what arrived, so it can't be matched yet." },
+    { app: 'Chat', text: 'Asked building staff in # Unit ' + REQ.unit + ' furnishing to log what arrived, and set the bill to Waiting on the receipt. Nothing held, paid or sent; the check runs again when the receipt is logged.' }];
+  return [stepRead(), stepSupplier(), stepPO()].concat(matchSteps());
+}
+function rerunSteps(kind) {
+  if (kind === 'receipt') return [{ app: 'Books', text: 'Building staff logged the receipt. Ran the bill check again.' }].concat(matchSteps());
+  return [{ app: 'Team site', text: VS.name + ' confirmed ' + KC.supplier + ' as an approved supplier. Ran the bill check.' }, stepPO()].concat(matchSteps());
+}
+function draftBody() {
+  const ok = okLines().map(c => plural(c.o.item, c.o.qty) + ' at ' + usd(c.unit)).join(', ');
+  return 'Hi ' + KC.supplier + ' team,\n\n' +
+    'Invoice ' + KC.number + ' bills ' + bad().l.qty + ' ' + plural(bad().l.item, bad().l.qty) + ' at ' + usd(bad().l.unit) + ' each. Our purchase order ' + PO.number + ' was for ' + bad().o.qty + ' at ' + usd(bad().o.unit) + ', and ' + bad().got + ' arrived on ' + fmtDate(RC.as_of) + '.\n\n' +
+    'Please send a corrected invoice for ' + usd(M.expected) + ': the ' + ok + ', ' + bad().got + ' ' + plural(bad().o.item, bad().got) + ' at ' + usd(bad().unit) + ', and ' + usd(KC.freight) + ' freight. We will pay it once it arrives.\n\n' +
+    'Best,\n' + DECIDER.name + '\n' + DECIDER.role + ', ' + COMPANY;
+}
+function finishRun() {
+  S.run.status = 'done'; S.run.end = now();
+  S.bill = { status: 'hold', at: now() };
+  S.draft = { status: 'waiting', at: now(), to: SUP.email, subject: 'Corrected invoice needed: ' + KC.number + ' (PO ' + PO.number + ')', body: draftBody() };
+  S.chat.push({ ch: 'finance', who: 'Assistant', bot: true, t: now(), text: 'Bill ' + KC.number + ' from ' + KC.supplier + ' is on hold: it bills ' + usd(KC.total) + ', and the order and the receipt support ' + usd(M.expected) + '. The approval card is with ' + DECIDER.name + '.' });
+  const b = bad();
+  readRow();
+  audit('Assistant', 'Checked it against ' + PO.number + ' and the receipt: ' + plural(b.l.item, 2) + ' billed ' + b.l.qty + ' at ' + usd(b.l.unit) + ', ordered ' + b.o.qty + ' at ' + usd(b.o.unit) + ', received ' + b.got + (b.within ? ' (the price is within the ' + usd(S.rules.tol) + ' tolerance)' : ''), KC.number, 'Books');
+  audit('Assistant', 'Put bill ' + KC.number + ' on hold: billed ' + usd(KC.total) + ', order and receipt support ' + usd(M.expected) + ', ' + usd(M.difference) + ' held (' + rv() + ')', KC.number, 'Books');
+  audit('Assistant', 'Sent the approval card to ' + DECIDER.name + ': a bill that doesn\'t match goes to the controller, and ' + PO.approved_by + ' approved the order, so not the same person', KC.number, 'Chat > Approvals');
+  audit('Assistant', 'Wrote the corrected-invoice request to ' + KC.supplier + ' (not sent)', KC.number, 'Mail > Drafts', 'AI');
+  ui.ap = null;
+}
+function finishWait() {
+  S.run.status = 'done'; S.run.end = now();
+  S.bill = { status: 'waiting', at: now() };
+  S.chat.push({ ch: 'unit-4b', who: 'Assistant', bot: true, t: now(), text: 'Building staff: bill ' + KC.number + ' from ' + KC.supplier + " is in, but no receipt is logged for its items yet. Please log what arrived in Books, Receipts, and I'll check the bill again." });
+  readRow();
+  audit('Assistant', 'Set bill ' + KC.number + ' to Waiting on the receipt and asked building staff to log the delivery', KC.number, 'Books');
+}
+function finishStop() {
+  S.run.status = 'done'; S.run.end = now(); S.flagAt = now();
+  S.bill = { status: 'stopped', at: now() };
+  S.chat.push({ ch: 'finance', who: 'Assistant', bot: true, t: now(), text: 'Bill ' + KC.number + ' stopped: ' + KC.supplier + " isn't on the approved supplier list. The flag card is with " + VS.name + '.' });
+  readRow();
+  audit('Assistant', 'Stopped bill ' + KC.number + ': ' + KC.supplier + " isn't on the approved supplier list", KC.number, 'Books');
+  audit('Assistant', 'Sent the supplier flag card to ' + VS.name, KC.number, 'Chat > Approvals');
+  ui.ap = null;
+}
+const DONE_TOAST = { hold: 'Bill on hold. Approval card sent to ' + DECIDER.name + '.', waiting: 'Waiting on the receipt. Building staff asked to log it.', stopped: 'Stopped: supplier not on the list. Flag sent to ' + VS.name + '.' };
+function defsFor(kind) { return kind === 'first' ? runSteps() : rerunSteps(kind); }
+function doneFor(kind) {
+  if (kind !== 'first') finishRun();
+  else if (!supplierListed()) finishStop();
+  else if (!receiptIn()) finishWait();
+  else finishRun();
+}
+function animate(kind) {
+  const token = ++runToken;
+  const defs = defsFor(kind);
+  if (kind === 'first') S.run = { status: 'running', steps: [], start: now(), kind: kind, base: 0, rv: S.rules.v };
+  else Object.assign(S.run, { status: 'running', kind: kind, base: S.run.steps.length });
+  save(); render();
+  const tick = () => {
+    if (token !== runToken || S.run.status !== 'running') return;
+    const d = defs[S.run.steps.length - S.run.base];
+    S.run.steps.push({ t: now(), app: d.app, text: d.text });
+    if (S.run.steps.length - S.run.base === defs.length) { doneFor(kind); toast(DONE_TOAST[S.bill.status] || 'Done.'); }
+    save(); render();
+    if (S.run.status === 'running') setTimeout(tick, 520);
+  };
+  setTimeout(tick, 400);
+}
+function finishNow() {
+  const kind = S.run.kind || 'first', base = S.run.base || 0, defs = defsFor(kind);
+  while (S.run.steps.length - base < defs.length) { const d = defs[S.run.steps.length - base]; S.run.steps.push({ t: now(), app: d.app, text: d.text }); }
+  doneFor(kind); save();
+}
+
+// ---------------------------------------------------------------- status words used on several screens
+function kcStatus() {
+  const s = S.bill.status;
+  if (s === 'new') return S.run.status === 'running' ? { cls: 'new', text: 'Checking now' } : { cls: 'new', text: 'Received, not checked yet' };
+  if (s === 'waiting') return S.run.status === 'running' ? { cls: 'new', text: 'Receipt logged: checking again' } : { cls: 'wait', text: 'Waiting on the receipt: nothing matched or paid' };
+  if (s === 'stopped') {
+    if (S.vendor && S.vendor.kind === 'approved') return { cls: 'new', text: 'Supplier confirmed: checking the bill' };
+    if (S.vendor) return { cls: 'bad', text: 'Stopped: ' + VS.name + ' rejected the supplier' };
+    return { cls: 'bad', text: "Stopped: the supplier isn't on the approved list" };
+  }
+  if (s === 'second') return { cls: 'hold', text: 'Approved by ' + DECIDER.name + "; waiting on " + SECOND.name + "'s second sign-off" };
+  if (s === 'hold') return S.decision && S.decision.kind === 'rejected'
+    ? { cls: 'hold', text: 'On hold: ' + S.decision.by + ' rejected it; back to Finance with the reason, nothing posted' }
+    : { cls: 'hold', text: 'On hold, waiting on ' + DECIDER.name + ': ' + usd(M.difference) + ' more than the order and receipt support' };
+  return { cls: 'ok', text: 'Approved for ' + usd(M.expected) + ': corrected invoice requested' };
+}
+function gwStatus() { return S.gwReleased ? { cls: 'ok', text: 'Released for payment by ' + DECIDER.name + ', ' + fmtTime(S.gwReleased) } : { cls: 'ok', text: 'Matched: ready to release' }; }
+function kcReleaseWhy() {
+  const s = S.bill.status;
+  if (s === 'new') return 'Not checked yet: the assistant checks the bill first';
+  if (s === 'waiting') return 'Waiting on the receipt: the bill is matched before anyone pays it';
+  if (s === 'stopped') return "Stopped: the supplier isn't approved";
+  if (s === 'second') return 'Waiting on ' + SECOND.name + "'s second sign-off";
+  if (s === 'hold') return S.decision ? 'On hold: Finance is handling it by hand' : 'On hold until ' + DECIDER.name + ' decides';
+  return 'Waits for the corrected invoice from ' + KC.supplier + '; then a person releases payment';
+}
+function liveBillLine() {
+  const s = S.bill.status, head = 'Bill ' + KC.number + ' from ' + KC.supplier;
+  if (s === 'new') return head + ' (' + usd(KC.total) + ") hasn't been checked yet.";
+  if (s === 'waiting') return head + " is waiting on the receipt: building staff haven't logged the delivery, so nothing is matched or paid yet.";
+  if (s === 'stopped') return S.vendor && S.vendor.kind === 'rejected' ? head + ' is stopped: ' + VS.name + ' rejected the supplier.' : head + " is stopped: the supplier isn't on the approved list, and " + VS.name + ' decides.';
+  if (s === 'second') return head + ': ' + DECIDER.name + ' approved ' + usd(M.expected) + ', and ' + SECOND.name + ' signs second because it is over the ' + usd(S.rules.second) + ' line in ' + rv() + '. Nothing is paid yet.';
+  if (s === 'hold') return S.decision ? head + ' is on hold: ' + S.decision.by + ' rejected it and Finance is handling it.'
+    : head + ' is on hold: it bills ' + usd(KC.total) + ', and the order and the receipt support ' + usd(M.expected) + '. ' + DECIDER.name + ' decides.';
+  return head + ': ' + approvedBy() + ' approved ' + usd(M.expected) + '. A corrected invoice is requested and payment waits for it.';
+}
+const badge = s => '<span class="st ' + s.cls + '">' + esc(s.text) + '</span>';
+
+// ---------------------------------------------------------------- icons
+const ICON = {
+  mail: '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+  chat: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  books: '<svg class="ic" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg>',
+  site: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v9H4z"/><path d="M10 20v-5h4v5"/></svg>',
+  help: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M6.5 6.5l3.4 3.4M14.1 14.1l3.4 3.4M17.5 6.5l-3.4 3.4M9.9 14.1l-3.4 3.4"/></svg>',
+  cases: '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg>',
+  activity: '<svg class="ic" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>',
+  clip: '<svg class="ic" viewBox="0 0 24 24"><path d="M8 12l6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l7-7"/></svg>'
+};
+const APPS = [['mail', 'Mail', '#mail'], ['chat', 'Chat', '#chat'], ['books', 'Books', '#books'], ['site', 'Team site', '#site'], ['help', 'Help desk', '#help'], ['cases', 'Owner cases', '#cases'], ['activity', 'Assistant', '#activity']];
+
+// ---------------------------------------------------------------- routing and the frame
+function route() { const h = (location.hash || '#mail').slice(1).split('/'); return { app: h[0] || 'mail', sub: h[1] || '', id: decodeURIComponent(h[2] || '') }; }
+function go(to) { if (location.hash === to) render(); else location.hash = to; }
+
+function render() {
+  const r = route();
+  if (r.app === 'mail' && r.sub === 'msg' && r.id === 'kc' && !S.read) { S.read = true; save(); }
+  const views = { mail: vMail, chat: vChat, books: vBooks, site: vSite, help: vHelp, cases: vCases, activity: vActivity };
+  const app = views[r.app] ? r.app : 'mail';
+  const pending = pendingCount();
+  const bd = { mail: S.read ? 0 : 1, chat: pending };
+  document.getElementById('rail').innerHTML = APPS.map(a => '<button data-act="go" data-to="' + a[2] + '" data-app="' + a[0] + '" class="' + (app === a[0] ? 'on' : '') + '" aria-label="' + a[1] + '">' + ICON[a[0]] + '<span>' + a[1] + '</span>' + (bd[a[0]] ? '<span class="bdg">' + bd[a[0]] + '</span>' : '') + '</button>').join('');
+  document.getElementById('me').title = DECIDER.name + ', ' + DECIDER.role;
+  document.getElementById('me').innerHTML = '<span class="av">' + esc(initials(DECIDER.name)) + '</span><span><b>' + esc(DECIDER.name) + '</b><br>' + esc(DECIDER.role) + '</span>';
+  document.getElementById('sample-tag').innerHTML = 'Sample<span class="s-long">: fictional company, sample</span> records<span class="s-date"> · ' + esc(fmtDay(KC.date)) + '</span>';
+  document.getElementById('sample-tag').title = 'Fictional company, sample records, ' + fmtDay(KC.date);
+  document.getElementById('screen').innerHTML = views[app](r);
+  document.getElementById('guide').innerHTML = guide(r);
+}
+
+function guide(r) {
+  let t, b = null;
+  const onKC = r.app === 'mail' && r.sub === 'msg' && r.id === 'kc';
+  if (S.run.status === 'none') {
+    if (!onKC) { t = 'Next: open Mail and read the bill from ' + KC.supplier + '.'; b = ['Open the bill', '#mail/msg/kc']; }
+    else t = 'Next: click Run the assistant on this email' + (S.scenario !== 'record' ? ' (what-if: ' + SCEN[S.scenario].toLowerCase() + ')' : '') + '. In the live setup it runs by itself when a bill email lands.';
+  } else if (S.run.status === 'running') {
+    t = '<span class="spin"></span> The assistant is working. Each step lands as it happens.';
+  } else if (S.bill.status === 'waiting') {
+    t = "Next: the receipt isn't logged yet. Log it in Books, Receipts (building staff's step); the assistant runs the check again when it lands.";
+    if (!(r.app === 'books' && r.sub === 'receipts')) b = ['Open Receipts', '#books/receipts'];
+  } else if (S.bill.status === 'stopped') {
+    if (S.vendor) { t = esc(VS.name) + ' rejected the supplier, so the bill stops here. Reset sample runs it again.'; b = ['See the audit trail', '#activity/audit']; }
+    else if (r.app === 'chat' && r.sub === 'approvals') t = 'Next: ' + esc(VS.name) + ' rules on the supplier. Confirm it, or Reject with a reason.';
+    else { t = 'Next: open Chat, then Approvals. ' + esc(VS.name) + "'s supplier flag is waiting."; b = ['Open Approvals', '#chat/approvals']; }
+  } else if (S.bill.status === 'second' && !S.decision) {
+    if (r.app === 'chat' && r.sub === 'approvals' && ui.ap === 'kc2') t = 'Next: ' + esc(SECOND.name) + ' signs second, because ' + usd(M.expected) + ' is over the ' + usd(S.rules.second) + ' line in ' + rv() + '. Sign off, or Reject with a reason.';
+    else if (r.app === 'chat' && r.sub === 'approvals') { t = 'Next: open the second sign-off card. ' + esc(SECOND.name) + ' signs second.'; }
+    else { t = 'Next: open Chat, then Approvals. ' + esc(SECOND.name) + "'s second sign-off is waiting."; b = ['Open Approvals', '#chat/approvals']; }
+  } else if (!S.decision) {
+    if (r.app === 'chat' && r.sub === 'approvals' && ui.ap === 'po') t = 'This is the order the bill is checked against. Pick the bill card on the left: ' + esc(DECIDER.name) + ' decides it.';
+    else if (r.app === 'chat' && r.sub === 'approvals') t = 'Next: ' + esc(DECIDER.name) + ' decides. Approve, or Reject with a reason.';
+    else { t = 'Next: open Chat, then Approvals. ' + esc(DECIDER.name) + "'s card is waiting."; b = ['Open Approvals', '#chat/approvals']; }
+  } else if (S.decision.kind === 'approved') {
+    t = 'Done: ' + esc(approvedBy()) + ' approved ' + usd(M.expected) + ' and ' + usd(M.difference) + ' is held back. See it in Books, the Team site tracker, the audit trail and the unsent draft. Reset sample runs it again.';
+    b = r.app === 'books' ? ['See the bill tracker', '#site/tracker'] : r.app === 'site' ? ['See the audit trail', '#activity/audit'] : r.app === 'activity' ? ['See the unsent draft', '#mail/drafts'] : ['See it in Books', '#books/bill/' + KC.number];
+  } else {
+    t = 'Rejected with a reason: the bill stays on hold in Books for Finance. Reset sample runs it again.';
+    b = ['See the audit trail', '#activity/audit'];
+  }
+  return '<span>' + t + '</span>' + (b ? '<button class="btn small primary" data-act="go" data-to="' + b[1] + '" data-next>' + b[0] + '</button>' : '');
+}
+
+// ---------------------------------------------------------------- Mail
+function vMail(r) {
+  const folder = r.sub === 'drafts' ? 'drafts' : r.sub === 'sent' ? 'sent' : 'inbox';
+  const inbox = [
+    { id: 'kc', from: KC.supplier, subj: 'Invoice ' + KC.number + ' for purchase order ' + KC.po, t: T_KC_MAIL, unread: !S.read, prev: 'Attached is invoice ' + KC.number + ' for the ' + REQ.building + ' Unit ' + REQ.unit + ' order. Total due ' + usd(KC.total) + '.', tag: S.run.status === 'done' ? kcStatus() : null },
+    { id: 'gw', from: GW.supplier, subj: 'Invoice ' + GW.number + ' for purchase order ' + GW.po, t: T_GW_MAIL, unread: false, prev: 'Attached is invoice ' + GW.number + '. Total due ' + usd(GW.total) + '.', tag: { cls: 'ok', text: 'Matched' } }
+  ];
+  const drafts = S.draft && S.draft.status !== 'sent' ? [S.draft] : [];
+  const sent = S.draft && S.draft.status === 'sent' ? [S.draft] : [];
+  const unread = inbox.filter(m => m.unread).length;
+  const fl = (id, label, n) => '<button class="item ' + (folder === id ? 'on' : '') + '" data-act="go" data-to="#mail' + (id === 'inbox' ? '' : '/' + id) + '">' + label + (n ? '<span class="count">' + n + '</span>' : '') + '</button>';
+  let list, pane;
+  if (folder === 'inbox') {
+    list = inbox.map(m => '<button class="li ' + (m.unread ? 'unread ' : '') + (r.id === m.id ? 'on' : '') + '" data-act="open-msg" data-id="' + m.id + '" data-msg="' + m.id + '"><div class="row"><span class="who">' + esc(m.from) + '</span><span class="when">' + fmtTime(m.t) + '</span></div><div class="subj">' + esc(m.subj) + '</div><div class="prev">' + esc(m.prev) + '</div><div class="tags">' + (m.tag ? badge(m.tag) : '') + '</div></button>').join('');
+    pane = r.sub === 'msg' ? (r.id === 'gw' ? msgGW() : msgKC()) : '<div class="empty"><h2>Finance inbox</h2><p>' + inbox.length + ' messages, ' + unread + ' unread. Supplier bills for ' + COMPANY + ' arrive here, and the assistant checks each one against the purchase order and the receipt in Books.</p><p>Open the message from ' + esc(KC.supplier) + ' to start.</p></div>';
+  } else {
+    const items = folder === 'drafts' ? drafts : sent;
+    list = items.length ? items.map(d => '<button class="li on" data-act="go" data-to="#mail/' + folder + '"><div class="row"><span class="who" title="' + esc(d.to) + '">To: ' + esc(toName(d.to)) + '</span><span class="when">' + fmtTime(d.at) + '</span></div><div class="subj">' + esc(d.subject) + '</div><div class="tags">' + (folder === 'drafts' ? '<span class="st wait">Not sent</span>' : '<span class="st ok">Sent</span>') + '</div></button>').join('')
+      : '<div class="empty">' + (folder === 'drafts' ? 'No drafts. The assistant writes one here when a bill needs a reply.' : 'Nothing sent from this sample yet.') + '</div>';
+    pane = items.length ? draftView(items[0]) : '<div class="empty"><h2>' + (folder === 'drafts' ? 'Drafts' : 'Sent') + '</h2><p>' + (folder === 'drafts' ? 'When the assistant holds a bill, the request it writes to the supplier waits here for a person to send.' : 'Messages a person sends from Drafts show here. In this sample nothing leaves the page.') + '</p></div>';
+  }
+  return '<div data-screen="mail">' +
+    '<div class="side"><h1>Mail</h1><div class="grp">FINANCE (SHARED)</div>' + fl('inbox', 'Inbox', unread) + fl('drafts', 'Drafts', drafts.length) + fl('sent', 'Sent', sent.length) +
+    '<p class="small muted" style="padding:10px 6px">Shared mailbox for supplier bills. Signed in as ' + esc(DECIDER.name) + '.</p></div>' +
+    '<div class="list"><div class="list-head"><h3>' + cap(folder) + '</h3><span class="small muted">' + fmtDay(KC.date) + '</span></div>' + list + '</div>' +
+    '<div class="reading" id="reading">' + pane + '</div></div>';
+}
+function invoiceDoc(inv) {
+  return '<div class="doc"><h3>Invoice ' + esc(inv.number) + '</h3><dl class="kv"><dt>From</dt><dd>' + esc(inv.supplier) + '</dd><dt>Bill to</dt><dd>' + COMPANY + '</dd><dt>Invoice date</dt><dd>' + fmtDate(inv.date) + '</dd><dt>Purchase order</dt><dd>' + esc(inv.po) + '</dd><dt>Payment status</dt><dd>' + esc(inv.payment_status) + '</dd></dl>' +
+    '<table class="tbl"><thead><tr><th>SKU</th><th>Item</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Line total</th></tr></thead><tbody>' +
+    inv.lines.map(l => '<tr><td>' + esc(l.sku) + '</td><td>' + esc(l.item) + '</td><td class="num">' + l.qty + '</td><td class="num">' + usd(l.unit) + '</td><td class="num">' + usd(l.total) + '</td></tr>').join('') +
+    '<tr><td></td><td>Freight</td><td></td><td></td><td class="num">' + usd(inv.freight) + '</td></tr></tbody><tfoot><tr><td></td><td>Total due</td><td></td><td></td><td class="num">' + usd(inv.total) + '</td></tr></tfoot></table></div>';
+}
+function toName(addr) { const sp = R.suppliers.find(x => x.email === addr); return sp ? sp.name : addr; }
+function stepsHtml(steps) { return '<ol class="run">' + steps.map(s => '<li class="run-step"><span class="t">' + fmtTime(s.t, true) + '</span><span class="app">' + esc(s.app) + '</span><span>' + esc(s.text) + '</span></li>').join('') + '</ol>'; }
+function whatIf() {
+  return '<div class="whatif"><span class="small muted">What if (demo setting):</span>' + Object.keys(SCEN).map(k => '<button class="chip' + (S.scenario === k ? ' on' : '') + '" data-act="scenario" data-id="' + k + '">' + SCEN[k] + '</button>').join('') + '</div>';
+}
+function msgKC() {
+  let ai;
+  const tag = S.scenario !== 'record' ? '<span class="st wait">What-if: ' + SCEN[S.scenario] + '</span>' : '';
+  if (S.run.status === 'none') {
+    ai = '<div class="ai-box"><div class="ai-head"><b>Assistant</b><span class="st">Not run on this email yet</span>' + tag + '</div><p>It checks the bill against the approved suppliers, the purchase order and the receipt, holds anything they don\'t support, and sends the decision to the person who signs. It never pays or sends.</p>' + whatIf() +
+      '<div class="actions"><button class="btn primary" data-act="run" data-next>Run the assistant</button><span class="hint">In the live setup this runs by itself when a bill email lands.</span></div></div>';
+  } else if (S.run.status === 'running') {
+    ai = '<div class="ai-box"><div class="ai-head"><b>Assistant</b><span class="st new"><span class="spin"></span> Working</span>' + tag + '</div>' + stepsHtml(S.run.steps) + '</div>';
+  } else {
+    const st = S.bill.status;
+    const sum = st === 'waiting' ? 'No receipt is logged yet, so nothing was matched or held. Building staff were asked to log it.'
+      : st === 'stopped' ? 'Stopped before matching: ' + esc(KC.supplier) + " isn't on the approved supplier list. The flag went to " + esc(VS.name) + '.'
+      : 'Billed ' + usd(KC.total) + '; the order and the receipt support ' + usd(M.expected) + '. Held ' + usd(M.difference) + ' and sent the decision to ' + esc(DECIDER.name) + '.';
+    const links = st === 'waiting' ? '<a href="#books/receipts">Open Receipts</a><a href="#activity">Assistant activity</a>'
+      : st === 'stopped' ? '<a href="#chat/approvals">Open the flag</a><a href="#activity">Assistant activity</a>'
+      : '<a href="#chat/approvals">Open the approval</a><a href="#books/bill/' + esc(KC.number) + '">Open the bill in Books</a><a href="#mail/drafts">See the draft</a><a href="#activity">Assistant activity</a>';
+    ai = '<div class="ai-box"><div class="ai-head"><b>Assistant</b>' + badge(kcStatus()) + tag + '</div><p>' + sum + '</p>' + stepsHtml(S.run.steps) + '<div class="links">' + links + '</div></div>';
+  }
+  return '<div class="msg-head"><h2>Invoice ' + esc(KC.number) + ' for purchase order ' + esc(KC.po) + '</h2><div class="from"><span class="av sup">' + initials(KC.supplier) + '</span><div><b>' + esc(KC.supplier) + '</b> &lt;' + esc(SUP.email) + '&gt;<div class="sub">To: Palmquay Finance · ' + fmtDay(T_KC_MAIL) + ', ' + fmtTime(T_KC_MAIL) + '</div></div></div></div>' + ai +
+    '<div class="msg-body"><p>Hello,</p><p>Attached is invoice ' + esc(KC.number) + ' for purchase order ' + esc(KC.po) + ', delivered to ' + esc(PO.ship_to) + '.</p><p>Total due: ' + usd(KC.total) + '. Thank you for your business.</p><p>' + esc(KC.supplier) + '<br>' + esc(SUP.email) + '</p></div>' +
+    '<div class="attach">' + ICON.clip + ' ' + esc(KC.number) + ' (invoice), shown below</div>' + invoiceDoc(KC);
+}
+function msgGW() {
+  return '<div class="msg-head"><h2>Invoice ' + esc(GW.number) + ' for purchase order ' + esc(GW.po) + '</h2><div class="from"><span class="av sup">' + initials(GW.supplier) + '</span><div><b>' + esc(GW.supplier) + '</b> &lt;' + esc(SUP_GW.email) + '&gt;<div class="sub">To: Palmquay Finance · ' + fmtDay(T_GW_MAIL) + ', ' + fmtTime(T_GW_MAIL) + '</div></div></div></div>' +
+    '<div class="ai-box"><div class="ai-head"><b>Assistant</b>' + badge(gwStatus()) + '</div><p>Checked at ' + fmtTime(T_GW_RUN) + ': the bill matches ' + esc(PO.number) + ' and the receipt from ' + fmtDate(RC.as_of) + '. It waits in Books for a person to release payment.</p><div class="links"><a href="#books/bill/' + esc(GW.number) + '">Open the bill in Books</a><a href="#activity">Assistant activity</a></div></div>' +
+    '<div class="msg-body"><p>Hello,</p><p>Attached is invoice ' + esc(GW.number) + ' for purchase order ' + esc(GW.po) + '.</p><p>Total due: ' + usd(GW.total) + '.</p><p>' + esc(GW.supplier) + '</p></div>' +
+    '<div class="attach">' + ICON.clip + ' ' + esc(GW.number) + ' (invoice), shown below</div>' + invoiceDoc(GW);
+}
+function draftView(d) {
+  const waitOn = S.bill.status === 'second' ? SECOND.name + "'s second sign-off" : DECIDER.name + "'s decision";
+  const rej = S.decision && S.decision.kind === 'rejected' ? S.decision.by : DECIDER.name;
+  const why = d.status === 'waiting' ? 'Waits on ' + waitOn + ' in Approvals' : d.status === 'held' ? rej + ' rejected it, so this stays unsent' : '';
+  const note = d.status === 'waiting' ? 'Waits on ' + esc(waitOn) + ' in Chat, Approvals.' : d.status === 'ready' ? 'Approved by ' + esc(approvedBy()) + ': ready for a person to send.' : d.status === 'held' ? esc(rej) + ' rejected it, so this stays unsent.' : 'Sent by ' + esc(DECIDER.name) + ' at ' + fmtTime(d.sentAt) + ' (sample: nothing left this page).';
+  return '<div data-draft="kc-corrected"><h2>' + esc(d.subject) + '</h2>' +
+    '<dl class="kv"><dt>To</dt><dd>' + esc(d.to) + '</dd><dt>From</dt><dd>' + esc(DECIDER.name) + ', ' + esc(DECIDER.role) + '</dd><dt>Written by</dt><dd>The assistant, ' + fmtWhen(d.at) + '</dd><dt>Status</dt><dd>' + (d.status === 'sent' ? '<span class="st ok">Sent</span>' : '<span class="st wait">Not sent</span>') + ' ' + note + '</dd></dl>' +
+    '<p>Asks ' + esc(KC.supplier) + ' for a corrected invoice for ' + usd(M.expected) + ' in place of ' + usd(KC.total) + '.</p>' +
+    '<textarea class="field" id="draft-body" rows="12" aria-label="Draft text"' + (d.status === 'sent' ? ' readonly' : '') + '>' + esc(d.body) + '</textarea>' +
+    (d.status === 'sent' ? '' : '<div class="actions"><button class="btn primary" data-act="draft-send"' + (d.status === 'ready' ? '' : ' disabled title="' + esc(why) + '"') + '>Send</button><span class="small muted">A person sends it. The assistant never does.</span></div>') + '</div>';
+}
+
+// ---------------------------------------------------------------- Chat and Approvals
+function chatNav(cur) {
+  const pending = pendingCount();
+  const it = (to, label, on, n) => '<button class="item ' + (on ? 'on' : '') + '" data-act="go" data-to="' + to + '">' + label + (n ? '<span class="count">' + n + '</span>' : '') + '</button>';
+  return '<div class="side"><h1>Chat</h1><div class="grp">CHANNELS</div>' + it('#chat/finance', '# Finance', cur === 'finance') + it('#chat/unit-4b', '# Unit ' + esc(REQ.unit) + ' furnishing', cur === 'unit-4b') +
+    '<div class="grp">APPS</div>' + it('#chat/approvals', 'Approvals', cur === 'approvals', pending) + '<p class="small muted" style="padding:10px 6px">Approvals collects every request waiting on you, with what you need to decide.</p></div>';
+}
+function baseChat(ch) {
+  if (ch === 'finance') return [{ who: 'Assistant', bot: true, t: T_GW_RUN, text: 'Bill ' + GW.number + ' from ' + GW.supplier + ' matches ' + PO.number + ' and the receipt from ' + fmtDate(RC.as_of) + ': ' + usd(GW.total) + ', ready for Finance to release.' }];
+  const sups = [...new Set(PO.lines.map(l => l.supplier))];
+  return [
+    { who: REQ_NAME, role: REQ_ROLE, t: d8(REQ.request_date).getTime(), dateOnly: true, text: 'Furnishing request for ' + REQ.building + ', Unit ' + REQ.unit + ': ' + REQ.rooms + '. Budget ' + usd(REQ.budget) + ', install by ' + fmtDate(REQ.install_by) + '.' },
+    { who: PO.approved_by, role: PO.approved_by_role, t: d8(PO.approved_on).getTime(), dateOnly: true, text: 'Approved purchase order ' + PO.number + ': ' + usd(PO.total) + ' across ' + sups.length + ' suppliers, inside the ' + usd(PO.budget) + ' budget.' },
+    receiptIn() ? { who: RC.signed_by, t: d8(RC.as_of).getTime(), dateOnly: true, text: 'Received at Unit ' + REQ.unit + ': ' + RC.lines.map(l => plural(itemName(l.sku), l.qty) + ', ' + l.qty).join('; ') + '.' } : null
+  ].filter(Boolean);
+}
+function vChat(r) {
+  if (r.sub === 'approvals') return vApprovals();
+  const ch = r.sub === 'unit-4b' ? 'unit-4b' : 'finance';
+  const msgs = baseChat(ch).concat(S.chat.filter(m => m.ch === ch)).sort((a, b) => a.t - b.t);
+  const title = ch === 'finance' ? '# Finance' : '# Unit ' + esc(REQ.unit) + ' furnishing';
+  const about = ch === 'finance' ? 'Bills, payments and holds. The assistant posts here when it checks a bill.' : 'The ' + esc(REQ.building) + ' Unit ' + esc(REQ.unit) + ' turnover: request, order and deliveries.';
+  return '<div data-screen="chat">' + chatNav(ch) + '<div class="chatmain"><div class="chathead"><h2>' + title + '</h2><div class="small muted">' + about + '</div></div><div class="msgs">' +
+    msgs.map(m => '<div class="cm"><span class="av ' + (m.bot ? 'bot' : '') + '">' + (m.bot ? 'AI' : esc(initials(m.who))) + '</span><div><div><span class="who">' + esc(m.who) + '</span>' + (m.bot ? '<span class="tagbot">assistant</span>' : '') + (m.role ? '<span class="when">' + esc(m.role) + '</span>' : '') + '<span class="when">' + (m.dateOnly ? fmtDate(m.t) : fmtWhen(m.t)) + '</span></div><div>' + esc(m.text) + '</div></div></div>').join('') +
+    '</div><div class="composer"><input id="chat-input" placeholder="Message ' + (ch === 'finance' ? 'Finance' : 'Unit ' + esc(REQ.unit) + ' furnishing') + '" value="' + esc(ui.chat) + '" data-ch="' + ch + '" aria-label="Message"><button class="btn" data-act="chat-post" data-ch="' + ch + '">Post</button></div></div></div>';
+}
+function vApprovals() {
+  const avail = [];
+  if (vendorCardExists()) avail.push('vendor');
+  if (kcCardExists()) avail.push('kc');
+  if (S.first) avail.push('kc2');
+  avail.push('po');
+  if (!ui.ap || !avail.includes(ui.ap)) ui.ap = vendorCardExists() && !S.vendor ? 'vendor' : S.bill.status === 'second' && !S.decision ? 'kc2' : kcCardExists() ? 'kc' : null;
+  const li = (id, title, sub, st) => '<button class="li ' + (ui.ap === id ? 'on' : '') + '" data-act="ap-sel" data-id="' + id + '"><div class="row"><span class="who">' + esc(title) + '</span></div><div class="prev">' + esc(sub) + '</div><div class="tags">' + st + '</div></button>';
+  let list = '';
+  if (avail.includes('vendor')) list += li('vendor', VENDOR_TITLE, 'Bill ' + KC.number + ' · ' + KC.supplier, !S.vendor ? '<span class="st wait">Waiting on ' + esc(VS.name) + '</span>' : S.vendor.kind === 'approved' ? '<span class="st ok">Confirmed by ' + esc(VS.name) + '</span>' : '<span class="st bad">Rejected</span>');
+  const kd = S.first || S.decision;
+  if (avail.includes('kc')) list += li('kc', cardTitle(), 'Bill ' + KC.number + ' · ' + KC.supplier, !kd ? '<span class="st wait">Waiting on you</span>' : kd.kind === 'approved' ? '<span class="st ok">Approved</span>' : '<span class="st bad">Rejected</span>');
+  if (avail.includes('kc2')) list += li('kc2', 'Second sign-off: bill ' + KC.number, usd(M.expected) + ' · ' + rv(), !S.decision ? '<span class="st wait">Waiting on ' + esc(SECOND.name) + '</span>' : S.decision.kind === 'approved' ? '<span class="st ok">Signed by ' + esc(SECOND.name) + '</span>' : '<span class="st bad">Rejected</span>');
+  list += li('po', 'Purchase order ' + PO.number, usd(PO.total) + ' · ' + fmtDate(PO.approved_on), '<span class="st ok">Approved by ' + esc(PO.approved_by) + '</span>');
+  const detail = ui.ap === 'kc' ? kcCard() : ui.ap === 'kc2' ? kc2Card() : ui.ap === 'vendor' ? vendorCard() : ui.ap === 'po' ? poCard() : emptyApprovals();
+  return '<div data-screen="approvals">' + chatNav('approvals') + '<div class="list"><div class="list-head"><h1>Approvals</h1><span class="small muted">All requests</span></div>' + list + '</div><div class="reading">' + detail + '</div></div>';
+}
+function emptyApprovals() {
+  const st = S.bill.status;
+  const where = S.run.status === 'running' ? 'The assistant is checking the bill from ' + esc(KC.supplier) + ' right now.'
+    : st === 'waiting' ? 'Right now the bill from ' + esc(KC.supplier) + ' is waiting on the receipt, so no card has gone out.'
+    : 'Right now the bill from ' + esc(KC.supplier) + ' is still in Mail.';
+  const btn = st === 'waiting' ? '<button class="btn" data-act="go" data-to="#books/receipts">Open Receipts</button>' : '<button class="btn" data-act="go" data-to="#mail/msg/kc">Open the bill in Mail</button>';
+  return '<div class="empty" id="ap-empty"><h2>Nothing is waiting on you</h2><p>When the assistant holds a bill, the approval card for the person who signs lands here, with the question, the suggestion and the proof side by side.</p><p>' + where + '</p>' + btn + '</div>';
+}
+function rejectBox(card) {
+  return '<div class="reject-box"><label for="reject-reason">Why reject? Required: it goes in the audit trail.</label><textarea class="field" id="reject-reason" rows="3">' + esc(ui.reason) + '</textarea><div class="err" id="reject-error">' + esc(ui.err) + '</div><div class="actions" style="margin-top:4px"><button class="btn danger" data-act="reject-confirm" data-card="' + card + '">Confirm reject</button><button class="btn" data-act="reject-cancel">Cancel</button></div></div>';
+}
+function vendorCard() {
+  const d = S.vendor;
+  const others = R.suppliers.filter(x => x.name !== KC.supplier).map(x => x.name).join(' and ');
+  let act;
+  if (!d) act = '<div class="actions"><button class="btn primary" data-act="vendor-approve">Confirm the supplier as ' + esc(VS.name) + '</button><button class="btn" data-act="reject-open" data-card="vendor">Reject</button><span class="small muted">The decision goes in the audit trail with the name and the time.</span></div>' + (ui.reject === 'vendor' ? rejectBox('vendor') : '');
+  else if (d.kind === 'approved') act = '<div class="decided ok"><b>Confirmed by ' + esc(d.by) + '</b>, ' + fmtWhen(d.t) + '. ' + esc(KC.supplier) + " is back on the approved list and the bill check ran again by itself. The bill's own decision is a separate card for " + esc(DECIDER.name) + '.</div>';
+  else act = '<div class="decided bad"><b>Rejected by ' + esc(d.by) + '</b>, ' + fmtWhen(d.t) + '.<p>Reason: "' + esc(d.reason) + '"</p><p>The bill stops here: nothing is matched, held or paid, and Finance returns it to the supplier.</p></div>';
+  return '<article id="ap-card" class="card"><div class="ap-top"><span class="area">Buying</span>' + (!d ? '<span class="st wait">Waiting on ' + esc(VS.name) + '</span>' : d.kind === 'approved' ? '<span class="st ok">Confirmed</span>' : '<span class="st bad">Rejected</span>') + '<span class="st wait">What-if</span></div>' +
+    '<h2>' + esc(VENDOR_TITLE) + '</h2><p class="meta">Decides: <b>' + esc(VS.name) + '</b>, ' + esc(VS.role) + ' · sent by the assistant ' + fmtWhen(S.flagAt || S.run.end) + ' · bill ' + esc(KC.number) + '</p>' +
+    '<p><b>The question:</b> ' + esc(KC.supplier) + ' sent bill ' + esc(KC.number) + ' for ' + usd(KC.total) + ' against purchase order ' + esc(PO.number) + ", but isn't on the approved supplier list. Confirm the supplier, or reject the bill?</p>" +
+    '<p><b>What the assistant found:</b> the approved list holds ' + esc(others) + '. Only suppliers on the list can be quoted or ordered from, so it stopped before matching the bill: nothing is held, paid or sent.</p>' +
+    "<p class=\"sugg\"><b>Suggested:</b> none. A vendor is a person's call: " + esc(VS.name) + ' approves every vendor (first sign-off). The assistant only flags it.</p>' +
+    '<p><b>Your options:</b> Confirm, and the supplier goes on the list and the bill check runs again by itself. Reject, and say why: the bill stops and Finance returns it.</p>' + act +
+    "<div class=\"links\"><a href=\"#site/suppliers\">Approved suppliers</a><a href=\"#mail/msg/kc\">Open the email</a><a href=\"#activity\">See the assistant's steps</a></div></article>";
+}
+function proofTable() {
+  const cell = (txt, diff) => '<td' + (diff ? ' class="diff"' : '') + '>' + txt + '</td>';
+  const rows = [bad()].concat(okLines()).map(c => '<tr><td>' + esc(cap(plural(c.l.item, c.l.qty))) + '</td>' + cell(c.l.qty + ' at ' + usd(c.l.unit), c.flags.length) + cell(c.o.qty + ' at ' + usd(c.o.unit), false) + cell(c.got + ' received', c.l.qty !== c.got) + '</tr>').join('');
+  return '<table class="tbl"><thead><tr><th></th><th>Invoice ' + esc(KC.number) + '</th><th>Order ' + esc(PO.number) + '</th><th>Receipt ' + fmtDate(RC.as_of) + '</th></tr></thead><tbody>' + rows +
+    '<tr><td>Freight</td><td>' + usd(KC.freight) + '</td><td>' + usd(FR_KC) + '</td><td class="muted">not a delivered item</td></tr></tbody><tfoot><tr><td>Total</td><td>' + usd(KC.total) + '</td><td>supports ' + usd(M.expected) + '</td><td></td></tr></tfoot></table>';
+}
+function approvedBullets() {
+  return '<ul><li>Books: ' + usd(M.expected) + ' approved against ' + esc(PO.number) + '; the other ' + usd(M.difference) + ' isn\'t owed; corrected invoice requested.</li><li>Team site: the bill tracker row shows the decision.</li><li>Mail: the corrected-invoice request is in Drafts, ready to send. Not sent.</li><li>Payment: not released. A person releases it in Books once the corrected invoice arrives.</li><li>Audit trail: a row for each sign-off, with who and when.</li></ul>';
+}
+function kc2Card() {
+  const d = S.decision, f = S.first;
+  let act;
+  if (!d) act = '<div class="actions"><button class="btn primary" data-act="approve2">Sign off as ' + esc(SECOND.name) + '</button><button class="btn" data-act="reject-open" data-card="kc2">Reject</button><span class="small muted">The sign-off goes in the audit trail with the name and the time.</span></div>' + (ui.reject === 'kc2' ? rejectBox('kc2') : '');
+  else if (d.kind === 'approved') act = '<div class="decided ok"><b>Signed off by ' + esc(d.by) + '</b>, ' + fmtWhen(d.t) + '. With ' + esc(DECIDER.name) + "'s approval, that's both sign-offs." + approvedBullets() + '</div>';
+  else act = '<div class="decided bad"><b>Rejected by ' + esc(d.by) + '</b>, ' + fmtWhen(d.t) + '.<p>Reason: "' + esc(d.reason) + '"</p><p>The bill goes back on hold in Books, the draft stays unsent, and Finance handles it by hand.</p></div>';
+  return '<article id="ap-card" class="card"><div class="ap-top"><span class="area">Buying</span>' + (!d ? '<span class="st wait">Waiting on ' + esc(SECOND.name) + '</span>' : d.kind === 'approved' ? '<span class="st ok">Signed off</span>' : '<span class="st bad">Rejected</span>') + '</div>' +
+    '<h2>Second sign-off: ' + esc(cardTitle()) + '</h2><p class="meta">Decides: <b>' + esc(SECOND.name) + '</b>, ' + esc(SECOND.role) + ' · sent after ' + esc(DECIDER.name) + ' approved, ' + fmtWhen(f.t) + ' · bill ' + esc(KC.number) + '</p>' +
+    '<p><b>The question:</b> ' + esc(DECIDER.name) + ' approved paying ' + usd(M.expected) + ' on bill ' + esc(KC.number) + '. ' + cap(rv()) + ' adds a second sign-off on bills over ' + usd(S.rules.second) + '. Sign off, or reject?</p>' +
+    proofTable() +
+    '<p class="sugg"><b>Suggested:</b> Sign off on ' + usd(M.expected) + ': it is what the order and the receipt support under ' + rv() + ', and the other ' + usd(M.difference) + ' stays held. Nothing is paid here.</p>' +
+    '<p><b>Your options:</b> Sign off, and the bill is approved and the corrected-invoice request is ready in Drafts. Reject, and say why: the bill goes back on hold for Finance.</p>' + act +
+    '<div class="links"><a href="#site/rules">The rule set</a><a href="#books/bill/' + esc(KC.number) + '">Open the bill in Books</a><a href="#activity/audit">Audit trail</a></div></article>';
+}
+function kcCard() {
+  const d = S.first || S.decision;
+  const ok = okLines().map(c => 'the ' + c.o.item.toLowerCase()).join(', ');
+  const b = bad();
+  let act;
+  if (!d) {
+    act = '<div class="actions"><button class="btn primary" data-act="approve">Approve as ' + esc(DECIDER.name) + '</button><button class="btn" data-act="reject-open" data-card="kc">Reject</button><span class="small muted">Your decision goes in the audit trail with your name and the time.</span></div>' +
+      (ui.reject === 'kc' ? rejectBox('kc') : '');
+  } else if (d.kind === 'approved' && S.first) {
+    const fin = S.decision;
+    act = '<div class="decided ' + (fin && fin.kind === 'rejected' ? 'bad' : 'ok') + '"><b>Approved by ' + esc(d.by) + '</b>, ' + fmtWhen(d.t) + '. ' + usd(M.expected) + ' is over the ' + usd(S.rules.second) + ' line in ' + rv() + ', so ' + esc(SECOND.name) + ' signs second. ' +
+      (!fin ? 'Books changes once that sign-off lands.' : fin.kind === 'approved' ? esc(fin.by) + ' signed off at ' + fmtTime(fin.t) + ': the bill is approved.' : esc(fin.by) + ' rejected it at ' + fmtTime(fin.t) + ': the bill is back on hold.') +
+      ' <a href="#chat/approvals" data-act="ap-sel" data-id="kc2">Open the second sign-off</a></div>';
+  } else if (d.kind === 'approved') {
+    act = '<div class="decided ok"><b>Approved by ' + esc(d.by) + '</b>, ' + fmtWhen(d.t) + '.' + approvedBullets() + '</div>';
+  } else {
+    act = '<div class="decided bad"><b>Rejected by ' + esc(d.by) + '</b>, ' + fmtWhen(d.t) + '.<p>Reason: "' + esc(d.reason) + '"</p><p>The bill stays on hold in Books as it was, the draft stays unsent, and Finance handles it by hand.</p></div>';
+  }
+  return '<article id="ap-card" class="card"><div class="ap-top"><span class="area">Buying</span>' + (!d ? '<span class="st wait">Waiting on you</span>' : d.kind === 'approved' ? '<span class="st ok">Approved</span>' : '<span class="st bad">Rejected</span>') + '</div>' +
+    '<h2>' + esc(cardTitle()) + '</h2><p class="meta">Decides: <b>' + esc(DECIDER.name) + '</b>, ' + esc(DECIDER.role) + ' · sent by the assistant ' + fmtWhen(S.run.end) + ' · bill ' + esc(KC.number) + '</p>' +
+    '<p><b>The question:</b> Invoice ' + esc(KC.number) + ' bills ' + usd(KC.total) + '; the order and the receipt support ' + usd(M.expected) + '. Pay as billed, or ask for a corrected invoice?</p>' +
+    '<p><b>What the assistant found:</b> ' + esc(KC.supplier) + ' billed ' + b.l.qty + ' ' + plural(b.l.item, b.l.qty) + ' at ' + usd(b.l.unit) + ' each. The approved order was ' + b.o.qty + ' at ' + usd(b.o.unit) + ', and ' + b.got + ' arrived.' + (b.within ? ' The price is inside the ' + usd(S.rules.tol) + ' tolerance in ' + rv() + ', so only what didn\'t arrive is held.' : '') + '</p>' +
+    proofTable() +
+    '<p class="sugg"><b>Suggested:</b> Hold the bill. Approve paying ' + usd(M.expected) + ' (the ' + b.got + ' ' + plural(b.o.item, b.got) + ' that arrived, at ' + (b.within ? 'the price ' + rv() + ' accepts' : 'the order\'s price') + ', plus ' + ok + ' and freight) once ' + esc(KC.supplier) + ' sends a corrected invoice; the other ' + usd(M.difference) + ' isn\'t owed.' + (needsSecond() ? ' Over the ' + usd(S.rules.second) + ' line, so ' + esc(SECOND.name) + ' signs second.' : '') + ' Nothing is paid here: a person releases payments.</p>' +
+    '<p><b>Your options:</b> Approve, and ' + usd(M.expected) + ' is approved against the order while the corrected-invoice request waits in Drafts for a person to send. Reject, and say why: the bill stays on hold and Finance handles it by hand.</p>' + act +
+    '<div class="links"><a href="#books/bill/' + esc(KC.number) + '">Open the bill in Books</a><a href="#mail/msg/kc">Open the email</a><a href="#activity">See the assistant\'s steps</a><a href="#site/rules">Why this needs a person</a></div></article>';
+}
+function poCard() {
+  return '<article id="ap-card" class="card"><div class="ap-top"><span class="area">Buying</span><span class="st ok">Approved</span></div><h2>Purchase order ' + esc(PO.number) + '</h2><p class="meta">Decided by <b>' + esc(PO.approved_by) + '</b>, ' + esc(PO.approved_by_role) + ' · ' + fmtDate(PO.approved_on) + '</p>' +
+    '<p>' + PO.lines.length + ' lines from ' + new Set(PO.lines.map(l => l.supplier)).size + ' approved suppliers for ' + esc(REQ.building) + ', Unit ' + esc(REQ.unit) + '. Total ' + usd(PO.total) + ' against a ' + usd(PO.budget) + ' budget.</p>' +
+    '<div class="decided ok"><b>Approved by ' + esc(PO.approved_by) + '</b> on ' + fmtDate(PO.approved_on) + '. This order is the baseline the assistant checks every bill against.</div><div class="links"><a href="#books/po/' + esc(PO.number) + '">Open the order in Books</a></div></article>';
+}
+
+// ---------------------------------------------------------------- Books
+function vBooks(r) {
+  const tab = r.sub === 'bill' || r.sub === 'bills' || !r.sub ? 'bills' : r.sub === 'po' ? 'pos' : r.sub;
+  const tb = (id, label) => '<button class="tab ' + (tab === id ? 'on' : '') + '" data-act="go" data-to="#books/' + id + '">' + label + '</button>';
+  let body;
+  if (r.sub === 'bill') body = billView(r.id === GW.number ? GW : KC);
+  else if (r.sub === 'po') body = poView();
+  else if (tab === 'pos') body = poList();
+  else if (tab === 'receipts') body = receiptView();
+  else if (tab === 'suppliers') body = supplierView();
+  else if (tab === 'payments') body = paymentView();
+  else body = billList();
+  return '<div data-screen="books" class="page"><div class="page-head"><h1>Books</h1><span class="sub">' + COMPANY + ' · accounts payable</span></div><nav class="tabs">' + tb('bills', 'Bills') + tb('pos', 'Purchase orders') + tb('receipts', 'Receipts') + tb('suppliers', 'Suppliers') + tb('payments', 'Payments') + '</nav><div class="page-body">' + body + '</div></div>';
+}
+function billList() {
+  const row = (inv, st) => '<tr><td><a href="#books/bill/' + esc(inv.number) + '">' + esc(inv.number) + '</a></td><td>' + esc(inv.supplier) + '</td><td>' + esc(inv.po) + '</td><td>' + fmtDate(inv.date) + '</td><td class="num">' + usd(inv.total) + '</td><td>' + badge(st) + '</td></tr>';
+  return '<h2>Bills</h2><p class="muted">Supplier bills for purchase order ' + esc(PO.number) + '. A bill is paid only after it matches the order and the receipt and a person releases it.</p><table class="tbl"><thead><tr><th>Bill</th><th>Supplier</th><th>Purchase order</th><th>Bill date</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>' + row(KC, kcStatus()) + row(GW, gwStatus()) + '</tbody></table>';
+}
+function billView(inv) {
+  const isKC = inv === KC;
+  const checked = !isKC || kcCardExists();
+  const st = isKC ? kcStatus() : gwStatus();
+  const supported = isKC ? M.expected : inv.total;
+  const fr = isKC ? FR_KC : FR_GW;
+  const cmp = isKC ? CMP.lines() : compare(inv);
+  const hist = auditRows().filter(a => a.record === inv.number);
+  let release;
+  if (isKC) release = '<button class="btn" data-act="release" data-bill="' + esc(inv.number) + '" disabled title="' + esc(kcReleaseWhy()) + '">Release payment</button><span class="small muted">' + esc(kcReleaseWhy()) + '.</span>';
+  else release = S.gwReleased ? '<button class="btn" data-act="release" data-bill="' + esc(inv.number) + '" disabled title="Already released">Release payment</button><span class="small muted">Released by ' + esc(DECIDER.name) + ' at ' + fmtTime(S.gwReleased) + '.</span>'
+    : '<button class="btn primary" data-act="release" data-bill="' + esc(inv.number) + '">Release payment</button><span class="small muted">A person\'s step: it sends the bill to the payment run. The assistant never releases a payment.</span>';
+  const match = checked ? '<table class="tbl"><thead><tr><th>Line</th><th>Billed</th><th>Ordered on ' + esc(PO.number) + '</th><th>Received</th><th>Result</th></tr></thead><tbody>' +
+    cmp.map(c => '<tr><td>' + esc(c.l.item) + '</td><td' + (c.flags.length ? ' class="diff"' : '') + '>' + c.l.qty + ' at ' + usd(c.l.unit) + '</td><td>' + c.o.qty + ' at ' + usd(c.o.unit) + '</td><td' + (c.l.qty !== c.got ? ' class="diff"' : '') + '>' + c.got + '</td><td>' + (c.flags.length ? '<span class="st hold">' + cap(c.flags.join(' and ')) + (c.flags.length > 1 ? ' differ' : ' differs') + '</span>' : '<span class="st ok">Matches</span>') + (c.within ? ' <span class="small muted">price inside the ' + usd(S.rules.tol) + ' tolerance</span>' : '') + '</td></tr>').join('') +
+    '<tr><td>Freight</td><td>' + usd(inv.freight) + '</td><td>' + usd(fr) + '</td><td></td><td>' + (inv.freight === fr ? '<span class="st ok">Matches</span>' : '<span class="st hold">Differs</span>') + '</td></tr></tbody></table>' +
+    '<dl class="kv" style="margin-top:12px"><dt>Billed</dt><dd>' + usd(inv.total) + '</dd><dt>Order and receipt support</dt><dd>' + usd(supported) + '</dd><dt>Held</dt><dd>' + (isKC ? usd(M.difference) : 'nothing') + '</dd></dl>'
+    : notChecked();
+  return '<div class="split"><div class="main"><div class="ap-top"><h2>Bill ' + esc(inv.number) + '</h2><span id="bill-status">' + badge(st) + '</span></div>' +
+    '<dl class="kv"><dt>Supplier</dt><dd>' + esc(inv.supplier) + '</dd><dt>Bill date</dt><dd>' + fmtDate(inv.date) + '</dd><dt>Purchase order</dt><dd><a href="#books/po/' + esc(PO.number) + '">' + esc(inv.po) + '</a></dd><dt>Payment status</dt><dd>' + esc(inv.payment_status) + '</dd></dl>' +
+    '<section class="blk"><h3>Lines on the bill</h3><table class="tbl"><thead><tr><th>SKU</th><th>Item</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Line total</th></tr></thead><tbody>' +
+    inv.lines.map(l => '<tr><td>' + esc(l.sku) + '</td><td>' + esc(l.item) + '</td><td class="num">' + l.qty + '</td><td class="num">' + usd(l.unit) + '</td><td class="num">' + usd(l.total) + '</td></tr>').join('') +
+    '<tr><td></td><td>Freight</td><td></td><td></td><td class="num">' + usd(inv.freight) + '</td></tr></tbody><tfoot><tr><td></td><td>Total due</td><td></td><td></td><td class="num">' + usd(inv.total) + '</td></tr></tfoot></table></section>' +
+    '<section class="blk"><h3>Bill, order and receipt</h3>' + match + '</section>' +
+    '<section class="blk"><h3>Payment</h3><div class="actions" style="margin-top:0">' + release + '</div></section></div>' +
+    '<div class="right"><h3>History</h3>' + (hist.length ? hist.map(a => '<p class="small"><b>' + esc(a.who) + '</b> · ' + when(a) + '<br>' + esc(a.what) + '</p>').join('') : '<p class="small muted">Nothing yet.</p>') + '<p class="small"><a href="#activity/audit">Full audit trail</a></p></div></div>';
+}
+function notChecked() {
+  const st = S.bill.status;
+  if (S.run.status === 'running') return '<p class="muted"><span class="spin"></span> The assistant is checking this bill now.</p>';
+  if (st === 'waiting') return "<p class=\"muted\">Waiting on the receipt: the bill can't be matched until building staff log what arrived.</p><a class=\"btn\" href=\"#books/receipts\">Open Receipts</a>";
+  if (st === 'stopped') return "<p class=\"muted\">Stopped before matching: the supplier isn't on the approved list.</p><a class=\"btn\" href=\"#chat/approvals\">Open the flag</a>";
+  return '<p class="muted">Not checked yet. The assistant checks this bill when its email is processed.</p><a class="btn" href="#mail/msg/kc">Open the email</a>';
+}
+function poList() {
+  return '<h2>Purchase orders</h2><table class="tbl"><thead><tr><th>Order</th><th>Project</th><th>Approved by</th><th>Approved on</th><th class="num">Total</th><th class="num">Budget</th><th>Status</th></tr></thead><tbody><tr><td><a href="#books/po/' + esc(PO.number) + '">' + esc(PO.number) + '</a></td><td>' + esc(PO.project) + '</td><td>' + esc(PO.approved_by) + '</td><td>' + fmtDate(PO.approved_on) + '</td><td class="num">' + usd(PO.total) + '</td><td class="num">' + usd(PO.budget) + '</td><td><span class="st ok">Approved</span></td></tr></tbody></table>';
+}
+function poView() {
+  const sups = Object.keys(PO.freight);
+  return '<div class="ap-top"><h2>Purchase order ' + esc(PO.number) + '</h2><span class="st ok">Approved</span></div><dl class="kv"><dt>Project</dt><dd>' + esc(PO.project) + '</dd><dt>Approved by</dt><dd>' + esc(PO.approved_by) + ', ' + esc(PO.approved_by_role) + ', ' + fmtDate(PO.approved_on) + '</dd><dt>Ship to</dt><dd>' + esc(PO.ship_to) + '</dd><dt>Budget</dt><dd>' + usd(PO.budget) + ' (' + esc(R.funding.budget_line) + ', owner ' + esc(R.funding.owner) + ')</dd><dt>Left in the budget</dt><dd>' + usd(PO.budget - PO.total) + '</dd></dl>' +
+    '<table class="tbl"><thead><tr><th>SKU</th><th>Item</th><th>Supplier</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Line total</th><th>Promised delivery</th></tr></thead><tbody>' +
+    PO.lines.map(l => '<tr' + (l.sku === bad().l.sku ? ' class="sel"' : '') + '><td>' + esc(l.sku) + '</td><td>' + esc(l.item) + '</td><td>' + esc(l.supplier) + '</td><td class="num">' + l.qty + '</td><td class="num">' + usd(l.unit) + '</td><td class="num">' + usd(l.qty * l.unit) + '</td><td>' + fmtDate(l.promised) + '</td></tr>').join('') +
+    sups.map(s => '<tr><td></td><td>Freight</td><td>' + esc(s) + '</td><td></td><td></td><td class="num">' + usd(PO.freight[s]) + '</td><td></td></tr>').join('') +
+    '</tbody><tfoot><tr><td></td><td>Total</td><td></td><td></td><td></td><td class="num">' + usd(PO.total) + '</td><td></td></tr></tfoot></table>';
+}
+function receiptView() {
+  const missing = !receiptIn();
+  const kcSkus = KC.lines.map(l => l.sku);
+  return '<h2>Receipts</h2><p class="muted">What building staff signed for at the unit. The assistant compares every bill to this.</p>' +
+    (missing ? '<div class="ai-box"><div class="ai-head"><b>What-if: receipt not logged yet</b></div><p>The delivery of ' + esc(KC.supplier) + "'s items isn't logged, so their bill waits. Logging it is building staff's step; the assistant runs the bill check again as soon as it lands.</p><button class=\"btn primary\" data-act=\"log-receipt\"" + (S.bill.status === 'waiting' ? ' data-next' : '') + '>Log the receipt as building staff</button></div>' : '') +
+    '<dl class="kv"><dt>Receipt</dt><dd>' + fmtDate(RC.as_of) + ', ' + esc(REQ.building) + ' Unit ' + esc(REQ.unit) + '</dd><dt>Signed by</dt><dd>' + esc(RC.signed_by) + '</dd><dt>Order</dt><dd>' + esc(PO.number) + '</dd></dl>' +
+    '<table class="tbl"><thead><tr><th>SKU</th><th>Item</th><th>Supplier</th><th class="num">Ordered</th><th class="num">Received</th></tr></thead><tbody>' +
+    RC.lines.map(l => { const o = PO.lines.find(x => x.sku === l.sku) || {}; return '<tr><td>' + esc(l.sku) + '</td><td>' + esc(o.item || l.sku) + '</td><td>' + esc(o.supplier || '') + '</td><td class="num">' + (o.qty || '') + '</td><td class="num">' + (missing && kcSkus.includes(l.sku) ? '<span class="st wait">Not logged yet</span>' : l.qty) + '</td></tr>'; }).join('') + '</tbody></table>';
+}
+function supplierView() {
+  return '<h2>Suppliers</h2><p class="muted">Only suppliers on the approved list can be quoted or ordered from. The list lives on the Team site.</p><table class="tbl"><thead><tr><th>Supplier</th><th>Code</th><th>Orders email</th><th>Status</th><th class="num">Lines on ' + esc(PO.number) + '</th><th class="num">Bills on file</th></tr></thead><tbody>' +
+    R.suppliers.map(s => '<tr><td>' + esc(s.name) + '</td><td>' + esc(s.code) + '</td><td>' + esc(s.email) + '</td><td>' + badge(supStatus(s)) + '</td><td class="num">' + PO.lines.filter(l => l.supplier === s.name).length + '</td><td class="num">' + R.invoices.filter(i => i.supplier === s.name).length + '</td></tr>').join('') + '</tbody></table>';
+}
+function paymentView() {
+  const kcAmt = S.bill.status === 'approved' ? M.expected : KC.total;
+  return '<h2>Payments</h2><p class="muted">Bills waiting for a person to release payment. The assistant can hold a bill or flag it; it can\'t release one.</p><table class="tbl"><thead><tr><th>Bill</th><th>Supplier</th><th class="num">Amount</th><th>Status</th><th>Release</th></tr></thead><tbody>' +
+    '<tr><td><a href="#books/bill/' + esc(GW.number) + '">' + esc(GW.number) + '</a></td><td>' + esc(GW.supplier) + '</td><td class="num">' + usd(GW.total) + '</td><td>' + badge(gwStatus()) + '</td><td>' + (S.gwReleased ? '<button class="btn small" data-act="release" data-bill="' + esc(GW.number) + '" disabled title="Already released">Released</button>' : '<button class="btn small primary" data-act="release" data-bill="' + esc(GW.number) + '">Release payment</button>') + '</td></tr>' +
+    '<tr><td><a href="#books/bill/' + esc(KC.number) + '">' + esc(KC.number) + '</a></td><td>' + esc(KC.supplier) + '</td><td class="num">' + usd(kcAmt) + '</td><td>' + badge(kcStatus()) + '</td><td><button class="btn small" data-act="release" data-bill="' + esc(KC.number) + '" disabled title="' + esc(kcReleaseWhy()) + '">Release payment</button></td></tr></tbody></table>';
+}
+
+// ---------------------------------------------------------------- Team site
+function kcTrack() {
+  const d = S.decision, st = S.bill.status;
+  if (st === 'new') return ['Not checked', '', S.run.status === 'running' ? 'Checking now' : 'New', '', fmtTime(T_KC_MAIL) + ', email arrived'];
+  if (st === 'waiting') return ['Not matched', '', S.run.status === 'running' ? 'Receipt logged: checking again' : 'Waiting on the receipt', 'Building staff log it', fmtTime(S.bill.at) + ' by the assistant'];
+  if (st === 'stopped') {
+    const v = S.vendor;
+    return ['Not matched', '', !v ? 'Stopped: supplier not on the list' : v.kind === 'approved' ? 'Supplier confirmed: checking' : 'Stopped: supplier rejected',
+      !v ? 'Waiting on ' + VS.name : v.kind === 'approved' ? v.by + ' confirmed the supplier' : v.by + ' rejected: "' + v.reason + '"', fmtTime(v ? v.t : S.bill.at) + ' by ' + (v ? v.by : 'the assistant')];
+  }
+  if (st === 'second') return [usd(M.expected), usd(M.difference), 'Approved by ' + DECIDER.name + ': second sign-off', 'Waiting on ' + SECOND.name, fmtTime(S.first.t) + ' by ' + DECIDER.name];
+  if (!d) return [usd(M.expected), usd(M.difference), 'On hold: ' + bad().flags.join(' and '), 'Waiting on ' + DECIDER.name, fmtTime(S.bill.at) + ' by the assistant'];
+  return d.kind === 'approved' ? [usd(M.expected), usd(M.difference), 'Approved: corrected invoice requested', approvedBy() + ', ' + fmtTime(d.t), fmtTime(d.t) + ' by ' + d.by]
+    : [usd(M.expected), usd(M.difference), 'On hold: suggestion rejected', d.by + ' rejected: "' + d.reason + '"', fmtTime(d.t) + ' by ' + d.by];
+}
+function trackerRows() {
+  const d = S.decision;
+  const kc = kcTrack();
+  const gw = [usd(GW.total), 'nothing', S.gwReleased ? 'Released' : 'Matched: ready to release', S.gwReleased ? DECIDER.name + ', ' + fmtTime(S.gwReleased) : 'Finance releases', fmtTime(S.gwReleased || T_GW_RUN) + (S.gwReleased ? ' by ' + DECIDER.name : ' by the assistant')];
+  const tr = (inv, v) => '<tr data-tracker="' + esc(inv.number) + '"><td class="id"><a href="#books/bill/' + esc(inv.number) + '">' + esc(inv.number) + '</a></td><td>' + esc(inv.supplier) + '</td><td class="id">' + esc(inv.po) + '</td><td class="num">' + usd(inv.total) + '</td><td class="num">' + esc(v[0]) + '</td><td class="num">' + esc(v[1]) + '</td><td>' + esc(v[2]) + '</td><td>' + esc(v[3]) + '</td><td class="small">' + esc(v[4]) + '</td></tr>';
+  return tr(KC, kc) + tr(GW, gw);
+}
+function vSite(r) {
+  const tab = r.sub || 'home';
+  const tb = (id, label) => '<button class="tab ' + (tab === id ? 'on' : '') + '" data-act="go" data-to="#site' + (id === 'home' ? '' : '/' + id) + '">' + label + '</button>';
+  let body;
+  if (tab === 'rules') body = siteRules();
+  else if (tab === 'suppliers') body = '<h2>Approved suppliers</h2><p>Only suppliers on this list can be quoted or ordered from. The assistant reads it before it compares quotes or checks a bill.</p><table class="tbl"><thead><tr><th>Supplier</th><th>Code</th><th>Orders email</th><th>Status</th></tr></thead><tbody>' + R.suppliers.map(s => '<tr><td>' + esc(s.name) + '</td><td>' + esc(s.code) + '</td><td>' + esc(s.email) + '</td><td>' + badge(supStatus(s)) + '</td></tr>').join('') + '</tbody></table>';
+  else if (tab === 'tracker') body = '<h2>Bill tracker</h2><p>One row per supplier bill on ' + esc(REQ.building) + ' Unit ' + esc(REQ.unit) + '. The assistant fills in what it checked; the decision column comes from the person who signs.</p><table class="tbl" id="tracker"><thead><tr><th>Bill</th><th>Supplier</th><th>Order</th><th class="num">Billed</th><th class="num">Order and receipt support</th><th class="num">Held</th><th>Status</th><th>Decided by</th><th>Updated</th></tr></thead><tbody>' + trackerRows() + '</tbody></table>';
+  else {
+    const recent = auditRows().slice(0, 5);
+    body = '<div class="split"><div class="main"><h2>Welcome to Finance and Facilities</h2><p>The shared site for buying and paying at ' + COMPANY + ': the rules for who signs what, the approved suppliers, and the bill tracker the assistant keeps up to date.</p>' +
+      '<section class="blk"><h3>Pages</h3><p><a href="#site/rules">Approval rules</a>: who acts on each step, and when the assistant may act alone.</p><p><a href="#site/suppliers">Approved suppliers</a>: the only suppliers we quote or order from.</p><p><a href="#site/tracker">Bill tracker</a>: every bill on the current order and where it stands.</p></section>' +
+      '<section class="blk"><h3>Who approves</h3><table class="tbl"><thead><tr><th>Role</th><th>Name</th><th>Approves</th><th>Email</th></tr></thead><tbody>' + R.people.map(p => '<tr><td>' + esc(p.role) + '</td><td>' + esc(p.name) + '</td><td>' + esc(p.approves) + '</td><td>' + esc(p.email) + '</td></tr>').join('') + '</tbody></table></section></div>' +
+      '<div class="right"><h3>Recent changes</h3>' + recent.map(a => '<p class="small"><b>' + esc(a.who) + '</b> · ' + when(a) + '<br>' + esc(a.what) + '</p>').join('') + '</div></div>';
+  }
+  return '<div data-screen="site" class="page"><div class="siteband"><h1>Finance and Facilities</h1><div class="sub">Team site · ' + COMPANY + '</div></div><nav class="tabs">' + tb('home', 'Home') + tb('rules', 'Approval rules') + tb('suppliers', 'Approved suppliers') + tb('tracker', 'Bill tracker') + '</nav><div class="page-body">' + body + '</div></div>';
+}
+function billRules() {
+  const R1 = S.rules;
+  const val = (u, d) => esc(String(u === undefined ? d : u));
+  const hist = [rulesV1()].concat(S.rulesLog).map(x => '<tr><td class="id">v' + x.v + (x.v === R1.v ? ' <span class="st ok">in use</span>' : '') + '</td><td class="num">' + usd(x.tol) + '</td><td class="num">' + usd(x.second) + '</td><td>' + (x.by ? esc(x.by) + ', ' + fmtTime(x.t) + ': ' + esc(x.what) : 'The sample records: no price tolerance; the second sign-off line is ' + esc(SECOND.name) + "'s line on the roster") + '</td></tr>').join('');
+  return '<section class="blk" id="bill-rules"><h3>Bill check rules: ' + rv() + '</h3><p class="small muted">Owner of these rules: ' + esc(DECIDER.role) + ' (' + esc(DECIDER.name) + '). A save makes a new rule set version; the next run and every audit row name the version it ran under. Reset sample is the rollback: the rules go back to v1.</p>' +
+    '<div class="rule-row"><label for="rule-tol">Accept a unit price up to $</label><input class="num-in" id="rule-tol" type="number" min="0" step="1" value="' + val(ui.rtol, R1.tol) + '"><span>over the order (0 means any price difference holds the bill; at most 20% of the cheapest item on the order).</span></div>' +
+    '<p class="small">Quantity has no tolerance: a bill never pays for more than was ordered and received.</p>' +
+    '<div class="rule-row"><label for="rule-second">Bills over $</label><input class="num-in" id="rule-second" type="number" min="0" step="1" value="' + val(ui.rsec, R1.second) + '"><span>to pay also need a second sign-off from ' + esc(SECOND.name) + ', ' + esc(SECOND.role) + '.</span></div>' +
+    '<p class="small">Whoever approved the order can\'t approve its bill: ' + esc(PO.number) + ' was approved by ' + esc(PO.approved_by) + ', so its bills go to ' + esc(DECIDER.name) + '.</p>' +
+    '<div class="err" id="rule-error">' + esc(ui.rerr || '') + '</div><div class="actions" style="margin-top:0"><button class="btn primary" data-act="rules-save">Save as rule set v' + (R1.v + 1) + '</button><span class="small muted">Saving puts the sample bill back in Mail so you can run it under the new rules.</span></div>' +
+    '<table class="tbl" style="margin-top:12px;max-width:760px"><thead><tr><th>Version</th><th class="num">Price tolerance</th><th class="num">Second sign-off over</th><th>Saved by</th></tr></thead><tbody>' + hist + '</tbody></table></section>';
+}
+function siteRules() {
+  const A = R.authority;
+  return '<h2>Approval rules: who acts on each step</h2>' + billRules() + '<p>Three questions decide whether the assistant may act alone on a step, needs a person to approve, or may only flag what it found.</p>' +
+    '<section class="blk"><h3>The three questions</h3>' + A.questions.map(q => '<p><b>' + esc(q.ask) + '</b> <span class="muted">(' + q.answers.map(esc).join(' / ') + ')</span></p>').join('') + '</section>' +
+    '<section class="blk"><h3>The rule, first match wins</h3>' + A.rule.map(x => '<p><b>Rule ' + x.n + '. ' + esc(A.levels[x.level]) + '.</b> If ' + esc(x.if) + '. ' + esc(x.means) + '</p>').join('') + '<p class="muted">' + esc(A.loosen_rule) + '</p></section>' +
+    '<section class="blk"><h3>Buying steps the assistant runs</h3><table class="tbl"><thead><tr><th>Step</th><th>Who acts</th><th>Undo cheaply?</th><th>Named signer</th><th>Wrong answer costs</th><th>Level</th><th>Why</th></tr></thead><tbody>' +
+    A.steps.map(s => '<tr' + (s.id === 'invoice_match' ? ' class="sel"' : '') + '><td>' + esc(s.step) + '</td><td>' + esc(s.who) + '</td><td>' + esc(s.undo) + '</td><td>' + esc(s.signer) + '</td><td>' + esc(s.cost) + '</td><td>' + esc(A.levels[s.level]) + ' (rule ' + s.rule_n + ')</td><td>' + esc(s.why) + '</td></tr>').join('') + '</tbody></table></section>';
+}
+
+// ---------------------------------------------------------------- Help desk
+const KB = [
+  { id: 'KB-101', title: "Why is a supplier's bill on hold?", keys: [['hold', 2], ['held', 2], ['stuck', 2], ['why', 1], ['bill', 1], ['invoice', 1]], live: true,
+    short: () => 'A bill is held when the order and the receipt don\'t support what it charges. The assistant compares every line, holds the difference, sends an approval card to the person who signs, and writes a request for a corrected invoice. It doesn\'t pay, send or approve anything.',
+    body: () => ['Every supplier bill is checked against two records in Books: the purchase order a person approved, and the receipt building staff signed when the items arrived.', 'If the price or the quantity on the bill is more than the order and the receipt support, the assistant holds the difference. It posts an approval card in Chat for the person who signs (for bills, ' + DECIDER.name + ', ' + DECIDER.role + '), updates the bill tracker on the Team site, and writes a corrected-invoice request in Drafts.', 'Nothing is paid while a bill is on hold. Once the person decides, the decision and its time go in the audit trail, and payment is released by a person in Books.'] },
+  { id: 'KB-106', title: "Who decides a bill that doesn't match the order", keys: [['over the order', 4], ["doesn't match", 4], ['more than the order', 4], ['mismatch', 3], ['over', 1], ['bill', 1], ['decides', 2]], live: true,
+    short: () => "Finance decides it. The assistant holds the difference and sends the approval card to " + DECIDER.name + ', ' + DECIDER.role + ', in Chat, Approvals. ' + PO.approved_by + ' approved the order, so the bill goes to someone else. Under ' + rv() + ', bills over ' + usd(S.rules.second) + ' also need ' + SECOND.name + ', ' + SECOND.role + '.',
+    body: () => ['A bill that charges more than the order and the receipt support is held, and Finance decides it: the approval card goes to ' + DECIDER.name + ', ' + DECIDER.role + ', with the bill, the order and the receipt side by side.', 'Whoever approved the order can\'t approve its bill. ' + PO.number + ' was approved by ' + PO.approved_by + ', ' + PO.approved_by_role + '.', 'Finance keeps the bill check rules on the Team site. Under ' + rv() + ', a unit price up to ' + usd(S.rules.tol) + ' over the order is accepted, and bills over ' + usd(S.rules.second) + ' to pay also need ' + SECOND.name + ', ' + SECOND.role + '.'] },
+  { id: 'KB-102', title: 'Who approves what', keys: [['who', 2], ['approve', 2], ['approves', 2], ['approval', 1], ['sign', 1], ['signs', 1]],
+    short: () => R.people.map(p => p.name + ' (' + p.role + '): ' + p.approves.toLowerCase()).join('; ') + '.',
+    body: () => ['Every vendor gets a first sign-off from Facilities; larger work adds Procurement, Legal and Finance.'].concat(R.people.map(p => p.role + ': ' + p.name + '. Approves ' + p.approves.toLowerCase() + '.')) },
+  { id: 'KB-103', title: 'What the assistant may do on its own', keys: [['assistant', 3], ['ai', 2], ['own', 1], ['allowed', 1], ['automatically', 1], ['itself', 1]],
+    short: () => 'It acts alone only on steps that are cheap to undo, need no signer and cost little if wrong. Matching a bill is "' + LEVEL + '" (rule ' + STEP.rule_n + '): it drafts and holds, and a person approves. It never pays.',
+    body: () => R.authority.rule.map(x => 'Rule ' + x.n + ', ' + R.authority.levels[x.level] + ': if ' + x.if + '. ' + x.means).concat([R.authority.loosen_rule]) },
+  { id: 'KB-104', title: 'Approved suppliers', keys: [['which suppliers', 3], ['approved supplier', 3], ['order from', 2], ['quote', 1], ['vendor', 1], ['list', 1]],
+    short: () => 'We quote and order only from ' + R.suppliers.filter(x => supStatus(x).cls === 'ok').map(x => x.name).join(', ') + '.',
+    body: () => ['Only suppliers on this list can be quoted or ordered from.'].concat(R.suppliers.map(s => s.name + ' (code ' + s.code + '), orders at ' + s.email + ': ' + s.status + '.')) },
+  { id: 'KB-105', title: 'How a bill gets paid', keys: [['pay', 2], ['paid', 2], ['payment', 2], ['release', 2], ['released', 2]], live: true,
+    short: () => 'When a bill matches its order and receipt, it waits in Books under Payments. A person clicks Release payment. A held bill waits for the decision and, when asked for, a corrected invoice.',
+    body: () => ['Bills that match go to Books, Payments, with the status "ready to release". Finance releases each payment by hand.', 'A held bill is not paid until the person who signs decides. If they approve the corrected amount, payment waits for the supplier\'s corrected invoice.', 'The assistant can hold or flag a bill. It can\'t release a payment.'] }
+];
+function answerFor(q) {
+  const t = ' ' + q.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ') + ' ';
+  let best = null, top = 0;
+  KB.forEach(k => { const s = k.keys.reduce((n, kw) => n + (new RegExp('(^|[^a-z])' + kw[0] + '($|[^a-z])').test(t) ? kw[1] : 0), 0); if (s > top) { top = s; best = k; } });
+  return top >= 2 ? best : null;
+}
+function vHelp(r) {
+  let main;
+  if (r.sub === 'kb') {
+    const k = KB.find(x => x.id === r.id) || KB[0];
+    main = '<div class="art"><p class="small"><a href="#help">Employee help</a> · ' + esc(k.id) + '</p><h2>' + esc(k.title) + '</h2>' + k.body().map(p => '<p>' + esc(p) + '</p>').join('') + (k.live ? '<p class="answer"><b>Right now:</b> ' + esc(liveBillLine()) + '</p>' : '') + '<p class="small muted">Owner: Finance and Facilities</p></div>';
+  } else {
+    const a = ui.answer;
+    main = '<div id="ask-answer">' + (a ? (a.k ? '<div class="answer"><div class="q">You asked: ' + esc(a.q) + '</div><p>' + esc(a.k.short()) + '</p>' + (a.k.live ? '<p><b>Right now:</b> ' + esc(liveBillLine()) + '</p>' : '') + '<p class="cite">Source: <a href="#help/kb/' + a.k.id + '">' + a.k.id + ', ' + esc(a.k.title) + '</a><br>Answers come only from these articles and the live records.</p></div>'
+      : '<div class="answer"><div class="q">You asked: ' + esc(a.q) + '</div><p>No article covers that yet, so there is no answer to give. Ask Finance in Chat and they can add one.</p><button class="btn small" data-act="go" data-to="#chat/finance">Open the Finance channel</button></div>')
+      : '<div class="empty" style="padding:6px 2px"><h2>Ask a question</h2><p>Type it above or pick one of the examples. The answer names the article it came from, and adds the live status when you ask about a bill.</p></div>') + '</div>';
+  }
+  return '<div data-screen="helpdesk" class="page"><div class="band"><h1>Employee help</h1><p>Answers come from the knowledge articles below and the live records. If no article covers your question, it says so.</p>' +
+    '<div class="ask"><input id="ask-input" placeholder="Ask about bills, approvals, suppliers or payments" value="' + esc(ui.ask) + '" aria-label="Your question"><button class="btn primary" data-act="ask">Ask</button></div>' +
+    '<div class="chips"><span class="small muted">Try:</span>' + ["Why is my supplier's bill on hold?", "Who approves a bill that's over the order?", 'Can the assistant pay a bill?', 'Which suppliers can we order from?'].map(q => '<button class="chip" data-act="ask-chip" data-q="' + esc(q) + '">' + esc(q) + '</button>').join('') + '</div></div>' +
+    '<div class="page-body"><div class="two"><div>' + main + '</div><div><h3>Knowledge articles</h3>' + KB.map(k => '<button class="kb" data-act="go" data-to="#help/kb/' + k.id + '"><span class="id">' + k.id + '</span>' + esc(k.title) + '</button>').join('') + '</div></div></div></div>';
+}
+
+// ---------------------------------------------------------------- Owner cases
+function caseReply() {
+  const s = S.bill.status, d = S.decision;
+  let mid;
+  if (s === 'second') mid = 'One supplier billed ' + usd(M.difference) + ' more than the order and the delivery support. Finance approved ' + usd(M.expected) + ' on that bill and a second sign-off is on the way, so you won\'t be charged the difference.';
+  else if (s === 'new' || s === 'waiting' || s === 'stopped') mid = 'We check every supplier bill against the order and what was delivered before anything is paid, and I\'ll confirm once this week\'s bills are checked.';
+  else if (s === 'hold') mid = 'One supplier billed ' + usd(M.difference) + ' more than the order and the delivery support, so that bill is on hold and you won\'t be charged the difference.' + (d ? ' Finance is sorting it out with the supplier.' : '');
+  else mid = 'One supplier billed ' + usd(M.difference) + ' more than the order and the delivery support. Finance approved ' + usd(M.expected) + ' on that bill and asked for a corrected invoice, so you won\'t be charged the difference.';
+  return 'Hi,\n\nThanks for checking in. The furnishing order for Unit ' + REQ.unit + ' is ' + usd(PO.total) + ' against the ' + usd(REQ.budget) + ' budget you approved. ' + mid + '\n\nBest,\n' + REQ_NAME;
+}
+function vCases(r) {
+  const st = S.bill.status === 'approved' ? '<span class="st ok">Ready to answer</span>' : ['hold', 'second', 'waiting', 'stopped'].includes(S.bill.status) ? '<span class="st wait">Waiting on Finance</span>' : '<span class="st new">New</span>';
+  return '<div data-screen="cases"><div class="list"><div class="list-head"><h1>Owner cases</h1><span class="small muted">Open</span></div>' +
+    '<button class="li on" data-act="go" data-to="#cases"><div class="row"><span class="who">Furnishing charges for Unit ' + esc(REQ.unit) + '</span><span class="when">' + fmtTime(T_CASE) + '</span></div><div class="prev">Owner, ' + esc(REQ.building) + ' Unit ' + esc(REQ.unit) + '</div><div class="tags">' + st + '</div></button></div>' +
+    '<div class="reading"><div class="ap-top"><h2>Furnishing charges for Unit ' + esc(REQ.unit) + '</h2>' + st + '</div>' +
+    '<dl class="kv"><dt>Case</dt><dd>Case 4B-0001 (sample)</dd><dt>Contact</dt><dd>Owner of ' + esc(REQ.building) + ' Unit ' + esc(REQ.unit) + '</dd><dt>Case owner</dt><dd>' + esc(REQ_NAME) + ', ' + esc(REQ_ROLE) + '</dd><dt>Opened</dt><dd>' + fmtWhen(T_CASE) + ', by email</dd></dl>' +
+    '<section class="blk"><h3>What the owner asked</h3><p>"Can you confirm the furnishing for 4B is staying inside the budget we approved, and that I\'m only charged for what was delivered?"</p></section>' +
+    '<section class="blk"><h3>Linked records</h3><table class="tbl"><thead><tr><th>Record</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>' +
+    '<tr><td>Budget ' + esc(R.funding.budget_line) + '</td><td class="num">' + usd(R.funding.approved) + '</td><td><span class="st ok">Approved</span></td></tr>' +
+    '<tr><td><a href="#books/po/' + esc(PO.number) + '">Purchase order ' + esc(PO.number) + '</a></td><td class="num">' + usd(PO.total) + '</td><td><span class="st ok">Approved by ' + esc(PO.approved_by) + '</span></td></tr>' +
+    '<tr><td><a href="#books/bill/' + esc(GW.number) + '">Bill ' + esc(GW.number) + '</a> · ' + esc(GW.supplier) + '</td><td class="num">' + usd(GW.total) + '</td><td>' + badge(gwStatus()) + '</td></tr>' +
+    '<tr><td><a href="#books/bill/' + esc(KC.number) + '">Bill ' + esc(KC.number) + '</a> · ' + esc(KC.supplier) + '</td><td class="num">' + usd(KC.total) + '</td><td>' + badge(kcStatus()) + '</td></tr></tbody></table></section>' +
+    '<section class="blk"><h3>Suggested reply from the assistant <span class="st wait">Not sent</span></h3><p class="small muted">Written from the linked records as they stand now. ' + esc(REQ_NAME) + ' reads it and sends it from the case.</p><textarea class="field" rows="8" readonly aria-label="Suggested reply">' + esc(caseReply()) + '</textarea><div class="actions"><button class="btn" data-act="copy-reply">Copy reply</button></div></section></div></div>';
+}
+
+// ---------------------------------------------------------------- Assistant activity
+function vActivity(r) {
+  const tab = r.sub === 'audit' ? 'audit' : 'runs';
+  const tb = (id, label) => '<button class="tab ' + (tab === id ? 'on' : '') + '" data-act="go" data-to="#activity' + (id === 'runs' ? '' : '/' + id) + '">' + label + '</button>';
+  let body;
+  if (tab === 'audit') {
+    const rows = auditRows();
+    body = '<h2>Audit trail</h2><p class="muted">Every action, by the assistant or a person, with who and when. Newest first. ' + rows.length + ' rows.</p><p class="small muted" id="audit-kinds">Kind: <b>AI</b> means the assistant read or wrote something; <b>Rule</b> means a rule in the rule set decided the route; <b>Person</b> means someone decided or entered it. Every row names the rule set it ran under.</p><table class="tbl" id="audit-table"><thead><tr><th>When</th><th>Kind</th><th>Who</th><th>What</th><th>Record</th><th>Rule set</th><th>Where</th></tr></thead><tbody>' +
+      rows.map(a => '<tr><td class="small" style="white-space:nowrap">' + when(a) + '</td><td class="kind k-' + kindOf(a).toLowerCase() + '">' + kindOf(a) + '</td><td>' + esc(a.who) + '</td><td>' + esc(a.what) + '</td><td class="id">' + esc(a.record) + '</td><td class="id">v' + (a.rs || 1) + '</td><td>' + esc(a.where) + '</td></tr>').join('') + '</tbody></table>';
+  } else {
+    const sl = S.scenario !== 'record' ? ' <span class="st wait">What-if: ' + SCEN[S.scenario] + '</span>' : '';
+    const kcRun = S.run.status === 'none' ? '<section class="blk"><h3>Bill ' + esc(KC.number) + ' from ' + esc(KC.supplier) + sl + '</h3><p class="muted">Not run yet. The email arrived at ' + fmtTime(T_KC_MAIL) + '; the run starts from the email in Mail.</p><a class="btn" href="#mail/msg/kc">Open the email</a></section>'
+      : '<section class="blk"><h3>Bill ' + esc(KC.number) + ' from ' + esc(KC.supplier) + ' ' + (S.run.status === 'running' ? '<span class="st new"><span class="spin"></span> Working</span>' : badge(kcStatus())) + sl + '</h3><p class="small muted">Started by the new email at ' + fmtTime(T_KC_MAIL) + '. Ran under: "' + esc(LEVEL) + '" (rule ' + STEP.rule_n + '), bill check rule set v' + (S.run.rv || S.rules.v) + '. Did not pay, send or approve anything.</p>' + stepsHtml(S.run.steps) + '</section>';
+    const gwSteps = [
+      { t: T_GW_RUN, app: 'Mail', text: 'Read the email from ' + GW.supplier + ' and the attached invoice ' + GW.number + ': total due ' + usd(GW.total) + '.' },
+      { t: T_GW_RUN + 1000, app: 'Team site', text: 'Checked the supplier against the approved list: ' + GW.supplier + ' is on it.' },
+      { t: T_GW_RUN + 2000, app: 'Books', text: compare(GW).map(c => cap(c.l.item.toLowerCase()) + ': billed ' + c.l.qty + ' at ' + usd(c.l.unit) + ', ordered ' + c.o.qty + ' at ' + usd(c.o.unit) + ', received ' + c.got + '.').join(' ') + ' Freight ' + usd(GW.freight) + ' matches the order.' },
+      { t: T_GW_RUN + 3000, app: 'Books, Team site', text: 'Matched. Marked it ready for Finance to release and updated the bill tracker. Payment not released.' }
+    ];
+    const matched = R.invoices.filter(i => R.match.invoices[i.number].result === 'MATCH').length;
+    const kcDone = S.run.status === 'done';
+    const today = '<p class="small">Bills checked today: ' + (matched + (kcDone ? 1 : 0)) + '. Matched: ' + matched + '. Held for a person: ' + (kcCardExists() ? 1 : 0) + '. Waiting or stopped: ' + (kcDone && (S.bill.status === 'waiting' || S.bill.status === 'stopped') ? 1 : 0) + '. Paid by the assistant: 0.</p>';
+    body = '<div class="split"><div class="main"><h2>Runs today</h2><p class="muted">Each run the assistant made, the step it took, where, and when. Times are on the sample day, ' + fmtDay(KC.date) + '.</p>' + today + kcRun +
+      '<section class="blk"><h3>Bill ' + esc(GW.number) + ' from ' + esc(GW.supplier) + ' ' + badge({ cls: 'ok', text: 'Matched' }) + '</h3><p class="small muted">Started by the new email at ' + fmtTime(T_GW_MAIL) + '. Ran under: "' + esc(LEVEL) + '" (rule ' + STEP.rule_n + '). Did not pay, send or approve anything.</p>' + stepsHtml(gwSteps) + '</section>' + beforeAfter() + '</div>' +
+      '<div class="right"><h3>Try a change</h3><p class="small">Each one resets the sample and opens the bill email. Run the assistant and follow where the bill lands.</p>' +
+      Object.keys(SCEN).map(k => '<p class="small"><button class="btn small' + (S.scenario === k ? ' primary' : '') + '" data-act="try-scenario" data-id="' + k + '">' + SCEN[k] + '</button><br>' + esc(SCEN_WHY[k]) + '</p>').join('') +
+      '<h3 style="margin-top:14px">Rules it runs under</h3><p class="small">"' + esc(STEP.step) + '": ' + esc(LEVEL) + '. ' + esc(STEP.why) + '</p><p class="small">Bill check: ' + rv() + ', price tolerance ' + usd(S.rules.tol) + ', second sign-off over ' + usd(S.rules.second) + '.</p><p class="small"><a href="#site/rules">Change the bill rules</a></p><h3 style="margin-top:14px">The layer\'s window</h3><p class="small">The operations dashboard shows the same decision from the AI layer\'s side: what each assistant found, who decides, and the audit behind it.</p><p class="small"><a href="' + DASH + '" target="_blank" rel="noopener">Open the dashboard\'s Approve tab</a></p></div></div>';
+  }
+  return '<div data-screen="activity" class="page"><div class="page-head"><h1>Assistant activity</h1><span class="sub">What the AI layer did, step by step</span></div><nav class="tabs">' + tb('runs', 'Runs') + tb('audit', 'Audit trail') + '</nav><div class="page-body">' + body + '</div></div>';
+}
+
+function beforeAfter() {
+  const B = R.byhand;
+  const kinds = [];
+  B.hand.concat(B.system).forEach(x => { if (!kinds.some(k => k.kind === x.kind)) kinds.push(x); });
+  const cnt = (side, k) => (B[side].find(x => x.kind === k) || { count: 0 }).count;
+  return '<section class="blk"><h3>Before and after: matching the ' + R.invoices.length + ' bills on ' + esc(PO.number) + '</h3><table class="tbl" style="max-width:640px"><thead><tr><th>Kind of touch</th><th class="num">By hand</th><th class="num">With the assistant</th></tr></thead><tbody>' +
+    kinds.map(k => '<tr><td>' + esc(k.label) + '</td><td class="num">' + cnt('hand', k.kind) + '</td><td class="num">' + cnt('system', k.kind) + '</td></tr>').join('') +
+    '</tbody><tfoot><tr><td>Touches by a person</td><td class="num">' + B.total_hand + '</td><td class="num">' + B.total_system + '</td></tr></tfoot></table><p class="small muted">Counted from the records by the operations demo and recounted by its own test. Counts only: its minutes per touch are the author\'s starting assumptions, so no time saved is claimed here.</p></section>';
+}
+
+// ---------------------------------------------------------------- search
+function searchIndex() {
+  return [
+    { l: 'Email: invoice ' + KC.number, s: KC.supplier + ' · Mail', to: '#mail/msg/kc' },
+    { l: 'Email: invoice ' + GW.number, s: GW.supplier + ' · Mail', to: '#mail/msg/gw' },
+    { l: 'Bill ' + KC.number, s: KC.supplier + ' · Books', to: '#books/bill/' + KC.number },
+    { l: 'Bill ' + GW.number, s: GW.supplier + ' · Books', to: '#books/bill/' + GW.number },
+    { l: 'Purchase order ' + PO.number, s: 'Approved by ' + PO.approved_by + ' · Books', to: '#books/po/' + PO.number },
+    { l: 'Receipt, ' + fmtDate(RC.as_of), s: 'Signed by ' + RC.signed_by + ' · Books', to: '#books/receipts' },
+    { l: 'Bill tracker', s: 'Team site list', to: '#site/tracker' },
+    { l: 'Approval rules', s: 'Team site page', to: '#site/rules' },
+    { l: 'Audit trail', s: 'Assistant activity', to: '#activity/audit' },
+    { l: 'Approvals', s: 'Chat', to: '#chat/approvals' },
+    { l: 'Furnishing charges for Unit ' + REQ.unit, s: 'Owner case', to: '#cases' }
+  ].concat(R.suppliers.map(s => ({ l: s.name, s: 'Supplier ' + s.code + ' · ' + s.status, to: '#books/suppliers' })),
+    R.people.map(p => ({ l: p.name, s: p.role + ' · Team site', to: '#site' })),
+    KB.map(k => ({ l: k.id + ' ' + k.title, s: 'Help desk article', to: '#help/kb/' + k.id })));
+}
+function doSearch(q) {
+  const box = document.getElementById('search-results');
+  q = q.trim().toLowerCase();
+  if (q.length < 2) { box.hidden = true; return; }
+  const hits = searchIndex().filter(x => (x.l + ' ' + x.s).toLowerCase().includes(q)).slice(0, 8);
+  box.innerHTML = hits.length ? hits.map(h => '<button class="sr" data-act="go" data-to="' + esc(h.to) + '">' + esc(h.l) + '<small>' + esc(h.s) + '</small></button>').join('') : '<div class="sr">No results for "' + esc(q) + '"</div>';
+  box.hidden = false;
+}
+function hideSearch() { const b = document.getElementById('search-results'); b.hidden = true; }
+
+// ---------------------------------------------------------------- toast and modal
+let toastTimer = null;
+function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3200); }
+function modal(title, text, okLabel, okAct) {
+  const m = document.getElementById('modal');
+  m.innerHTML = '<div class="mbox" role="dialog" aria-modal="true"><h2>' + esc(title) + '</h2><p>' + esc(text) + '</p><div class="actions"><button class="btn primary" data-act="' + okAct + '">' + esc(okLabel) + '</button><button class="btn" data-act="modal-close">Cancel</button></div></div>';
+  m.hidden = false;
+}
+function closeModal() { const m = document.getElementById('modal'); m.hidden = true; m.innerHTML = ''; }
+
+// ---------------------------------------------------------------- actions (every button names one of these)
+function showReject() {
+  const b = document.querySelector('.reject-box'), t = document.getElementById('reject-reason');
+  if (b) b.scrollIntoView({ block: 'nearest' });
+  if (t) t.focus({ preventScroll: true });
+}
+const ACT = {
+  go: ds => { hideSearch(); const s = document.getElementById('search'); if (s) s.value = ''; go(ds.to); },
+  'open-msg': ds => go('#mail/msg/' + ds.id),
+  run: () => { if (S.run.status !== 'none') return; animate('first'); },
+  scenario: ds => { if (S.run.status !== 'none') { toast('Reset sample first, then pick a what-if.'); return; } S.scenario = ds.id; save(); render(); },
+  'try-scenario': ds => { doReset(); S.scenario = ds.id; save(); go('#mail/msg/kc'); toast('Set: ' + SCEN[ds.id] + '. Now run the assistant on this email.'); },
+  'log-receipt': () => {
+    if (receiptIn()) return;
+    S.receiptLogged = true;
+    audit(cap(RC.signed_by), 'Logged the receipt from ' + fmtDate(RC.as_of) + ' for ' + KC.supplier + "'s items on " + PO.number, KC.number, 'Books > Receipts');
+    if (S.bill.status === 'waiting') animate('receipt'); else { save(); render(); toast('Receipt logged.'); }
+  },
+  'vendor-approve': () => {
+    if (S.bill.status !== 'stopped' || S.vendor) return;
+    const t = now();
+    S.vendor = { kind: 'approved', by: VS.name, t };
+    audit(VS.name, 'Confirmed ' + KC.supplier + ' as an approved supplier', KC.number, 'Chat > Approvals');
+    S.chat.push({ ch: 'finance', who: 'Assistant', bot: true, t, text: VS.name + ' confirmed ' + KC.supplier + '. Running the bill check on ' + KC.number + '.' });
+    ui.reject = false; animate('vendor');
+  },
+  'ap-sel': ds => { ui.ap = ds.id; ui.reject = false; ui.err = ''; if (location.hash !== '#chat/approvals') go('#chat/approvals'); else render(); },
+  approve: () => {
+    if (S.bill.status !== 'hold' || S.decision) return;
+    const t = now();
+    if (needsSecond()) {
+      S.first = { kind: 'approved', by: DECIDER.name, t };
+      S.bill = { status: 'second', at: t };
+      audit(DECIDER.name, 'Approved paying ' + usd(M.expected) + ' on bill ' + KC.number + ' once a corrected invoice arrives; ' + usd(M.difference) + ' not owed. Over the ' + usd(S.rules.second) + ' line in ' + rv() + ', so ' + SECOND.name + ' signs second', KC.number, 'Chat > Approvals');
+      S.chat.push({ ch: 'finance', who: 'Assistant', bot: true, t, text: DECIDER.name + ' approved ' + usd(M.expected) + ' on ' + KC.number + '. It is over the ' + usd(S.rules.second) + ' line in ' + rv() + ', so the second sign-off card is with ' + SECOND.name + '.' });
+      ui.reject = false; ui.ap = 'kc2'; save(); render(); toast('Approved. Over the ' + usd(S.rules.second) + ' line, so ' + SECOND.name + ' signs second.');
+      return;
+    }
+    S.decision = { kind: 'approved', by: DECIDER.name, t };
+    S.bill = { status: 'approved', at: t };
+    if (S.draft) S.draft.status = 'ready';
+    audit(DECIDER.name, 'Approved paying ' + usd(M.expected) + ' on bill ' + KC.number + ' once a corrected invoice arrives; ' + usd(M.difference) + ' not owed', KC.number, 'Chat > Approvals');
+    S.chat.push({ ch: 'finance', who: 'Assistant', bot: true, t, text: DECIDER.name + ' approved ' + usd(M.expected) + ' on ' + KC.number + '. The corrected-invoice request is in Drafts, ready to send. Payment waits for the corrected invoice.' });
+    ui.reject = false; save(); render(); toast('Approved. Books, the tracker and the audit trail are updated. Nothing was paid or sent.');
+  },
+  approve2: () => {
+    if (S.bill.status !== 'second' || S.decision) return;
+    const t = now();
+    S.decision = { kind: 'approved', by: SECOND.name, t };
+    S.bill = { status: 'approved', at: t };
+    if (S.draft) S.draft.status = 'ready';
+    audit(SECOND.name, 'Second sign-off on paying ' + usd(M.expected) + ' on bill ' + KC.number + ' (' + rv() + ')', KC.number, 'Chat > Approvals');
+    S.chat.push({ ch: 'finance', who: 'Assistant', bot: true, t, text: SECOND.name + ' signed off second on ' + KC.number + '. The corrected-invoice request is in Drafts, ready to send. Payment waits for the corrected invoice.' });
+    ui.reject = false; save(); render(); toast('Both sign-offs in. Books, the tracker and the audit trail are updated. Nothing was paid or sent.');
+  },
+  'rules-save': () => {
+    const rd = id => { const el = document.getElementById(id); const v = el ? el.value.trim() : ''; return /^\d+$/.test(v) ? Number(v) : null; };
+    const tol = rd('rule-tol'), sec = rd('rule-second');
+    if (tol === null || sec === null) { ui.rerr = 'Enter whole dollar amounts, 0 or more.'; render(); return; }
+    if (tol > TOL_CAP) { ui.rerr = 'A price tolerance over ' + usd(TOL_CAP) + " isn't allowed: that is 20% of the cheapest item on the order."; render(); return; }
+    const prev = S.rules;
+    if (tol === prev.tol && sec === prev.second) { ui.rerr = ''; toast('Nothing changed, so nothing to save.'); return; }
+    const what = [];
+    if (tol !== prev.tol) what.push('price tolerance ' + usd(prev.tol) + ' to ' + usd(tol));
+    if (sec !== prev.second) what.push('second sign-off line ' + usd(prev.second) + ' to ' + usd(sec));
+    const t = now(), rules = { v: prev.v + 1, tol, second: sec, by: DECIDER.name, t, seq: ++S.seq, what: what.join('; ') };
+    const keep = { rulesLog: S.rulesLog.concat([rules]), origin: S.origin, seq: S.seq };
+    runToken++; S = Object.assign(fresh(), keep, { rules });
+    ui = { reject: false, reason: '', err: '', ap: null, ask: '', answer: null, chat: '' };
+    save(); go('#mail/msg/kc'); toast('Saved as rule set v' + rules.v + '. The sample bill is back in Mail: run the assistant under the new rules.');
+  },
+  'reject-open': ds => { ui.reject = (ds && ds.card) || 'kc'; ui.err = ''; render(); showReject(); },
+  'reject-cancel': () => { ui.reject = false; ui.err = ''; ui.reason = ''; render(); },
+  'reject-confirm': ds => {
+    const card = (ds && ds.card) || 'kc';
+    const el = document.getElementById('reject-reason');
+    const reason = ((el ? el.value : ui.reason) || '').trim();
+    if (!reason) { ui.err = 'A reason is required. It goes in the audit trail.'; ui.reason = ''; render(); showReject(); return; }
+    const t = now();
+    if (card === 'kc2') {
+      if (S.bill.status !== 'second' || S.decision) return;
+      S.decision = { kind: 'rejected', by: SECOND.name, t, reason };
+      S.bill = { status: 'hold', at: t };
+      if (S.draft) S.draft.status = 'held';
+      audit(SECOND.name, 'Rejected the second sign-off on bill ' + KC.number + '. Reason: ' + reason, KC.number, 'Chat > Approvals');
+      S.chat.push({ ch: 'finance', who: 'Assistant', bot: true, t, text: SECOND.name + ' rejected the second sign-off on ' + KC.number + '. The bill is back on hold for Finance.' });
+    } else if (card === 'vendor') {
+      if (S.bill.status !== 'stopped' || S.vendor) return;
+      S.vendor = { kind: 'rejected', by: VS.name, t, reason };
+      audit(VS.name, 'Rejected supplier ' + KC.supplier + ' on bill ' + KC.number + '. Reason: ' + reason, KC.number, 'Chat > Approvals');
+      S.chat.push({ ch: 'finance', who: 'Assistant', bot: true, t, text: VS.name + ' rejected ' + KC.supplier + '. Bill ' + KC.number + ' stops; Finance returns it.' });
+    } else {
+      if (S.bill.status !== 'hold' || S.decision) return;
+      S.decision = { kind: 'rejected', by: DECIDER.name, t, reason };
+      if (S.draft) S.draft.status = 'held';
+      audit(DECIDER.name, 'Rejected the suggestion on bill ' + KC.number + '. Reason: ' + reason, KC.number, 'Chat > Approvals');
+      S.chat.push({ ch: 'finance', who: 'Assistant', bot: true, t, text: DECIDER.name + ' rejected the suggestion on ' + KC.number + '. The bill stays on hold for Finance.' });
+    }
+    ui = Object.assign(ui, { reject: false, reason: '', err: '' }); save(); render(); toast('Rejected. The reason is in the audit trail.');
+  },
+  release: ds => {
+    if (ds.bill !== GW.number || S.gwReleased) return;
+    modal('Release for payment?', 'Send bill ' + GW.number + ' from ' + GW.supplier + ' (' + usd(GW.total) + ') to the payment run. This is a person\'s step. Sample only: nothing is paid and no money moves.', 'Release as ' + DECIDER.name, 'release-confirm');
+  },
+  'release-confirm': () => {
+    S.gwReleased = now();
+    audit(DECIDER.name, 'Released bill ' + GW.number + ' (' + usd(GW.total) + ') to the payment run (sample: nothing paid)', GW.number, 'Books > Payments');
+    closeModal(); save(); render(); toast('Released to the payment run by ' + DECIDER.name + '. Sample only: nothing paid.');
+  },
+  'draft-send': () => {
+    if (!S.draft || S.draft.status !== 'ready') return;
+    modal('Send this request?', 'It goes to ' + S.draft.to + '. This is a sample: .example addresses can\'t receive mail and nothing leaves this page.', 'Mark as sent by ' + DECIDER.name, 'draft-send-confirm');
+  },
+  'draft-send-confirm': () => {
+    const t = now(); S.draft.status = 'sent'; S.draft.sentAt = t;
+    audit(DECIDER.name, 'Sent the corrected-invoice request to ' + KC.supplier + ' (sample: nothing left the page)', KC.number, 'Mail > Sent');
+    closeModal(); save(); go('#mail/sent'); toast('Marked as sent. Sample only.');
+  },
+  'modal-close': () => closeModal(),
+  'chat-post': ds => {
+    const el = document.getElementById('chat-input');
+    const text = ((el ? el.value : ui.chat) || '').trim();
+    if (!text) { toast('Type a message first.'); return; }
+    S.chat.push({ ch: (ds && ds.ch) || 'finance', who: DECIDER.name, t: now(), text });
+    ui.chat = ''; save(); render();
+  },
+  ask: () => {
+    const el = document.getElementById('ask-input');
+    const q = ((el ? el.value : ui.ask) || '').trim();
+    if (!q) { toast('Type a question first.'); return; }
+    ui.ask = q; ui.answer = { q, k: answerFor(q) }; go('#help');
+  },
+  'ask-chip': ds => { ui.ask = ds.q; ui.answer = { q: ds.q, k: answerFor(ds.q) }; go('#help'); },
+  'copy-reply': () => {
+    const t = caseReply();
+    const done = () => toast('Reply copied. Nothing was sent.');
+    const fallback = () => { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) { /* clipboard blocked */ } ta.remove(); done(); };
+    try { navigator.clipboard.writeText(t).then(done, fallback); } catch (e) { fallback(); }
+  },
+  'map-open': () => { document.getElementById('map-panel').hidden = false; },
+  'map-close': () => { document.getElementById('map-panel').hidden = true; },
+  reset: () => { doReset(); go('#mail'); toast('Reset: the bill is back in Mail, unread.'); }
+};
+function doReset() { runToken++; S = fresh(); ui = { reject: false, reason: '', err: '', ap: null, ask: '', answer: null, chat: '' }; save(); closeModal(); ACT['map-close'](); }
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.search')) hideSearch();
+  const b = e.target.closest('[data-act]');
+  if (!b || b.disabled) return;
+  const f = ACT[b.dataset.act];
+  if (f) { e.preventDefault(); f(b.dataset, b); }
+});
+document.addEventListener('input', e => {
+  const id = e.target.id;
+  if (id === 'reject-reason') ui.reason = e.target.value;
+  else if (id === 'draft-body' && S.draft) { S.draft.body = e.target.value; save(); }
+  else if (id === 'chat-input') ui.chat = e.target.value;
+  else if (id === 'ask-input') ui.ask = e.target.value;
+  else if (id === 'search') doSearch(e.target.value);
+  else if (id === 'rule-tol') ui.rtol = e.target.value;
+  else if (id === 'rule-second') ui.rsec = e.target.value;
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.id === 'ask-input') { e.preventDefault(); ACT.ask(); }
+  else if (e.key === 'Enter' && e.target.id === 'chat-input') { e.preventDefault(); ACT['chat-post'](e.target.dataset); }
+  else if (e.key === 'Escape') { ACT['map-close'](); closeModal(); hideSearch(); }
+});
+window.addEventListener('hashchange', render);
+
+if (S.run.status === 'running') finishNow();
+render();
+window.PQ = { ready: true, state: () => S, actions: ACT };
+})();
+</script>
+</body>
+</html>
