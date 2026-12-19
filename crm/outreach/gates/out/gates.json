@@ -1,0 +1,3515 @@
+{
+ "status_date": "2026-11-12",
+ "rep": "Rafael Ibarra",
+ "start": {
+  "rule_file": "CLAUDE.md",
+  "rule_quote": "Drafts only. A named person reviews and sends every email.",
+  "send_note": "The script picks who gets which email on which day and fills it in; the rep reads it and sends it. No email tool is connected.",
+  "agree": true,
+  "due": [
+   {
+    "lead": "P11",
+    "owner": "Robert Ashcombe",
+    "action": "Call about the proposal",
+    "due": "2026-10-27",
+    "late_days": 16,
+    "rule": "R4"
+   },
+   {
+    "lead": "P06",
+    "owner": "Elena Vasquez",
+    "action": "Call, try 2 (email is off: it bounced)",
+    "due": "2026-11-05",
+    "late_days": 7,
+    "rule": "R6"
+   },
+   {
+    "lead": "P05",
+    "owner": "Daniel Okafor",
+    "action": "Send what they asked for: the takeover checklist",
+    "due": "2026-11-09",
+    "late_days": 3,
+    "rule": "R2"
+   },
+   {
+    "lead": "P07",
+    "owner": "Harold Kim",
+    "action": "Send what they asked for: the association checklist",
+    "due": "2026-11-09",
+    "late_days": 3,
+    "rule": "R2"
+   },
+   {
+    "lead": "P08",
+    "owner": "Wendy Abernathy",
+    "action": "Set the walk-through date",
+    "due": "2026-11-12",
+    "late_days": 0,
+    "rule": "R3"
+   },
+   {
+    "lead": "P01",
+    "owner": "Marcus Delgado",
+    "action": "First call, and campaign email 1 the same day",
+    "due": "2026-11-13",
+    "late_days": 0,
+    "rule": "R7"
+   },
+   {
+    "lead": "P03",
+    "owner": "Tomas Lindqvist",
+    "action": "First call, calls only: no email on file",
+    "due": "2026-11-13",
+    "late_days": 0,
+    "rule": "R7"
+   },
+   {
+    "lead": "P09",
+    "owner": "Samuel Ortega",
+    "action": "Send what they asked for: a proposal",
+    "due": "2026-11-13",
+    "late_days": 0,
+    "rule": "R2"
+   },
+   {
+    "lead": "P10",
+    "owner": "Mei Tanaka",
+    "action": "Confirm the walk-through on 2026-11-14",
+    "due": "2026-11-13",
+    "late_days": 0,
+    "rule": "R3"
+   },
+   {
+    "lead": "P12",
+    "owner": "Linda Okonkwo",
+    "action": "Send what they asked for: answers on the fee for 4 units",
+    "due": "2026-11-13",
+    "late_days": 0,
+    "rule": "R2"
+   },
+   {
+    "lead": "P02",
+    "owner": "Priya Raman",
+    "action": "First call, and campaign email 1 the same day",
+    "due": "2026-11-14",
+    "late_days": 0,
+    "rule": "R7"
+   },
+   {
+    "lead": "P04",
+    "owner": "Grace Achebe",
+    "action": "Confirm the walk-through on 2026-11-15",
+    "due": "2026-11-14",
+    "late_days": 0,
+    "rule": "R3"
+   },
+   {
+    "lead": "P14",
+    "owner": "Carmen Ruiz",
+    "action": "Review the agreement together",
+    "due": "2026-11-16",
+    "late_days": 0,
+    "rule": "R5"
+   }
+  ],
+  "late": 4,
+  "due_14": 13,
+  "report": {
+   "current": {
+    "status_date": "2026-11-12",
+    "owners": 2,
+    "drafts": 8,
+    "newest_message": {
+     "id": "M-04",
+     "date": "2026-11-11"
+    },
+    "newest_bounce": "2026-11-03",
+    "newest_lesson": "2026-11-05"
+   },
+   "narrowest": {
+    "gate": "record",
+    "name": "Still the owner?",
+    "passed": 4,
+    "reached": 8,
+    "leads": [
+     "P01",
+     "P02"
+    ],
+    "move": {
+     "what": "add the co-owner to the CRM, or note why the email goes to one owner",
+     "who": "Rafael Ibarra",
+     "due": "2026-11-13",
+     "lead": "P02"
+    }
+   },
+   "waiting": {
+    "held": 8,
+    "who": "Rafael Ibarra",
+    "flags": [
+     {
+      "kind": "REPLY_NOT_IN_LOG",
+      "lead": "P11",
+      "who": "Rafael Ibarra",
+      "due": "2026-11-12"
+     },
+     {
+      "kind": "CO_OWNER_NOT_IN_CRM",
+      "lead": "P02",
+      "who": "Rafael Ibarra",
+      "due": "2026-11-13"
+     }
+    ]
+   },
+   "lookahead": {
+    "due_14": 13,
+    "late": 4,
+    "first": {
+     "lead": "P11",
+     "owner": "Robert Ashcombe",
+     "action": "Call about the proposal",
+     "due": "2026-10-27",
+     "late_days": 16,
+     "rule": "R4"
+    }
+   },
+   "learning": {
+    "kinds": 3,
+    "repeats": 2,
+    "without_check": 0
+   },
+   "files": {
+    "checked": 6,
+    "ok": 6,
+    "problems": []
+   }
+  }
+ },
+ "featured": {
+  "lead": "P01",
+  "step": "E1"
+ },
+ "runs": [
+  {
+   "lead": "P01",
+   "step": "E1",
+   "date": "2026-11-13",
+   "to": "m.delgado@owner-mail.example",
+   "subject": "the home on Pelican Shoal Dr",
+   "body": "Hi Marcus, I'm writing about the home on Pelican Shoal Dr because the county record shows you bought it in September. My guess is the hard part of renting it out isn't finding a tenant; it's the repair calls at night. We manage rentals around Sarasota: we find and screen the tenant, collect the rent, handle repairs, and pay you each month. Is it worth a quick call this week?\n\nRafael Ibarra, Owner Growth Lead, Palmquay Properties. If you'd rather not hear from me, reply \"stop\" and I'll take you off the list.",
+   "gates": [
+    {
+     "gate": "start",
+     "result": "PASS",
+     "detail": "rules read; P01's next step on file: First call, and campaign email 1 the same day (R7)",
+     "rule": "gate 1",
+     "state_after": "DRAFTED"
+    },
+    {
+     "gate": "pick",
+     "result": "PASS",
+     "detail": "Marcus Delgado: County record: bought 2026-09-18, no homestead exemption; address from skip-trace list (sample), found 2026-11-10",
+     "rule": "gate 2",
+     "state_after": "DRAFTED"
+    },
+    {
+     "gate": "record",
+     "result": "PASS",
+     "detail": "DELGADO MARCUS A on 2026-11-12; bought 2026-09-18; listing: none",
+     "rule": "gate 3",
+     "state_after": "RECORD_OK"
+    },
+    {
+     "gate": "bounce",
+     "result": "PASS",
+     "detail": "m.delgado@owner-mail.example isn't among the 4 addresses that ever bounced",
+     "rule": "gate 4",
+     "state_after": "BOUNCE_CLEAR"
+    },
+    {
+     "gate": "draft",
+     "result": "PASS",
+     "detail": "E1, subject \"the home on Pelican Shoal Dr\", filled in for Marcus",
+     "rule": "gate 5",
+     "state_after": "DRAFT_FILLED",
+     "words": 70
+    },
+    {
+     "gate": "writing",
+     "result": "PASS",
+     "detail": "7 of 7 rules pass",
+     "rule": "gate 6",
+     "state_after": "WRITING_OK",
+     "rules": [
+      {
+       "id": "W1",
+       "ok": true,
+       "detail": "stock phrases found: none"
+      },
+      {
+       "id": "W2",
+       "ok": true,
+       "detail": "the opt-out line is there"
+      },
+      {
+       "id": "W3",
+       "ok": true,
+       "detail": "signed by Rafael Ibarra, Owner Growth Lead"
+      },
+      {
+       "id": "W4",
+       "ok": true,
+       "detail": "links: none"
+      },
+      {
+       "id": "W5",
+       "ok": true,
+       "detail": "every line matches its template outside the [brackets]"
+      },
+      {
+       "id": "W6",
+       "ok": true,
+       "detail": "name 'Marcus' = the CRM's first name; street 'Pelican Shoal Dr' = the county record (2809 Pelican Shoal Dr); month 'September' = the county record's sale date (2026-09-18); area 'Sarasota' = the CRM's city"
+      },
+      {
+       "id": "W7",
+       "ok": true,
+       "detail": "70 words"
+      }
+     ]
+    },
+    {
+     "gate": "checker",
+     "result": "PASS",
+     "detail": "reviews/phase3b/2026-12-02-32-outreach-tab.md: Round 1: PASS on all eight. About 40 numbers checked (all 16 final scores and bands, two histories, overdue days, due dates, the campaign's 5 sent, 1 reply, 1 bounce, the band counts); the funnel reco",
+     "rule": "gate 7",
+     "state_after": "REVIEWED"
+    },
+    {
+     "gate": "person",
+     "result": "HELD",
+     "detail": "waiting on Rafael Ibarra: he reads it and sends it himself on 2026-11-13",
+     "rule": "gate 8",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "backup",
+     "result": "WAITING",
+     "detail": "after the send on 2026-11-13: a bounce goes on the list the same day (B1); then a tested backup (B2) or calls only (B3)",
+     "rule": "gate 9",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "replies",
+     "result": "WAITING",
+     "detail": "after the send: any answer is sorted by S1 to S6",
+     "rule": "gate 10",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "learn",
+     "result": "WAITING",
+     "detail": "any mistake found on the way goes in the lessons log with its date",
+     "rule": "gate 11",
+     "state_after": "HELD_FOR_PERSON"
+    }
+   ],
+   "flags": [],
+   "state": "HELD_FOR_PERSON",
+   "stopped_at": null,
+   "next": {
+    "who": "Rafael Ibarra",
+    "what": "read E1 and send it from his own mailbox",
+    "due": "2026-11-13",
+    "why": "campaign E1 is scheduled for 2026-11-13; R7: First call, and campaign email 1 the same day, No tries yet; the CRM's date"
+   }
+  },
+  {
+   "lead": "P01",
+   "step": "E2",
+   "date": "2026-11-15",
+   "to": "m.delgado@owner-mail.example",
+   "subject": "what it costs",
+   "body": "Hi Marcus, wanted to follow up on my note about the home on Pelican Shoal Dr. We charge 9% of the rent we actually collect, so no rent, no fee, and any repair over $500 waits for your OK before we pay it. If it helps, I can show you the three leased homes nearby we'd compare yours to.\n\nRafael Ibarra, Owner Growth Lead, Palmquay Properties. If you'd rather not hear from me, reply \"stop\" and I'll take you off the list.",
+   "gates": [
+    {
+     "gate": "start",
+     "result": "PASS",
+     "detail": "rules read; P01's next step on file: First call, and campaign email 1 the same day (R7)",
+     "rule": "gate 1",
+     "state_after": "DRAFTED"
+    },
+    {
+     "gate": "pick",
+     "result": "PASS",
+     "detail": "Marcus Delgado: County record: bought 2026-09-18, no homestead exemption; address from skip-trace list (sample), found 2026-11-10",
+     "rule": "gate 2",
+     "state_after": "DRAFTED"
+    },
+    {
+     "gate": "record",
+     "result": "PASS",
+     "detail": "DELGADO MARCUS A on 2026-11-12; bought 2026-09-18; listing: none",
+     "rule": "gate 3",
+     "state_after": "RECORD_OK"
+    },
+    {
+     "gate": "bounce",
+     "result": "PASS",
+     "detail": "m.delgado@owner-mail.example isn't among the 4 addresses that ever bounced",
+     "rule": "gate 4",
+     "state_after": "BOUNCE_CLEAR"
+    },
+    {
+     "gate": "draft",
+     "result": "PASS",
+     "detail": "E2, subject \"what it costs\", filled in for Marcus",
+     "rule": "gate 5",
+     "state_after": "DRAFT_FILLED",
+     "words": 59
+    },
+    {
+     "gate": "writing",
+     "result": "PASS",
+     "detail": "7 of 7 rules pass",
+     "rule": "gate 6",
+     "state_after": "WRITING_OK",
+     "rules": [
+      {
+       "id": "W1",
+       "ok": true,
+       "detail": "stock phrases found: none"
+      },
+      {
+       "id": "W2",
+       "ok": true,
+       "detail": "the opt-out line is there"
+      },
+      {
+       "id": "W3",
+       "ok": true,
+       "detail": "signed by Rafael Ibarra, Owner Growth Lead"
+      },
+      {
+       "id": "W4",
+       "ok": true,
+       "detail": "links: none"
+      },
+      {
+       "id": "W5",
+       "ok": true,
+       "detail": "every line matches its template outside the [brackets]"
+      },
+      {
+       "id": "W6",
+       "ok": true,
+       "detail": "name 'Marcus' = the CRM's first name; street 'Pelican Shoal Dr' = the county record (2809 Pelican Shoal Dr)"
+      },
+      {
+       "id": "W7",
+       "ok": true,
+       "detail": "59 words"
+      }
+     ]
+    },
+    {
+     "gate": "checker",
+     "result": "PASS",
+     "detail": "reviews/phase3b/2026-12-02-32-outreach-tab.md: Round 1: PASS on all eight. About 40 numbers checked (all 16 final scores and bands, two histories, overdue days, due dates, the campaign's 5 sent, 1 reply, 1 bounce, the band counts); the funnel reco",
+     "rule": "gate 7",
+     "state_after": "REVIEWED"
+    },
+    {
+     "gate": "person",
+     "result": "HELD",
+     "detail": "waiting on Rafael Ibarra: he reads it and sends it himself on 2026-11-15",
+     "rule": "gate 8",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "backup",
+     "result": "WAITING",
+     "detail": "after the send on 2026-11-15: a bounce goes on the list the same day (B1); then a tested backup (B2) or calls only (B3)",
+     "rule": "gate 9",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "replies",
+     "result": "WAITING",
+     "detail": "after the send: any answer is sorted by S1 to S6",
+     "rule": "gate 10",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "learn",
+     "result": "WAITING",
+     "detail": "any mistake found on the way goes in the lessons log with its date",
+     "rule": "gate 11",
+     "state_after": "HELD_FOR_PERSON"
+    }
+   ],
+   "flags": [],
+   "state": "HELD_FOR_PERSON",
+   "stopped_at": null,
+   "next": {
+    "who": "Rafael Ibarra",
+    "what": "read E2 and send it from his own mailbox",
+    "due": "2026-11-15",
+    "why": "campaign E2 is scheduled for 2026-11-15"
+   }
+  },
+  {
+   "lead": "P01",
+   "step": "E3",
+   "date": "2026-11-19",
+   "to": "m.delgado@owner-mail.example",
+   "subject": "what you'd see each month",
+   "body": "Hi Marcus, owners usually ask what they'd see from us. On the 10th of each month you'd get a statement and a payout, with every repair bill and what we were paid that month. We manage 14 buildings and homes across Sarasota and Manatee. Would a free walk-through of the home on Pelican Shoal Dr next week help?\n\nRafael Ibarra, Owner Growth Lead, Palmquay Properties. If you'd rather not hear from me, reply \"stop\" and I'll take you off the list.",
+   "gates": [
+    {
+     "gate": "start",
+     "result": "PASS",
+     "detail": "rules read; P01's next step on file: First call, and campaign email 1 the same day (R7)",
+     "rule": "gate 1",
+     "state_after": "DRAFTED"
+    },
+    {
+     "gate": "pick",
+     "result": "PASS",
+     "detail": "Marcus Delgado: County record: bought 2026-09-18, no homestead exemption; address from skip-trace list (sample), found 2026-11-10",
+     "rule": "gate 2",
+     "state_after": "DRAFTED"
+    },
+    {
+     "gate": "record",
+     "result": "PASS",
+     "detail": "DELGADO MARCUS A on 2026-11-12; bought 2026-09-18; listing: none",
+     "rule": "gate 3",
+     "state_after": "RECORD_OK"
+    },
+    {
+     "gate": "bounce",
+     "result": "PASS",
+     "detail": "m.delgado@owner-mail.example isn't among the 4 addresses that ever bounced",
+     "rule": "gate 4",
+     "state_after": "BOUNCE_CLEAR"
+    },
+    {
+     "gate": "draft",
+     "result": "PASS",
+     "detail": "E3, subject \"what you'd see each month\", filled in for Marcus",
+     "rule": "gate 5",
+     "state_after": "DRAFT_FILLED",
+     "words": 59
+    },
+    {
+     "gate": "writing",
+     "result": "PASS",
+     "detail": "7 of 7 rules pass",
+     "rule": "gate 6",
+     "state_after": "WRITING_OK",
+     "rules": [
+      {
+       "id": "W1",
+       "ok": true,
+       "detail": "stock phrases found: none"
+      },
+      {
+       "id": "W2",
+       "ok": true,
+       "detail": "the opt-out line is there"
+      },
+      {
+       "id": "W3",
+       "ok": true,
+       "detail": "signed by Rafael Ibarra, Owner Growth Lead"
+      },
+      {
+       "id": "W4",
+       "ok": true,
+       "detail": "links: none"
+      },
+      {
+       "id": "W5",
+       "ok": true,
+       "detail": "every line matches its template outside the [brackets]"
+      },
+      {
+       "id": "W6",
+       "ok": true,
+       "detail": "name 'Marcus' = the CRM's first name; street 'Pelican Shoal Dr' = the county record (2809 Pelican Shoal Dr)"
+      },
+      {
+       "id": "W7",
+       "ok": true,
+       "detail": "59 words"
+      }
+     ]
+    },
+    {
+     "gate": "checker",
+     "result": "PASS",
+     "detail": "reviews/phase3b/2026-12-02-32-outreach-tab.md: Round 1: PASS on all eight. About 40 numbers checked (all 16 final scores and bands, two histories, overdue days, due dates, the campaign's 5 sent, 1 reply, 1 bounce, the band counts); the funnel reco",
+     "rule": "gate 7",
+     "state_after": "REVIEWED"
+    },
+    {
+     "gate": "person",
+     "result": "HELD",
+     "detail": "waiting on Rafael Ibarra: he reads it and sends it himself on 2026-11-19",
+     "rule": "gate 8",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "backup",
+     "result": "WAITING",
+     "detail": "after the send on 2026-11-19: a bounce goes on the list the same day (B1); then a tested backup (B2) or calls only (B3)",
+     "rule": "gate 9",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "replies",
+     "result": "WAITING",
+     "detail": "after the send: any answer is sorted by S1 to S6",
+     "rule": "gate 10",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "learn",
+     "result": "WAITING",
+     "detail": "any mistake found on the way goes in the lessons log with its date",
+     "rule": "gate 11",
+     "state_after": "HELD_FOR_PERSON"
+    }
+   ],
+   "flags": [],
+   "state": "HELD_FOR_PERSON",
+   "stopped_at": null,
+   "next": {
+    "who": "Rafael Ibarra",
+    "what": "read E3 and send it from his own mailbox",
+    "due": "2026-11-19",
+    "why": "campaign E3 is scheduled for 2026-11-19"
+   }
+  },
+  {
+   "lead": "P01",
+   "step": "E4",
+   "date": "2026-11-26",
+   "to": "m.delgado@owner-mail.example",
+   "subject": "right time?",
+   "body": "Hi Marcus, I haven't heard back, so this is my last note about the home on Pelican Shoal Dr. If you ever want to know what it would rent for, reply here and I'll walk you through it.\n\nRafael Ibarra, Owner Growth Lead, Palmquay Properties. If you'd rather not hear from me, reply \"stop\" and I'll take you off the list.",
+   "gates": [
+    {
+     "gate": "start",
+     "result": "PASS",
+     "detail": "rules read; P01's next step on file: First call, and campaign email 1 the same day (R7)",
+     "rule": "gate 1",
+     "state_after": "DRAFTED"
+    },
+    {
+     "gate": "pick",
+     "result": "PASS",
+     "detail": "Marcus Delgado: County record: bought 2026-09-18, no homestead exemption; address from skip-trace list (sample), found 2026-11-10",
+     "rule": "gate 2",
+     "state_after": "DRAFTED"
+    },
+    {
+     "gate": "record",
+     "result": "RECHECK",
+     "detail": "DELGADO MARCUS A on 2026-11-12; bought 2026-09-18; listing: none; read more than 7 days before the send, so the rep reads it again by 2026-11-25",
+     "rule": "gate 3",
+     "state_after": "RECORD_OK",
+     "reread_by": "2026-11-25"
+    },
+    {
+     "gate": "bounce",
+     "result": "PASS",
+     "detail": "m.delgado@owner-mail.example isn't among the 4 addresses that ever bounced",
+     "rule": "gate 4",
+     "state_after": "BOUNCE_CLEAR"
+    },
+    {
+     "gate": "draft",
+     "result": "PASS",
+     "detail": "E4, subject \"right time?\", filled in for Marcus",
+     "rule": "gate 5",
+     "state_after": "DRAFT_FILLED",
+     "words": 38
+    },
+    {
+     "gate": "writing",
+     "result": "PASS",
+     "detail": "7 of 7 rules pass",
+     "rule": "gate 6",
+     "state_after": "WRITING_OK",
+     "rules": [
+      {
+       "id": "W1",
+       "ok": true,
+       "detail": "stock phrases found: none"
+      },
+      {
+       "id": "W2",
+       "ok": true,
+       "detail": "the opt-out line is there"
+      },
+      {
+       "id": "W3",
+       "ok": true,
+       "detail": "signed by Rafael Ibarra, Owner Growth Lead"
+      },
+      {
+       "id": "W4",
+       "ok": true,
+       "detail": "links: none"
+      },
+      {
+       "id": "W5",
+       "ok": true,
+       "detail": "every line matches its template outside the [brackets]"
+      },
+      {
+       "id": "W6",
+       "ok": true,
+       "detail": "name 'Marcus' = the CRM's first name; street 'Pelican Shoal Dr' = the county record (2809 Pelican Shoal Dr)"
+      },
+      {
+       "id": "W7",
+       "ok": true,
+       "detail": "38 words"
+      }
+     ]
+    },
+    {
+     "gate": "checker",
+     "result": "PASS",
+     "detail": "reviews/phase3b/2026-12-02-32-outreach-tab.md: Round 1: PASS on all eight. About 40 numbers checked (all 16 final scores and bands, two histories, overdue days, due dates, the campaign's 5 sent, 1 reply, 1 bounce, the band counts); the funnel reco",
+     "rule": "gate 7",
+     "state_after": "REVIEWED"
+    },
+    {
+     "gate": "person",
+     "result": "HELD",
+     "detail": "waiting on Rafael Ibarra: he reads it and sends it himself on 2026-11-26",
+     "rule": "gate 8",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "backup",
+     "result": "WAITING",
+     "detail": "after the send on 2026-11-26: a bounce goes on the list the same day (B1); then a tested backup (B2) or calls only (B3)",
+     "rule": "gate 9",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "replies",
+     "result": "WAITING",
+     "detail": "after the send: any answer is sorted by S1 to S6",
+     "rule": "gate 10",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "learn",
+     "result": "WAITING",
+     "detail": "any mistake found on the way goes in the lessons log with its date",
+     "rule": "gate 11",
+     "state_after": "HELD_FOR_PERSON"
+    }
+   ],
+   "flags": [],
+   "state": "HELD_FOR_PERSON",
+   "stopped_at": null,
+   "next": {
+    "who": "Rafael Ibarra",
+    "what": "read E4 and send it from his own mailbox",
+    "due": "2026-11-26",
+    "why": "campaign E4 is scheduled for 2026-11-26"
+   }
+  },
+  {
+   "lead": "P02",
+   "step": "E1",
+   "date": "2026-11-14",
+   "to": "priya.raman@owner-mail.example",
+   "subject": "the home on Sandpiper Row",
+   "body": "Hi Priya, I'm writing about the home on Sandpiper Row because I saw your for-rent listing. My guess is the hard part of renting it out isn't finding a tenant; it's the repair calls at night. We manage rentals around Venice: we find and screen the tenant, collect the rent, handle repairs, and pay you each month. Is it worth a quick call this week?\n\nRafael Ibarra, Owner Growth Lead, Palmquay Properties. If you'd rather not hear from me, reply \"stop\" and I'll take you off the list.",
+   "gates": [
+    {
+     "gate": "start",
+     "result": "PASS",
+     "detail": "rules read; P02's next step on file: First call, and campaign email 1 the same day (R7)",
+     "rule": "gate 1",
+     "state_after": "DRAFTED"
+    },
+    {
+     "gate": "pick",
+     "result": "PASS",
+     "detail": "Priya Raman: Listed for rent by owner 34 days, no manager named; address from her for-rent listing, found 2026-11-11",
+     "rule": "gate 2",
+     "state_after": "DRAFTED"
+    },
+    {
+     "gate": "record",
+     "result": "FLAG",
+     "detail": "RAMAN PRIYA & RAMAN DEV on 2026-11-12; bought 2025-03-07; listing: for rent by owner; a second owner isn't in the CRM",
+     "rule": "gate 3",
+     "state_after": "RECORD_OK"
+    },
+    {
+     "gate": "bounce",
+     "result": "PASS",
+     "detail": "priya.raman@owner-mail.example isn't among the 4 addresses that ever bounced",
+     "rule": "gate 4",
+     "state_after": "BOUNCE_CLEAR"
+    },
+    {
+     "gate": "draft",
+     "result": "PASS",
+     "detail": "E1, subject \"the home on Sandpiper Row\", filled in for Priya",
+     "rule": "gate 5",
+     "state_after": "DRAFT_FILLED",
+     "words": 66
+    },
+    {
+     "gate": "writing",
+     "result": "PASS",
+     "detail": "7 of 7 rules pass",
+     "rule": "gate 6",
+     "state_after": "WRITING_OK",
+     "rules": [
+      {
+       "id": "W1",
+       "ok": true,
+       "detail": "stock phrases found: none"
+      },
+      {
+       "id": "W2",
+       "ok": true,
+       "detail": "the opt-out line is there"
+      },
+      {
+       "id": "W3",
+       "ok": true,
+       "detail": "signed by Rafael Ibarra, Owner Growth Lead"
+      },
+      {
+       "id": "W4",
+       "ok": true,
+       "detail": "links: none"
+      },
+      {
+       "id": "W5",
+       "ok": true,
+       "detail": "every line matches its template outside the [brackets]"
+      },
+      {
+       "id": "W6",
+       "ok": true,
+       "detail": "name 'Priya' = the CRM's first name; street 'Sandpiper Row' = the county record (Unit 5, 77 Sandpiper Row); 'I saw your for-rent listing' = the CRM's signal (Listed for rent by owner 34 days, no manager named); area 'Venice' = the CRM's city"
+      },
+      {
+       "id": "W7",
+       "ok": true,
+       "detail": "66 words"
+      }
+     ]
+    },
+    {
+     "gate": "checker",
+     "result": "PASS",
+     "detail": "reviews/phase3b/2026-12-02-32-outreach-tab.md: Round 1: PASS on all eight. About 40 numbers checked (all 16 final scores and bands, two histories, overdue days, due dates, the campaign's 5 sent, 1 reply, 1 bounce, the band counts); the funnel reco",
+     "rule": "gate 7",
+     "state_after": "REVIEWED"
+    },
+    {
+     "gate": "person",
+     "result": "HELD",
+     "detail": "waiting on Rafael Ibarra: he reads it and sends it himself on 2026-11-14",
+     "rule": "gate 8",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "backup",
+     "result": "WAITING",
+     "detail": "after the send on 2026-11-14: a bounce goes on the list the same day (B1); then a tested backup (B2) or calls only (B3)",
+     "rule": "gate 9",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "replies",
+     "result": "WAITING",
+     "detail": "after the send: any answer is sorted by S1 to S6",
+     "rule": "gate 10",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "learn",
+     "result": "WAITING",
+     "detail": "any mistake found on the way goes in the lessons log with its date",
+     "rule": "gate 11",
+     "state_after": "HELD_FOR_PERSON"
+    }
+   ],
+   "flags": [
+    {
+     "kind": "CO_OWNER_NOT_IN_CRM",
+     "lead": "P02",
+     "what": "the county record names a second owner (RAMAN PRIYA & RAMAN DEV); the CRM has only Priya Raman",
+     "records": [
+      "crm/inputs/prospects.csv",
+      "crm/outreach/gates/inputs/county-records.csv"
+     ],
+     "who": "Rafael Ibarra",
+     "next": "add the co-owner to the CRM, or note why the email goes to one owner",
+     "due": "2026-11-13",
+     "due_rule": "the day before the first email to that owner"
+    }
+   ],
+   "state": "HELD_FOR_PERSON",
+   "stopped_at": null,
+   "next": {
+    "who": "Rafael Ibarra",
+    "what": "read E1 and send it from his own mailbox",
+    "due": "2026-11-14",
+    "why": "campaign E1 is scheduled for 2026-11-14; R7: First call, and campaign email 1 the same day, No tries yet; the CRM's date"
+   }
+  },
+  {
+   "lead": "P02",
+   "step": "E2",
+   "date": "2026-11-16",
+   "to": "priya.raman@owner-mail.example",
+   "subject": "what it costs",
+   "body": "Hi Priya, wanted to follow up on my note about the home on Sandpiper Row. We charge 9% of the rent we actually collect, so no rent, no fee, and any repair over $500 waits for your OK before we pay it. If it helps, I can show you the three leased homes nearby we'd compare yours to.\n\nRafael Ibarra, Owner Growth Lead, Palmquay Properties. If you'd rather not hear from me, reply \"stop\" and I'll take you off the list.",
+   "gates": [
+    {
+     "gate": "start",
+     "result": "PASS",
+     "detail": "rules read; P02's next step on file: First call, and campaign email 1 the same day (R7)",
+     "rule": "gate 1",
+     "state_after": "DRAFTED"
+    },
+    {
+     "gate": "pick",
+     "result": "PASS",
+     "detail": "Priya Raman: Listed for rent by owner 34 days, no manager named; address from her for-rent listing, found 2026-11-11",
+     "rule": "gate 2",
+     "state_after": "DRAFTED"
+    },
+    {
+     "gate": "record",
+     "result": "FLAG",
+     "detail": "RAMAN PRIYA & RAMAN DEV on 2026-11-12; bought 2025-03-07; listing: for rent by owner; a second owner isn't in the CRM",
+     "rule": "gate 3",
+     "state_after": "RECORD_OK"
+    },
+    {
+     "gate": "bounce",
+     "result": "PASS",
+     "detail": "priya.raman@owner-mail.example isn't among the 4 addresses that ever bounced",
+     "rule": "gate 4",
+     "state_after": "BOUNCE_CLEAR"
+    },
+    {
+     "gate": "draft",
+     "result": "PASS",
+     "detail": "E2, subject \"what it costs\", filled in for Priya",
+     "rule": "gate 5",
+     "state_after": "DRAFT_FILLED",
+     "words": 58
+    },
+    {
+     "gate": "writing",
+     "result": "PASS",
+     "detail": "7 of 7 rules pass",
+     "rule": "gate 6",
+     "state_after": "WRITING_OK",
+     "rules": [
+      {
+       "id": "W1",
+       "ok": true,
+       "detail": "stock phrases found: none"
+      },
+      {
+       "id": "W2",
+       "ok": true,
+       "detail": "the opt-out line is there"
+      },
+      {
+       "id": "W3",
+       "ok": true,
+       "detail": "signed by Rafael Ibarra, Owner Growth Lead"
+      },
+      {
+       "id": "W4",
+       "ok": true,
+       "detail": "links: none"
+      },
+      {
+       "id": "W5",
+       "ok": true,
+       "detail": "every line matches its template outside the [brackets]"
+      },
+      {
+       "id": "W6",
+       "ok": true,
+       "detail": "name 'Priya' = the CRM's first name; street 'Sandpiper Row' = the county record (Unit 5, 77 Sandpiper Row)"
+      },
+      {
+       "id": "W7",
+       "ok": true,
+       "detail": "58 words"
+      }
+     ]
+    },
+    {
+     "gate": "checker",
+     "result": "PASS",
+     "detail": "reviews/phase3b/2026-12-02-32-outreach-tab.md: Round 1: PASS on all eight. About 40 numbers checked (all 16 final scores and bands, two histories, overdue days, due dates, the campaign's 5 sent, 1 reply, 1 bounce, the band counts); the funnel reco",
+     "rule": "gate 7",
+     "state_after": "REVIEWED"
+    },
+    {
+     "gate": "person",
+     "result": "HELD",
+     "detail": "waiting on Rafael Ibarra: he reads it and sends it himself on 2026-11-16",
+     "rule": "gate 8",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "backup",
+     "result": "WAITING",
+     "detail": "after the send on 2026-11-16: a bounce goes on the list the same day (B1); then a tested backup (B2) or calls only (B3)",
+     "rule": "gate 9",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "replies",
+     "result": "WAITING",
+     "detail": "after the send: any answer is sorted by S1 to S6",
+     "rule": "gate 10",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "learn",
+     "result": "WAITING",
+     "detail": "any mistake found on the way goes in the lessons log with its date",
+     "rule": "gate 11",
+     "state_after": "HELD_FOR_PERSON"
+    }
+   ],
+   "flags": [
+    {
+     "kind": "CO_OWNER_NOT_IN_CRM",
+     "lead": "P02",
+     "what": "the county record names a second owner (RAMAN PRIYA & RAMAN DEV); the CRM has only Priya Raman",
+     "records": [
+      "crm/inputs/prospects.csv",
+      "crm/outreach/gates/inputs/county-records.csv"
+     ],
+     "who": "Rafael Ibarra",
+     "next": "add the co-owner to the CRM, or note why the email goes to one owner",
+     "due": "2026-11-13",
+     "due_rule": "the day before the first email to that owner"
+    }
+   ],
+   "state": "HELD_FOR_PERSON",
+   "stopped_at": null,
+   "next": {
+    "who": "Rafael Ibarra",
+    "what": "read E2 and send it from his own mailbox",
+    "due": "2026-11-16",
+    "why": "campaign E2 is scheduled for 2026-11-16"
+   }
+  },
+  {
+   "lead": "P02",
+   "step": "E3",
+   "date": "2026-11-20",
+   "to": "priya.raman@owner-mail.example",
+   "subject": "what you'd see each month",
+   "body": "Hi Priya, owners usually ask what they'd see from us. On the 10th of each month you'd get a statement and a payout, with every repair bill and what we were paid that month. We manage 14 buildings and homes across Sarasota and Manatee. Would a free walk-through of the home on Sandpiper Row next week help?\n\nRafael Ibarra, Owner Growth Lead, Palmquay Properties. If you'd rather not hear from me, reply \"stop\" and I'll take you off the list.",
+   "gates": [
+    {
+     "gate": "start",
+     "result": "PASS",
+     "detail": "rules read; P02's next step on file: First call, and campaign email 1 the same day (R7)",
+     "rule": "gate 1",
+     "state_after": "DRAFTED"
+    },
+    {
+     "gate": "pick",
+     "result": "PASS",
+     "detail": "Priya Raman: Listed for rent by owner 34 days, no manager named; address from her for-rent listing, found 2026-11-11",
+     "rule": "gate 2",
+     "state_after": "DRAFTED"
+    },
+    {
+     "gate": "record",
+     "result": "FLAG",
+     "detail": "RAMAN PRIYA & RAMAN DEV on 2026-11-12; bought 2025-03-07; listing: for rent by owner; a second owner isn't in the CRM",
+     "rule": "gate 3",
+     "state_after": "RECORD_OK"
+    },
+    {
+     "gate": "bounce",
+     "result": "PASS",
+     "detail": "priya.raman@owner-mail.example isn't among the 4 addresses that ever bounced",
+     "rule": "gate 4",
+     "state_after": "BOUNCE_CLEAR"
+    },
+    {
+     "gate": "draft",
+     "result": "PASS",
+     "detail": "E3, subject \"what you'd see each month\", filled in for Priya",
+     "rule": "gate 5",
+     "state_after": "DRAFT_FILLED",
+     "words": 58
+    },
+    {
+     "gate": "writing",
+     "result": "PASS",
+     "detail": "7 of 7 rules pass",
+     "rule": "gate 6",
+     "state_after": "WRITING_OK",
+     "rules": [
+      {
+       "id": "W1",
+       "ok": true,
+       "detail": "stock phrases found: none"
+      },
+      {
+       "id": "W2",
+       "ok": true,
+       "detail": "the opt-out line is there"
+      },
+      {
+       "id": "W3",
+       "ok": true,
+       "detail": "signed by Rafael Ibarra, Owner Growth Lead"
+      },
+      {
+       "id": "W4",
+       "ok": true,
+       "detail": "links: none"
+      },
+      {
+       "id": "W5",
+       "ok": true,
+       "detail": "every line matches its template outside the [brackets]"
+      },
+      {
+       "id": "W6",
+       "ok": true,
+       "detail": "name 'Priya' = the CRM's first name; street 'Sandpiper Row' = the county record (Unit 5, 77 Sandpiper Row)"
+      },
+      {
+       "id": "W7",
+       "ok": true,
+       "detail": "58 words"
+      }
+     ]
+    },
+    {
+     "gate": "checker",
+     "result": "PASS",
+     "detail": "reviews/phase3b/2026-12-02-32-outreach-tab.md: Round 1: PASS on all eight. About 40 numbers checked (all 16 final scores and bands, two histories, overdue days, due dates, the campaign's 5 sent, 1 reply, 1 bounce, the band counts); the funnel reco",
+     "rule": "gate 7",
+     "state_after": "REVIEWED"
+    },
+    {
+     "gate": "person",
+     "result": "HELD",
+     "detail": "waiting on Rafael Ibarra: he reads it and sends it himself on 2026-11-20",
+     "rule": "gate 8",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "backup",
+     "result": "WAITING",
+     "detail": "after the send on 2026-11-20: a bounce goes on the list the same day (B1); then a tested backup (B2) or calls only (B3)",
+     "rule": "gate 9",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "replies",
+     "result": "WAITING",
+     "detail": "after the send: any answer is sorted by S1 to S6",
+     "rule": "gate 10",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "learn",
+     "result": "WAITING",
+     "detail": "any mistake found on the way goes in the lessons log with its date",
+     "rule": "gate 11",
+     "state_after": "HELD_FOR_PERSON"
+    }
+   ],
+   "flags": [
+    {
+     "kind": "CO_OWNER_NOT_IN_CRM",
+     "lead": "P02",
+     "what": "the county record names a second owner (RAMAN PRIYA & RAMAN DEV); the CRM has only Priya Raman",
+     "records": [
+      "crm/inputs/prospects.csv",
+      "crm/outreach/gates/inputs/county-records.csv"
+     ],
+     "who": "Rafael Ibarra",
+     "next": "add the co-owner to the CRM, or note why the email goes to one owner",
+     "due": "2026-11-13",
+     "due_rule": "the day before the first email to that owner"
+    }
+   ],
+   "state": "HELD_FOR_PERSON",
+   "stopped_at": null,
+   "next": {
+    "who": "Rafael Ibarra",
+    "what": "read E3 and send it from his own mailbox",
+    "due": "2026-11-20",
+    "why": "campaign E3 is scheduled for 2026-11-20"
+   }
+  },
+  {
+   "lead": "P02",
+   "step": "E4",
+   "date": "2026-11-27",
+   "to": "priya.raman@owner-mail.example",
+   "subject": "right time?",
+   "body": "Hi Priya, I haven't heard back, so this is my last note about the home on Sandpiper Row. If you ever want to know what it would rent for, reply here and I'll walk you through it.\n\nRafael Ibarra, Owner Growth Lead, Palmquay Properties. If you'd rather not hear from me, reply \"stop\" and I'll take you off the list.",
+   "gates": [
+    {
+     "gate": "start",
+     "result": "PASS",
+     "detail": "rules read; P02's next step on file: First call, and campaign email 1 the same day (R7)",
+     "rule": "gate 1",
+     "state_after": "DRAFTED"
+    },
+    {
+     "gate": "pick",
+     "result": "PASS",
+     "detail": "Priya Raman: Listed for rent by owner 34 days, no manager named; address from her for-rent listing, found 2026-11-11",
+     "rule": "gate 2",
+     "state_after": "DRAFTED"
+    },
+    {
+     "gate": "record",
+     "result": "FLAG",
+     "detail": "RAMAN PRIYA & RAMAN DEV on 2026-11-12; bought 2025-03-07; listing: for rent by owner; a second owner isn't in the CRM",
+     "rule": "gate 3",
+     "state_after": "RECORD_OK"
+    },
+    {
+     "gate": "bounce",
+     "result": "PASS",
+     "detail": "priya.raman@owner-mail.example isn't among the 4 addresses that ever bounced",
+     "rule": "gate 4",
+     "state_after": "BOUNCE_CLEAR"
+    },
+    {
+     "gate": "draft",
+     "result": "PASS",
+     "detail": "E4, subject \"right time?\", filled in for Priya",
+     "rule": "gate 5",
+     "state_after": "DRAFT_FILLED",
+     "words": 37
+    },
+    {
+     "gate": "writing",
+     "result": "PASS",
+     "detail": "7 of 7 rules pass",
+     "rule": "gate 6",
+     "state_after": "WRITING_OK",
+     "rules": [
+      {
+       "id": "W1",
+       "ok": true,
+       "detail": "stock phrases found: none"
+      },
+      {
+       "id": "W2",
+       "ok": true,
+       "detail": "the opt-out line is there"
+      },
+      {
+       "id": "W3",
+       "ok": true,
+       "detail": "signed by Rafael Ibarra, Owner Growth Lead"
+      },
+      {
+       "id": "W4",
+       "ok": true,
+       "detail": "links: none"
+      },
+      {
+       "id": "W5",
+       "ok": true,
+       "detail": "every line matches its template outside the [brackets]"
+      },
+      {
+       "id": "W6",
+       "ok": true,
+       "detail": "name 'Priya' = the CRM's first name; street 'Sandpiper Row' = the county record (Unit 5, 77 Sandpiper Row)"
+      },
+      {
+       "id": "W7",
+       "ok": true,
+       "detail": "37 words"
+      }
+     ]
+    },
+    {
+     "gate": "checker",
+     "result": "PASS",
+     "detail": "reviews/phase3b/2026-12-02-32-outreach-tab.md: Round 1: PASS on all eight. About 40 numbers checked (all 16 final scores and bands, two histories, overdue days, due dates, the campaign's 5 sent, 1 reply, 1 bounce, the band counts); the funnel reco",
+     "rule": "gate 7",
+     "state_after": "REVIEWED"
+    },
+    {
+     "gate": "person",
+     "result": "HELD",
+     "detail": "waiting on Rafael Ibarra: he reads it and sends it himself on 2026-11-27",
+     "rule": "gate 8",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "backup",
+     "result": "WAITING",
+     "detail": "after the send on 2026-11-27: a bounce goes on the list the same day (B1); then a tested backup (B2) or calls only (B3)",
+     "rule": "gate 9",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "replies",
+     "result": "WAITING",
+     "detail": "after the send: any answer is sorted by S1 to S6",
+     "rule": "gate 10",
+     "state_after": "HELD_FOR_PERSON"
+    },
+    {
+     "gate": "learn",
+     "result": "WAITING",
+     "detail": "any mistake found on the way goes in the lessons log with its date",
+     "rule": "gate 11",
+     "state_after": "HELD_FOR_PERSON"
+    }
+   ],
+   "flags": [
+    {
+     "kind": "CO_OWNER_NOT_IN_CRM",
+     "lead": "P02",
+     "what": "the county record names a second owner (RAMAN PRIYA & RAMAN DEV); the CRM has only Priya Raman",
+     "records": [
+      "crm/inputs/prospects.csv",
+      "crm/outreach/gates/inputs/county-records.csv"
+     ],
+     "who": "Rafael Ibarra",
+     "next": "add the co-owner to the CRM, or note why the email goes to one owner",
+     "due": "2026-11-13",
+     "due_rule": "the day before the first email to that owner"
+    }
+   ],
+   "state": "HELD_FOR_PERSON",
+   "stopped_at": null,
+   "next": {
+    "who": "Rafael Ibarra",
+    "what": "read E4 and send it from his own mailbox",
+    "due": "2026-11-27",
+    "why": "campaign E4 is scheduled for 2026-11-27"
+   }
+  }
+ ],
+ "rates": [
+  {
+   "gate": "pick",
+   "reached": 8,
+   "passed": 8,
+   "flagged": 0,
+   "stopped": 0,
+   "pct": 100
+  },
+  {
+   "gate": "record",
+   "reached": 8,
+   "passed": 4,
+   "flagged": 4,
+   "stopped": 0,
+   "pct": 100
+  },
+  {
+   "gate": "bounce",
+   "reached": 8,
+   "passed": 8,
+   "flagged": 0,
+   "stopped": 0,
+   "pct": 100
+  },
+  {
+   "gate": "draft",
+   "reached": 8,
+   "passed": 8,
+   "flagged": 0,
+   "stopped": 0,
+   "pct": 100
+  },
+  {
+   "gate": "writing",
+   "reached": 8,
+   "passed": 8,
+   "flagged": 0,
+   "stopped": 0,
+   "pct": 100
+  },
+  {
+   "gate": "checker",
+   "reached": 8,
+   "passed": 8,
+   "flagged": 0,
+   "stopped": 0,
+   "pct": 100
+  },
+  {
+   "gate": "person",
+   "reached": 8,
+   "passed": 8,
+   "flagged": 0,
+   "stopped": 0,
+   "pct": 100
+  }
+ ],
+ "flags": [
+  {
+   "kind": "CO_OWNER_NOT_IN_CRM",
+   "lead": "P02",
+   "what": "the county record names a second owner (RAMAN PRIYA & RAMAN DEV); the CRM has only Priya Raman",
+   "records": [
+    "crm/inputs/prospects.csv",
+    "crm/outreach/gates/inputs/county-records.csv"
+   ],
+   "who": "Rafael Ibarra",
+   "next": "add the co-owner to the CRM, or note why the email goes to one owner",
+   "due": "2026-11-13",
+   "due_rule": "the day before the first email to that owner"
+  },
+  {
+   "kind": "REPLY_NOT_IN_LOG",
+   "lead": "P11",
+   "what": "M-04 from Robert Ashcombe on 2026-11-11 isn't in the try log",
+   "records": [
+    "crm/outreach/gates/inputs/inbox.csv",
+    "crm/outreach/inputs/attempts.csv"
+   ],
+   "who": "Rafael Ibarra",
+   "next": "log it (a reply adds 20 to the lead's heat) and answer it",
+   "due": "2026-11-12",
+   "due_rule": "1 business day after it came in"
+  }
+ ],
+ "bounces": {
+  "list": [
+   {
+    "date": "2026-10-14",
+    "address": "j.whitcomb@owner-mail.example",
+    "source": "an older bought owner list (sample): bounced on a test send"
+   },
+   {
+    "date": "2026-10-14",
+    "address": "k.marsh-old@owner-mail.example",
+    "source": "an older bought owner list (sample): bounced on a test send"
+   },
+   {
+    "date": "2026-10-21",
+    "address": "t.lindqvist@owner-mail.example",
+    "source": "an older bought owner list (sample): bounced on a test send"
+   },
+   {
+    "date": "2026-11-03",
+    "address": "elena.vasquez@owner-mail.example",
+    "source": "the try log (A-014): campaign email 1 bounced"
+   }
+  ],
+  "rows": [
+   {
+    "lead": "P06",
+    "owner": "Elena Vasquez",
+    "date": "2026-11-03",
+    "address": "elena.vasquez@owner-mail.example",
+    "b1_listed_same_day": true,
+    "backups": [
+     {
+      "lead": "P06",
+      "address": "elena.v.tarpon@owner-mail.example",
+      "found_on": "2026-11-04",
+      "source": "the deed's mailing record (sample)",
+      "tested": "2026-11-04",
+      "result": "no answer from the mail server"
+     }
+    ],
+    "rule": "B3",
+    "result": "no backup that accepts mail, so the emails stop and the calls go on",
+    "campaign_says": "the email bounced (calls go on)",
+    "agrees": true
+   }
+  ],
+  "list_count": 4
+ },
+ "replies": {
+  "rows": [
+   {
+    "id": "M-01",
+    "date": "2026-10-27",
+    "lead": "P08",
+    "owner": "Wendy Abernathy",
+    "subject": "Automatic reply: the home on Old Mill Pond Rd",
+    "line": "I'm away until October 30 with limited email.",
+    "sort": "S2",
+    "sort_name": "Auto-reply",
+    "effect": "nothing changes; the emails go on",
+    "in_log": null,
+    "log_id": null
+   },
+   {
+    "id": "M-02",
+    "date": "2026-11-03",
+    "lead": "P06",
+    "owner": "Elena Vasquez",
+    "subject": "Undeliverable: the home on Tarpon Drift Ln",
+    "line": "The address elena.vasquez@owner-mail.example doesn't exist.",
+    "sort": "S1",
+    "sort_name": "Bounce",
+    "effect": "emails stop; the address goes on the bounced list (B1)",
+    "in_log": true,
+    "log_id": "A-014"
+   },
+   {
+    "id": "M-03",
+    "date": "2026-11-09",
+    "lead": "P08",
+    "owner": "Wendy Abernathy",
+    "subject": "Re: right time?",
+    "line": "I'm still looking for help with the rental. Can we talk next week",
+    "sort": "S6",
+    "sort_name": "Reply",
+    "effect": "emails stop; the rep calls",
+    "in_log": true,
+    "log_id": "A-027"
+   },
+   {
+    "id": "M-04",
+    "date": "2026-11-11",
+    "lead": "P11",
+    "owner": "Robert Ashcombe",
+    "subject": "Re: management proposal",
+    "line": "Before I sign: is the 9% taken before or after the repair bills?",
+    "sort": "S5",
+    "sort_name": "Question",
+    "effect": "emails stop; the rep answers within 1 business day",
+    "in_log": false,
+    "log_id": null,
+    "flag": {
+     "kind": "REPLY_NOT_IN_LOG",
+     "lead": "P11",
+     "what": "M-04 from Robert Ashcombe on 2026-11-11 isn't in the try log",
+     "records": [
+      "crm/outreach/gates/inputs/inbox.csv",
+      "crm/outreach/inputs/attempts.csv"
+     ],
+     "who": "Rafael Ibarra",
+     "next": "log it (a reply adds 20 to the lead's heat) and answer it",
+     "due": "2026-11-12",
+     "due_rule": "1 business day after it came in"
+    }
+   }
+  ],
+  "sorted": 4,
+  "unread_after": 0,
+  "by_sort": {
+   "Bounce": 1,
+   "Auto-reply": 1,
+   "Stop": 0,
+   "No": 0,
+   "Question": 1,
+   "Reply": 1
+  }
+ },
+ "lessons": {
+  "rows": [
+   {
+    "id": "L-01",
+    "date": "2026-10-14",
+    "kind": "address bounced before",
+    "what_happened": "3 of 12 test sends went to addresses that had bounced on an earlier list",
+    "caught_by": "the bounce notices",
+    "record": "bounced-ever.csv"
+   },
+   {
+    "id": "L-02",
+    "date": "2026-10-21",
+    "kind": "address bounced before",
+    "what_happened": "1 more test send went to an address on the same older list",
+    "caught_by": "the bounce notices",
+    "record": "bounced-ever.csv"
+   },
+   {
+    "id": "L-03",
+    "date": "2026-10-23",
+    "kind": "a stock opener",
+    "what_happened": "a draft opened with \"circling back\", which owners read as a mass email",
+    "caught_by": "Rafael's read before sending",
+    "record": "the draft (not sent)"
+   },
+   {
+    "id": "L-04",
+    "date": "2026-10-27",
+    "kind": "a stock opener",
+    "what_happened": "a draft opened with \"just checking in\"",
+    "caught_by": "Rafael's read before sending",
+    "record": "the draft (not sent)"
+   },
+   {
+    "id": "L-05",
+    "date": "2026-11-05",
+    "kind": "a fact not on record",
+    "what_happened": "a draft called Palmquay \"the top manager in town\", which no record shows",
+    "caught_by": "Rafael's read before sending",
+    "record": "the draft (not sent)"
+   }
+  ],
+  "kinds": [
+   {
+    "kind": "address bounced before",
+    "count": 2,
+    "dates": [
+     "2026-10-14",
+     "2026-10-21"
+    ],
+    "check": "the bounce gate (gate 4)",
+    "built": "2026-10-21",
+    "status": "CHECK BUILT THE DAY IT REPEATED"
+   },
+   {
+    "kind": "a stock opener",
+    "count": 2,
+    "dates": [
+     "2026-10-23",
+     "2026-10-27"
+    ],
+    "check": "W1",
+    "built": "2026-10-27",
+    "status": "CHECK BUILT THE DAY IT REPEATED"
+   },
+   {
+    "kind": "a fact not on record",
+    "count": 1,
+    "dates": [
+     "2026-11-05"
+    ],
+    "check": "W1 and W6",
+    "built": "2026-11-05",
+    "status": "WATCHED; CHECK ALREADY BUILT"
+   }
+  ],
+  "repeats": 2,
+  "repeats_without_check": 0
+ },
+ "what_if": {
+  "planted": 3,
+  "caught": 3,
+  "rows": [
+   {
+    "id": "WI-1",
+    "what": "the county record showed Marcus sold the home on 2026-11-10",
+    "expect": "record",
+    "stopped_at": "record",
+    "detail": "the owner of record is HARBOR KEY HOLDINGS LLC, not Marcus Delgado",
+    "caught": true,
+    "gates": [
+     {
+      "gate": "start",
+      "result": "PASS",
+      "detail": "rules read; P01's next step on file: First call, and campaign email 1 the same day (R7)",
+      "rule": "gate 1",
+      "state_after": "DRAFTED"
+     },
+     {
+      "gate": "pick",
+      "result": "PASS",
+      "detail": "Marcus Delgado: County record: bought 2026-09-18, no homestead exemption; address from skip-trace list (sample), found 2026-11-10",
+      "rule": "gate 2",
+      "state_after": "DRAFTED"
+     },
+     {
+      "gate": "record",
+      "result": "STOP",
+      "detail": "the owner of record is HARBOR KEY HOLDINGS LLC, not Marcus Delgado",
+      "rule": "gate 3",
+      "state_after": "STOPPED"
+     }
+    ]
+   },
+   {
+    "id": "WI-2",
+    "what": "the email went to an address that bounced on an older list",
+    "expect": "bounce",
+    "stopped_at": "bounce",
+    "detail": "j.whitcomb@owner-mail.example bounced on 2026-10-14 (an older bought owner list (sample): bounced on a test send)",
+    "caught": true,
+    "gates": [
+     {
+      "gate": "start",
+      "result": "PASS",
+      "detail": "rules read; P01's next step on file: First call, and campaign email 1 the same day (R7)",
+      "rule": "gate 1",
+      "state_after": "DRAFTED"
+     },
+     {
+      "gate": "pick",
+      "result": "PASS",
+      "detail": "Marcus Delgado: County record: bought 2026-09-18, no homestead exemption; address from skip-trace list (sample), found 2026-11-10",
+      "rule": "gate 2",
+      "state_after": "DRAFTED"
+     },
+     {
+      "gate": "record",
+      "result": "PASS",
+      "detail": "DELGADO MARCUS A on 2026-11-12; bought 2026-09-18; listing: none",
+      "rule": "gate 3",
+      "state_after": "RECORD_OK"
+     },
+     {
+      "gate": "bounce",
+      "result": "STOP",
+      "detail": "j.whitcomb@owner-mail.example bounced on 2026-10-14 (an older bought owner list (sample): bounced on a test send)",
+      "rule": "gate 4",
+      "state_after": "STOPPED"
+     }
+    ]
+   },
+   {
+    "id": "WI-3",
+    "what": "the draft opened with \"Circling back\" and called Palmquay the top manager in town",
+    "expect": "writing",
+    "stopped_at": "writing",
+    "detail": "W1: stock phrases found: circling back, top manager; W5: a line differs from its template; W6: street 'Pelican Shoal Dr' = the county record (2809 Pelican Shoal Dr); NOT ON RECORD: the fill-ins can't be read because a locked line changed",
+    "caught": true,
+    "gates": [
+     {
+      "gate": "start",
+      "result": "PASS",
+      "detail": "rules read; P01's next step on file: First call, and campaign email 1 the same day (R7)",
+      "rule": "gate 1",
+      "state_after": "DRAFTED"
+     },
+     {
+      "gate": "pick",
+      "result": "PASS",
+      "detail": "Marcus Delgado: County record: bought 2026-09-18, no homestead exemption; address from skip-trace list (sample), found 2026-11-10",
+      "rule": "gate 2",
+      "state_after": "DRAFTED"
+     },
+     {
+      "gate": "record",
+      "result": "PASS",
+      "detail": "DELGADO MARCUS A on 2026-11-12; bought 2026-09-18; listing: none",
+      "rule": "gate 3",
+      "state_after": "RECORD_OK"
+     },
+     {
+      "gate": "bounce",
+      "result": "PASS",
+      "detail": "m.delgado@owner-mail.example isn't among the 4 addresses that ever bounced",
+      "rule": "gate 4",
+      "state_after": "BOUNCE_CLEAR"
+     },
+     {
+      "gate": "draft",
+      "result": "PASS",
+      "detail": "E1, subject \"the home on Pelican Shoal Dr\", filled in for Marcus",
+      "rule": "gate 5",
+      "state_after": "DRAFT_FILLED",
+      "words": 76
+     },
+     {
+      "gate": "writing",
+      "result": "STOP",
+      "detail": "W1: stock phrases found: circling back, top manager; W5: a line differs from its template; W6: street 'Pelican Shoal Dr' = the county record (2809 Pelican Shoal Dr); NOT ON RECORD: the fill-ins can't be read because a locked line changed",
+      "rule": "gate 6",
+      "state_after": "STOPPED",
+      "rules": [
+       {
+        "id": "W1",
+        "ok": false,
+        "detail": "stock phrases found: circling back, top manager"
+       },
+       {
+        "id": "W2",
+        "ok": true,
+        "detail": "the opt-out line is there"
+       },
+       {
+        "id": "W3",
+        "ok": true,
+        "detail": "signed by Rafael Ibarra, Owner Growth Lead"
+       },
+       {
+        "id": "W4",
+        "ok": true,
+        "detail": "links: none"
+       },
+       {
+        "id": "W5",
+        "ok": false,
+        "detail": "a line differs from its template"
+       },
+       {
+        "id": "W6",
+        "ok": false,
+        "detail": "street 'Pelican Shoal Dr' = the county record (2809 Pelican Shoal Dr); NOT ON RECORD: the fill-ins can't be read because a locked line changed"
+       },
+       {
+        "id": "W7",
+        "ok": true,
+        "detail": "76 words"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "totals": {
+  "drafts": 8,
+  "held_for_person": 8,
+  "stopped": 0,
+  "flags": 2,
+  "sent_by_this_system": 0
+ },
+ "parts": {
+  "_note": "Every part of the system the author runs on his own work, as his two-page system sheet names it, and where each one shows on Palmquay (added 12/18/2026). Row: [key, label, box, what it does in his system, status, where, anchor or reason]. status 'here' = the tab where the same pattern runs, and a phrase on that tab (the build checks the phrase is there); a 'gates' row shows as a chip on its gate. 'mine' = runs in his own system only, with the reason. 'notused' = a Claude feature he researched and doesn't use. Job-search tools are left off, and his 12 personal-life checks are counted, never named.",
+  "personal_count": 12,
+  "personal_note": "money, study, shopping and the PC",
+  "lanes": [
+   [
+    "L1",
+    "Homeowner outreach for a brokerage",
+    "owner lists, county and listing checks, the bounce cross-check, and my approval on every send",
+    "here",
+    "gates",
+    "one email, every gate"
+   ],
+   [
+    "L2",
+    "A fixed-price fix of one office workflow",
+    "count every touch, cut what isn't needed, automate the checking, hand it back",
+    "here",
+    "byhand",
+    "by hand vs. with the system"
+   ],
+   [
+    "L3",
+    "Online furnishing plans for a room",
+    "products picked to fit a written plan, each checked against its size and finish",
+    "here",
+    "buying",
+    "a design partner wrote the furnishing plan"
+   ],
+   [
+    "L4",
+    "Slide decks, templates and a site for a client",
+    "one set of facts laid out for each audience, checked before it goes out",
+    "here",
+    "marketing",
+    "one set of records feeds every audience"
+   ],
+   [
+    "L5",
+    "A talk to a company's team about AI",
+    "I walked a team through how I run an AI council; it left no records of its own to rebuild here",
+    "mine",
+    "",
+    ""
+   ]
+  ],
+  "parts": [
+   [
+    "session_start",
+    "session_start",
+    "Know",
+    "the hook that opens every session on what's overdue, due soon and waiting",
+    "here",
+    "gates",
+    "start"
+   ],
+   [
+    "current state",
+    "CURRENT STATE",
+    "Know",
+    "where things stand, the first thing every session reads",
+    "here",
+    "gates",
+    "start"
+   ],
+   [
+    "narrowest step",
+    "Narrowest step",
+    "Know",
+    "the one step holding up my goal right now, from my own counts",
+    "here",
+    "gates",
+    "start"
+   ],
+   [
+    "waiting on a person",
+    "Waiting on me",
+    "Know",
+    "every question or approval waiting on me, dated, oldest first",
+    "here",
+    "gates",
+    "start"
+   ],
+   [
+    "lookahead",
+    "Lookahead",
+    "Know",
+    "what's overdue or due in the next 14 days, in the start report",
+    "here",
+    "gates",
+    "start"
+   ],
+   [
+    "learning",
+    "Learning",
+    "Learn",
+    "task types that keep repeating, and the timer runs",
+    "here",
+    "gates",
+    "start"
+   ],
+   [
+    "vault check",
+    "Vault check",
+    "Know",
+    "file problems in my folder: broken links, secrets, stale notes",
+    "here",
+    "gates",
+    "start"
+   ],
+   [
+    "chat backup",
+    "Chat backup",
+    "Know",
+    "every chat saved readable in the background",
+    "mine",
+    "",
+    "Palmquay's assistant keeps no chat files to back up; this demo's history is its git log"
+   ],
+   [
+    "sessionstart hook",
+    "SessionStart hook",
+    "Know",
+    "the Claude Code feature session_start runs on",
+    "here",
+    "gates",
+    "start"
+   ],
+   [
+    "claude.md",
+    "CLAUDE.md",
+    "Know",
+    "the rule file the AI reads at the start of every session",
+    "here",
+    "gates",
+    "start"
+   ],
+   [
+    "claude.md memory file",
+    "CLAUDE.md memory file",
+    "Know",
+    "the Claude Code feature that loads that file every time",
+    "here",
+    "gates",
+    "start"
+   ],
+   [
+    "memory notes",
+    "memory notes",
+    "Know",
+    "short notes on how I like things done, one fact each",
+    "here",
+    "gates",
+    "start"
+   ],
+   [
+    "auto memory",
+    "auto memory",
+    "Know",
+    "the Claude Code feature that keeps those notes between sessions",
+    "here",
+    "gates",
+    "start"
+   ],
+   [
+    "chat_number",
+    "chat_number",
+    "Know",
+    "numbers every chat by day, so the logs read in order",
+    "here",
+    "gates",
+    "start"
+   ],
+   [
+    "userpromptsubmit hook",
+    "UserPromptSubmit hook",
+    "Know",
+    "the Claude Code feature chat_number runs on",
+    "here",
+    "gates",
+    "start"
+   ],
+   [
+    "/signins",
+    "/signins",
+    "Know",
+    "one sign-in sweep at the start of the day, never mid-job",
+    "here",
+    "gates",
+    "start"
+   ],
+   [
+    "password manager",
+    "password manager",
+    "Stop",
+    "fills every login, so the AI never types a password",
+    "here",
+    "gates",
+    "start"
+   ],
+   [
+    "/lookahead",
+    "/lookahead",
+    "Know",
+    "what's overdue or due in the next 14 days",
+    "here",
+    "gates",
+    "start"
+   ],
+   [
+    "decision log",
+    "decision log",
+    "Know",
+    "every question for me, dated, with my answer in my words",
+    "here",
+    "gates",
+    "start"
+   ],
+   [
+    "start_report_check",
+    "start_report_check",
+    "Check",
+    "checks the session-start report printed every part",
+    "here",
+    "gates",
+    "start"
+   ],
+   [
+    "rulebook_check",
+    "rulebook_check",
+    "Check",
+    "keeps the rule file from growing with no pruning",
+    "here",
+    "gates",
+    "start"
+   ],
+   [
+    "/leads",
+    "/leads",
+    "Do",
+    "finds and verifies new leads, one real reason each",
+    "here",
+    "gates",
+    "pick"
+   ],
+   [
+    "/research",
+    "/research",
+    "Do",
+    "one research pass: my files first, every major source, each claim graded",
+    "here",
+    "gates",
+    "pick"
+   ],
+   [
+    "web search and fetch",
+    "web search and fetch",
+    "Do",
+    "the Claude feature that reads the web",
+    "here",
+    "gates",
+    "pick"
+   ],
+   [
+    "perplexity: research",
+    "Perplexity: research",
+    "Do",
+    "a second research engine I ask before settling",
+    "here",
+    "gates",
+    "pick"
+   ],
+   [
+    "research_check",
+    "research_check",
+    "Check",
+    "a research note passes its rules before I read it",
+    "here",
+    "gates",
+    "pick"
+   ],
+   [
+    "bought owner lists",
+    "bought owner lists",
+    "Do",
+    "owner lists I buy, used for email only",
+    "here",
+    "gates",
+    "pick"
+   ],
+   [
+    "for-rent listings",
+    "for-rent listings",
+    "Do",
+    "an owner renting it out alone is a reason to write",
+    "here",
+    "gates",
+    "pick"
+   ],
+   [
+    "crm",
+    "the CRM",
+    "Do",
+    "where every lead, stage and next step lives",
+    "here",
+    "gates",
+    "pick"
+   ],
+   [
+    "pull3_reader_check",
+    "pull3_reader_check",
+    "Check",
+    "checks a pulled owner list was read whole before anyone is written",
+    "here",
+    "gates",
+    "pick"
+   ],
+   [
+    "owner_check",
+    "owner_check",
+    "Check",
+    "the county record still shows the person as the owner",
+    "here",
+    "gates",
+    "record"
+   ],
+   [
+    "maris_status_check",
+    "maris_status_check",
+    "Check",
+    "the listing service shows the home isn't for sale, pending or under contract",
+    "here",
+    "gates",
+    "record"
+   ],
+   [
+    "maris_sold_check",
+    "maris_sold_check",
+    "Check",
+    "the listing service shows the home didn't sell",
+    "here",
+    "gates",
+    "record"
+   ],
+   [
+    "county records",
+    "county records",
+    "Do",
+    "who owns the home and when they bought it",
+    "here",
+    "gates",
+    "record"
+   ],
+   [
+    "mls listing status",
+    "listing status",
+    "Do",
+    "whether the home is listed for rent, for sale or sold",
+    "here",
+    "gates",
+    "record"
+   ],
+   [
+    "browser pane",
+    "browser pane",
+    "Do",
+    "the app's own browser, where the records get read",
+    "here",
+    "gates",
+    "record"
+   ],
+   [
+    "claude in chrome",
+    "Claude in Chrome",
+    "Do",
+    "Claude working in my own signed-in Chrome",
+    "here",
+    "gates",
+    "record"
+   ],
+   [
+    "bounce_check",
+    "bounce_check",
+    "Check",
+    "crosses every send list with every address that ever bounced",
+    "here",
+    "gates",
+    "bounce"
+   ],
+   [
+    "/followups",
+    "/followups",
+    "Do",
+    "the next follow-up email for each lead, on its day, from the approved template",
+    "here",
+    "gates",
+    "draft"
+   ],
+   [
+    "email drafts",
+    "email drafts",
+    "Do",
+    "drafts wait in my mailbox until I send them",
+    "here",
+    "gates",
+    "draft"
+   ],
+   [
+    "claude",
+    "Claude",
+    "Do",
+    "wrote the four emails once, from the call cards",
+    "here",
+    "gates",
+    "draft"
+   ],
+   [
+    "agent skills",
+    "Agent Skills",
+    "Do",
+    "the Claude Code feature each /skill runs on",
+    "here",
+    "gates",
+    "draft"
+   ],
+   [
+    "ai_tells_check",
+    "ai_tells_check",
+    "Check",
+    "reads every draft in my name for the words that sound like AI",
+    "here",
+    "gates",
+    "writing"
+   ],
+   [
+    "/not-ai",
+    "/not-ai",
+    "Check",
+    "a full pass against everything we've studied about not sounding like AI",
+    "here",
+    "gates",
+    "writing"
+   ],
+   [
+    "reply_lint",
+    "reply_lint",
+    "Check",
+    "reads my own replies for the mistakes I've been corrected on",
+    "here",
+    "gates",
+    "writing"
+   ],
+   [
+    "dictated_check",
+    "dictated_check",
+    "Check",
+    "words I said go out as I said them",
+    "here",
+    "gates",
+    "writing"
+   ],
+   [
+    "terms_check",
+    "terms_check",
+    "Check",
+    "a term I asked for stays in every later version",
+    "here",
+    "gates",
+    "writing"
+   ],
+   [
+    "facts_audit",
+    "facts_audit",
+    "Check",
+    "every fact about me checked against my own record",
+    "here",
+    "gates",
+    "writing"
+   ],
+   [
+    "checker",
+    "checker",
+    "Check",
+    "a second AI, read-only, that checks the work at every gate",
+    "here",
+    "gates",
+    "checker"
+   ],
+   [
+    "subagents",
+    "subagents",
+    "Check",
+    "the Claude Code feature the checker runs as",
+    "here",
+    "gates",
+    "checker"
+   ],
+   [
+    "model per subagent",
+    "model per subagent",
+    "Check",
+    "the checker can run on its own model",
+    "here",
+    "gates",
+    "checker"
+   ],
+   [
+    "tool limits per agent",
+    "tool limits per agent",
+    "Check",
+    "the checker can read but never write",
+    "here",
+    "gates",
+    "checker"
+   ],
+   [
+    "/brief",
+    "/brief",
+    "Check",
+    "a one-page brief with a locked pass or fail before anything goes out",
+    "here",
+    "gates",
+    "checker"
+   ],
+   [
+    "guard",
+    "guard",
+    "Stop",
+    "the hook that blocks every send unless my message has my send phrase",
+    "here",
+    "gates",
+    "person"
+   ],
+   [
+    "pretooluse hook",
+    "PreToolUse hook",
+    "Stop",
+    "the Claude Code feature guard runs on, before any tool runs",
+    "here",
+    "gates",
+    "person"
+   ],
+   [
+    "my send phrase",
+    "my send phrase",
+    "Stop",
+    "a phrase only I type, in the chat that sends",
+    "here",
+    "gates",
+    "person"
+   ],
+   [
+    "deny rules",
+    "deny rules",
+    "Stop",
+    "settings that refuse whole kinds of actions outright",
+    "here",
+    "gates",
+    "person"
+   ],
+   [
+    "auto mode",
+    "auto mode",
+    "Stop",
+    "the permission mode I run in; sends are still blocked",
+    "here",
+    "gates",
+    "person"
+   ],
+   [
+    "tripwire",
+    "tripwire",
+    "Stop",
+    "logs every tool the AI used, after it runs",
+    "here",
+    "gates",
+    "person"
+   ],
+   [
+    "posttooluse hook",
+    "PostToolUse hook",
+    "Stop",
+    "the Claude Code feature tripwire runs on",
+    "here",
+    "gates",
+    "person"
+   ],
+   [
+    "guard test",
+    "Guard test",
+    "Stop",
+    "a nightly script that tries every blocked action and counts the holds",
+    "here",
+    "gates",
+    "person"
+   ],
+   [
+    "rafael ibarra",
+    "Rafael Ibarra",
+    "Stop",
+    "Palmquay's Owner Growth Lead, the person who sends",
+    "here",
+    "gates",
+    "person"
+   ],
+   [
+    "bounce_sweep",
+    "bounce_sweep",
+    "Check",
+    "reads every bounce, the spam folder included, after each send",
+    "here",
+    "gates",
+    "backup"
+   ],
+   [
+    "/replies",
+    "/replies",
+    "Do",
+    "finds every reply and sorts it, then drafts an answer for my OK",
+    "here",
+    "gates",
+    "replies"
+   ],
+   [
+    "unread_check",
+    "unread_check",
+    "Check",
+    "every inbox ends at zero unread after a sweep",
+    "here",
+    "gates",
+    "replies"
+   ],
+   [
+    "email connector",
+    "email connector",
+    "Do",
+    "lets Claude read my inboxes and write drafts",
+    "here",
+    "gates",
+    "replies"
+   ],
+   [
+    "lab_audit",
+    "lab_audit",
+    "Learn",
+    "counts which repeat mistakes have a real check",
+    "here",
+    "gates",
+    "learn"
+   ],
+   [
+    "lab notes",
+    "Lab notes",
+    "Learn",
+    "every correction I've made, dated, with its check",
+    "here",
+    "gates",
+    "learn"
+   ],
+   [
+    "/tuneup",
+    "/tuneup",
+    "Learn",
+    "a weekly pass: one skill to add, one miss and its fix",
+    "here",
+    "gates",
+    "learn"
+   ],
+   [
+    "check_bite",
+    "check_bite",
+    "Learn",
+    "proves each check still fails when its break is planted",
+    "here",
+    "gates",
+    "learn"
+   ],
+   [
+    "ops register",
+    "ops register",
+    "Learn",
+    "a line for every run and what broke in it",
+    "here",
+    "gates",
+    "learn"
+   ],
+   [
+    "python",
+    "Python",
+    "Do",
+    "most of my checks and builders are plain Python",
+    "here",
+    "gates",
+    "gates.py"
+   ],
+   [
+    "working demo",
+    "working demo",
+    "Do",
+    "this demo: a made-up company on sample records",
+    "here",
+    "approve",
+    "a working demo with sample records"
+   ],
+   [
+    "audit log",
+    "audit log",
+    "Learn",
+    "a log that can't be quietly edited",
+    "here",
+    "audit",
+    "hash-chained"
+   ],
+   [
+    "session log",
+    "session log",
+    "Learn",
+    "every session's decisions, builds and next steps",
+    "here",
+    "audit",
+    "the logs below are the system's own files"
+   ],
+   [
+    "chat_export",
+    "chat_export",
+    "Learn",
+    "saves every chat as a file I can read",
+    "mine",
+    "",
+    "it saves my own chats with Claude as readable files; Palmquay's assistant keeps no chats on this page"
+   ],
+   [
+    "time_check",
+    "time_check",
+    "Check",
+    "every time in a log comes from the clock, never a guess",
+    "mine",
+    "",
+    "it checks the times in my own log files came from the clock; this demo's times are written by its scripts"
+   ],
+   [
+    "where-things-are map",
+    "where-things-are map",
+    "Know",
+    "one page listing everything I use, by my name for it",
+    "here",
+    "overview",
+    "start here by role"
+   ],
+   [
+    "where_check",
+    "where_check",
+    "Check",
+    "every new file I'll use gets its row on that map",
+    "mine",
+    "",
+    "it checks my own where-things-are page; this demo's directory is the Start here by role row, with no separate check"
+   ],
+   [
+    "prove it works",
+    "Prove it works",
+    "Know",
+    "write the pass or fail check first, run it, show the proof",
+    "here",
+    "checks",
+    "each check was written before the work it tests"
+   ],
+   [
+    "/regression",
+    "/regression",
+    "Check",
+    "reruns the standard checks after any change to the system",
+    "here",
+    "checks",
+    "every one runs on each push"
+   ],
+   [
+    "/vault-lint",
+    "/vault-lint",
+    "Check",
+    "a health check of the whole folder: broken links, secrets, stale notes",
+    "mine",
+    "",
+    "it checks my own notes folder for broken links and stale notes; this demo has no notes folder"
+   ],
+   [
+    "git",
+    "Git",
+    "Do",
+    "every change is a commit I can roll back",
+    "here",
+    "checks",
+    "every one runs on each push"
+   ],
+   [
+    "headless chrome",
+    "headless Chrome",
+    "Do",
+    "renders pages and PDFs and presses buttons in tests",
+    "here",
+    "checks",
+    "headless browser"
+   ],
+   [
+    "poppler",
+    "Poppler",
+    "Do",
+    "turns PDF pages into pictures and text a check can read",
+    "here",
+    "checks",
+    "standard pdf tool"
+   ],
+   [
+    "before_after_check",
+    "before_after_check",
+    "Check",
+    "a before and after shows the person's own screens from a real run",
+    "mine",
+    "",
+    "it checks before and after screens in my own tool tests; this demo counts touches on the By hand tab instead"
+   ],
+   [
+    "check_contacts",
+    "check_contacts",
+    "Check",
+    "my contacts keep unique ids and every link holds",
+    "here",
+    "contacts",
+    "every id unique"
+   ],
+   [
+    "build_call_notes",
+    "build_call_notes",
+    "Do",
+    "builds my call page, one tap to every line",
+    "here",
+    "calls",
+    "every card the owner growth lead reads from"
+   ],
+   [
+    "flow_check",
+    "flow_check",
+    "Check",
+    "every reply on the call page has a button that leads somewhere",
+    "here",
+    "calls",
+    "every kind of call"
+   ],
+   [
+    "script_lint",
+    "script_lint",
+    "Check",
+    "spoken lines read for colon lists and vague words",
+    "here",
+    "calls",
+    "every card the owner growth lead reads from"
+   ],
+   [
+    "depth_check",
+    "depth_check",
+    "Check",
+    "a pick shows its options, weights and what would flip it",
+    "here",
+    "outreach",
+    "how the heat score works"
+   ],
+   [
+    "open-house follow-ups",
+    "open-house follow-ups",
+    "Do",
+    "a note to each visitor after an open house, from my template",
+    "here",
+    "outreach",
+    "walk-through booked"
+   ],
+   [
+    "comps from sold prices",
+    "comps from sold prices",
+    "Do",
+    "nearby sold prices the owner can check",
+    "here",
+    "outreach",
+    "three leased homes nearby"
+   ],
+   [
+    "/sourcing",
+    "/sourcing",
+    "Do",
+    "finds exact products that fit a plan, every photo checked",
+    "here",
+    "buying",
+    "a design partner wrote the furnishing plan"
+   ],
+   [
+    "product library",
+    "product library",
+    "Do",
+    "the products already picked and checked, reused first",
+    "here",
+    "buying",
+    "the suppliers in this sample project are fictional"
+   ],
+   [
+    "/private",
+    "/private",
+    "Stop",
+    "private notes stay encrypted and out of every log",
+    "here",
+    "hiring",
+    "withheld"
+   ],
+   [
+    "/handoff",
+    "/handoff",
+    "Know",
+    "a note so a fresh chat picks up mid-job",
+    "mine",
+    "",
+    "long jobs move to a fresh chat with a note; a Palmquay run is short, and the waiting list on the Overview carries what's open"
+   ],
+   [
+    "brokerage bulk email",
+    "the brokerage's bulk email",
+    "Do",
+    "the brokerage's own tool that schedules my homeowner emails",
+    "mine",
+    "",
+    "Palmquay has no email tool connected on purpose, so the rep sends each email himself"
+   ],
+   [
+    "/market-watch",
+    "/market-watch",
+    "Do",
+    "a weekly read of the housing market from public data",
+    "mine",
+    "",
+    "it reads a real market for my own clients, and Palmquay's sample records hold no market data"
+   ],
+   [
+    "market watch",
+    "Market watch",
+    "Learn",
+    "the Friday run of /market-watch, on a clock",
+    "mine",
+    "",
+    "my Friday housing-market read; Palmquay's sample records hold no market data"
+   ],
+   [
+    "market newsletter scan",
+    "market newsletter scan",
+    "Do",
+    "a market memo's facts checked at the source, its opinions read too",
+    "mine",
+    "",
+    "it reads a real newsletter about a real market, which a made-up company can't have"
+   ],
+   [
+    "newsletter_scan_check",
+    "newsletter scan check",
+    "Check",
+    "the newsletter scan covers every memo, its views and the facts checked",
+    "mine",
+    "",
+    "it checks the newsletter scan above, which runs in my own system only"
+   ],
+   [
+    "housing market data series",
+    "a housing market data series",
+    "Do",
+    "public listing counts and prices over time",
+    "mine",
+    "",
+    "it is real public data about a real market, and the demo stays on sample records"
+   ],
+   [
+    "home-value research site",
+    "a home-value research site",
+    "Do",
+    "home values and rent estimates for my research",
+    "mine",
+    "",
+    "it is real public data about real homes, and the demo stays on sample records"
+   ],
+   [
+    "investing report",
+    "Investing report",
+    "Learn",
+    "a Friday script that prices my paper-money practice accounts",
+    "mine",
+    "",
+    "it prices my own practice accounts, which have nothing to do with a property company"
+   ],
+   [
+    "scheduled tasks",
+    "scheduled tasks",
+    "Learn",
+    "the Claude feature that runs a task on a clock",
+    "mine",
+    "",
+    "the Claude feature that starts an AI task on a clock; this demo runs no AI model at all"
+   ],
+   [
+    "vault snapshot",
+    "Vault snapshot",
+    "Learn",
+    "a nightly copy of my whole system in Git",
+    "mine",
+    "",
+    "it backs up my own folder each night; this demo's history lives in its own Git repository instead"
+   ],
+   [
+    "onedrive_check",
+    "onedrive_check",
+    "Check",
+    "checks my folder's cloud backup is running",
+    "mine",
+    "",
+    "it watches my own PC's backup, which this demo doesn't use"
+   ],
+   [
+    "health check",
+    "Health check",
+    "Learn",
+    "a Friday script that checks every timer ran and passed",
+    "mine",
+    "",
+    "it checks my own timers, and Palmquay runs no timers"
+   ],
+   [
+    "vault_audit_check",
+    "vault_audit_check",
+    "Check",
+    "checks a full audit of my folder and chats",
+    "mine",
+    "",
+    "it audits my own folder and chat files, which aren't part of this demo"
+   ],
+   [
+    "chat_audit",
+    "chat_audit",
+    "Check",
+    "reads my chat files to find what wasted time",
+    "mine",
+    "",
+    "it reads my own chat files, which aren't part of this demo"
+   ],
+   [
+    "portability_check",
+    "portability_check",
+    "Check",
+    "how much of my system would run in another coding agent",
+    "mine",
+    "",
+    "it measures my own system's parts, and this demo runs on plain Python already"
+   ],
+   [
+    "tab_setup_check",
+    "tab_setup_check",
+    "Check",
+    "a screen-share setup opens one browser tab and uses the page's own tabs",
+    "mine",
+    "",
+    "it checks the setup for a walkthrough of this page, not anything inside the page"
+   ],
+   [
+    "phone_stale_check",
+    "phone_stale_check",
+    "Check",
+    "the phone copy of my private dashboard matches the PC copy",
+    "mine",
+    "",
+    "it checks my private dashboard's phone copy, and this page has one copy"
+   ],
+   [
+    "model_match_check",
+    "model_match_check",
+    "Check",
+    "a workbook made for me matches my own model workbook",
+    "mine",
+    "",
+    "it compares against my own model workbook, which isn't part of this demo"
+   ],
+   [
+    "default_look_check",
+    "default_look_check",
+    "Check",
+    "my web pages don't look like a default AI page",
+    "mine",
+    "",
+    "it ran on my own customer pages; this page is an internal dashboard, so it hasn't been run here"
+   ],
+   [
+    "claims_dupe_check",
+    "claims_dupe_check",
+    "Check",
+    "a video study didn't paste one line onto many claims",
+    "mine",
+    "",
+    "it checks my video studies, and Palmquay has no videos to study"
+   ],
+   [
+    "glossary_check",
+    "glossary_check",
+    "Check",
+    "a term glossary built from a source keeps every term",
+    "mine",
+    "",
+    "it checks my own study glossaries, which aren't part of this demo"
+   ],
+   [
+    "idea_check",
+    "idea_check",
+    "Check",
+    "a parked idea gets the how first, never just parked",
+    "mine",
+    "",
+    "it checks my own idea notes, which aren't part of this demo"
+   ],
+   [
+    "frames_read_check",
+    "frames_read_check",
+    "Check",
+    "a video study really opened the frames it says it read",
+    "mine",
+    "",
+    "it checks my video studies, and Palmquay has no videos to study"
+   ],
+   [
+    "post_study_check",
+    "post_study_check",
+    "Check",
+    "each post of a creator's study gets the full study",
+    "mine",
+    "",
+    "it checks my studies of other people's posts, which aren't part of this demo"
+   ],
+   [
+    "/watch",
+    "/watch",
+    "Do",
+    "studies a video I send: transcript, frames, usable ideas, logged",
+    "mine",
+    "",
+    "it studies outside videos for my own system, and Palmquay has no videos to study"
+   ],
+   [
+    "/council",
+    "/council",
+    "Do",
+    "one hard question argued by three AIs, with a devil's advocate",
+    "mine",
+    "",
+    "it runs on my hardest calls, and no Palmquay record needed one, so no answers are made up for a demo"
+   ],
+   [
+    "council_check",
+    "council_check",
+    "Check",
+    "a council run kept every dissent and checked every claim",
+    "mine",
+    "",
+    "it checks each council run asked every model the same question; this demo runs no council"
+   ],
+   [
+    "gemini neon",
+    "Gemini Neon: second opinion",
+    "Do",
+    "the second opinion on a finished pick",
+    "mine",
+    "",
+    "a second AI I ask to critique my own picks; this demo's checks are plain scripts with no AI model"
+   ],
+   [
+    "gemini_answer_check",
+    "gemini_answer_check",
+    "Check",
+    "a Gemini answer came from the model I pay for",
+    "mine",
+    "",
+    "it checks council answers, which run in my own system only"
+   ],
+   [
+    "deepseek",
+    "DeepSeek: the other side",
+    "Do",
+    "argues the other side in the council",
+    "mine",
+    "",
+    "the third AI on my council for hard questions; this demo's checks are plain scripts with no AI model"
+   ],
+   [
+    "readers",
+    "readers",
+    "Do",
+    "helper AIs that read long sources and report back",
+    "mine",
+    "",
+    "Palmquay's records are short enough to read whole, so no reader is needed here"
+   ],
+   [
+    "side sessions",
+    "side sessions",
+    "Do",
+    "separate Claude sessions working side by side on separate files",
+    "mine",
+    "",
+    "this demo's helpers run one at a time, so it shows no side sessions"
+   ],
+   [
+    "parallel sessions",
+    "parallel sessions",
+    "Do",
+    "the Claude Code feature side sessions run on",
+    "mine",
+    "",
+    "it lets several of my Claude chats work at once; nothing on this page runs a chat"
+   ],
+   [
+    "mcp connectors",
+    "MCP connectors",
+    "Do",
+    "the Claude feature that connects it to my accounts",
+    "mine",
+    "",
+    "Palmquay connects to nothing on purpose; it reads exported files from one folder"
+   ],
+   [
+    "google drive",
+    "Google Drive",
+    "Do",
+    "my files in the cloud, read through a connector",
+    "mine",
+    "",
+    "Palmquay connects to nothing on purpose; it reads exported files from one folder"
+   ],
+   [
+    "claude docs",
+    "Claude Docs",
+    "Do",
+    "documents Claude writes and shares",
+    "mine",
+    "",
+    "Palmquay connects to nothing on purpose; it reads exported files from one folder"
+   ],
+   [
+    "artifacts",
+    "Artifacts",
+    "Do",
+    "a private phone copy of my own dashboard",
+    "mine",
+    "",
+    "it carries my private dashboard to my phone; this demo is one page with no phone copy"
+   ],
+   [
+    "terminal",
+    "Terminal",
+    "Do",
+    "the app's terminal, where scripts run in front of me",
+    "mine",
+    "",
+    "the demo's helpers run from a terminal, but the page itself shows only their results"
+   ],
+   [
+    "desktop apps",
+    "desktop apps",
+    "Do",
+    "Claude working in programs on my PC",
+    "mine",
+    "",
+    "Palmquay's work is all in records and this page, so no desktop program is driven"
+   ],
+   [
+    "computer use",
+    "computer use",
+    "Do",
+    "the Claude feature that clicks in desktop programs",
+    "mine",
+    "",
+    "Palmquay's work is all in records and this page, so no desktop program is driven"
+   ],
+   [
+    "powershell",
+    "PowerShell",
+    "Do",
+    "Windows scripts, mostly for Office files",
+    "mine",
+    "",
+    "the demo is all Python, so no PowerShell runs here"
+   ],
+   [
+    "bash and powershell",
+    "Bash and PowerShell",
+    "Do",
+    "the Claude Code feature that runs commands on my PC",
+    "mine",
+    "",
+    "the demo's helpers run commands, but the page itself shows only their results"
+   ],
+   [
+    "edge-tts",
+    "edge-tts",
+    "Do",
+    "natural voices for audio and video",
+    "mine",
+    "",
+    "it voiced this demo's walkthrough video; the page itself has no audio"
+   ],
+   [
+    "ffmpeg",
+    "ffmpeg",
+    "Do",
+    "cuts and joins video and audio",
+    "mine",
+    "",
+    "it works on video, and this page has none"
+   ],
+   [
+    "faster-whisper",
+    "faster-whisper",
+    "Do",
+    "speech to text on my PC",
+    "mine",
+    "",
+    "it works on recordings, and this page has none"
+   ],
+   [
+    "yt-dlp",
+    "yt-dlp",
+    "Do",
+    "downloads a video I send so it can be studied",
+    "mine",
+    "",
+    "it works on video, and this page has none"
+   ],
+   [
+    "cant_check",
+    "cant_check",
+    "Check",
+    "sends back any reply that says it can't before it searched for a way",
+    "mine",
+    "",
+    "it reads my own chats with Claude, which aren't part of this demo"
+   ],
+   [
+    "stop hook",
+    "Stop hook",
+    "Check",
+    "the Claude Code feature cant_check runs on",
+    "mine",
+    "",
+    "it reads my own chats with Claude, which aren't part of this demo"
+   ],
+   [
+    "predictions, scored",
+    "predictions, scored",
+    "Learn",
+    "every forecast with a number gets a confidence and a score later",
+    "mine",
+    "",
+    "I score my own forecasts; Palmquay's records hold no forecasts"
+   ],
+   [
+    "model scoreboard",
+    "model scoreboard",
+    "Learn",
+    "which AI's claims checked out at the source",
+    "mine",
+    "",
+    "it scores the council's models, which run in my own system only"
+   ],
+   [
+    "/images",
+    "/images",
+    "Do",
+    "a room render made, then measured against its plan",
+    "mine",
+    "",
+    "it makes room pictures for my furnishing plans, and the demo's furnishing project has none"
+   ],
+   [
+    "render_check",
+    "render_check",
+    "Check",
+    "a render measured against its plan before anyone sees it",
+    "mine",
+    "",
+    "it checks room pictures, and the demo's furnishing project has none"
+   ],
+   [
+    "chatgpt: images",
+    "ChatGPT: images",
+    "Do",
+    "makes the room pictures",
+    "mine",
+    "",
+    "it makes room pictures, and the demo's furnishing project has none"
+   ],
+   [
+    "dreamina: motion",
+    "Dreamina: motion",
+    "Do",
+    "turns a still into a short moving clip",
+    "mine",
+    "",
+    "it makes video clips, and this page has none"
+   ],
+   [
+    "/reel-scan",
+    "/reel-scan",
+    "Do",
+    "a weekly scan of the top home reels",
+    "mine",
+    "",
+    "it studies social posts for my furnishing brand, and Palmquay posts none"
+   ],
+   [
+    "/post-check",
+    "/post-check",
+    "Check",
+    "a post's hook and caption checked before filming and posting",
+    "mine",
+    "",
+    "it checks social posts, and Palmquay posts none"
+   ],
+   [
+    "areas_check",
+    "areas_check",
+    "Check",
+    "every reel shows three or more parts of the room",
+    "mine",
+    "",
+    "it checks reels, and Palmquay posts none"
+   ],
+   [
+    "reel_checks",
+    "reel_checks",
+    "Check",
+    "a reel's cuts, length and words checked",
+    "mine",
+    "",
+    "it checks reels, and Palmquay posts none"
+   ],
+   [
+    "reel-motion-check",
+    "reel-motion-check",
+    "Check",
+    "a reel's camera moves vary",
+    "mine",
+    "",
+    "it checks reels, and Palmquay posts none"
+   ],
+   [
+    "social feed, read only",
+    "a social feed, read only",
+    "Do",
+    "reads my brand's feed and never posts on its own",
+    "mine",
+    "",
+    "it reads a real feed, and Palmquay posts none"
+   ],
+   [
+    "check_v21",
+    "check_v21",
+    "Check",
+    "a site rebuild keeps every part I approved",
+    "mine",
+    "",
+    "it checks my own website, which isn't part of this demo"
+   ],
+   [
+    "geo_check",
+    "geo_check",
+    "Check",
+    "AI answer engines can read and cite a site",
+    "mine",
+    "",
+    "it checks my own websites, which aren't part of this demo"
+   ],
+   [
+    "deploy_check",
+    "deploy_check",
+    "Check",
+    "my sites are built from the right branch, passing, and up",
+    "mine",
+    "",
+    "it checks my own websites; this copy of the demo isn't published"
+   ],
+   [
+    "netlify",
+    "Netlify",
+    "Do",
+    "hosts my business site",
+    "mine",
+    "",
+    "it hosts my own site, which isn't part of this demo"
+   ],
+   [
+    "my consulting site",
+    "my consulting site",
+    "Do",
+    "the site for the workflow fix I sell",
+    "mine",
+    "",
+    "it is my own business site, which isn't part of this demo"
+   ],
+   [
+    "check_template",
+    "check_template",
+    "Check",
+    "a client's slides keep the client's template",
+    "mine",
+    "",
+    "it checks a client's slide decks, and Palmquay has none"
+   ],
+   [
+    "check_watermark",
+    "check_watermark",
+    "Check",
+    "a client's slides carry the right watermark",
+    "mine",
+    "",
+    "it checks a client's slide decks, and Palmquay has none"
+   ],
+   [
+    "check_switch",
+    "check_switch",
+    "Check",
+    "a client's site switch didn't drop a page",
+    "mine",
+    "",
+    "it checks a client's site, which isn't part of this demo"
+   ],
+   [
+    "check_live_seo",
+    "check_live_seo",
+    "Check",
+    "a client's live site keeps its search settings",
+    "mine",
+    "",
+    "it checks a client's site, which isn't part of this demo"
+   ],
+   [
+    "ps_lint",
+    "ps_lint",
+    "Check",
+    "PowerShell scripts for Office files avoid known traps",
+    "mine",
+    "",
+    "it checks PowerShell, and the demo is all Python"
+   ],
+   [
+    "powershell and .net deck builders",
+    "PowerShell and .NET deck builders",
+    "Do",
+    "scripts that build a client's slide decks",
+    "mine",
+    "",
+    "they build a client's decks, and Palmquay has none"
+   ],
+   [
+    "copilot",
+    "Copilot",
+    "Do",
+    "Microsoft's AI, used inside two client companies' own accounts",
+    "mine",
+    "",
+    "I used it inside client companies' accounts, and Palmquay has no Microsoft account"
+   ],
+   [
+    "bypass mode",
+    "bypass mode",
+    "Capability",
+    "runs with every permission check off",
+    "notused",
+    "",
+    "researched, not used: it would turn the send block off"
+   ],
+   [
+    "headless runs",
+    "headless runs",
+    "Capability",
+    "Claude Code run by a script with no one watching",
+    "notused",
+    "",
+    "researched, not used"
+   ],
+   [
+    "agent sdk",
+    "Agent SDK",
+    "Capability",
+    "building my own agents in code",
+    "notused",
+    "",
+    "researched, not used"
+   ],
+   [
+    "claude api",
+    "Claude API",
+    "Capability",
+    "calling Claude from my own scripts",
+    "notused",
+    "",
+    "researched, not used: every script here is plain Python"
+   ],
+   [
+    "worktrees",
+    "worktrees",
+    "Capability",
+    "separate working copies for parallel sessions",
+    "notused",
+    "",
+    "researched, not used"
+   ],
+   [
+    "harness audit",
+    "harness audit",
+    "Capability",
+    "a review of the whole setup by its own tool",
+    "notused",
+    "",
+    "researched, not used"
+   ],
+   [
+    "/insights report",
+    "/insights report",
+    "Capability",
+    "a usage report across sessions",
+    "notused",
+    "",
+    "researched, not used"
+   ],
+   [
+    "auto-compaction",
+    "auto-compaction",
+    "Capability",
+    "long chats summarized on their own",
+    "notused",
+    "",
+    "researched, not used: long jobs move to a fresh chat with a note"
+   ],
+   [
+    "claude projects",
+    "Claude Projects",
+    "Capability",
+    "shared files and instructions in the Claude app",
+    "notused",
+    "",
+    "researched, not used"
+   ],
+   [
+    "skills over mcp",
+    "Skills over MCP",
+    "Capability",
+    "skills shared through a connector",
+    "notused",
+    "",
+    "researched, not used"
+   ],
+   [
+    "plugins",
+    "plugins",
+    "Capability",
+    "packaged skills and hooks to share",
+    "notused",
+    "",
+    "researched, not used"
+   ],
+   [
+    "microsoft 365 connector",
+    "Microsoft 365 connector",
+    "Capability",
+    "Claude reading Outlook, SharePoint and Teams",
+    "notused",
+    "",
+    "researched, not used"
+   ],
+   [
+    "claude for excel and outlook",
+    "Claude for Excel and Outlook",
+    "Capability",
+    "Claude inside Office",
+    "notused",
+    "",
+    "researched, not used"
+   ],
+   [
+    "claude cowork",
+    "Claude Cowork",
+    "Capability",
+    "Claude working on files at the desk",
+    "notused",
+    "",
+    "researched, not used"
+   ],
+   [
+    "admin audit logs and sso",
+    "admin audit logs and SSO",
+    "Capability",
+    "company sign-on and admin logs",
+    "notused",
+    "",
+    "researched, not used"
+   ],
+   [
+    "agent teams",
+    "agent teams",
+    "Capability",
+    "several agents working one job together",
+    "notused",
+    "",
+    "researched, not used"
+   ],
+   [
+    "claude inside copilot",
+    "Claude inside Copilot",
+    "Capability",
+    "Claude as a model choice in Copilot",
+    "notused",
+    "",
+    "researched, not used"
+   ]
+  ]
+ },
+ "parts_counts": {
+  "here": 90,
+  "mine": 79,
+  "notused": 17
+ }
+}

@@ -1,0 +1,6 @@
+id,date,kind,what_happened,caught_by,record
+L-01,2026-10-14,address bounced before,3 of 12 test sends went to addresses that had bounced on an earlier list,the bounce notices,bounced-ever.csv
+L-02,2026-10-21,address bounced before,1 more test send went to an address on the same older list,the bounce notices,bounced-ever.csv
+L-03,2026-10-23,a stock opener,"a draft opened with ""circling back"", which owners read as a mass email",Rafael's read before sending,the draft (not sent)
+L-04,2026-10-27,a stock opener,"a draft opened with ""just checking in""",Rafael's read before sending,the draft (not sent)
+L-05,2026-11-05,a fact not on record,"a draft called Palmquay ""the top manager in town"", which no record shows",Rafael's read before sending,the draft (not sent)

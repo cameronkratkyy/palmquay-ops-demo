@@ -1,0 +1,1723 @@
+{
+ "_note": "Every part of the system the author runs on his own work, as his two-page system sheet names it, and where each one shows on Palmquay (added 12/18/2026). Row: [key, label, box, what it does in his system, status, where, anchor or reason]. status 'here' = the tab where the same pattern runs, and a phrase on that tab (the build checks the phrase is there); a 'gates' row shows as a chip on its gate. 'mine' = runs in his own system only, with the reason. 'notused' = a Claude feature he researched and doesn't use. Job-search tools are left off, and his 12 personal-life checks are counted, never named.",
+ "personal_count": 12,
+ "personal_note": "money, study, shopping and the PC",
+ "lanes": [
+  [
+   "L1",
+   "Homeowner outreach for a brokerage",
+   "owner lists, county and listing checks, the bounce cross-check, and my approval on every send",
+   "here",
+   "gates",
+   "one email, every gate"
+  ],
+  [
+   "L2",
+   "A fixed-price fix of one office workflow",
+   "count every touch, cut what isn't needed, automate the checking, hand it back",
+   "here",
+   "byhand",
+   "by hand vs. with the system"
+  ],
+  [
+   "L3",
+   "Online furnishing plans for a room",
+   "products picked to fit a written plan, each checked against its size and finish",
+   "here",
+   "buying",
+   "a design partner wrote the furnishing plan"
+  ],
+  [
+   "L4",
+   "Slide decks, templates and a site for a client",
+   "one set of facts laid out for each audience, checked before it goes out",
+   "here",
+   "marketing",
+   "one set of records feeds every audience"
+  ],
+  [
+   "L5",
+   "A talk to a company's team about AI",
+   "I walked a team through how I run an AI council; it left no records of its own to rebuild here",
+   "mine",
+   "",
+   ""
+  ]
+ ],
+ "parts": [
+  [
+   "session_start",
+   "session_start",
+   "Know",
+   "the hook that opens every session on what's overdue, due soon and waiting",
+   "here",
+   "gates",
+   "start"
+  ],
+  [
+   "current state",
+   "CURRENT STATE",
+   "Know",
+   "where things stand, the first thing every session reads",
+   "here",
+   "gates",
+   "start"
+  ],
+  [
+   "narrowest step",
+   "Narrowest step",
+   "Know",
+   "the one step holding up my goal right now, from my own counts",
+   "here",
+   "gates",
+   "start"
+  ],
+  [
+   "waiting on a person",
+   "Waiting on me",
+   "Know",
+   "every question or approval waiting on me, dated, oldest first",
+   "here",
+   "gates",
+   "start"
+  ],
+  [
+   "lookahead",
+   "Lookahead",
+   "Know",
+   "what's overdue or due in the next 14 days, in the start report",
+   "here",
+   "gates",
+   "start"
+  ],
+  [
+   "learning",
+   "Learning",
+   "Learn",
+   "task types that keep repeating, and the timer runs",
+   "here",
+   "gates",
+   "start"
+  ],
+  [
+   "vault check",
+   "Vault check",
+   "Know",
+   "file problems in my folder: broken links, secrets, stale notes",
+   "here",
+   "gates",
+   "start"
+  ],
+  [
+   "chat backup",
+   "Chat backup",
+   "Know",
+   "every chat saved readable in the background",
+   "mine",
+   "",
+   "Palmquay's assistant keeps no chat files to back up; this demo's history is its git log"
+  ],
+  [
+   "sessionstart hook",
+   "SessionStart hook",
+   "Know",
+   "the Claude Code feature session_start runs on",
+   "here",
+   "gates",
+   "start"
+  ],
+  [
+   "claude.md",
+   "CLAUDE.md",
+   "Know",
+   "the rule file the AI reads at the start of every session",
+   "here",
+   "gates",
+   "start"
+  ],
+  [
+   "claude.md memory file",
+   "CLAUDE.md memory file",
+   "Know",
+   "the Claude Code feature that loads that file every time",
+   "here",
+   "gates",
+   "start"
+  ],
+  [
+   "memory notes",
+   "memory notes",
+   "Know",
+   "short notes on how I like things done, one fact each",
+   "here",
+   "gates",
+   "start"
+  ],
+  [
+   "auto memory",
+   "auto memory",
+   "Know",
+   "the Claude Code feature that keeps those notes between sessions",
+   "here",
+   "gates",
+   "start"
+  ],
+  [
+   "chat_number",
+   "chat_number",
+   "Know",
+   "numbers every chat by day, so the logs read in order",
+   "here",
+   "gates",
+   "start"
+  ],
+  [
+   "userpromptsubmit hook",
+   "UserPromptSubmit hook",
+   "Know",
+   "the Claude Code feature chat_number runs on",
+   "here",
+   "gates",
+   "start"
+  ],
+  [
+   "/signins",
+   "/signins",
+   "Know",
+   "one sign-in sweep at the start of the day, never mid-job",
+   "here",
+   "gates",
+   "start"
+  ],
+  [
+   "password manager",
+   "password manager",
+   "Stop",
+   "fills every login, so the AI never types a password",
+   "here",
+   "gates",
+   "start"
+  ],
+  [
+   "/lookahead",
+   "/lookahead",
+   "Know",
+   "what's overdue or due in the next 14 days",
+   "here",
+   "gates",
+   "start"
+  ],
+  [
+   "decision log",
+   "decision log",
+   "Know",
+   "every question for me, dated, with my answer in my words",
+   "here",
+   "gates",
+   "start"
+  ],
+  [
+   "start_report_check",
+   "start_report_check",
+   "Check",
+   "checks the session-start report printed every part",
+   "here",
+   "gates",
+   "start"
+  ],
+  [
+   "rulebook_check",
+   "rulebook_check",
+   "Check",
+   "keeps the rule file from growing with no pruning",
+   "here",
+   "gates",
+   "start"
+  ],
+  [
+   "/leads",
+   "/leads",
+   "Do",
+   "finds and verifies new leads, one real reason each",
+   "here",
+   "gates",
+   "pick"
+  ],
+  [
+   "/research",
+   "/research",
+   "Do",
+   "one research pass: my files first, every major source, each claim graded",
+   "here",
+   "gates",
+   "pick"
+  ],
+  [
+   "web search and fetch",
+   "web search and fetch",
+   "Do",
+   "the Claude feature that reads the web",
+   "here",
+   "gates",
+   "pick"
+  ],
+  [
+   "perplexity: research",
+   "Perplexity: research",
+   "Do",
+   "a second research engine I ask before settling",
+   "here",
+   "gates",
+   "pick"
+  ],
+  [
+   "research_check",
+   "research_check",
+   "Check",
+   "a research note passes its rules before I read it",
+   "here",
+   "gates",
+   "pick"
+  ],
+  [
+   "bought owner lists",
+   "bought owner lists",
+   "Do",
+   "owner lists I buy, used for email only",
+   "here",
+   "gates",
+   "pick"
+  ],
+  [
+   "for-rent listings",
+   "for-rent listings",
+   "Do",
+   "an owner renting it out alone is a reason to write",
+   "here",
+   "gates",
+   "pick"
+  ],
+  [
+   "crm",
+   "the CRM",
+   "Do",
+   "where every lead, stage and next step lives",
+   "here",
+   "gates",
+   "pick"
+  ],
+  [
+   "pull3_reader_check",
+   "pull3_reader_check",
+   "Check",
+   "checks a pulled owner list was read whole before anyone is written",
+   "here",
+   "gates",
+   "pick"
+  ],
+  [
+   "owner_check",
+   "owner_check",
+   "Check",
+   "the county record still shows the person as the owner",
+   "here",
+   "gates",
+   "record"
+  ],
+  [
+   "maris_status_check",
+   "maris_status_check",
+   "Check",
+   "the listing service shows the home isn't for sale, pending or under contract",
+   "here",
+   "gates",
+   "record"
+  ],
+  [
+   "maris_sold_check",
+   "maris_sold_check",
+   "Check",
+   "the listing service shows the home didn't sell",
+   "here",
+   "gates",
+   "record"
+  ],
+  [
+   "county records",
+   "county records",
+   "Do",
+   "who owns the home and when they bought it",
+   "here",
+   "gates",
+   "record"
+  ],
+  [
+   "mls listing status",
+   "listing status",
+   "Do",
+   "whether the home is listed for rent, for sale or sold",
+   "here",
+   "gates",
+   "record"
+  ],
+  [
+   "browser pane",
+   "browser pane",
+   "Do",
+   "the app's own browser, where the records get read",
+   "here",
+   "gates",
+   "record"
+  ],
+  [
+   "claude in chrome",
+   "Claude in Chrome",
+   "Do",
+   "Claude working in my own signed-in Chrome",
+   "here",
+   "gates",
+   "record"
+  ],
+  [
+   "bounce_check",
+   "bounce_check",
+   "Check",
+   "crosses every send list with every address that ever bounced",
+   "here",
+   "gates",
+   "bounce"
+  ],
+  [
+   "/followups",
+   "/followups",
+   "Do",
+   "the next follow-up email for each lead, on its day, from the approved template",
+   "here",
+   "gates",
+   "draft"
+  ],
+  [
+   "email drafts",
+   "email drafts",
+   "Do",
+   "drafts wait in my mailbox until I send them",
+   "here",
+   "gates",
+   "draft"
+  ],
+  [
+   "claude",
+   "Claude",
+   "Do",
+   "wrote the four emails once, from the call cards",
+   "here",
+   "gates",
+   "draft"
+  ],
+  [
+   "agent skills",
+   "Agent Skills",
+   "Do",
+   "the Claude Code feature each /skill runs on",
+   "here",
+   "gates",
+   "draft"
+  ],
+  [
+   "ai_tells_check",
+   "ai_tells_check",
+   "Check",
+   "reads every draft in my name for the words that sound like AI",
+   "here",
+   "gates",
+   "writing"
+  ],
+  [
+   "/not-ai",
+   "/not-ai",
+   "Check",
+   "a full pass against everything we've studied about not sounding like AI",
+   "here",
+   "gates",
+   "writing"
+  ],
+  [
+   "reply_lint",
+   "reply_lint",
+   "Check",
+   "reads my own replies for the mistakes I've been corrected on",
+   "here",
+   "gates",
+   "writing"
+  ],
+  [
+   "dictated_check",
+   "dictated_check",
+   "Check",
+   "words I said go out as I said them",
+   "here",
+   "gates",
+   "writing"
+  ],
+  [
+   "terms_check",
+   "terms_check",
+   "Check",
+   "a term I asked for stays in every later version",
+   "here",
+   "gates",
+   "writing"
+  ],
+  [
+   "facts_audit",
+   "facts_audit",
+   "Check",
+   "every fact about me checked against my own record",
+   "here",
+   "gates",
+   "writing"
+  ],
+  [
+   "checker",
+   "checker",
+   "Check",
+   "a second AI, read-only, that checks the work at every gate",
+   "here",
+   "gates",
+   "checker"
+  ],
+  [
+   "subagents",
+   "subagents",
+   "Check",
+   "the Claude Code feature the checker runs as",
+   "here",
+   "gates",
+   "checker"
+  ],
+  [
+   "model per subagent",
+   "model per subagent",
+   "Check",
+   "the checker can run on its own model",
+   "here",
+   "gates",
+   "checker"
+  ],
+  [
+   "tool limits per agent",
+   "tool limits per agent",
+   "Check",
+   "the checker can read but never write",
+   "here",
+   "gates",
+   "checker"
+  ],
+  [
+   "/brief",
+   "/brief",
+   "Check",
+   "a one-page brief with a locked pass or fail before anything goes out",
+   "here",
+   "gates",
+   "checker"
+  ],
+  [
+   "guard",
+   "guard",
+   "Stop",
+   "the hook that blocks every send unless my message has my send phrase",
+   "here",
+   "gates",
+   "person"
+  ],
+  [
+   "pretooluse hook",
+   "PreToolUse hook",
+   "Stop",
+   "the Claude Code feature guard runs on, before any tool runs",
+   "here",
+   "gates",
+   "person"
+  ],
+  [
+   "my send phrase",
+   "my send phrase",
+   "Stop",
+   "a phrase only I type, in the chat that sends",
+   "here",
+   "gates",
+   "person"
+  ],
+  [
+   "deny rules",
+   "deny rules",
+   "Stop",
+   "settings that refuse whole kinds of actions outright",
+   "here",
+   "gates",
+   "person"
+  ],
+  [
+   "auto mode",
+   "auto mode",
+   "Stop",
+   "the permission mode I run in; sends are still blocked",
+   "here",
+   "gates",
+   "person"
+  ],
+  [
+   "tripwire",
+   "tripwire",
+   "Stop",
+   "logs every tool the AI used, after it runs",
+   "here",
+   "gates",
+   "person"
+  ],
+  [
+   "posttooluse hook",
+   "PostToolUse hook",
+   "Stop",
+   "the Claude Code feature tripwire runs on",
+   "here",
+   "gates",
+   "person"
+  ],
+  [
+   "guard test",
+   "Guard test",
+   "Stop",
+   "a nightly script that tries every blocked action and counts the holds",
+   "here",
+   "gates",
+   "person"
+  ],
+  [
+   "rafael ibarra",
+   "Rafael Ibarra",
+   "Stop",
+   "Palmquay's Owner Growth Lead, the person who sends",
+   "here",
+   "gates",
+   "person"
+  ],
+  [
+   "bounce_sweep",
+   "bounce_sweep",
+   "Check",
+   "reads every bounce, the spam folder included, after each send",
+   "here",
+   "gates",
+   "backup"
+  ],
+  [
+   "/replies",
+   "/replies",
+   "Do",
+   "finds every reply and sorts it, then drafts an answer for my OK",
+   "here",
+   "gates",
+   "replies"
+  ],
+  [
+   "unread_check",
+   "unread_check",
+   "Check",
+   "every inbox ends at zero unread after a sweep",
+   "here",
+   "gates",
+   "replies"
+  ],
+  [
+   "email connector",
+   "email connector",
+   "Do",
+   "lets Claude read my inboxes and write drafts",
+   "here",
+   "gates",
+   "replies"
+  ],
+  [
+   "lab_audit",
+   "lab_audit",
+   "Learn",
+   "counts which repeat mistakes have a real check",
+   "here",
+   "gates",
+   "learn"
+  ],
+  [
+   "lab notes",
+   "Lab notes",
+   "Learn",
+   "every correction I've made, dated, with its check",
+   "here",
+   "gates",
+   "learn"
+  ],
+  [
+   "/tuneup",
+   "/tuneup",
+   "Learn",
+   "a weekly pass: one skill to add, one miss and its fix",
+   "here",
+   "gates",
+   "learn"
+  ],
+  [
+   "check_bite",
+   "check_bite",
+   "Learn",
+   "proves each check still fails when its break is planted",
+   "here",
+   "gates",
+   "learn"
+  ],
+  [
+   "ops register",
+   "ops register",
+   "Learn",
+   "a line for every run and what broke in it",
+   "here",
+   "gates",
+   "learn"
+  ],
+  [
+   "python",
+   "Python",
+   "Do",
+   "most of my checks and builders are plain Python",
+   "here",
+   "gates",
+   "gates.py"
+  ],
+  [
+   "working demo",
+   "working demo",
+   "Do",
+   "this demo: a made-up company on sample records",
+   "here",
+   "approve",
+   "a working demo with sample records"
+  ],
+  [
+   "audit log",
+   "audit log",
+   "Learn",
+   "a log that can't be quietly edited",
+   "here",
+   "audit",
+   "hash-chained"
+  ],
+  [
+   "session log",
+   "session log",
+   "Learn",
+   "every session's decisions, builds and next steps",
+   "here",
+   "audit",
+   "the logs below are the system's own files"
+  ],
+  [
+   "chat_export",
+   "chat_export",
+   "Learn",
+   "saves every chat as a file I can read",
+   "mine",
+   "",
+   "it saves my own chats with Claude as readable files; Palmquay's assistant keeps no chats on this page"
+  ],
+  [
+   "time_check",
+   "time_check",
+   "Check",
+   "every time in a log comes from the clock, never a guess",
+   "mine",
+   "",
+   "it checks the times in my own log files came from the clock; this demo's times are written by its scripts"
+  ],
+  [
+   "where-things-are map",
+   "where-things-are map",
+   "Know",
+   "one page listing everything I use, by my name for it",
+   "here",
+   "overview",
+   "start here by role"
+  ],
+  [
+   "where_check",
+   "where_check",
+   "Check",
+   "every new file I'll use gets its row on that map",
+   "mine",
+   "",
+   "it checks my own where-things-are page; this demo's directory is the Start here by role row, with no separate check"
+  ],
+  [
+   "prove it works",
+   "Prove it works",
+   "Know",
+   "write the pass or fail check first, run it, show the proof",
+   "here",
+   "checks",
+   "each check was written before the work it tests"
+  ],
+  [
+   "/regression",
+   "/regression",
+   "Check",
+   "reruns the standard checks after any change to the system",
+   "here",
+   "checks",
+   "every one runs on each push"
+  ],
+  [
+   "/vault-lint",
+   "/vault-lint",
+   "Check",
+   "a health check of the whole folder: broken links, secrets, stale notes",
+   "mine",
+   "",
+   "it checks my own notes folder for broken links and stale notes; this demo has no notes folder"
+  ],
+  [
+   "git",
+   "Git",
+   "Do",
+   "every change is a commit I can roll back",
+   "here",
+   "checks",
+   "every one runs on each push"
+  ],
+  [
+   "headless chrome",
+   "headless Chrome",
+   "Do",
+   "renders pages and PDFs and presses buttons in tests",
+   "here",
+   "checks",
+   "headless browser"
+  ],
+  [
+   "poppler",
+   "Poppler",
+   "Do",
+   "turns PDF pages into pictures and text a check can read",
+   "here",
+   "checks",
+   "standard pdf tool"
+  ],
+  [
+   "before_after_check",
+   "before_after_check",
+   "Check",
+   "a before and after shows the person's own screens from a real run",
+   "mine",
+   "",
+   "it checks before and after screens in my own tool tests; this demo counts touches on the By hand tab instead"
+  ],
+  [
+   "check_contacts",
+   "check_contacts",
+   "Check",
+   "my contacts keep unique ids and every link holds",
+   "here",
+   "contacts",
+   "every id unique"
+  ],
+  [
+   "build_call_notes",
+   "build_call_notes",
+   "Do",
+   "builds my call page, one tap to every line",
+   "here",
+   "calls",
+   "every card the owner growth lead reads from"
+  ],
+  [
+   "flow_check",
+   "flow_check",
+   "Check",
+   "every reply on the call page has a button that leads somewhere",
+   "here",
+   "calls",
+   "every kind of call"
+  ],
+  [
+   "script_lint",
+   "script_lint",
+   "Check",
+   "spoken lines read for colon lists and vague words",
+   "here",
+   "calls",
+   "every card the owner growth lead reads from"
+  ],
+  [
+   "depth_check",
+   "depth_check",
+   "Check",
+   "a pick shows its options, weights and what would flip it",
+   "here",
+   "outreach",
+   "how the heat score works"
+  ],
+  [
+   "open-house follow-ups",
+   "open-house follow-ups",
+   "Do",
+   "a note to each visitor after an open house, from my template",
+   "here",
+   "outreach",
+   "walk-through booked"
+  ],
+  [
+   "comps from sold prices",
+   "comps from sold prices",
+   "Do",
+   "nearby sold prices the owner can check",
+   "here",
+   "outreach",
+   "three leased homes nearby"
+  ],
+  [
+   "/sourcing",
+   "/sourcing",
+   "Do",
+   "finds exact products that fit a plan, every photo checked",
+   "here",
+   "buying",
+   "a design partner wrote the furnishing plan"
+  ],
+  [
+   "product library",
+   "product library",
+   "Do",
+   "the products already picked and checked, reused first",
+   "here",
+   "buying",
+   "the suppliers in this sample project are fictional"
+  ],
+  [
+   "/private",
+   "/private",
+   "Stop",
+   "private notes stay encrypted and out of every log",
+   "here",
+   "hiring",
+   "withheld"
+  ],
+  [
+   "/handoff",
+   "/handoff",
+   "Know",
+   "a note so a fresh chat picks up mid-job",
+   "mine",
+   "",
+   "long jobs move to a fresh chat with a note; a Palmquay run is short, and the waiting list on the Overview carries what's open"
+  ],
+  [
+   "brokerage bulk email",
+   "the brokerage's bulk email",
+   "Do",
+   "the brokerage's own tool that schedules my homeowner emails",
+   "mine",
+   "",
+   "Palmquay has no email tool connected on purpose, so the rep sends each email himself"
+  ],
+  [
+   "/market-watch",
+   "/market-watch",
+   "Do",
+   "a weekly read of the housing market from public data",
+   "mine",
+   "",
+   "it reads a real market for my own clients, and Palmquay's sample records hold no market data"
+  ],
+  [
+   "market watch",
+   "Market watch",
+   "Learn",
+   "the Friday run of /market-watch, on a clock",
+   "mine",
+   "",
+   "my Friday housing-market read; Palmquay's sample records hold no market data"
+  ],
+  [
+   "market newsletter scan",
+   "market newsletter scan",
+   "Do",
+   "a market memo's facts checked at the source, its opinions read too",
+   "mine",
+   "",
+   "it reads a real newsletter about a real market, which a made-up company can't have"
+  ],
+  [
+   "newsletter_scan_check",
+   "newsletter scan check",
+   "Check",
+   "the newsletter scan covers every memo, its views and the facts checked",
+   "mine",
+   "",
+   "it checks the newsletter scan above, which runs in my own system only"
+  ],
+  [
+   "housing market data series",
+   "a housing market data series",
+   "Do",
+   "public listing counts and prices over time",
+   "mine",
+   "",
+   "it is real public data about a real market, and the demo stays on sample records"
+  ],
+  [
+   "home-value research site",
+   "a home-value research site",
+   "Do",
+   "home values and rent estimates for my research",
+   "mine",
+   "",
+   "it is real public data about real homes, and the demo stays on sample records"
+  ],
+  [
+   "investing report",
+   "Investing report",
+   "Learn",
+   "a Friday script that prices my paper-money practice accounts",
+   "mine",
+   "",
+   "it prices my own practice accounts, which have nothing to do with a property company"
+  ],
+  [
+   "scheduled tasks",
+   "scheduled tasks",
+   "Learn",
+   "the Claude feature that runs a task on a clock",
+   "mine",
+   "",
+   "the Claude feature that starts an AI task on a clock; this demo runs no AI model at all"
+  ],
+  [
+   "vault snapshot",
+   "Vault snapshot",
+   "Learn",
+   "a nightly copy of my whole system in Git",
+   "mine",
+   "",
+   "it backs up my own folder each night; this demo's history lives in its own Git repository instead"
+  ],
+  [
+   "onedrive_check",
+   "onedrive_check",
+   "Check",
+   "checks my folder's cloud backup is running",
+   "mine",
+   "",
+   "it watches my own PC's backup, which this demo doesn't use"
+  ],
+  [
+   "health check",
+   "Health check",
+   "Learn",
+   "a Friday script that checks every timer ran and passed",
+   "mine",
+   "",
+   "it checks my own timers, and Palmquay runs no timers"
+  ],
+  [
+   "vault_audit_check",
+   "vault_audit_check",
+   "Check",
+   "checks a full audit of my folder and chats",
+   "mine",
+   "",
+   "it audits my own folder and chat files, which aren't part of this demo"
+  ],
+  [
+   "chat_audit",
+   "chat_audit",
+   "Check",
+   "reads my chat files to find what wasted time",
+   "mine",
+   "",
+   "it reads my own chat files, which aren't part of this demo"
+  ],
+  [
+   "portability_check",
+   "portability_check",
+   "Check",
+   "how much of my system would run in another coding agent",
+   "mine",
+   "",
+   "it measures my own system's parts, and this demo runs on plain Python already"
+  ],
+  [
+   "tab_setup_check",
+   "tab_setup_check",
+   "Check",
+   "a screen-share setup opens one browser tab and uses the page's own tabs",
+   "mine",
+   "",
+   "it checks the setup for a walkthrough of this page, not anything inside the page"
+  ],
+  [
+   "phone_stale_check",
+   "phone_stale_check",
+   "Check",
+   "the phone copy of my private dashboard matches the PC copy",
+   "mine",
+   "",
+   "it checks my private dashboard's phone copy, and this page has one copy"
+  ],
+  [
+   "model_match_check",
+   "model_match_check",
+   "Check",
+   "a workbook made for me matches my own model workbook",
+   "mine",
+   "",
+   "it compares against my own model workbook, which isn't part of this demo"
+  ],
+  [
+   "default_look_check",
+   "default_look_check",
+   "Check",
+   "my web pages don't look like a default AI page",
+   "mine",
+   "",
+   "it ran on my own customer pages; this page is an internal dashboard, so it hasn't been run here"
+  ],
+  [
+   "claims_dupe_check",
+   "claims_dupe_check",
+   "Check",
+   "a video study didn't paste one line onto many claims",
+   "mine",
+   "",
+   "it checks my video studies, and Palmquay has no videos to study"
+  ],
+  [
+   "glossary_check",
+   "glossary_check",
+   "Check",
+   "a term glossary built from a source keeps every term",
+   "mine",
+   "",
+   "it checks my own study glossaries, which aren't part of this demo"
+  ],
+  [
+   "idea_check",
+   "idea_check",
+   "Check",
+   "a parked idea gets the how first, never just parked",
+   "mine",
+   "",
+   "it checks my own idea notes, which aren't part of this demo"
+  ],
+  [
+   "frames_read_check",
+   "frames_read_check",
+   "Check",
+   "a video study really opened the frames it says it read",
+   "mine",
+   "",
+   "it checks my video studies, and Palmquay has no videos to study"
+  ],
+  [
+   "post_study_check",
+   "post_study_check",
+   "Check",
+   "each post of a creator's study gets the full study",
+   "mine",
+   "",
+   "it checks my studies of other people's posts, which aren't part of this demo"
+  ],
+  [
+   "/watch",
+   "/watch",
+   "Do",
+   "studies a video I send: transcript, frames, usable ideas, logged",
+   "mine",
+   "",
+   "it studies outside videos for my own system, and Palmquay has no videos to study"
+  ],
+  [
+   "/council",
+   "/council",
+   "Do",
+   "one hard question argued by three AIs, with a devil's advocate",
+   "mine",
+   "",
+   "it runs on my hardest calls, and no Palmquay record needed one, so no answers are made up for a demo"
+  ],
+  [
+   "council_check",
+   "council_check",
+   "Check",
+   "a council run kept every dissent and checked every claim",
+   "mine",
+   "",
+   "it checks each council run asked every model the same question; this demo runs no council"
+  ],
+  [
+   "gemini neon",
+   "Gemini Neon: second opinion",
+   "Do",
+   "the second opinion on a finished pick",
+   "mine",
+   "",
+   "a second AI I ask to critique my own picks; this demo's checks are plain scripts with no AI model"
+  ],
+  [
+   "gemini_answer_check",
+   "gemini_answer_check",
+   "Check",
+   "a Gemini answer came from the model I pay for",
+   "mine",
+   "",
+   "it checks council answers, which run in my own system only"
+  ],
+  [
+   "deepseek",
+   "DeepSeek: the other side",
+   "Do",
+   "argues the other side in the council",
+   "mine",
+   "",
+   "the third AI on my council for hard questions; this demo's checks are plain scripts with no AI model"
+  ],
+  [
+   "readers",
+   "readers",
+   "Do",
+   "helper AIs that read long sources and report back",
+   "mine",
+   "",
+   "Palmquay's records are short enough to read whole, so no reader is needed here"
+  ],
+  [
+   "side sessions",
+   "side sessions",
+   "Do",
+   "separate Claude sessions working side by side on separate files",
+   "mine",
+   "",
+   "this demo's helpers run one at a time, so it shows no side sessions"
+  ],
+  [
+   "parallel sessions",
+   "parallel sessions",
+   "Do",
+   "the Claude Code feature side sessions run on",
+   "mine",
+   "",
+   "it lets several of my Claude chats work at once; nothing on this page runs a chat"
+  ],
+  [
+   "mcp connectors",
+   "MCP connectors",
+   "Do",
+   "the Claude feature that connects it to my accounts",
+   "mine",
+   "",
+   "Palmquay connects to nothing on purpose; it reads exported files from one folder"
+  ],
+  [
+   "google drive",
+   "Google Drive",
+   "Do",
+   "my files in the cloud, read through a connector",
+   "mine",
+   "",
+   "Palmquay connects to nothing on purpose; it reads exported files from one folder"
+  ],
+  [
+   "claude docs",
+   "Claude Docs",
+   "Do",
+   "documents Claude writes and shares",
+   "mine",
+   "",
+   "Palmquay connects to nothing on purpose; it reads exported files from one folder"
+  ],
+  [
+   "artifacts",
+   "Artifacts",
+   "Do",
+   "a private phone copy of my own dashboard",
+   "mine",
+   "",
+   "it carries my private dashboard to my phone; this demo is one page with no phone copy"
+  ],
+  [
+   "terminal",
+   "Terminal",
+   "Do",
+   "the app's terminal, where scripts run in front of me",
+   "mine",
+   "",
+   "the demo's helpers run from a terminal, but the page itself shows only their results"
+  ],
+  [
+   "desktop apps",
+   "desktop apps",
+   "Do",
+   "Claude working in programs on my PC",
+   "mine",
+   "",
+   "Palmquay's work is all in records and this page, so no desktop program is driven"
+  ],
+  [
+   "computer use",
+   "computer use",
+   "Do",
+   "the Claude feature that clicks in desktop programs",
+   "mine",
+   "",
+   "Palmquay's work is all in records and this page, so no desktop program is driven"
+  ],
+  [
+   "powershell",
+   "PowerShell",
+   "Do",
+   "Windows scripts, mostly for Office files",
+   "mine",
+   "",
+   "the demo is all Python, so no PowerShell runs here"
+  ],
+  [
+   "bash and powershell",
+   "Bash and PowerShell",
+   "Do",
+   "the Claude Code feature that runs commands on my PC",
+   "mine",
+   "",
+   "the demo's helpers run commands, but the page itself shows only their results"
+  ],
+  [
+   "edge-tts",
+   "edge-tts",
+   "Do",
+   "natural voices for audio and video",
+   "mine",
+   "",
+   "it voiced this demo's walkthrough video; the page itself has no audio"
+  ],
+  [
+   "ffmpeg",
+   "ffmpeg",
+   "Do",
+   "cuts and joins video and audio",
+   "mine",
+   "",
+   "it works on video, and this page has none"
+  ],
+  [
+   "faster-whisper",
+   "faster-whisper",
+   "Do",
+   "speech to text on my PC",
+   "mine",
+   "",
+   "it works on recordings, and this page has none"
+  ],
+  [
+   "yt-dlp",
+   "yt-dlp",
+   "Do",
+   "downloads a video I send so it can be studied",
+   "mine",
+   "",
+   "it works on video, and this page has none"
+  ],
+  [
+   "cant_check",
+   "cant_check",
+   "Check",
+   "sends back any reply that says it can't before it searched for a way",
+   "mine",
+   "",
+   "it reads my own chats with Claude, which aren't part of this demo"
+  ],
+  [
+   "stop hook",
+   "Stop hook",
+   "Check",
+   "the Claude Code feature cant_check runs on",
+   "mine",
+   "",
+   "it reads my own chats with Claude, which aren't part of this demo"
+  ],
+  [
+   "predictions, scored",
+   "predictions, scored",
+   "Learn",
+   "every forecast with a number gets a confidence and a score later",
+   "mine",
+   "",
+   "I score my own forecasts; Palmquay's records hold no forecasts"
+  ],
+  [
+   "model scoreboard",
+   "model scoreboard",
+   "Learn",
+   "which AI's claims checked out at the source",
+   "mine",
+   "",
+   "it scores the council's models, which run in my own system only"
+  ],
+  [
+   "/images",
+   "/images",
+   "Do",
+   "a room render made, then measured against its plan",
+   "mine",
+   "",
+   "it makes room pictures for my furnishing plans, and the demo's furnishing project has none"
+  ],
+  [
+   "render_check",
+   "render_check",
+   "Check",
+   "a render measured against its plan before anyone sees it",
+   "mine",
+   "",
+   "it checks room pictures, and the demo's furnishing project has none"
+  ],
+  [
+   "chatgpt: images",
+   "ChatGPT: images",
+   "Do",
+   "makes the room pictures",
+   "mine",
+   "",
+   "it makes room pictures, and the demo's furnishing project has none"
+  ],
+  [
+   "dreamina: motion",
+   "Dreamina: motion",
+   "Do",
+   "turns a still into a short moving clip",
+   "mine",
+   "",
+   "it makes video clips, and this page has none"
+  ],
+  [
+   "/reel-scan",
+   "/reel-scan",
+   "Do",
+   "a weekly scan of the top home reels",
+   "mine",
+   "",
+   "it studies social posts for my furnishing brand, and Palmquay posts none"
+  ],
+  [
+   "/post-check",
+   "/post-check",
+   "Check",
+   "a post's hook and caption checked before filming and posting",
+   "mine",
+   "",
+   "it checks social posts, and Palmquay posts none"
+  ],
+  [
+   "areas_check",
+   "areas_check",
+   "Check",
+   "every reel shows three or more parts of the room",
+   "mine",
+   "",
+   "it checks reels, and Palmquay posts none"
+  ],
+  [
+   "reel_checks",
+   "reel_checks",
+   "Check",
+   "a reel's cuts, length and words checked",
+   "mine",
+   "",
+   "it checks reels, and Palmquay posts none"
+  ],
+  [
+   "reel-motion-check",
+   "reel-motion-check",
+   "Check",
+   "a reel's camera moves vary",
+   "mine",
+   "",
+   "it checks reels, and Palmquay posts none"
+  ],
+  [
+   "social feed, read only",
+   "a social feed, read only",
+   "Do",
+   "reads my brand's feed and never posts on its own",
+   "mine",
+   "",
+   "it reads a real feed, and Palmquay posts none"
+  ],
+  [
+   "check_v21",
+   "check_v21",
+   "Check",
+   "a site rebuild keeps every part I approved",
+   "mine",
+   "",
+   "it checks my own website, which isn't part of this demo"
+  ],
+  [
+   "geo_check",
+   "geo_check",
+   "Check",
+   "AI answer engines can read and cite a site",
+   "mine",
+   "",
+   "it checks my own websites, which aren't part of this demo"
+  ],
+  [
+   "deploy_check",
+   "deploy_check",
+   "Check",
+   "my sites are built from the right branch, passing, and up",
+   "mine",
+   "",
+   "it checks my own websites; this copy of the demo isn't published"
+  ],
+  [
+   "netlify",
+   "Netlify",
+   "Do",
+   "hosts my business site",
+   "mine",
+   "",
+   "it hosts my own site, which isn't part of this demo"
+  ],
+  [
+   "my consulting site",
+   "my consulting site",
+   "Do",
+   "the site for the workflow fix I sell",
+   "mine",
+   "",
+   "it is my own business site, which isn't part of this demo"
+  ],
+  [
+   "check_template",
+   "check_template",
+   "Check",
+   "a client's slides keep the client's template",
+   "mine",
+   "",
+   "it checks a client's slide decks, and Palmquay has none"
+  ],
+  [
+   "check_watermark",
+   "check_watermark",
+   "Check",
+   "a client's slides carry the right watermark",
+   "mine",
+   "",
+   "it checks a client's slide decks, and Palmquay has none"
+  ],
+  [
+   "check_switch",
+   "check_switch",
+   "Check",
+   "a client's site switch didn't drop a page",
+   "mine",
+   "",
+   "it checks a client's site, which isn't part of this demo"
+  ],
+  [
+   "check_live_seo",
+   "check_live_seo",
+   "Check",
+   "a client's live site keeps its search settings",
+   "mine",
+   "",
+   "it checks a client's site, which isn't part of this demo"
+  ],
+  [
+   "ps_lint",
+   "ps_lint",
+   "Check",
+   "PowerShell scripts for Office files avoid known traps",
+   "mine",
+   "",
+   "it checks PowerShell, and the demo is all Python"
+  ],
+  [
+   "powershell and .net deck builders",
+   "PowerShell and .NET deck builders",
+   "Do",
+   "scripts that build a client's slide decks",
+   "mine",
+   "",
+   "they build a client's decks, and Palmquay has none"
+  ],
+  [
+   "copilot",
+   "Copilot",
+   "Do",
+   "Microsoft's AI, used inside two client companies' own accounts",
+   "mine",
+   "",
+   "I used it inside client companies' accounts, and Palmquay has no Microsoft account"
+  ],
+  [
+   "bypass mode",
+   "bypass mode",
+   "Capability",
+   "runs with every permission check off",
+   "notused",
+   "",
+   "researched, not used: it would turn the send block off"
+  ],
+  [
+   "headless runs",
+   "headless runs",
+   "Capability",
+   "Claude Code run by a script with no one watching",
+   "notused",
+   "",
+   "researched, not used"
+  ],
+  [
+   "agent sdk",
+   "Agent SDK",
+   "Capability",
+   "building my own agents in code",
+   "notused",
+   "",
+   "researched, not used"
+  ],
+  [
+   "claude api",
+   "Claude API",
+   "Capability",
+   "calling Claude from my own scripts",
+   "notused",
+   "",
+   "researched, not used: every script here is plain Python"
+  ],
+  [
+   "worktrees",
+   "worktrees",
+   "Capability",
+   "separate working copies for parallel sessions",
+   "notused",
+   "",
+   "researched, not used"
+  ],
+  [
+   "harness audit",
+   "harness audit",
+   "Capability",
+   "a review of the whole setup by its own tool",
+   "notused",
+   "",
+   "researched, not used"
+  ],
+  [
+   "/insights report",
+   "/insights report",
+   "Capability",
+   "a usage report across sessions",
+   "notused",
+   "",
+   "researched, not used"
+  ],
+  [
+   "auto-compaction",
+   "auto-compaction",
+   "Capability",
+   "long chats summarized on their own",
+   "notused",
+   "",
+   "researched, not used: long jobs move to a fresh chat with a note"
+  ],
+  [
+   "claude projects",
+   "Claude Projects",
+   "Capability",
+   "shared files and instructions in the Claude app",
+   "notused",
+   "",
+   "researched, not used"
+  ],
+  [
+   "skills over mcp",
+   "Skills over MCP",
+   "Capability",
+   "skills shared through a connector",
+   "notused",
+   "",
+   "researched, not used"
+  ],
+  [
+   "plugins",
+   "plugins",
+   "Capability",
+   "packaged skills and hooks to share",
+   "notused",
+   "",
+   "researched, not used"
+  ],
+  [
+   "microsoft 365 connector",
+   "Microsoft 365 connector",
+   "Capability",
+   "Claude reading Outlook, SharePoint and Teams",
+   "notused",
+   "",
+   "researched, not used"
+  ],
+  [
+   "claude for excel and outlook",
+   "Claude for Excel and Outlook",
+   "Capability",
+   "Claude inside Office",
+   "notused",
+   "",
+   "researched, not used"
+  ],
+  [
+   "claude cowork",
+   "Claude Cowork",
+   "Capability",
+   "Claude working on files at the desk",
+   "notused",
+   "",
+   "researched, not used"
+  ],
+  [
+   "admin audit logs and sso",
+   "admin audit logs and SSO",
+   "Capability",
+   "company sign-on and admin logs",
+   "notused",
+   "",
+   "researched, not used"
+  ],
+  [
+   "agent teams",
+   "agent teams",
+   "Capability",
+   "several agents working one job together",
+   "notused",
+   "",
+   "researched, not used"
+  ],
+  [
+   "claude inside copilot",
+   "Claude inside Copilot",
+   "Capability",
+   "Claude as a model choice in Copilot",
+   "notused",
+   "",
+   "researched, not used"
+  ]
+ ]
+}

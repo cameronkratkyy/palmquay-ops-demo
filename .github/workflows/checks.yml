@@ -85,6 +85,9 @@ jobs:
       - name: Who acts (each step - the AI alone, a person approves, or the AI only flags)
         if: success() || failure()
         run: python -I -X utf8 tests/check_authority.py
+      - name: One email, every gate (the outreach gates and the parts index)
+        if: success() || failure()
+        run: python -I -X utf8 tests/check_gates.py
       - name: Phase 3f (by hand vs. system, one check count everywhere)
         if: success() || failure()
         run: python -I -X utf8 tests/check_phase3f.py --copy

@@ -1,0 +1,260 @@
+{
+ "_note": "Palmquay's gates for one owner email (sample policy for a fictional company, added 12/18/2026). crm/outreach/gates/gates.py reads these rules, the files in inputs/, crm/outreach/out/outreach.json, crm/outreach/campaign.md, crm/inputs/prospects.csv, CLAUDE.md and crm/outreach/rules.json, and nothing else, and writes out/gates.json. No AI model runs in it. tests/check_gates.py recounts every result its own way.",
+ "status_date": "2026-11-12",
+ "featured": {
+  "lead": "P01",
+  "step": "E1"
+ },
+ "gates": [
+  {
+   "id": "start",
+   "n": 1,
+   "name": "Start of the run",
+   "asks": "What do the written rules say, and what is due?",
+   "rule": "Read the rule file and the outreach rules first; if they disagree about who sends, stop. List every next step due within 14 days, late ones first."
+  },
+  {
+   "id": "pick",
+   "n": 2,
+   "name": "Pick who to write",
+   "asks": "Who is due an email today, and why are they a lead?",
+   "rule": "Only a lead the campaign enrolled, on its scheduled date, with the reason it's a lead and where the address came from on file."
+  },
+  {
+   "id": "record",
+   "n": 3,
+   "name": "Still the owner?",
+   "asks": "Does the county record still show this person as the owner, and is the home off the market?",
+   "rule": "Stop if the owner of record isn't the CRM's owner, the home sold after the lead was found, or it's listed for sale, under contract or sold. Flag a second owner on the record who isn't in the CRM. A record read more than 7 days before the send is read again before that email goes out: a dated step for the rep, not a stop."
+  },
+  {
+   "id": "bounce",
+   "n": 4,
+   "name": "Ever bounced?",
+   "asks": "Has this address ever bounced, on any list?",
+   "rule": "Stop if the address is on the list of every address that ever bounced."
+  },
+  {
+   "id": "draft",
+   "n": 5,
+   "name": "Draft from the template",
+   "asks": "What does the email say?",
+   "rule": "The four emails were written once from the call cards, so the email and the call say the same thing; the script fills in the [brackets] for each owner."
+  },
+  {
+   "id": "writing",
+   "n": 6,
+   "name": "Writing check",
+   "asks": "Does the draft follow the writing rules, and is every fact in it on record?",
+   "rule": "Every rule W1 to W7 must pass; one miss stops the draft."
+  },
+  {
+   "id": "checker",
+   "n": 7,
+   "name": "Fresh eyes",
+   "asks": "Did a second reader, told only to read, review the emails and this page?",
+   "rule": "A second AI with read-only access reviews the campaign and the tab before either is used; its review is filed with a PASS or FAIL per item."
+  },
+  {
+   "id": "person",
+   "n": 8,
+   "name": "Held for a person",
+   "asks": "Who sends it?",
+   "rule": "Nothing sends on its own. The rep reads the email and sends it from his own mailbox on its date; no email tool is connected to this system, so it can't send even by mistake."
+  },
+  {
+   "id": "backup",
+   "n": 9,
+   "name": "If it bounces",
+   "asks": "What happens to a bounce?",
+   "rule": "B1 the address goes on the bounced list the same day. B2 if a backup address for that owner was tested and accepts mail, the next email goes there, and the rep approves it like any other. B3 with no tested backup, the emails stop and the calls go on."
+  },
+  {
+   "id": "replies",
+   "n": 10,
+   "name": "Replies sorted",
+   "asks": "What came back, and what does each answer change?",
+   "rule": "Every message is sorted by the rules below and opened, so none is left unread; a reply the try log doesn't show is flagged for the rep to log."
+  },
+  {
+   "id": "learn",
+   "n": 11,
+   "name": "A repeat mistake becomes a check",
+   "asks": "Which mistakes keep coming back, and does each have a check now?",
+   "rule": "Every mistake is logged with its date. The second time the same kind shows up, a check for it is built that day; a kind seen once is watched."
+  }
+ ],
+ "record_max_age_days": 7,
+ "stop_listings": [
+  "for sale",
+  "under contract",
+  "sold"
+ ],
+ "writing": [
+  {
+   "id": "W1",
+   "rule": "No stock opener and no claim no record shows",
+   "phrases": [
+    "circling back",
+    "just checking in",
+    "touch base",
+    "top manager"
+   ]
+  },
+  {
+   "id": "W2",
+   "rule": "The way to opt out is in the email",
+   "needs": "reply \"stop\""
+  },
+  {
+   "id": "W3",
+   "rule": "Signed by the rep, with his title",
+   "needs": "Rafael Ibarra, Owner Growth Lead, Palmquay Properties"
+  },
+  {
+   "id": "W4",
+   "rule": "No links",
+   "bans": [
+    "http",
+    "www."
+   ]
+  },
+  {
+   "id": "W5",
+   "rule": "Every line matches its template word for word outside the [brackets]"
+  },
+  {
+   "id": "W6",
+   "rule": "Every filled-in fact traces to a record: the name and area to the CRM, the street to the county record, a month named to the county record's sale date"
+  },
+  {
+   "id": "W7",
+   "rule": "Short: the body is under 120 words",
+   "max_words": 120
+  }
+ ],
+ "reply_sort": [
+  [
+   "S1",
+   "Bounce",
+   "from a mail server, or a subject that says undeliverable",
+   "mailer-daemon|postmaster|^Undeliverable|Delivery failed",
+   "emails stop; the address goes on the bounced list (B1)"
+  ],
+  [
+   "S2",
+   "Auto-reply",
+   "an automatic or out-of-office reply",
+   "^Automatic reply|^Out of office",
+   "nothing changes; the emails go on"
+  ],
+  [
+   "S3",
+   "Stop",
+   "asks to stop or unsubscribe",
+   "^stop$|unsubscribe|take me off",
+   "emails stop and never restart"
+  ],
+  [
+   "S4",
+   "No",
+   "says no",
+   "not interested|no thanks",
+   "the lead closes"
+  ],
+  [
+   "S5",
+   "Question",
+   "asks something",
+   "\\?",
+   "emails stop; the rep answers within 1 business day"
+  ],
+  [
+   "S6",
+   "Reply",
+   "anything else from the owner",
+   ".",
+   "emails stop; the rep calls"
+  ]
+ ],
+ "lesson_checks": {
+  "address bounced before": {
+   "check": "the bounce gate (gate 4)",
+   "built": "2026-10-21"
+  },
+  "a stock opener": {
+   "check": "W1",
+   "built": "2026-10-27"
+  },
+  "a fact not on record": {
+   "check": "W1 and W6",
+   "built": "2026-11-05"
+  }
+ },
+ "repeat_at": 2,
+ "what_if": [
+  {
+   "id": "WI-1",
+   "what": "the county record showed Marcus sold the home on 2026-11-10",
+   "change": {
+    "record": {
+     "owner_of_record": "HARBOR KEY HOLDINGS LLC",
+     "last_sale": "2026-11-10"
+    }
+   },
+   "expect": "record"
+  },
+  {
+   "id": "WI-2",
+   "what": "the email went to an address that bounced on an older list",
+   "change": {
+    "to": "j.whitcomb@owner-mail.example"
+   },
+   "expect": "bounce"
+  },
+  {
+   "id": "WI-3",
+   "what": "the draft opened with \"Circling back\" and called Palmquay the top manager in town",
+   "change": {
+    "body_replace": [
+     "Hi Marcus, I'm writing about",
+     "Hi Marcus, circling back about"
+    ],
+    "body_add": " We're the top manager in town."
+   },
+   "expect": "writing"
+  }
+ ],
+ "start_report": [
+  {
+   "id": "current",
+   "name": "Where things stand",
+   "rule": "The status date, the owners and emails in the campaign, and the newest dated row in the inbox, the bounce list and the lessons."
+  },
+  {
+   "id": "narrowest",
+   "name": "Narrowest step",
+   "rule": "The gate where the smallest share of emails passed in the batch's gate rates; a tie goes to the earlier gate. The first move goes there: clear what held those emails, earliest due first."
+  },
+  {
+   "id": "waiting",
+   "name": "Waiting on a person",
+   "rule": "Every email held for the rep's approval, and every open flag with who answers it, earliest due first."
+  },
+  {
+   "id": "lookahead",
+   "name": "Lookahead",
+   "rule": "Every next step due within 14 days of the status date, late ones first (the list gate 1 reads)."
+  },
+  {
+   "id": "learning",
+   "name": "Learning",
+   "rule": "Every kind of mistake in the lessons, how many repeated, and how many repeats have no check yet."
+  },
+  {
+   "id": "files",
+   "name": "File check",
+   "rule": "Every file the gates read is there, opens, and matches its line in tests/LOCK.txt; a changed file is named."
+  }
+ ]
+}

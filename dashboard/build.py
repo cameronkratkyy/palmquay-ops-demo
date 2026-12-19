@@ -49,7 +49,7 @@ MEANING = {
     "CLAIM_CONTRADICTED": "A supplier said all delivered; the receipt disagrees",
     "MISSING_DISCLOSURE": "No conflict-of-interest disclosure", "PAID_SOLICITATION": "Someone was paid to help win the work",
     "FORMAL_BID_REQUIRED": "Too large for quotes: needs a formal bid", "FUNDS_SHORT": "The budget line doesn't cover it"}
-TABS = [("overview", "Overview"), ("approve", "Approve and watch it land"), ("byhand", "By hand vs. system"), ("onboarding", "Onboarding"), ("owners", "New owners"), ("hiring", "Hiring"), ("buying", "Buying"), ("project", "Project"), ("pipeline", "Pipeline"), ("outreach", "Outreach"), ("calls", "Calls"), ("contacts", "Contacts"), ("finances", "Finances"), ("success", "Customer success"), ("signoffs", "Sign-offs"), ("authority", "Who acts"), ("documents", "Documents"), ("marketing", "Marketing"), ("checks", "Checks"),
+TABS = [("overview", "Overview"), ("approve", "Approve and watch it land"), ("byhand", "By hand vs. system"), ("onboarding", "Onboarding"), ("owners", "New owners"), ("hiring", "Hiring"), ("buying", "Buying"), ("project", "Project"), ("pipeline", "Pipeline"), ("outreach", "Outreach"), ("gates", "One email, every gate"), ("calls", "Calls"), ("contacts", "Contacts"), ("finances", "Finances"), ("success", "Customer success"), ("signoffs", "Sign-offs"), ("authority", "Who acts"), ("documents", "Documents"), ("marketing", "Marketing"), ("checks", "Checks"),
         ("audit", "Audit log"), ("map", "Map")]
 
 K = {}  # every tagged fact on the page: key -> value
@@ -1460,6 +1460,7 @@ def checks():
                                      "campaign's sends and stops, and the funnel, recounted from the try log and the CRM against a locked answer key"),
              "phase4h": ("Phase 4h", "The Hiring tab: requisition intake, interview times from the calendars, kits and debriefs, offers and their approvals, and "
                                      "new-hire paperwork, recounted from the hiring log against a locked answer key, with nothing ranked, scored, or decided by the assistant"),
+             "gates": ("Gates tab", "The One email, every gate tab: every campaign draft through the gates, recounted from the raw records against a locked answer key, the flags, the inbox sort, the lessons, three planted problems in a throwaway copy, the parts index, and the buttons pressed in a headless browser"),
              "phase3i": ("Phase 3i", "The Approve and watch it land tab: every value recounted from the raw records, each problem's fingerprint "
                                      "worked out its own way, and the buttons pressed in a headless browser")}
     for f, n in SUITE_AFTER:
@@ -3619,6 +3620,333 @@ CONTACTS_JS = r"""
 """
 
 
+# ------------------------------------------------------------- one email, every gate (12/18) -------------------------------------------------------------
+# The author's ask (12/18): the demo shows every part of the system his two-page sheet names, with one owner email walked through every gate.
+# crm/outreach/gates/gates.py runs at every build and writes crm/outreach/gates/out/gates.json; this tab reads only that file and the gate
+# rules, and each value carries its path (data-gt). tests/check_gates.py recounts.
+GT_CHIP = {"PASS": ("PASS", "PASS"), "FLAG": ("HOLD", "FLAG"), "RECHECK": ("HOLD", "PASS, RE-READ"), "STOP": ("FAIL", "STOP"),
+           "HELD": ("PERSON", "HELD FOR A PERSON"), "WAITING": ("WAITING", "AFTER THE SEND")}
+
+
+def gv(path_, value):
+    return f'<span class="n" data-gt="{E(path_)}">{E(str(value))}</span>'
+
+
+def gt_chip(res):
+    return chip(*GT_CHIP.get(res, ("WAITING", res)))
+
+
+def gates_tab():
+    r = subprocess.run([sys.executable, "-I", "-X", "utf8", path("crm", "outreach", "gates", "gates.py")], capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
+    if r.returncode != 0 or not os.path.exists(path("crm", "outreach", "gates", "out", "gates.json")):
+        return f'<h2>One email, every gate</h2><p class="lead">Not built: <code>python -I -X utf8 crm/outreach/gates/gates.py</code> stopped: {E((r.stderr or r.stdout)[-300:])}</p>'
+    G = jread("crm", "outreach", "gates", "out", "gates.json")
+    R = jread("crm", "outreach", "gates", "rules.json")
+    PT = G["parts"]
+    tabs = dict(TABS)
+    fi = next(i for i, x in enumerate(G["runs"]) if x["lead"] == G["featured"]["lead"] and x["step"] == G["featured"]["step"])
+    F = G["runs"][fi]
+    t = G["totals"]
+    head = ('<h2>One email, every gate</h2><p class="lead">One owner email from the Outreach tab\'s campaign, followed through every gate it passes before '
+            f'{E(G["rep"])}, the Owner Growth Lead, sends it himself. Each gate names the part of my own system it stands for: these are the same steps I run on my '
+            'own outreach, rebuilt on Palmquay\'s sample records, so no one\'s real data is shown. A plain script, <code>crm/outreach/gates/gates.py</code>, with no AI model in it, '
+            f'works out every result from the records and the written rules ({pm_file("crm/outreach/gates/rules.json")}); the status date is {gv("status_date", G["status_date"])}.</p>'
+            f'<p class="pm-now"><b>This run:</b> {gv("totals.drafts", t["drafts"])} campaign drafts went through the gates; {gv("totals.held_for_person", t["held_for_person"])} '
+            f'are held for {E(G["rep"])} and {gv("totals.stopped", t["stopped"])} were stopped. {gv("totals.flags", t["flags"])} flags wait on him where two records disagree. '
+            f'Emails sent by this system: {gv("totals.sent_by_this_system", t["sent_by_this_system"])}, because no email tool is connected.</p>')
+    opts = f'<option value="feat">{E(F["lead"])} &middot; {E(G["runs"][fi]["to"])} &middot; email {E(F["step"][1:])}, due {E(F["date"])}</option>' + "".join(
+        f'<option value="{E(w["id"])}">Planted: {E(w["what"])}</option>' for w in G["what_if"]["rows"])
+    legend = "".join(f'<span>{gt_chip(k_)} {E(v_)}</span>' for k_, v_ in (("PASS", "it goes on"), ("FLAG", "two records disagree; a named person answers"),
+                     ("RECHECK", "the record gets read again first"), ("HELD", "waits for a person"), ("STOP", "nothing goes out"), ("WAITING", "happens after he sends it")))
+    words = (("The CRM", "Palmquay's list of owners it writes to, with each owner's next step and when it's due."),
+             ("County record", "who the county says owns the home, and when it sold. A sample file stands in for the county site."),
+             ("Bounce list", "every email address that ever came back undeliverable, from any list."),
+             ("Template", "the approved wording. Only the [brackets] change for each owner."),
+             ("Flag", "two records disagree, so a named person answers before the email moves."),
+             ("Re-read", "a record read more than a week before the send date gets read again first."),
+             ("Held", "the system's part is done; it waits for a person's approval."),
+             ("Stop", "the email doesn't go out, and the reason is shown."),
+             ("The start report", "what the rep sees before the batch: what changed, the narrowest step, what's waiting, and what's due."),
+             ("The rep", f"{G['rep']}, the Owner Growth Lead, who approves and sends every email himself."))
+    guide = ('<div class="gt-guide"><b>How to follow it</b><ol>'
+             '<li>Press <b>Next gate</b>. The email moves one gate, and the line under the buttons says what happened in plain words.</li>'
+             '<li>Read the lit card: the question that gate asks, and its answer for this email.</li>'
+             '<li>Open <b>The rule and the records</b> on any card for the written rule and the files it read. The grey tags name the part of my own system that gate stands for.</li></ol>'
+             '<p>Short on time? Press <b>Run every gate</b>. Want to see one stop? Pick a <b>Planted</b> email in the Email box.</p>'
+             '<div class="gt-legend"><b>What each result means:</b> ' + legend + '</div>'
+             '<details class="gt-words"><summary>Words used on this page, in plain English</summary><dl>'
+             + "".join(f'<dt>{E(a_)}</dt><dd>{E(b_)}</dd>' for a_, b_ in words) + '</dl></details></div>')
+    jumps = (("gt-h-gates", "The gates"), ("gt-h-every", "Every draft"), ("gt-h-rates", "Rates and flags"), ("gt-h-g9", "Gate 9"), ("gt-h-g10", "Gate 10"),
+             ("gt-h-g11", "Gate 11"), ("gt-h-whatif", "Planted breaks"), ("gt-h-parts", "Every part of my system"))
+    jump = '<div class="gt-jump"><span class="muted">Jump to:</span> ' + "".join(f'<button type="button" data-jump="{a_}">{E(b_)}</button>' for a_, b_ in jumps) + '</div>'
+    controls = (guide + jump + '<div class="gt-controls"><label>Email <select id="gt-which">' + opts + '</select></label> '
+                '<button type="button" id="gt-next">Next gate</button> <button type="button" id="gt-all">Run every gate</button> '
+                '<button type="button" id="gt-reset">Start over</button> '
+                f'<button type="button" id="gt-approve" disabled>Approve as {E(G["rep"])}</button> '
+                '<button type="button" id="gt-open" aria-pressed="false">Open every card</button></div>'
+                '<p class="pm-now" id="gt-state">Press <b>Next gate</b> to walk it through one gate at a time. Every result below is already worked out from the records.</p>'
+                '<ol class="gt-strip" id="gt-strip" aria-label="The eleven gates">' + "".join(f'<li data-s="{E(g["id"])}"><b>{g["n"]}</b> {E(g["name"])}</li>' for g in R["gates"]) + '</ol>'
+                '<ol class="gt-decisions" id="gt-decisions"></ol>')
+    email = ('<p class="pm-now" id="gt-plant" hidden></p>'
+             f'<div class="callcard gt-email"><b>The email</b> <span class="muted">to {E(F["to"])}, campaign email {E(F["step"][1:])}, scheduled {E(F["date"])}</span>'
+             f'<div class="calltitle">Subject: {E(F["subject"])}</div><div style="white-space:pre-line">{E(F["body"])}</div></div>')
+
+    chips_by_gate = {}
+    for k_, lab, box, mine, st, where, anc in PT["parts"]:
+        if st == "here" and where == "gates" and anc in {g["id"] for g in R["gates"]}:
+            chips_by_gate.setdefault(anc, []).append(f'<span class="gt-part" title="{E(mine)}">{E(lab)}</span>')
+    S = G["start"]
+    SRp, RS = S["report"], {x["id"]: x for x in R["start_report"]}
+    cur, nar, wt, la, le, fl = SRp["current"], SRp["narrowest"], SRp["waiting"], SRp["lookahead"], SRp["learning"], SRp["files"]
+    kind_words = {"CO_OWNER_NOT_IN_CRM": "a co-owner not in the CRM", "REPLY_NOT_IN_LOG": "a reply not in the try log"}
+
+    def srow(i, body):
+        return f'<tr data-sr="{i}"><th>{E(RS[i]["name"])}</th><td>{body}<div class="muted">Rule: {E(RS[i]["rule"])}</div></td></tr>'
+    nar_n = next(x["n"] for x in R["gates"] if x["id"] == nar["gate"])
+    mv = nar["move"]
+    first = la["first"]
+    start_report = ('<div class="gt-report"><b>The start report</b> <span class="muted">what ' + E(G["rep"]) + ' sees before the batch, each line worked out from the records</span>'
+        '<table class="gt-sr"><tbody>'
+        + srow("current", f'As of {gv("start.report.current.status_date", cur["status_date"])}: {gv("start.report.current.owners", cur["owners"])} owners in the campaign, '
+               f'{gv("start.report.current.drafts", cur["drafts"])} emails drafted. Newest message {E(cur["newest_message"]["id"])} on {gv("start.report.current.newest_message.date", cur["newest_message"]["date"])}, '
+               f'newest bounce {gv("start.report.current.newest_bounce", cur["newest_bounce"])}, newest lesson {gv("start.report.current.newest_lesson", cur["newest_lesson"])}.')
+        + srow("narrowest", f'Gate {nar_n}, {E(nar["name"])}: {gv("start.report.narrowest.passed", nar["passed"])} of {gv("start.report.narrowest.reached", nar["reached"])} emails passed without a flag '
+               f'(owners {E(", ".join(nar["leads"]))}). '
+               + (f'First move: {E(mv["who"])} will {E(mv["what"])} for {E(mv["lead"])}, due {gv("start.report.narrowest.move.due", mv["due"])}.' if mv else 'Nothing held there.'))
+        + srow("waiting", f'{gv("start.report.waiting.held", wt["held"])} emails held for {E(wt["who"])} to approve. {len(wt["flags"])} open flags: '
+               + "; ".join(f'{E(kind_words.get(f["kind"], f["kind"].lower()))} ({E(f["lead"])}), {E(f["who"])}, due {gv(f"start.report.waiting.flags.{i}.due", f["due"])}' for i, f in enumerate(wt["flags"])) + '.')
+        + srow("lookahead", f'{gv("start.report.lookahead.due_14", la["due_14"])} next steps due within 14 days, {gv("start.report.lookahead.late", la["late"])} of them late. '
+               + (f'First: {E(first["owner"])}, {E(first["action"][:1].lower() + first["action"][1:])}, due {gv("start.report.lookahead.first.due", first["due"])}.' if first else ''))
+        + srow("learning", f'{gv("start.report.learning.kinds", le["kinds"])} kinds of mistake in the lessons; {gv("start.report.learning.repeats", le["repeats"])} repeated; '
+               f'{gv("start.report.learning.without_check", le["without_check"])} repeats without a check.')
+        + srow("files", f'{gv("start.report.files.ok", fl["ok"])} of {gv("start.report.files.checked", fl["checked"])} files the gates read are there, open, and match tests/LOCK.txt.'
+               + ("" if not fl["problems"] else " Changed: " + ", ".join(E(x["file"]) + " (" + E(x["problem"]) + ")" for x in fl["problems"]) + "."))
+        + '</tbody></table></div>')
+    extra = {
+        "start": (f'<div class="muted">The rule file, read first: <q>{E(S["rule_quote"] or "")}</q> ({pm_file("CLAUDE.md")}); the outreach rules say: <q>{E(S["send_note"])}</q> '
+                  f'They agree a person sends: {gv("start.agree", S["agree"])}. '
+                  'People sign in to every account themselves at the start of the day; the assistant never types a password.</div>' + start_report),
+        "record": "",
+        "bounce": f'<div class="muted">The list holds every address that ever bounced: {gv("bounces.list_count", G["bounces"]["list_count"])} so far ({pm_file("crm/outreach/gates/inputs/bounced-ever.csv")}).</div>',
+        "writing": '<ul class="gt-rules">' + "".join(f'<li>{chip("PASS" if w["ok"] else "FAIL", w["id"])} {E(next(x["rule"] for x in R["writing"] if x["id"] == w["id"]))}: '
+                                                     f'<span class="muted">{E(w["detail"])}</span></li>' for w in next(g for g in F["gates"] if g["gate"] == "writing")["rules"]) + '</ul>',
+        "person": (f'<div class="muted">The Who acts tab sets sending an owner email at <a href="#tab=authority">a person approves</a>. Approve here only records his decision in this browser; '
+                   'he still sends it from his own mailbox.</div>'),
+    }
+    plain_words = {
+        ("start", "PASS"): "The day starts from the written rules and the start report: what changed, the narrowest step, who is waiting, and what is due.",
+        ("start", "STOP"): "The rule files disagree about who sends, so nothing starts until someone fixes the rules.",
+        ("pick", "PASS"): "This owner is on the schedule for this email today, so the system picks them up.",
+        ("pick", "STOP"): "This email isn't on the schedule, so it's never picked.",
+        ("record", "PASS"): "The county still lists this person as the owner, and the home isn't for sale, so writing to them still makes sense.",
+        ("record", "FLAG"): "The county names a second owner the CRM doesn't have, so the email waits until the rep says who to write to.",
+        ("record", "RECHECK"): "The record was read more than a week before this email's date, so it gets read again first.",
+        ("record", "STOP"): "The home sold or went up for sale, so the email stops here and nothing goes out.",
+        ("bounce", "PASS"): "This address has never bounced on any list, so it's safe to use.",
+        ("bounce", "STOP"): "This address bounced on an older list, so the email stops here and nothing goes out.",
+        ("draft", "PASS"): "The email is filled in from the approved template, with this owner's details in the blanks.",
+        ("writing", "PASS"): "All seven writing rules pass, and every fact in the email traces back to a record.",
+        ("writing", "STOP"): "A writing rule failed, so the draft goes back and nothing goes out.",
+        ("checker", "PASS"): "A second AI, allowed only to read, reviewed the emails and this page before either was used, and filed a pass or fail for each item.",
+        ("person", "HELD"): f"Now it waits for {G['rep']}. Nothing moves until he approves it, and he sends it himself.",
+        ("backup", "WAITING"): "After he sends it: if the address bounces, it goes on the bounce list the same day, and the next email goes to a tested backup address or stops.",
+        ("replies", "WAITING"): "Every reply gets opened and sorted by written rules: a question gets an answer within a business day, and a no ends the emails.",
+        ("learn", "WAITING"): "Every mistake goes in the lessons log, and the second time the same kind shows up, a check gets built for it that day.",
+    }
+
+    def plain(gid, result, detail=""):
+        return plain_words.get((gid, result)) or detail
+
+    cards = []
+    for i, g in enumerate(R["gates"]):
+        res = next((x for x in F["gates"] if x["gate"] == g["id"]), None)
+        cards.append(f'<div class="gt-card" data-gate="{E(g["id"])}"><div class="gt-top"><span class="gt-n">{g["n"]}</span> <b>{E(g["name"])}</b> '
+                     f'<span class="gt-res">{gt_chip(res["result"]) if res else ""}</span></div><div class="gt-asks">{E(g["asks"])}</div>'
+                     f'<div class="gt-plain">{E(plain(g["id"], res["result"], res["detail"])) if res else ""}</div>'
+                     f'<div class="gt-detail">{E(res["detail"]) if res else ""}</div>'
+                     f'<details class="gt-more"{" open" if g["id"] == "start" else ""}><summary>The rule and the records</summary>'
+                     f'<div class="gt-after muted">State after: <span class="gt-st">{E(res["state_after"]) if res else ""}</span></div>'
+                     f'<div class="gt-rule muted"><b>Rule:</b> {E(g["rule"])}</div>{extra.get(g["id"], "")}</details>'
+                     f'<div class="gt-parts"><span class="muted">Stands for in my system:</span> {" ".join(chips_by_gate.get(g["id"], []))}</div></div>')
+    gates_html = '<h2 id="gt-h-gates">The gates</h2><div class="gt-gates">' + "".join(cards) + '</div>'
+
+    order = [g["id"] for g in R["gates"]][1:8]
+    trs = []
+    for i, x in enumerate(G["runs"]):
+        cells = "".join(f'<td data-g="{gid}">{gt_chip(next((g["result"] for g in x["gates"] if g["gate"] == gid), "-")) if any(g["gate"] == gid for g in x["gates"]) else ""}</td>' for gid in order)
+        trs.append(f'<tr><td>{E(x["lead"])} &middot; email {E(x["step"][1:])}</td><td class="nowrap">{gv(f"runs.{i}.date", x["date"])}</td>{cells}'
+                   f'<td>{E(x["next"]["who"])}: {E(x["next"]["what"])}<div class="muted">{E(x["next"]["why"])}</div></td><td class="nowrap">{gv(f"runs.{i}.next.due", x["next"]["due"])}</td></tr>')
+    names = {g["id"]: g["name"] for g in R["gates"]}
+    every = ('<h2 id="gt-h-every">Every draft, gate by gate</h2><p class="lead">All of the campaign\'s drafts go through the same gates. A record read more than a week before an email\'s date '
+             'gets read again first, a dated step rather than a stop.</p><div class="scroll"><table><thead><tr><th>Draft</th><th>Date</th>' + "".join(f'<th>{E(names[g])}</th>' for g in order)
+             + '<th>Next step (rule)</th><th>Due</th></tr></thead><tbody>' + "".join(trs) + '</tbody></table></div>')
+    rrows = "".join(f'<tr><td>{E(names[x["gate"]])}</td><td class="num">{gv(f"rates.{i}.reached", x["reached"])}</td><td class="num">{gv(f"rates.{i}.passed", x["passed"])}</td>'
+                    f'<td class="num">{gv(f"rates.{i}.flagged", x["flagged"])}</td><td class="num">{gv(f"rates.{i}.stopped", x["stopped"])}</td>'
+                    f'<td class="num">{gv(f"rates.{i}.pct", x["pct"])}%</td></tr>' for i, x in enumerate(G["rates"]))
+    frows = "".join(f'<tr><td>{chip("HOLD", kind_words.get(x["kind"], x["kind"].replace("_", " ").lower()))}</td><td>{E(x["what"])}<div class="muted">{" vs. ".join(pm_file(r_) for r_ in x["records"])}</div></td>'
+                    f'<td>{E(x["who"])}</td><td>{E(x["next"])}</td><td class="nowrap">{gv(f"flags.{i}.due", x["due"])}<div class="muted">{E(x["due_rule"])}</div></td></tr>' for i, x in enumerate(G["flags"]))
+    rates = ('<div><div><h2 id="gt-h-rates">The rate at each gate</h2><table><thead><tr><th>Gate</th><th class="num">Reached</th><th class="num">Passed</th><th class="num">Flagged</th>'
+             '<th class="num">Stopped</th><th class="num">Went on</th></tr></thead><tbody>' + rrows + '</tbody></table></div>'
+             '<div><h2>Where two records disagree</h2><div class="scroll"><table><thead><tr><th>Flag</th><th>What</th><th>Who answers</th><th>Next step</th><th>Due (rule)</th></tr></thead><tbody>'
+             + frows + '</tbody></table></div></div></div>')
+
+    b = G["bounces"]["rows"]
+    brows = "".join(f'<tr><td>{E(x["lead"])} &middot; {E(x["owner"])}</td><td class="nowrap">{gv(f"bounces.rows.{i}.date", x["date"])}</td><td>{E(x["address"])}</td>'
+                    f'<td>{"yes, the same day" if x["b1_listed_same_day"] else "no"}</td><td>{E("; ".join(y["address"] + ", tested " + y["tested"] + ": " + y["result"] for y in x["backups"]) or "none")}</td>'
+                    f'<td>{E(x["rule"])}: {E(x["result"])}</td><td>{"agrees" if x["agrees"] else "disagrees"}: {E(x["campaign_says"] or "")}</td></tr>' for i, x in enumerate(b))
+    bounce = ('<h2 id="gt-h-g9">Gate 9 at work: the one bounce so far</h2><table><thead><tr><th>Owner</th><th>Bounced</th><th>Address</th><th>On the list (B1)</th><th>Backup found and tested</th>'
+              '<th>Rule</th><th>The campaign</th></tr></thead><tbody>' + brows + '</tbody></table>')
+    Q = G["replies"]
+    qrows = "".join(f'<tr><td class="nowrap">{gv(f"replies.rows.{i}.date", x["date"])}</td><td>{E(x["owner"])}</td><td>{E(x["subject"])}<div class="muted">{E(x["line"])}</div></td>'
+                    f'<td>{chip("PASS" if x["sort"] != "S1" else "FAIL", x["sort_name"])} <span class="muted">{E(x["sort"])}</span></td><td>{E(x["effect"])}</td>'
+                    f'<td>{"not a touch" if x["in_log"] is None else ("in the log, " + E(x["log_id"]) if x["in_log"] else chip("HOLD", "not in the try log"))}</td></tr>' for i, x in enumerate(Q["rows"]))
+    srt = "".join(f'<li><b>{E(s[0])} {E(s[1])}:</b> {E(s[2])}, so {E(s[4])}</li>' for s in R["reply_sort"])
+    replies = (f'<h2 id="gt-h-g10">Gate 10 at work: the inbox, sorted</h2><p class="lead">{gv("replies.sorted", Q["sorted"])} messages sorted, {gv("replies.unread_after", Q["unread_after"])} left unsorted. '
+               'The first rule that fits wins.</p><ul class="pm-list">' + srt + '</ul><table><thead><tr><th>Came in</th><th>From</th><th>Message</th><th>Sorted as</th>'
+               '<th>What it changes</th><th>The try log</th></tr></thead><tbody>' + qrows + '</tbody></table>')
+    L = G["lessons"]
+    lrows = "".join(f'<tr><td class="nowrap">{E(x["date"])}</td><td>{E(x["kind"])}</td><td>{E(x["what_happened"])}</td><td>{E(x["caught_by"])}</td></tr>' for x in L["rows"])
+    krows = "".join(f'<tr><td>{E(x["kind"])}</td><td class="num">{gv(f"lessons.kinds.{i}.count", x["count"])}</td><td>{E(", ".join(x["dates"]))}</td>'
+                    f'<td>{E(x["check"] or "none")}</td><td class="nowrap">{E(x["built"] or "")}</td><td>{chip("PASS" if "BUILT" in x["status"] or "ALREADY" in x["status"] else "HOLD", x["status"].capitalize())}</td></tr>'
+                    for i, x in enumerate(L["kinds"]))
+    learn = ('<h2 id="gt-h-g11">Gate 11 at work: a repeat mistake becomes a check</h2><p class="lead">Every mistake goes in the lessons log with its date '
+             f'({pm_file("crm/outreach/gates/inputs/lessons.csv")}). The second time the same kind shows up, a check for it is built that day. Kinds seen twice: '
+             f'{gv("lessons.repeats", L["repeats"])}; seen twice with no check: {gv("lessons.repeats_without_check", L["repeats_without_check"])}.</p>'
+             '<div class="pm-grid"><table><thead><tr><th>Kind</th><th class="num">Times</th><th>Dates</th><th>Check</th><th>Built</th><th>Status</th></tr></thead><tbody>' + krows + '</tbody></table>'
+             '<table><thead><tr><th>Date</th><th>Kind</th><th>What happened</th><th>Caught by</th></tr></thead><tbody>' + lrows + '</tbody></table></div>')
+    W = G["what_if"]
+    wrows = "".join(f'<li>{chip("PASS" if w["caught"] else "FAIL", "CAUGHT" if w["caught"] else "MISSED")} What if {E(w["what"])}? Stopped at gate '
+                    f'{next(g["n"] for g in R["gates"] if g["id"] == w["stopped_at"]) if w["stopped_at"] else "none"}, {E(names.get(w["stopped_at"], "nowhere"))}: <span class="muted">{E(w["detail"] or "")}</span></li>'
+                    for w in W["rows"])
+    whatif = (f'<h2 id="gt-h-whatif">What if something were wrong with it?</h2><p class="lead">Each time this page is built, the same gates run again on copies of the email with '
+              f'{gv("what_if.planted", W["planted"])} planted problems; the records themselves are never touched. Caught: {gv("what_if.caught", W["caught"])} of {W["planted"]}. '
+              'Pick one in the Email box above and press Run every gate to watch where it stops.</p><ul class="pm-terms">' + wrows + '</ul>'
+              f'<p class="muted">{pm_file("tests/check_gates.py")} writes the same problems into a throwaway copy of the files, runs the script on it, and checks each one stops at its own gate.</p>')
+
+    boxes = [("Know", "Know: what the AI reads before it acts"), ("Do", "Do: the skills, connections and tools that do the work"), ("Check", "Check: what reads the work before anyone sees it"),
+             ("Stop", "Stop: what blocks a send or an action until a person says yes"), ("Learn", "Learn: logs, scores and the loop that turns a repeat mistake into a check"),
+             ("Capability", "Researched, not used")]
+    prow = []
+    for bx, title in boxes:
+        rs = [x for x in PT["parts"] if x[2] == bx]
+        if not rs:
+            continue
+        prow.append(f'<tr class="gt-box"><th colspan="3">{E(title)}</th></tr>')
+        for k_, lab, box, mine, st, where, anc in rs:
+            if st == "here":
+                if where == "gates" and anc in {g["id"] for g in R["gates"]}:
+                    gn = next(g for g in R["gates"] if g["id"] == anc)
+                    w_html, anchor = f'This tab, gate {gn["n"]}: {E(gn["name"])}', lab
+                else:
+                    w_html, anchor = f'<a href="#tab={E(where)}">{E(tabs.get(where, where))}</a>: <q>{E(anc)}</q>', anc
+                prow.append(f'<tr data-part="{E(k_)}" data-status="here" data-where="{E(where)}" data-anchor="{E(anchor)}"><td><b>{E(lab)}</b></td><td>{E(mine)}</td><td>{w_html}</td></tr>')
+            else:
+                why = anc if st == "mine" else anc
+                lead_ = "My system only: " if st == "mine" else ""
+                prow.append(f'<tr data-part="{E(k_)}" data-status="{E(st)}"><td><b>{E(lab)}</b></td><td>{E(mine)}</td><td class="muted">{lead_}{E(why)}</td></tr>')
+    lanes = "".join(f'<tr data-lane="{E(c)}" data-status="{E(st)}" data-where="{E(w)}"><td><b>{E(lab)}</b></td><td>{E(what)}</td><td>'
+                    + (f'<a href="#tab={E(w)}">{E(tabs.get(w, w))}</a>: <q>{E(a)}</q>' if st == "here" else '<span class="muted">My system only: no Palmquay twin, because it has no records of its own.</span>')
+                    + '</td></tr>' for c, lab, what, st, w, a in PT["lanes"])
+    n_here = sum(1 for x in PT["parts"] if x[4] == "here")
+    n_mine = sum(1 for x in PT["parts"] if x[4] == "mine")
+    n_nu = sum(1 for x in PT["parts"] if x[4] == "notused")
+    index = (f'<div class="gt-index" data-parts="1"><h2 id="gt-h-parts">Every part of the system I run on my own work, and where it shows here</h2>'
+             f'<p class="lead">The parts named on my two-page system sheet, in its five boxes: {gv("parts_counts.here", n_here)} show here, on this tab or the one linked; '
+             f'{gv("parts_counts.mine", n_mine)} run in my own system only, each with the reason; {gv("parts_counts.notused", n_nu)} are Claude features I researched and don\'t use. '
+             f'And {gv("parts.personal_count", PT["personal_count"])} more for my personal life: {E(PT["personal_note"])}, counted here and never named. File: {pm_file("crm/outreach/gates/system-parts.json")}</p>'
+             '<table class="gt-ptable"><thead><tr><th>Part</th><th>What it does in my system</th><th>Where it shows here</th></tr></thead><tbody>' + "".join(prow) + '</tbody></table>'
+             '<h4>The kinds of work I run it on, and their Palmquay twins</h4><table><thead><tr><th>Lane</th><th>The work</th><th>Its twin here</th></tr></thead><tbody>'
+             + lanes + '</tbody></table></div><!-- /parts -->')
+    limits = ('<p class="muted">What this is and isn\'t: sample records and Palmquay\'s sample policy. The county record, listing status, bounce list and inbox are files standing in '
+              'for the real lookups; no email tool, county site, or listing service is connected, and nothing here sends.</p>')
+    data_ = {"feat": [dict({k2: g.get(k2) for k2 in ("gate", "result", "detail", "state_after")}, plain=plain(g["gate"], g["result"], g["detail"])) for g in F["gates"]],
+             "lead": F["lead"], "step": F["step"], "rep": G["rep"]}
+    for w in W["rows"]:
+        data_[w["id"]] = [dict({k2: g.get(k2) for k2 in ("gate", "result", "detail", "state_after")}, plain=plain(g["gate"], g["result"], g["detail"])) for g in w["gates"]]
+    chipmap = {k2: [v[0], v[1]] for k2, v in GT_CHIP.items()}
+    payload = json.dumps({"runs": data_, "chips": chipmap}, ensure_ascii=False).replace("</", "<\\/")
+    return (head + controls + email + gates_html + every + rates + bounce + replies + learn + whatif + index + limits
+            + f'<script id="gates-data" type="application/json">{payload}</script>')
+
+
+GATES_CSS = """
+.gt-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.gt-controls button,.gt-controls select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);cursor:pointer}
+.gt-controls button:disabled{opacity:.45;cursor:default}#gt-approve:not(:disabled){border-color:var(--accent);color:#fff;background:var(--accent)}
+.gt-decisions{margin:4px 0 8px;padding-left:20px;font-size:12.5px;color:var(--ink2)}
+.gt-gates{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}.gt-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;transition:opacity .2s}
+.gt-card.dim{opacity:.42}
+.gt-strip{display:flex;flex-wrap:wrap;gap:4px;list-style:none;padding:0;margin:6px 0 10px}.gt-strip li{border:1px solid var(--line);border-radius:12px;padding:2px 9px;font-size:12.5px;background:var(--card)}.gt-strip li.dim{opacity:.5}.gt-strip li.lit{border-color:var(--accent)}.gt-strip li.now{outline:2px solid var(--accent)}.gt-strip li.stop{outline:2px solid var(--crit)}.gt-card.now{outline:3px solid var(--accent)}.gt-card.stop{outline:3px solid var(--crit)}.gt-card.lit{border-color:var(--accent)}
+.gt-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.gt-n{display:inline-block;min-width:22px;height:22px;border-radius:11px;background:var(--accent);color:#fff;text-align:center;font-weight:600;line-height:22px;font-size:12px}
+.gt-report{margin-top:8px}.gt-sr{margin-top:4px}.gt-sr th{text-align:left;vertical-align:top;width:150px;white-space:nowrap;padding-right:10px}.gt-sr td .muted{font-size:12.5px}
+.gt-asks{margin:4px 0;font-style:italic}.gt-detail{margin:4px 0}.gt-rule,.gt-after{font-size:12.5px;margin:3px 0}.gt-parts{margin-top:6px}
+.gt-part{display:inline-block;margin:2px 3px 2px 0;padding:1px 7px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:12px;font-family:Consolas,monospace}
+.gt-guide{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;max-width:980px}.gt-guide ol{margin:6px 0 6px 20px;padding:0}.gt-guide li{margin:3px 0}.gt-guide p{margin:6px 0}
+.gt-legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12.5px;margin:6px 0}.gt-words{margin-top:6px}.gt-words summary,.gt-more>summary{cursor:pointer;color:var(--accent);font-size:13px}
+.gt-words dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:6px 0;font-size:13px}.gt-words dt{font-weight:600}.gt-words dd{margin:0}
+.gt-jump{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px;font-size:13px}.gt-jump button{font:inherit;font-size:12.5px;padding:3px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}
+#gt-state{font-size:15px;line-height:1.45}.gt-plain{margin:6px 0;font-size:14.5px;line-height:1.4}.gt-more{margin:4px 0}.gt-card.dim .gt-plain{opacity:.9}
+.gt-rules{margin:4px 0;padding-left:16px;font-size:12.5px}.gt-email{margin:8px 0;max-width:820px}.gt-box th{background:var(--soft);text-align:left}
+"""
+
+GATES_JS = r"""
+(function(){
+  var sec=document.getElementById('tab-gates');if(!sec)return;var D=JSON.parse(document.getElementById('gates-data').textContent);
+  var cards=[].slice.call(sec.querySelectorAll('.gt-card[data-gate]')),nx=document.getElementById('gt-next'),al=document.getElementById('gt-all'),
+      rs=document.getElementById('gt-reset'),ap=document.getElementById('gt-approve'),wh=document.getElementById('gt-which'),st=document.getElementById('gt-state'),
+      dl=document.getElementById('gt-decisions'),op=document.getElementById('gt-open'),allOpen=false,KEY='palmquay-gates',idx=-1,approved=false,done=false,icon={PASS:'\u2713',HOLD:'\u275a\u275a',FAIL:'\u2715',PERSON:'?',WAITING:'\u2026'};
+  function run(){return D.runs[wh.value]||D.runs.feat;}
+  function chipHtml(r){var c=D.chips[r]||['WAITING',r];return '<span class="chip st-'+c[0]+'"><i aria-hidden="true">'+(icon[c[0]]||'\u2022')+'</i>'+c[1]+'</span>';}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];}}
+  function draw(){var L=load();dl.innerHTML=L.map(function(x){return '<li>'+esc(x)+'</li>';}).join('');}
+  function reset(){idx=-1;approved=false;done=false;var R=run();
+    cards.forEach(function(c){c.classList.remove('now','lit','stop');c.classList.add('dim');
+      var g=R.filter(function(x){return x.gate===c.getAttribute('data-gate');})[0];
+      c.querySelector('.gt-res').innerHTML=g?chipHtml(g.result):'<span class="muted">not reached</span>';
+      c.querySelector('.gt-detail').textContent=g?g.detail:'';c.querySelector('.gt-st').textContent=g?g.state_after:'';
+      var pl=c.querySelector('.gt-plain');if(pl)pl.textContent=g?(g.plain||''):'';var dd=c.querySelector('details.gt-more');if(dd)dd.open=allOpen;});
+    nx.disabled=false;al.disabled=false;ap.disabled=true;st.innerHTML='State: <b>DRAFTED</b>. Press <b>Next gate</b>.';
+    var pn=document.getElementById('gt-plant'),o=wh.options[wh.selectedIndex];
+    if(pn){if(wh.value==='feat'){pn.hidden=true;pn.textContent='';}else{pn.hidden=false;
+      pn.textContent='This run uses a copy of the email below with one planted change: '+o.textContent.replace(/^Planted:\s*/,'')+'. The records themselves are never touched.';}}}
+  function step(){if(done)return false;var R=run();
+    if(idx>=0&&cards[idx].getAttribute('data-gate')==='person'&&!approved)return false;
+    idx++;if(idx>=cards.length){done=true;nx.disabled=true;al.disabled=true;return false;}
+    var c=cards[idx],g=R.filter(function(x){return x.gate===c.getAttribute('data-gate');})[0];
+    cards.forEach(function(x){x.classList.remove('now');var d0=x.querySelector('details.gt-more');if(d0&&!allOpen&&x!==c&&!x.classList.contains('stop'))d0.open=false;});
+    c.classList.remove('dim');c.classList.add('now');var dc=c.querySelector('details.gt-more');if(dc)dc.open=true;
+    var nm=(c.querySelector('.gt-top b')||{}).textContent||'',hd='Gate '+(idx+1)+' of '+cards.length+' \u00b7 '+esc(nm)+(/[?.]$/.test(nm)?'':'.');
+    if(!g){done=true;nx.disabled=true;al.disabled=true;return false;}
+    if(g.result==='STOP'){c.classList.add('stop');done=true;nx.disabled=true;al.disabled=true;ap.disabled=true;
+      st.innerHTML='<b>Stopped at gate '+(idx+1)+' of '+cards.length+' \u00b7 '+esc(nm)+(/[?.]$/.test(nm)?'':'.')+'</b> '+esc(g.plain||g.detail)+' <span class="muted">'+esc(g.detail)+'</span>';return false;}
+    c.classList.add('lit');
+    if(g.gate==='person'&&!approved){ap.disabled=false;nx.disabled=true;al.disabled=true;
+      st.innerHTML='<b>'+hd+'</b> '+esc(g.plain||'')+' <span class="muted">State: '+esc(g.state_after)+'. Press <b>Approve as '+esc(D.runs.rep)+'</b> to go on.</span>';return false;}
+    st.innerHTML='<b>'+hd+'</b> '+esc(g.plain||g.detail)+' <span class="muted">State after: '+esc(g.state_after)+'.</span>';
+    if(idx===cards.length-1){done=true;nx.disabled=true;al.disabled=true;}
+    return true;}
+  var strip=[].slice.call(sec.querySelectorAll('#gt-strip li[data-s]'));
+  function sync(){strip.forEach(function(li){var c=sec.querySelector('.gt-card[data-gate="'+li.getAttribute('data-s')+'"]');
+    li.className=c?['dim','now','lit','stop'].filter(function(k){return c.classList.contains(k);}).join(' '):'';});}
+  nx.addEventListener('click',function(){step();sync();});
+  al.addEventListener('click',function(){var n=0;while(step()&&n<20)n++;sync();});
+  rs.addEventListener('click',function(){reset();sync();});wh.addEventListener('change',function(){reset();sync();});
+  ap.addEventListener('click',sync);
+  ap.addEventListener('click',function(){if(ap.disabled)return;approved=true;ap.disabled=true;nx.disabled=false;al.disabled=false;
+    var who=wh.value==='feat'?(D.runs.lead+' email '+D.runs.step.slice(1)):wh.value;
+    var row=new Date().toLocaleString()+': '+D.runs.rep+' approved '+who+'. He sends it from his own mailbox; nothing on this page sends.';
+    var L=load(),ok=true;L.unshift(row);try{localStorage.setItem(KEY,JSON.stringify(L.slice(0,20)));}catch(e){ok=false;}
+    if(ok)draw();else dl.insertAdjacentHTML('afterbegin','<li>'+esc(row)+'</li>');
+    st.innerHTML='State: <b>APPROVED</b>. '+esc(D.runs.rep)+' sends it himself. Press <b>Next gate</b> for what happens after the send.';});
+  if(op)op.addEventListener('click',function(){allOpen=!allOpen;op.setAttribute('aria-pressed',allOpen?'true':'false');op.textContent=allOpen?'Fold every card':'Open every card';
+    cards.forEach(function(c){var d=c.querySelector('details.gt-more');if(d)d.open=allOpen||c.classList.contains('now')||c.classList.contains('stop');});});
+  [].forEach.call(sec.querySelectorAll('[data-jump]'),function(b){b.addEventListener('click',function(){var t=document.getElementById(b.getAttribute('data-jump'));
+    if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
+  draw();
+})();
+"""
+
+
 ROLE_LINKS = [("Project management", [("project", "Project", "charter, schedule, RAID log, gates"), ("signoffs", "Sign-offs", "who signs each step, under which rule"), ("authority", "Who acts", "which steps the AI runs alone, which a person approves, which it only flags"), ("buying", "Buying", "the work itself, step by step"),
                                       ("approve", "Approve and watch it land", "decisions with the proof"), ("checks", "Checks", "how the results are tested"), ("finances", "Finances", "budget against spend, runway"),
                                       ("map", "Map", "how it all fits on one page")]),
@@ -3630,6 +3958,7 @@ ROLE_LINKS = [("Project management", [("project", "Project", "charter, schedule,
                                     ("contacts", "Contacts", "every owner and tenant, and each touch with them")]),
               ("Sales", [("pipeline", "Pipeline", "a CRM of owner leads, with a spreadsheet that syncs both ways and a HubSpot-ready export"),
                          ("outreach", "Outreach", "how hot each lead is after every call, the next follow-up, a 4-email campaign, the funnel"),
+                         ("gates", "One email, every gate", "one owner email through every check before the rep sends it, and where each part of the system shows"),
                          ("calls", "Calls", "every call card, filled for each lead, and a practice call"),
                          ("contacts", "Contacts", "people, companies, each touch, and the ego network"), ("marketing", "Marketing", "records to an executive page to a public one-pager"),
                          ("byhand", "By hand vs. system", "demo numbers to sell it with"), ("owners", "New owners", "what the firm earns per door"),
@@ -3655,7 +3984,7 @@ def roles_row():
 def page():
     stamp = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
     head_tiles = tiles()
-    secs = {"overview": overview(), "approve": approve_tab(), "authority": authority_tab(), "byhand": byhand(), "onboarding": onboarding(), "owners": owners_tab(), "hiring": hiring_tab(), "buying": buying(), "project": project_tab(), "pipeline": pipeline_tab(), "outreach": outreach_tab(), "calls": calls_tab(), "contacts": contacts_tab(), "finances": finances_tab(), "success": success_tab(), "signoffs": signoffs_tab(), "documents": documents_tab(), "marketing": marketing_tab(), "checks": checks(), "audit": audit(), "map": diagram()}
+    secs = {"overview": overview(), "approve": approve_tab(), "authority": authority_tab(), "byhand": byhand(), "onboarding": onboarding(), "owners": owners_tab(), "hiring": hiring_tab(), "buying": buying(), "project": project_tab(), "pipeline": pipeline_tab(), "outreach": outreach_tab(), "gates": gates_tab(), "calls": calls_tab(), "contacts": contacts_tab(), "finances": finances_tab(), "success": success_tab(), "signoffs": signoffs_tab(), "documents": documents_tab(), "marketing": marketing_tab(), "checks": checks(), "audit": audit(), "map": diagram()}
     nav = "".join(f'<button type="button" data-for="{t}" data-tab-label="{lab}" aria-selected="false">{lab}</button>' for t, lab in TABS)
     body = "".join(f'<section data-tab="{t}" id="tab-{t}"{" class=on" if t == "overview" else ""}>{secs[t]}</section>' for t, _ in TABS)
     body = body.replace('<div class="replay">', '<div class="replay" id="replay" data-rstep="0">')
@@ -3664,13 +3993,13 @@ def page():
         return f'<script id="{i}" type="application/json">{payload}</script>'
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>Palmquay Properties: AI operations dashboard (fictional)</title>'
-            f"<style>{CSS}{CONTACTS_CSS}</style></head>"
+            f"<style>{CSS}{CONTACTS_CSS}{GATES_CSS}</style></head>"
             '<body data-rendered="0" data-errors="0"><header><div class="top"><h1>Palmquay Properties &middot; AI operations dashboard</h1>'
             f'<div class="stamp">Fictional company with sample records. Built {stamp} from those records; '
             f'a test recounts every number in its tiles and tables. <a href="../video/">Watch the walkthrough</a></div></div>'
             f"{head_tiles}<nav>{nav}</nav></header><main>{body}</main>"
             + data("replay-data", events) + data("replay-vendors", rvendors) + data("replay-acts", racts)
-            + f"<script>{JS}{APPROVE_JS}{CALLS_JS}{CONTACTS_JS}</script></body></html>")
+            + f"<script>{JS}{APPROVE_JS}{CALLS_JS}{CONTACTS_JS}{GATES_JS}</script></body></html>")
 
 
 def main():

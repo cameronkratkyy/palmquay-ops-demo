@@ -1,0 +1,17 @@
+{
+ "_note": "Written by hand from the inputs on 12/18/2026, before gates.py first ran; locked in tests/LOCK.txt. tests/check_gates.py compares gates.json and its own recount to it.",
+ "drafts": 8,
+ "held_for_person": 8,
+ "stopped": 0,
+ "featured": {"lead": "P01", "step": "E1", "state": "HELD_FOR_PERSON", "next_due": "2026-11-13",
+  "results": {"start": "PASS", "pick": "PASS", "record": "PASS", "bounce": "PASS", "draft": "PASS", "writing": "PASS", "checker": "PASS", "person": "HELD", "backup": "WAITING", "replies": "WAITING", "learn": "WAITING"}},
+ "record_results": {"P01": "PASS", "P02": "FLAG"},
+ "rates": {"pick": [8, 8, 0, 0], "record": [8, 4, 4, 0], "bounce": [8, 8, 0, 0], "draft": [8, 8, 0, 0], "writing": [8, 8, 0, 0], "checker": [8, 8, 0, 0], "person": [8, 8, 0, 0]},
+ "flags": [["CO_OWNER_NOT_IN_CRM", "P02", "2026-11-13"], ["REPLY_NOT_IN_LOG", "P11", "2026-11-12"]],
+ "bounce": {"lead": "P06", "date": "2026-11-03", "listed_same_day": true, "rule": "B3", "agrees_with_campaign": true},
+ "inbox": {"M-01": ["S2", null], "M-02": ["S1", true], "M-03": ["S6", true], "M-04": ["S5", false]},
+ "unread_after": 0,
+ "lessons": {"address bounced before": [2, "CHECK BUILT THE DAY IT REPEATED"], "a stock opener": [2, "CHECK BUILT THE DAY IT REPEATED"], "a fact not on record": [1, "WATCHED; CHECK ALREADY BUILT"]},
+ "repeats_without_check": 0,
+ "what_if": {"WI-1": "record", "WI-2": "bounce", "WI-3": "writing"}
+}

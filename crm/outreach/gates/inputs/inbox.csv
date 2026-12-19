@@ -1,0 +1,5 @@
+id,date,from,lead,subject,first_line
+M-01,2026-10-27,wendy.abernathy@owner-mail.example,P08,Automatic reply: the home on Old Mill Pond Rd,I'm away until October 30 with limited email.
+M-02,2026-11-03,mailer-daemon@owner-mail.example,P06,Undeliverable: the home on Tarpon Drift Ln,The address elena.vasquez@owner-mail.example doesn't exist.
+M-03,2026-11-09,wendy.abernathy@owner-mail.example,P08,Re: right time?,I'm still looking for help with the rental. Can we talk next week
+M-04,2026-11-11,r.ashcombe@owner-mail.example,P11,Re: management proposal,Before I sign: is the 9% taken before or after the repair bills?
