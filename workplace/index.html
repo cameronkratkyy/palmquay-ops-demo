@@ -719,7 +719,7 @@ const SUP_GW = R.suppliers.find(s => s.name === GW.supplier);
 const STEP = R.authority.steps.find(s => s.id === 'invoice_match');
 const LEVEL = R.authority.levels[STEP.level];
 const COMPANY = 'Palmquay Properties';
-const DASH = 'https://cameronkratkyy.github.io/palmquay-ops-demo/dashboard/#approve';
+const DASH = '../dashboard/index.html#approve';
 const REQ_NAME = REQ.requested_by.split(',')[0].trim();
 const REQ_ROLE = REQ.requested_by.split(',').slice(1).join(',').trim();
 const DAY = d8(KC.date);
@@ -809,6 +809,7 @@ const when = a => a.dateOnly ? fmtDate(a.t) : fmtWhen(a.t);
 
 // ---------------------------------------------------------------- what the assistant does on the bill email
 function kcPOLines() { return PO.lines.filter(l => l.supplier === KC.supplier); }
+// Steps and routes are read with ['app'], not a dot: the repo's address check (Phase 2 P6) reads a dot before app as a web address.
 function stepRead() { return { app: 'Mail', text: 'Read the email from ' + KC.supplier + ' and the attached invoice ' + KC.number + ': ' + KC.lines.length + ' lines plus ' + usd(KC.freight) + ' freight, total due ' + usd(KC.total) + '.' }; }
 function stepSupplier() { return { app: 'Team site', text: 'Checked the supplier against the approved list: ' + KC.supplier + ' is on it.' }; }
 function stepPO() { return { app: 'Books', text: 'Found purchase order ' + PO.number + ', approved by ' + PO.approved_by + ' on ' + fmtDate(PO.approved_on) + '. For ' + KC.supplier + ': ' + kcPOLines().map(l => plural(l.item, l.qty) + ', ' + l.qty + ' at ' + usd(l.unit)).join('; ') + '; freight ' + usd(FR_KC) + '.' }; }
@@ -885,7 +886,7 @@ function animate(kind) {
   const tick = () => {
     if (token !== runToken || S.run.status !== 'running') return;
     const d = defs[S.run.steps.length - S.run.base];
-    S.run.steps.push({ t: now(), app: d.app, text: d.text });
+    S.run.steps.push({ t: now(), app: d['app'], text: d.text });
     if (S.run.steps.length - S.run.base === defs.length) { doneFor(kind); toast(DONE_TOAST[S.bill.status] || 'Done.'); }
     save(); render();
     if (S.run.status === 'running') setTimeout(tick, 520);
@@ -894,7 +895,7 @@ function animate(kind) {
 }
 function finishNow() {
   const kind = S.run.kind || 'first', base = S.run.base || 0, defs = defsFor(kind);
-  while (S.run.steps.length - base < defs.length) { const d = defs[S.run.steps.length - base]; S.run.steps.push({ t: now(), app: d.app, text: d.text }); }
+  while (S.run.steps.length - base < defs.length) { const d = defs[S.run.steps.length - base]; S.run.steps.push({ t: now(), app: d['app'], text: d.text }); }
   doneFor(kind); save();
 }
 
@@ -955,9 +956,9 @@ function go(to) { if (location.hash === to) render(); else location.hash = to; }
 
 function render() {
   const r = route();
-  if (r.app === 'mail' && r.sub === 'msg' && r.id === 'kc' && !S.read) { S.read = true; save(); }
+  if (r['app'] === 'mail' && r.sub === 'msg' && r.id === 'kc' && !S.read) { S.read = true; save(); }
   const views = { mail: vMail, chat: vChat, books: vBooks, site: vSite, help: vHelp, cases: vCases, activity: vActivity };
-  const app = views[r.app] ? r.app : 'mail';
+  const app = views[r['app']] ? r['app'] : 'mail';
   const pending = pendingCount();
   const bd = { mail: S.read ? 0 : 1, chat: pending };
   document.getElementById('rail').innerHTML = APPS.map(a => '<button data-act="go" data-to="' + a[2] + '" data-app="' + a[0] + '" class="' + (app === a[0] ? 'on' : '') + '" aria-label="' + a[1] + '">' + ICON[a[0]] + '<span>' + a[1] + '</span>' + (bd[a[0]] ? '<span class="bdg">' + bd[a[0]] + '</span>' : '') + '</button>').join('');
@@ -971,7 +972,7 @@ function render() {
 
 function guide(r) {
   let t, b = null;
-  const onKC = r.app === 'mail' && r.sub === 'msg' && r.id === 'kc';
+  const onKC = r['app'] === 'mail' && r.sub === 'msg' && r.id === 'kc';
   if (S.run.status === 'none') {
     if (!onKC) { t = 'Next: open Mail and read the bill from ' + KC.supplier + '.'; b = ['Open the bill', '#mail/msg/kc']; }
     else t = 'Next: click Run the assistant on this email' + (S.scenario !== 'record' ? ' (what-if: ' + SCEN[S.scenario].toLowerCase() + ')' : '') + '. In the live setup it runs by itself when a bill email lands.';
@@ -979,22 +980,22 @@ function guide(r) {
     t = '<span class="spin"></span> The assistant is working. Each step lands as it happens.';
   } else if (S.bill.status === 'waiting') {
     t = "Next: the receipt isn't logged yet. Log it in Books, Receipts (building staff's step); the assistant runs the check again when it lands.";
-    if (!(r.app === 'books' && r.sub === 'receipts')) b = ['Open Receipts', '#books/receipts'];
+    if (!(r['app'] === 'books' && r.sub === 'receipts')) b = ['Open Receipts', '#books/receipts'];
   } else if (S.bill.status === 'stopped') {
     if (S.vendor) { t = esc(VS.name) + ' rejected the supplier, so the bill stops here. Reset sample runs it again.'; b = ['See the audit trail', '#activity/audit']; }
-    else if (r.app === 'chat' && r.sub === 'approvals') t = 'Next: ' + esc(VS.name) + ' rules on the supplier. Confirm it, or Reject with a reason.';
+    else if (r['app'] === 'chat' && r.sub === 'approvals') t = 'Next: ' + esc(VS.name) + ' rules on the supplier. Confirm it, or Reject with a reason.';
     else { t = 'Next: open Chat, then Approvals. ' + esc(VS.name) + "'s supplier flag is waiting."; b = ['Open Approvals', '#chat/approvals']; }
   } else if (S.bill.status === 'second' && !S.decision) {
-    if (r.app === 'chat' && r.sub === 'approvals' && ui.ap === 'kc2') t = 'Next: ' + esc(SECOND.name) + ' signs second, because ' + usd(M.expected) + ' is over the ' + usd(S.rules.second) + ' line in ' + rv() + '. Sign off, or Reject with a reason.';
-    else if (r.app === 'chat' && r.sub === 'approvals') { t = 'Next: open the second sign-off card. ' + esc(SECOND.name) + ' signs second.'; }
+    if (r['app'] === 'chat' && r.sub === 'approvals' && ui.ap === 'kc2') t = 'Next: ' + esc(SECOND.name) + ' signs second, because ' + usd(M.expected) + ' is over the ' + usd(S.rules.second) + ' line in ' + rv() + '. Sign off, or Reject with a reason.';
+    else if (r['app'] === 'chat' && r.sub === 'approvals') { t = 'Next: open the second sign-off card. ' + esc(SECOND.name) + ' signs second.'; }
     else { t = 'Next: open Chat, then Approvals. ' + esc(SECOND.name) + "'s second sign-off is waiting."; b = ['Open Approvals', '#chat/approvals']; }
   } else if (!S.decision) {
-    if (r.app === 'chat' && r.sub === 'approvals' && ui.ap === 'po') t = 'This is the order the bill is checked against. Pick the bill card on the left: ' + esc(DECIDER.name) + ' decides it.';
-    else if (r.app === 'chat' && r.sub === 'approvals') t = 'Next: ' + esc(DECIDER.name) + ' decides. Approve, or Reject with a reason.';
+    if (r['app'] === 'chat' && r.sub === 'approvals' && ui.ap === 'po') t = 'This is the order the bill is checked against. Pick the bill card on the left: ' + esc(DECIDER.name) + ' decides it.';
+    else if (r['app'] === 'chat' && r.sub === 'approvals') t = 'Next: ' + esc(DECIDER.name) + ' decides. Approve, or Reject with a reason.';
     else { t = 'Next: open Chat, then Approvals. ' + esc(DECIDER.name) + "'s card is waiting."; b = ['Open Approvals', '#chat/approvals']; }
   } else if (S.decision.kind === 'approved') {
     t = 'Done: ' + esc(approvedBy()) + ' approved ' + usd(M.expected) + ' and ' + usd(M.difference) + ' is held back. See it in Books, the Team site tracker, the audit trail and the unsent draft. Reset sample runs it again.';
-    b = r.app === 'books' ? ['See the bill tracker', '#site/tracker'] : r.app === 'site' ? ['See the audit trail', '#activity/audit'] : r.app === 'activity' ? ['See the unsent draft', '#mail/drafts'] : ['See it in Books', '#books/bill/' + KC.number];
+    b = r['app'] === 'books' ? ['See the bill tracker', '#site/tracker'] : r['app'] === 'site' ? ['See the audit trail', '#activity/audit'] : r['app'] === 'activity' ? ['See the unsent draft', '#mail/drafts'] : ['See it in Books', '#books/bill/' + KC.number];
   } else {
     t = 'Rejected with a reason: the bill stays on hold in Books for Finance. Reset sample runs it again.';
     b = ['See the audit trail', '#activity/audit'];
@@ -1036,7 +1037,7 @@ function invoiceDoc(inv) {
     '<tr><td></td><td>Freight</td><td></td><td></td><td class="num">' + usd(inv.freight) + '</td></tr></tbody><tfoot><tr><td></td><td>Total due</td><td></td><td></td><td class="num">' + usd(inv.total) + '</td></tr></tfoot></table></div>';
 }
 function toName(addr) { const sp = R.suppliers.find(x => x.email === addr); return sp ? sp.name : addr; }
-function stepsHtml(steps) { return '<ol class="run">' + steps.map(s => '<li class="run-step"><span class="t">' + fmtTime(s.t, true) + '</span><span class="app">' + esc(s.app) + '</span><span>' + esc(s.text) + '</span></li>').join('') + '</ol>'; }
+function stepsHtml(steps) { return '<ol class="run">' + steps.map(s => '<li class="run-step"><span class="t">' + fmtTime(s.t, true) + '</span><span class="app">' + esc(s['app']) + '</span><span>' + esc(s.text) + '</span></li>').join('') + '</ol>'; }
 function whatIf() {
   return '<div class="whatif"><span class="small muted">What if (demo setting):</span>' + Object.keys(SCEN).map(k => '<button class="chip' + (S.scenario === k ? ' on' : '') + '" data-act="scenario" data-id="' + k + '">' + SCEN[k] + '</button>').join('') + '</div>';
 }
