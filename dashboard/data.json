@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T21:45:58",
+ "built": "2026-12-18T21:58:44",
  "facts": {
   "v.kestrelbay-air-heat.amount": 8500,
   "v.kestrelbay-air-heat.approvers": 1,
@@ -35,7 +35,7 @@
   "i.buy": 13,
   "i.ctl": 6,
   "c.suite": 219,
-  "c.pass": 49,
+  "c.pass": 53,
   "c.total": 53,
   "a.rows": 34,
   "a.onb": 18,
@@ -370,11 +370,11 @@
   "co.remaining": 3491,
   "co.received": 3,
   "co.lines": 8,
-  "c.p1.pass": 6,
+  "c.p1.pass": 8,
   "c.p1.total": 8,
-  "c.p2.pass": 7,
+  "c.p2.pass": 8,
   "c.p2.total": 8,
-  "c.p3a.pass": 13,
+  "c.p3a.pass": 14,
   "c.p3a.total": 14,
   "c.p3c.pass": 11,
   "c.p3c.total": 11,
@@ -557,21 +557,21 @@
  "checks": {
   "p1": {
    "label": "Phase 1",
-   "pass": 6,
+   "pass": 8,
    "total": 8,
-   "rc": 1
+   "rc": 0
   },
   "p2": {
    "label": "Phase 2",
-   "pass": 7,
+   "pass": 8,
    "total": 8,
-   "rc": 1
+   "rc": 0
   },
   "p3a": {
    "label": "Phase 3a",
-   "pass": 13,
+   "pass": 14,
    "total": 14,
-   "rc": 1
+   "rc": 0
   },
   "p3c": {
    "label": "Phase 3c",
